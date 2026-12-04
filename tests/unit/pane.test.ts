@@ -111,4 +111,12 @@ describe("settings pane — empty provider state (SPEC 2.1)", () => {
     expect(MAIN).not.toMatch(/\|\|\s*"openai"/);
     expect(MAIN).not.toMatch(/\|\|\s*CUSTOM_PROVIDER_ID/);
   });
+
+  it("keeps a failed translation's notice on screen until dismissed", () => {
+    // A 5 s Notice is gone before a user can read a provider error (and before a
+    // black-box screenshot can capture it). Errors use duration 0; info/success
+    // notices keep the host default.
+    expect(MAIN).toMatch(/function noticeError\(text: string\): void \{\s*new Notice\(text, 0\);/);
+    expect(MAIN).not.toMatch(/new Notice\(this(?:\.plugin)?\.t\("noticeError"/);
+  });
 });

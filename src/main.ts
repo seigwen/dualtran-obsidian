@@ -41,6 +41,14 @@ import { LOCALE_CODES, LOCALE_NAMES, createTranslator, obsidianLocale, type Tran
 /** Cache key for the models.dev payload (device-local, see src/storage.ts). */
 const MODELSDEV_CACHE_KEY = "dualtran:modelsdev:v1";
 
+/**
+ * A failed translation must stay readable: the default 5 s Notice disappears
+ * before a user can act on it (and before a black-box screenshot can capture it).
+ */
+function noticeError(text: string): void {
+  new Notice(text, 0);
+}
+
 export default class DualTranPlugin extends Plugin {
   settings: DualTranSettings = DEFAULT_SETTINGS;
   /** models.dev payload (null until loaded / when offline). */
@@ -277,7 +285,7 @@ export default class DualTranPlugin extends Plugin {
       }
     } catch (error) {
       this.hideLoading();
-      new Notice(this.t("noticeError", { ERROR: error instanceof Error ? error.message : String(error) }));
+      noticeError(this.t("noticeError", { ERROR: error instanceof Error ? error.message : String(error) }));
     } finally {
       this.hideLoading();
     }
@@ -310,7 +318,7 @@ export default class DualTranPlugin extends Plugin {
       new Notice(this.t("noticeWrote", { PATH: outPath }));
     } catch (error) {
       this.hideLoading();
-      new Notice(this.t("noticeError", { ERROR: error instanceof Error ? error.message : String(error) }));
+      noticeError(this.t("noticeError", { ERROR: error instanceof Error ? error.message : String(error) }));
     } finally {
       this.hideLoading();
     }
@@ -656,7 +664,7 @@ class DualTranSettingTab extends PluginSettingTab {
       const [translated] = await this.plugin.translateBlocks([this.plugin.t("translateExampleText")]);
       new Notice(this.plugin.t("noticeExample", { TEXT: translated ?? "" }));
     } catch (error) {
-      new Notice(this.plugin.t("noticeError", { ERROR: error instanceof Error ? error.message : String(error) }));
+      noticeError(this.plugin.t("noticeError", { ERROR: error instanceof Error ? error.message : String(error) }));
     }
   }
 
