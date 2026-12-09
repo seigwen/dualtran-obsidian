@@ -1,8 +1,8 @@
 {
   "name": "dualtran-obsidian",
-  "version": "0.4.0",
+  "version": "0.4.2",
   "private": true,
-  "description": "DualTran for Obsidian \u2014 translate selections and whole notes with Google or your own AI model (BYOK).",
+  "description": "DualTran for Obsidian \u2014 open-source (MPL-2.0) bilingual translation: selections and whole notes, Google or your own AI model (BYOK).",
   "scripts": {
     "sync-core": "node scripts/sync-core.mjs",
     "dev": "node scripts/build-i18n.mjs && node esbuild.config.mjs",
