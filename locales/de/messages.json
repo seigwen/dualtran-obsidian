@@ -445,5 +445,62 @@
   },
   "noticeNoBatch": {
     "message": "DualTran: Kein unvollständiger Stapel."
+  },
+  "settingReadingBubble": {
+    "message": "Auswahlblase"
+  },
+  "settingReadingBubbleDesc": {
+    "message": "In der Leseansicht nach der Textauswahl eine kleine Übersetzungsschaltfläche anzeigen (nur Desktop; standardmäßig aus)."
+  },
+  "bubbleTranslate": {
+    "message": "Auswahl übersetzen"
+  },
+  "bubbleCopy": {
+    "message": "Übersetzung kopieren"
+  },
+  "bubbleClose": {
+    "message": "Schließen"
+  },
+  "bubbleLoading": {
+    "message": "Übersetze…"
+  },
+  "bubbleError": {
+    "message": "Übersetzung fehlgeschlagen: $ERROR$"
+  },
+  "settingOutputFolder": {
+    "message": "Übersetzungsordner"
+  },
+  "settingOutputFolderDesc": {
+    "message": "Übersetzte Kopien in einem Unterordner neben der Quellnotiz ablegen."
+  },
+  "outputFolderSame": {
+    "message": "Gleicher Ordner wie Quelle"
+  },
+  "outputFolderSub": {
+    "message": "Unterordner für Übersetzungen"
+  },
+  "cmdCheckStale": {
+    "message": "Veraltete Übersetzungen prüfen"
+  },
+  "noticeStale": {
+    "message": "DualTran: Die Übersetzung dieser Notiz ist veraltet — die Quelle wurde nach der Übersetzung geändert."
+  },
+  "noticeStaleNone": {
+    "message": "DualTran: Alle Übersetzungen sind aktuell."
+  },
+  "noticeStaleEmpty": {
+    "message": "DualTran: Noch keine Übersetzungen erfasst."
+  },
+  "noticeStaleCount": {
+    "message": "DualTran: $COUNT$ veraltete Übersetzung(en)."
+  },
+  "staleMissing": {
+    "message": "Ausgabe fehlt"
+  },
+  "staleOutdated": {
+    "message": "veraltet"
+  },
+  "staleUnreadable": {
+    "message": "Quelle nicht lesbar"
   }
 }

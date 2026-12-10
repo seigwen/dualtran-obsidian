@@ -241,7 +241,7 @@ async function main() {
     // 1) commands registered
     const commands = await page.evaluate(() => Object.keys(window.app.commands.commands));
     const pluginCommands = commands.filter((id) => id.startsWith("dualtran-translate:"));
-    assert(pluginCommands.length === 9, `expected 9 plugin commands, got ${pluginCommands.join(", ")}`);
+    assert(pluginCommands.length === 10, `expected 10 plugin commands, got ${pluginCommands.join(", ")}`);
     fs.writeFileSync(path.join(ARTIFACTS, "commands.json"), JSON.stringify(pluginCommands, null, 2));
 
     // 1b) the whole-note command opens the v0.5 dialog (wiring smoke)
@@ -757,6 +757,118 @@ async function main() {
     assert(batch.firstA.includes("世界") && batch.firstB.includes("世界"), `batch outputs missing glossary target: ${JSON.stringify(batch)}`);
     assert(!batch.secondAExists && !batch.secondBExists, "batch overwrote or duplicated an existing output");
     assert(batch.stateCleared && !batch.running, `batch state was not cleared: ${JSON.stringify(batch)}`);
+
+    // 10) reading selection bubble: opt-in, settled selection, panel, no edit
+    const bubble = await page.evaluate(async () => {
+      const plugin = window.app.plugins.plugins["dualtran-translate"];
+      plugin.settings.readingSelectionBubble = true;
+      await plugin.saveSettings();
+      const file = window.app.vault.getAbstractFileByPath("v06-reading.md");
+      const before = await window.app.vault.read(file);
+      const leaf = window.app.workspace.getLeaf(true);
+      await leaf.openFile(file);
+      await leaf.setViewState({ type: "markdown", state: { file: file.path, mode: "preview" } });
+      await new Promise((resolve) => setTimeout(resolve, 800));
+      const paragraph = document.querySelector(".markdown-preview-view .el-p");
+      const range = document.createRange();
+      range.selectNodeContents(paragraph);
+      const selection = window.getSelection();
+      selection.removeAllRanges();
+      selection.addRange(range);
+      document.dispatchEvent(new Event("selectionchange"));
+      await new Promise((resolve) => setTimeout(resolve, 500));
+      const button = document.querySelector(".dualtran-selection-bubble.is-visible");
+      if (button) button.click();
+      const deadline = Date.now() + 5000;
+      while (Date.now() < deadline && !document.querySelector(".dualtran-selection-panel.is-visible")) {
+        await new Promise((resolve) => setTimeout(resolve, 100));
+      }
+      const panel = document.querySelector(".dualtran-selection-panel.is-visible");
+      let text = panel ? panel.textContent : "";
+      const answerDeadline = Date.now() + 5000;
+      while (Date.now() < answerDeadline && !/译文|failed|失败/.test(text)) {
+        await new Promise((resolve) => setTimeout(resolve, 100));
+        text = panel ? panel.textContent : "";
+      }
+      return {
+        button: !!button,
+        panel: !!panel,
+        text,
+        sourceUnchanged: before === (await window.app.vault.read(file)),
+        after: await window.app.vault.read(file),
+      };
+    });
+    assert(bubble.button, `selection bubble button did not appear: ${JSON.stringify(bubble)}`);
+    assert(bubble.panel, `selection bubble panel did not open: ${JSON.stringify(bubble)}`);
+    assert(bubble.text.includes("译文"), `selection bubble translation missing: ${JSON.stringify(bubble)}`);
+    assert(bubble.sourceUnchanged, "selection bubble modified the source note");
+
+    // 11) stale translation: change the source, then the index check reports it
+    const stale = await page.evaluate(async () => {
+      const plugin = window.app.plugins.plugins["dualtran-translate"];
+      const file = window.app.vault.getAbstractFileByPath("v05-note.md");
+      const before = await window.app.vault.read(file);
+      await window.app.vault.modify(file, before + "\nChanged after translation.\n");
+      const after = await window.app.vault.read(file);
+      let checkError = null;
+      try {
+        await plugin.checkStaleTranslations();
+      } catch (error) {
+        checkError = String(error);
+      }
+      await new Promise((resolve) => setTimeout(resolve, 1000));
+      return {
+        sourceChanged: before !== after,
+        sourceLength: after.length,
+        checkError,
+        modal: Array.from(document.querySelectorAll(".modal")).map((node) => node.textContent).join("\n"),
+        notices: Array.from(document.querySelectorAll(".notice")).map((node) => node.textContent),
+        indexSize: plugin.translationIndex ? plugin.translationIndex.size : -1,
+        entries: plugin.translationIndex ? plugin.translationIndex.all() : [],
+        entry: plugin.translationIndex ? plugin.translationIndex.get("v05-note.md") : null,
+        outputExists: !!window.app.vault.getAbstractFileByPath("v05-note.bilingual.md"),
+      };
+    });
+    let staleText = stale.modal + " " + stale.notices.join(" ");
+    if (!/v05-note\.md|过期|stale/i.test(staleText)) {
+      for (const candidate of browser.contexts()[0].pages()) {
+        const text = await candidate
+          .evaluate(() => Array.from(document.querySelectorAll(".modal, .notice")).map((node) => node.textContent).join(" "))
+          .catch(() => "");
+        staleText += " " + text;
+      }
+    }
+    assert(
+      /v05-note\.md|过期|stale/i.test(staleText),
+      `stale check did not report the changed source: ${JSON.stringify(stale)}`
+    );
+
+    // 12) output folder: translated copies go under 译文/ when selected
+    const outFolder = await page.evaluate(async () => {
+      const plugin = window.app.plugins.plugins["dualtran-translate"];
+      plugin.settings.outputFolder = "译文";
+      await plugin.saveSettings();
+      const source = "# Folder test\n\nHello world.\n";
+      const path = "v08-output.md";
+      let file = window.app.vault.getAbstractFileByPath(path);
+      if (!file) file = await window.app.vault.create(path, source);
+      else await window.app.vault.modify(file, source);
+      await plugin.translateNoteToCopy(source, file, {
+        mode: "bilingual",
+        targetLanguage: "zh-CN",
+        translateFileName: false,
+        addBacklink: false,
+      });
+      const output = window.app.vault.getAbstractFileByPath("译文/v08-output.bilingual.md");
+      const root = window.app.vault.getAbstractFileByPath("v08-output.bilingual.md");
+      const content = output ? await window.app.vault.read(output) : "";
+      plugin.settings.outputFolder = "";
+      await plugin.saveSettings();
+      return { exists: !!output, rootExists: !!root, content };
+    });
+    assert(outFolder.exists, `output folder did not receive the translated copy: ${JSON.stringify(outFolder)}`);
+    assert(!outFolder.rootExists, "translated copy also appeared in the source folder");
+    assert(outFolder.content.includes("译文"), `translated copy is empty: ${JSON.stringify(outFolder)}`);
 
     fs.writeFileSync(path.join(ARTIFACTS, "ok.txt"), "obsidian e2e passed\n");
     console.log("\nObsidian E2E: all checks passed");

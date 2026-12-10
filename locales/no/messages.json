@@ -445,5 +445,62 @@
   },
   "noticeNoBatch": {
     "message": "DualTran: ingen ufullstendig batch."
+  },
+  "settingReadingBubble": {
+    "message": "Utvalgsboble"
+  },
+  "settingReadingBubbleDesc": {
+    "message": "I lesevisning, vis en liten oversett-knapp etter at du har merket tekst (kun skrivebord; av som standard)."
+  },
+  "bubbleTranslate": {
+    "message": "Oversett utvalg"
+  },
+  "bubbleCopy": {
+    "message": "Kopier oversettelse"
+  },
+  "bubbleClose": {
+    "message": "Lukk"
+  },
+  "bubbleLoading": {
+    "message": "Oversetter…"
+  },
+  "bubbleError": {
+    "message": "Oversettelse mislyktes: $ERROR$"
+  },
+  "settingOutputFolder": {
+    "message": "Oversettelsesmappe"
+  },
+  "settingOutputFolderDesc": {
+    "message": "Legg oversatte kopier i en undermappe ved siden av kildenoten."
+  },
+  "outputFolderSame": {
+    "message": "Samme mappe som kilden"
+  },
+  "outputFolderSub": {
+    "message": "Underordnet mappe for oversettelse"
+  },
+  "cmdCheckStale": {
+    "message": "Sjekk utdaterte oversettelser"
+  },
+  "noticeStale": {
+    "message": "DualTran: oversettelsen av denne noten er utdatert — kilden ble endret etter at den ble oversatt."
+  },
+  "noticeStaleNone": {
+    "message": "DualTran: alle oversettelser er oppdaterte."
+  },
+  "noticeStaleEmpty": {
+    "message": "DualTran: ingen oversettelser registrert ennå."
+  },
+  "noticeStaleCount": {
+    "message": "DualTran: $COUNT$ utdaterte oversettelse(r)."
+  },
+  "staleMissing": {
+    "message": "utdata mangler"
+  },
+  "staleOutdated": {
+    "message": "utdatert"
+  },
+  "staleUnreadable": {
+    "message": "uleselig kilde"
   }
 }

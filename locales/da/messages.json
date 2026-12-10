@@ -445,5 +445,62 @@
   },
   "noticeNoBatch": {
     "message": "DualTran: ingen uafsluttet batch."
+  },
+  "settingReadingBubble": {
+    "message": "Markeringsboble"
+  },
+  "settingReadingBubbleDesc": {
+    "message": "I læsevisning vises en lille oversæt-knap, når du markerer tekst (kun desktop; slået fra som standard)."
+  },
+  "bubbleTranslate": {
+    "message": "Oversæt markering"
+  },
+  "bubbleCopy": {
+    "message": "Kopiér oversættelse"
+  },
+  "bubbleClose": {
+    "message": "Luk"
+  },
+  "bubbleLoading": {
+    "message": "Oversætter…"
+  },
+  "bubbleError": {
+    "message": "Oversættelse mislykkedes: $ERROR$"
+  },
+  "settingOutputFolder": {
+    "message": "Oversættelsesmappe"
+  },
+  "settingOutputFolderDesc": {
+    "message": "Læg oversatte kopier i en undermappe ved siden af kildenoten."
+  },
+  "outputFolderSame": {
+    "message": "Samme mappe som kilden"
+  },
+  "outputFolderSub": {
+    "message": "Underundermappe til oversættelse"
+  },
+  "cmdCheckStale": {
+    "message": "Tjek forældede oversættelser"
+  },
+  "noticeStale": {
+    "message": "DualTran: denne notes oversættelse er forældet — kilden er ændret, efter den blev oversat."
+  },
+  "noticeStaleNone": {
+    "message": "DualTran: alle oversættelser er opdaterede."
+  },
+  "noticeStaleEmpty": {
+    "message": "DualTran: ingen oversættelser registreret endnu."
+  },
+  "noticeStaleCount": {
+    "message": "DualTran: $COUNT$ forældet oversættelse(r)."
+  },
+  "staleMissing": {
+    "message": "output mangler"
+  },
+  "staleOutdated": {
+    "message": "forældet"
+  },
+  "staleUnreadable": {
+    "message": "ulæselig kilde"
   }
 }

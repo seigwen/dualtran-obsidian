@@ -445,5 +445,62 @@
   },
   "noticeNoBatch": {
     "message": "DualTran: žádná nedokončená dávka."
+  },
+  "settingReadingBubble": {
+    "message": "Bublina výběru"
+  },
+  "settingReadingBubbleDesc": {
+    "message": "V zobrazení pro čtení zobrazit po výběru textu malé tlačítko překladu (pouze desktop; ve výchozím nastavení vypnuto)."
+  },
+  "bubbleTranslate": {
+    "message": "Přeložit výběr"
+  },
+  "bubbleCopy": {
+    "message": "Kopírovat překlad"
+  },
+  "bubbleClose": {
+    "message": "Zavřít"
+  },
+  "bubbleLoading": {
+    "message": "Překládání…"
+  },
+  "bubbleError": {
+    "message": "Překlad se nezdařil: $ERROR$"
+  },
+  "settingOutputFolder": {
+    "message": "Složka překladů"
+  },
+  "settingOutputFolderDesc": {
+    "message": "Ukládat přeložené kopie do podsložky vedle zdrojové poznámky."
+  },
+  "outputFolderSame": {
+    "message": "Stejná složka jako zdroj"
+  },
+  "outputFolderSub": {
+    "message": "Podsložka překladu"
+  },
+  "cmdCheckStale": {
+    "message": "Zkontrolovat zastaralé překlady"
+  },
+  "noticeStale": {
+    "message": "DualTran: překlad této poznámky je zastaralý — zdroj se po přeložení změnil."
+  },
+  "noticeStaleNone": {
+    "message": "DualTran: všechny překlady jsou aktuální."
+  },
+  "noticeStaleEmpty": {
+    "message": "DualTran: zatím nejsou zaznamenány žádné překlady."
+  },
+  "noticeStaleCount": {
+    "message": "DualTran: $COUNT$ zastaralých překladů."
+  },
+  "staleMissing": {
+    "message": "výstup chybí"
+  },
+  "staleOutdated": {
+    "message": "zastaralé"
+  },
+  "staleUnreadable": {
+    "message": "nečitelný zdroj"
   }
 }

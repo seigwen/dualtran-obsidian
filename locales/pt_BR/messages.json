@@ -445,5 +445,62 @@
   },
   "noticeNoBatch": {
     "message": "DualTran: nenhum lote inacabado."
+  },
+  "settingReadingBubble": {
+    "message": "Balão de seleção"
+  },
+  "settingReadingBubbleDesc": {
+    "message": "No modo de leitura, mostra um pequeno botão de tradução após selecionar texto (apenas desktop; desativado por padrão)."
+  },
+  "bubbleTranslate": {
+    "message": "Traduzir seleção"
+  },
+  "bubbleCopy": {
+    "message": "Copiar tradução"
+  },
+  "bubbleClose": {
+    "message": "Fechar"
+  },
+  "bubbleLoading": {
+    "message": "Traduzindo…"
+  },
+  "bubbleError": {
+    "message": "Falha na tradução: $ERROR$"
+  },
+  "settingOutputFolder": {
+    "message": "Pasta de tradução"
+  },
+  "settingOutputFolderDesc": {
+    "message": "Coloca as cópias traduzidas em uma subpasta ao lado da nota de origem."
+  },
+  "outputFolderSame": {
+    "message": "Mesma pasta da origem"
+  },
+  "outputFolderSub": {
+    "message": "Subpasta de tradução"
+  },
+  "cmdCheckStale": {
+    "message": "Verificar traduções desatualizadas"
+  },
+  "noticeStale": {
+    "message": "DualTran: a tradução desta nota está desatualizada — a origem mudou após a tradução."
+  },
+  "noticeStaleNone": {
+    "message": "DualTran: todas as traduções estão atualizadas."
+  },
+  "noticeStaleEmpty": {
+    "message": "DualTran: nenhuma tradução registrada ainda."
+  },
+  "noticeStaleCount": {
+    "message": "DualTran: $COUNT$ tradução(ões) desatualizada(s)."
+  },
+  "staleMissing": {
+    "message": "saída ausente"
+  },
+  "staleOutdated": {
+    "message": "desatualizada"
+  },
+  "staleUnreadable": {
+    "message": "origem ilegível"
   }
 }

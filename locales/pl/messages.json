@@ -445,5 +445,62 @@
   },
   "noticeNoBatch": {
     "message": "DualTran: brak nieukończonej partii."
+  },
+  "settingReadingBubble": {
+    "message": "Dymek zaznaczenia"
+  },
+  "settingReadingBubbleDesc": {
+    "message": "W widoku czytania pokazuj mały przycisk tłumaczenia po zaznaczeniu tekstu (tylko komputer; domyślnie wyłączone)."
+  },
+  "bubbleTranslate": {
+    "message": "Przetłumacz zaznaczenie"
+  },
+  "bubbleCopy": {
+    "message": "Kopiuj tłumaczenie"
+  },
+  "bubbleClose": {
+    "message": "Zamknij"
+  },
+  "bubbleLoading": {
+    "message": "Tłumaczenie…"
+  },
+  "bubbleError": {
+    "message": "Tłumaczenie nie powiodło się: $ERROR$"
+  },
+  "settingOutputFolder": {
+    "message": "Folder tłumaczeń"
+  },
+  "settingOutputFolderDesc": {
+    "message": "Umieszczaj przetłumaczone kopie w podfolderze obok notatki źródłowej."
+  },
+  "outputFolderSame": {
+    "message": "Ten sam folder co źródło"
+  },
+  "outputFolderSub": {
+    "message": "Podfolder tłumaczeń"
+  },
+  "cmdCheckStale": {
+    "message": "Sprawdź nieaktualne tłumaczenia"
+  },
+  "noticeStale": {
+    "message": "DualTran: tłumaczenie tej notatki jest nieaktualne — źródło zmieniło się po przetłumaczeniu."
+  },
+  "noticeStaleNone": {
+    "message": "DualTran: wszystkie tłumaczenia są aktualne."
+  },
+  "noticeStaleEmpty": {
+    "message": "DualTran: nie zapisano jeszcze żadnych tłumaczeń."
+  },
+  "noticeStaleCount": {
+    "message": "DualTran: nieaktualne tłumaczenia: $COUNT$."
+  },
+  "staleMissing": {
+    "message": "brak pliku wyjściowego"
+  },
+  "staleOutdated": {
+    "message": "nieaktualne"
+  },
+  "staleUnreadable": {
+    "message": "nieczytelne źródło"
   }
 }

@@ -445,5 +445,62 @@
   },
   "noticeNoBatch": {
     "message": "DualTran: ingen oavslutad batch."
+  },
+  "settingReadingBubble": {
+    "message": "Markeringsbubbla"
+  },
+  "settingReadingBubbleDesc": {
+    "message": "I läsningsvyn, visa en liten översättningsknapp efter att du markerat text (endast skrivbord; av som standard)."
+  },
+  "bubbleTranslate": {
+    "message": "Översätt markering"
+  },
+  "bubbleCopy": {
+    "message": "Kopiera översättning"
+  },
+  "bubbleClose": {
+    "message": "Stäng"
+  },
+  "bubbleLoading": {
+    "message": "Översätter…"
+  },
+  "bubbleError": {
+    "message": "Översättning misslyckades: $ERROR$"
+  },
+  "settingOutputFolder": {
+    "message": "Översättningsmapp"
+  },
+  "settingOutputFolderDesc": {
+    "message": "Placera översatta kopior i en undermapp bredvid källanteckningen."
+  },
+  "outputFolderSame": {
+    "message": "Samma mapp som källan"
+  },
+  "outputFolderSub": {
+    "message": "Underkatalog för översättning"
+  },
+  "cmdCheckStale": {
+    "message": "Kontrollera inaktuella översättningar"
+  },
+  "noticeStale": {
+    "message": "DualTran: denna antecknings översättning är inaktuell — källan ändrades efter att den översattes."
+  },
+  "noticeStaleNone": {
+    "message": "DualTran: alla översättningar är uppdaterade."
+  },
+  "noticeStaleEmpty": {
+    "message": "DualTran: inga översättningar registrerade ännu."
+  },
+  "noticeStaleCount": {
+    "message": "DualTran: $COUNT$ inaktuella översättning(ar)."
+  },
+  "staleMissing": {
+    "message": "utdata saknas"
+  },
+  "staleOutdated": {
+    "message": "inaktuell"
+  },
+  "staleUnreadable": {
+    "message": "oläsbar källa"
   }
 }

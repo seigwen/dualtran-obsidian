@@ -40,6 +40,7 @@ npm run i18n:check   # 缺键 / 空值 / 丢失占位符 / 中文残留 → 失�
 | `Translate folder…` | 批量翻译文件夹：最多 20 篇，可预估费用、跳过已有译文、断点续跑 |
 | `Resume last batch` | 继续上次未完成的批量 |
 | `Check glossary consistency` | 检查当前双语副本里的术语是否按术语表翻译 |
+| `Check stale translations` | 检查译文副本是否因源笔记修改而过期 |
 
 整篇翻译会先解析 Markdown：frontmatter、代码块、公式、双链、嵌入、链接、标签、表格分隔行都不会被翻译或破坏；原文一个字都不改；同名文件自动编号，**永不覆盖**。中文界面首次启用会询问是否把目标语言改为简体中文。
 
@@ -53,9 +54,11 @@ npm run i18n:check   # 缺键 / 空值 / 丢失占位符 / 中文残留 → 失�
 - **AI reasoning effort**：推理强度，默认 `Lowest`（模型允许的最低档，翻译更快）；
   选 `Provider default` 则不下发推理参数；只有模型声明了推理档位时才会出现更多选项。
 - **整篇翻译**：默认输出（上下对照 / 仅译文 / 并排分屏）、是否翻译文件名、是否添加原文回链。
-- **阅读模式**：译文样式（左侧强调线 / 引用块 / 弱化 / 虚线下划线）、是否显示右下角浮动翻译按钮。
+- **阅读模式**：译文样式（左侧强调线 / 引用块 / 弱化 / 虚线下划线）、是否显示右下角浮动翻译按钮、是否显示划词浮标（默认关，仅桌面）。
 - **术语表**：每行 `原文=译文`，导入/导出 `.txt`；AI 与 Google 都会强制使用指定译法。
 - **批量翻译**：每批篇数（最多 20）、并行篇数（1–3）、是否跳过已有译文。
+- **译文目录**：与原文同目录（默认）或 `译文/` 子目录；只影响新输出，已有文件不迁移。
+- **译文过期**：翻译时记录源文件指纹，源笔记改过后打开会提示；`检查译文过期` 列出所有过期/输出缺失条目。
 - **测试连接**：用当前设置发一次短请求，确认 Key/端点可用。
 - 翻译期间右上角会有带转圈和「取消」按钮的进行中提示，完成后自动消失。
 - **AI base URL** 留空即用该服务商的默认端点（输入框里的占位符就是实际会用的地址）。
@@ -95,6 +98,12 @@ extracted from the [DualTran browser extension](https://github.com/seigwen/DualT
 - **Resume last batch** — continues `DualTran/batch-state.json` after a restart.
 - **Check glossary consistency** — scans the current `.bilingual.md` copy and
   lists paragraphs where a glossary term is missing.
+- **Check stale translations** — lists translated copies whose source changed
+  (or whose output is missing) using `DualTran/index.json`.
+- **Reading selection bubble** (off by default) — select text in reading view on
+  desktop, click the small button, then read/copy the translation without
+  leaving the note.
+- **Translation folder** — keep copies next to the source or under `译文/`.
 
 The glossary is stored in `data.json` as `source=target` lines; AI and Google
 both protect terms with `⟦GT:n⟧` tokens, so the target term is exact and never
@@ -125,6 +134,8 @@ npm run verify               # test + build + dist guards (manifest/versions/siz
 - `src/readingMode.ts` — reading-view post-processor, map and restore.
 - `src/glossary.ts` — `source=target` parsing, term protection and prompt.
 - `src/batch.ts` — batch selection/state; `src/ui/batchModal.ts` owns the dialog.
+- `src/translationIndex.ts` — `DualTran/index.json` source hashes / stale checks.
+- `src/ui/selectionBubble.ts` — opt-in reading-view selection popover.
 - `src/settings.ts` — settings shape, defaults and sanitization.
 - `src/main.ts` — plugin wiring: commands, settings tab, `requestUrl`-based
   fetch adapter (no CORS on desktop or mobile).

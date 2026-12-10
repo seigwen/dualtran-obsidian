@@ -445,5 +445,62 @@
   },
   "noticeNoBatch": {
     "message": "DualTran: تاماملانمىغان توپ يوق."
+  },
+  "settingReadingBubble": {
+    "message": "تاللاش كۆپچىكى"
+  },
+  "settingReadingBubbleDesc": {
+    "message": "ئوقۇش كۆرۈنۈشىدە، تېكىستنى تاللىغاندىن كېيىن كىچىك تەرجىمە كۇنۇپكىسىنى كۆرسىتىدۇ (پەقەت ئۈستەلئۈستى؛ سۈكۈتتە ئېتىك)."
+  },
+  "bubbleTranslate": {
+    "message": "تاللانمىنى تەرجىمە قىل"
+  },
+  "bubbleCopy": {
+    "message": "تەرجىمىنى كۆچۈر"
+  },
+  "bubbleClose": {
+    "message": "تاقا"
+  },
+  "bubbleLoading": {
+    "message": "تەرجىمە قىلىنىۋاتىدۇ…"
+  },
+  "bubbleError": {
+    "message": "تەرجىمە مەغلۇپ بولدى: $ERROR$"
+  },
+  "settingOutputFolder": {
+    "message": "تەرجىمە قىسقۇچى"
+  },
+  "settingOutputFolderDesc": {
+    "message": "تەرجىمە قىلىنغان كۆچۈرمىلەرنى ئەسلى ئەسكەرتىش يېنىدىكى قىسقۇچقا قويىدۇ."
+  },
+  "outputFolderSame": {
+    "message": "ئەسلى بىلەن ئوخشاش قىسقۇچ"
+  },
+  "outputFolderSub": {
+    "message": "تەرجىمە قىسقۇچى"
+  },
+  "cmdCheckStale": {
+    "message": "كونا تەرجىمىلەرنى تەكشۈر"
+  },
+  "noticeStale": {
+    "message": "DualTran: بۇ ئەسكەرتىشنىڭ تەرجىمىسى كونا — ئەسلى تەرجىمە قىلىنغاندىن كېيىن ئۆزگەرگەن."
+  },
+  "noticeStaleNone": {
+    "message": "DualTran: بارلىق تەرجىمىلەر يېڭىلانغان."
+  },
+  "noticeStaleEmpty": {
+    "message": "DualTran: تېخى ھېچقانداق تەرجىمە خاتىرىلەنمىگەن."
+  },
+  "noticeStaleCount": {
+    "message": "DualTran: $COUNT$ كونا تەرجىمە بار."
+  },
+  "staleMissing": {
+    "message": "چىقىرىش يوق"
+  },
+  "staleOutdated": {
+    "message": "كونا"
+  },
+  "staleUnreadable": {
+    "message": "ئوقۇغىلى بولمايدىغان ئەسلى"
   }
 }

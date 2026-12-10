@@ -445,5 +445,62 @@
   },
   "noticeNoBatch": {
     "message": "DualTran: нет незавершённого пакета."
+  },
+  "settingReadingBubble": {
+    "message": "Пузырёк выделения"
+  },
+  "settingReadingBubbleDesc": {
+    "message": "В режиме чтения показывать небольшую кнопку перевода после выделения текста (только для десктопа; по умолчанию выключено)."
+  },
+  "bubbleTranslate": {
+    "message": "Перевести выделенное"
+  },
+  "bubbleCopy": {
+    "message": "Копировать перевод"
+  },
+  "bubbleClose": {
+    "message": "Закрыть"
+  },
+  "bubbleLoading": {
+    "message": "Перевод…"
+  },
+  "bubbleError": {
+    "message": "Ошибка перевода: $ERROR$"
+  },
+  "settingOutputFolder": {
+    "message": "Папка переводов"
+  },
+  "settingOutputFolderDesc": {
+    "message": "Помещать переведённые копии в подпапку рядом с исходной заметкой."
+  },
+  "outputFolderSame": {
+    "message": "Та же папка, что и исходная"
+  },
+  "outputFolderSub": {
+    "message": "Подпапка перевода"
+  },
+  "cmdCheckStale": {
+    "message": "Проверить устаревшие переводы"
+  },
+  "noticeStale": {
+    "message": "DualTran: перевод этой заметки устарел — исходный текст изменился после перевода."
+  },
+  "noticeStaleNone": {
+    "message": "DualTran: все переводы актуальны."
+  },
+  "noticeStaleEmpty": {
+    "message": "DualTran: переводы ещё не записаны."
+  },
+  "noticeStaleCount": {
+    "message": "DualTran: устаревших переводов: $COUNT$."
+  },
+  "staleMissing": {
+    "message": "результат отсутствует"
+  },
+  "staleOutdated": {
+    "message": "устарел"
+  },
+  "staleUnreadable": {
+    "message": "исходник не читается"
   }
 }

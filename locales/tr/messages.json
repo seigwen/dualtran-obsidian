@@ -445,5 +445,62 @@
   },
   "noticeNoBatch": {
     "message": "DualTran: tamamlanmamış toplu iş yok."
+  },
+  "settingReadingBubble": {
+    "message": "Seçim balonu"
+  },
+  "settingReadingBubbleDesc": {
+    "message": "Okuma görünümünde, metin seçtikten sonra küçük bir çeviri düğmesi göster (yalnızca masaüstü; varsayılan olarak kapalı)."
+  },
+  "bubbleTranslate": {
+    "message": "Seçimi çevir"
+  },
+  "bubbleCopy": {
+    "message": "Çeviriyi kopyala"
+  },
+  "bubbleClose": {
+    "message": "Kapat"
+  },
+  "bubbleLoading": {
+    "message": "Çevriliyor…"
+  },
+  "bubbleError": {
+    "message": "Çeviri başarısız: $ERROR$"
+  },
+  "settingOutputFolder": {
+    "message": "Çeviri klasörü"
+  },
+  "settingOutputFolderDesc": {
+    "message": "Çevrilmiş kopyaları kaynak notun yanındaki bir alt klasöre koy."
+  },
+  "outputFolderSame": {
+    "message": "Kaynakla aynı klasör"
+  },
+  "outputFolderSub": {
+    "message": "Çeviri alt klasörü"
+  },
+  "cmdCheckStale": {
+    "message": "Eski çevirileri denetle"
+  },
+  "noticeStale": {
+    "message": "DualTran: bu notun çevirisi eski — kaynak, çevrildikten sonra değişti."
+  },
+  "noticeStaleNone": {
+    "message": "DualTran: tüm çeviriler güncel."
+  },
+  "noticeStaleEmpty": {
+    "message": "DualTran: henüz kayıtlı çeviri yok."
+  },
+  "noticeStaleCount": {
+    "message": "DualTran: $COUNT$ eski çeviri."
+  },
+  "staleMissing": {
+    "message": "çıktı eksik"
+  },
+  "staleOutdated": {
+    "message": "eski"
+  },
+  "staleUnreadable": {
+    "message": "kaynak okunamıyor"
   }
 }

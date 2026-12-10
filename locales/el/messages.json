@@ -445,5 +445,62 @@
   },
   "noticeNoBatch": {
     "message": "DualTran: δεν υπάρχει ημιτελής παρτίδα."
+  },
+  "settingReadingBubble": {
+    "message": "Φυσαλίδα επιλογής"
+  },
+  "settingReadingBubbleDesc": {
+    "message": "Στην προβολή ανάγνωσης, εμφάνιση ενός μικρού κουμπιού μετάφρασης μετά την επιλογή κειμένου (μόνο για υπολογιστή· απενεργοποιημένο από προεπιλογή)."
+  },
+  "bubbleTranslate": {
+    "message": "Μετάφραση επιλογής"
+  },
+  "bubbleCopy": {
+    "message": "Αντιγραφή μετάφρασης"
+  },
+  "bubbleClose": {
+    "message": "Κλείσιμο"
+  },
+  "bubbleLoading": {
+    "message": "Μετάφραση…"
+  },
+  "bubbleError": {
+    "message": "Η μετάφραση απέτυχε: $ERROR$"
+  },
+  "settingOutputFolder": {
+    "message": "Φάκελος μετάφρασης"
+  },
+  "settingOutputFolderDesc": {
+    "message": "Τοποθέτηση των μεταφρασμένων αντιγράφων σε υποφάκελο δίπλα στη σημείωση προέλευσης."
+  },
+  "outputFolderSame": {
+    "message": "Ίδιος φάκελος με την προέλευση"
+  },
+  "outputFolderSub": {
+    "message": "Υποφάκελος μετάφρασης"
+  },
+  "cmdCheckStale": {
+    "message": "Έλεγχος παρωχημένων μεταφράσεων"
+  },
+  "noticeStale": {
+    "message": "DualTran: η μετάφραση αυτής της σημείωσης είναι παρωχημένη — η προέλευση άλλαξε μετά τη μετάφραση."
+  },
+  "noticeStaleNone": {
+    "message": "DualTran: όλες οι μεταφράσεις είναι ενημερωμένες."
+  },
+  "noticeStaleEmpty": {
+    "message": "DualTran: δεν έχουν καταγραφεί μεταφράσεις ακόμη."
+  },
+  "noticeStaleCount": {
+    "message": "DualTran: $COUNT$ παρωχημένες μεταφράσεις."
+  },
+  "staleMissing": {
+    "message": "λείπει η έξοδος"
+  },
+  "staleOutdated": {
+    "message": "παρωχημένη"
+  },
+  "staleUnreadable": {
+    "message": "μη αναγνώσιμη προέλευση"
   }
 }

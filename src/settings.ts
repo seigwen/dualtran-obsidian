@@ -61,6 +61,10 @@ export interface DualTranSettings {
   readingStyle: ReadingStyle;
   /** Show the floating translate button in reading view. */
   readingButton: boolean;
+  /** Show the selection bubble in desktop reading view. */
+  readingSelectionBubble: boolean;
+  /** Optional vault-relative subfolder for translated copies ("" = same dir). */
+  outputFolder: string;
   /** Library-wide `source=target` terms. */
   glossary: GlossaryEntry[];
   /** Maximum notes in one batch (1–20). */
@@ -94,6 +98,8 @@ export const DEFAULT_SETTINGS: DualTranSettings = {
   firstRunSkips: 0,
   readingStyle: "accent",
   readingButton: true,
+  readingSelectionBubble: false,
+  outputFolder: "",
   glossary: [],
   batchLimit: 20,
   batchConcurrency: 2,
@@ -150,6 +156,13 @@ export function sanitizeSettings(raw: unknown): DualTranSettings {
     settings.readingStyle = source.readingStyle as ReadingStyle;
   }
   if (typeof source.readingButton === "boolean") settings.readingButton = source.readingButton;
+  if (typeof source.readingSelectionBubble === "boolean") {
+    settings.readingSelectionBubble = source.readingSelectionBubble;
+  }
+  if (typeof source.outputFolder === "string") {
+    const folder = source.outputFolder.trim().replace(/^\/+|\/+$/g, "");
+    if (folder && !folder.includes("..") && folder.length <= 40) settings.outputFolder = folder;
+  }
   settings.glossary = sanitizeGlossary(source.glossary);
   if (typeof source.batchLimit === "number" && Number.isFinite(source.batchLimit)) {
     settings.batchLimit = Math.min(20, Math.max(1, Math.floor(source.batchLimit)));

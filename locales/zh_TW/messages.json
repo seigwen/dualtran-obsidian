@@ -445,5 +445,62 @@
   },
   "noticeNoBatch": {
     "message": "DualTran：沒有未完成的批次任務。"
+  },
+  "settingReadingBubble": {
+    "message": "劃詞浮標"
+  },
+  "settingReadingBubbleDesc": {
+    "message": "閱讀檢視選取文字後顯示小翻譯按鈕（僅桌面，預設關閉）。"
+  },
+  "bubbleTranslate": {
+    "message": "翻譯選取"
+  },
+  "bubbleCopy": {
+    "message": "複製譯文"
+  },
+  "bubbleClose": {
+    "message": "關閉"
+  },
+  "bubbleLoading": {
+    "message": "正在翻譯…"
+  },
+  "bubbleError": {
+    "message": "翻譯失敗：$ERROR$"
+  },
+  "settingOutputFolder": {
+    "message": "譯文目錄"
+  },
+  "settingOutputFolderDesc": {
+    "message": "把譯文副本放在原文旁邊的子目錄裡。"
+  },
+  "outputFolderSame": {
+    "message": "與原文同目錄"
+  },
+  "outputFolderSub": {
+    "message": "譯文/ 子目錄"
+  },
+  "cmdCheckStale": {
+    "message": "檢查譯文過期"
+  },
+  "noticeStale": {
+    "message": "DualTran：這篇筆記的譯文已過期——來源筆記在翻譯後有修改。"
+  },
+  "noticeStaleNone": {
+    "message": "DualTran：所有譯文都是最新的。"
+  },
+  "noticeStaleEmpty": {
+    "message": "DualTran：還沒有記錄任何譯文。"
+  },
+  "noticeStaleCount": {
+    "message": "DualTran：發現 $COUNT$ 個過期譯文。"
+  },
+  "staleMissing": {
+    "message": "輸出缺失"
+  },
+  "staleOutdated": {
+    "message": "已過期"
+  },
+  "staleUnreadable": {
+    "message": "來源檔案不可讀"
   }
 }

@@ -448,6 +448,63 @@ export const LOCALES: Record<string, LocaleCatalogue> = {
     },
     "noticeNoBatch": {
       "message": "DualTran: geen onvoltooide bondel nie."
+    },
+    "settingReadingBubble": {
+      "message": "Seleksieborrel"
+    },
+    "settingReadingBubbleDesc": {
+      "message": "Wys in leesmodus 'n klein vertaalknoppie nadat jy teks selekteer (slegs vir rekenaar; by verstek af)."
+    },
+    "bubbleTranslate": {
+      "message": "Vertaal seleksie"
+    },
+    "bubbleCopy": {
+      "message": "Kopieer vertaling"
+    },
+    "bubbleClose": {
+      "message": "Sluit"
+    },
+    "bubbleLoading": {
+      "message": "Vertaal tans…"
+    },
+    "bubbleError": {
+      "message": "Vertaling het misluk: $ERROR$"
+    },
+    "settingOutputFolder": {
+      "message": "Vertaalgids"
+    },
+    "settingOutputFolderDesc": {
+      "message": "Plaas vertaalde kopieë in 'n subgids langs die brondokument."
+    },
+    "outputFolderSame": {
+      "message": "Dieselfde gids as bron"
+    },
+    "outputFolderSub": {
+      "message": "Vertalingsubgids"
+    },
+    "cmdCheckStale": {
+      "message": "Kontroleer verouderde vertalings"
+    },
+    "noticeStale": {
+      "message": "DualTran: hierdie dokument se vertaling is verouderd — die bron het verander nadat dit vertaal is."
+    },
+    "noticeStaleNone": {
+      "message": "DualTran: alle vertalings is op datum."
+    },
+    "noticeStaleEmpty": {
+      "message": "DualTran: geen vertalings nog aangeteken nie."
+    },
+    "noticeStaleCount": {
+      "message": "DualTran: $COUNT$ verouderde vertaling(s)."
+    },
+    "staleMissing": {
+      "message": "uitset ontbreek"
+    },
+    "staleOutdated": {
+      "message": "verouderd"
+    },
+    "staleUnreadable": {
+      "message": "bron onleesbaar"
     }
   },
   "ar": {
@@ -897,6 +954,63 @@ export const LOCALES: Record<string, LocaleCatalogue> = {
     },
     "noticeNoBatch": {
       "message": "DualTran: لا توجد دفعة غير مكتملة."
+    },
+    "settingReadingBubble": {
+      "message": "فقاعة التحديد"
+    },
+    "settingReadingBubbleDesc": {
+      "message": "في عرض القراءة، اعرض زر ترجمة صغيرًا بعد تحديد النص (سطح المكتب فقط؛ معطل افتراضيًا)."
+    },
+    "bubbleTranslate": {
+      "message": "ترجمة التحديد"
+    },
+    "bubbleCopy": {
+      "message": "نسخ الترجمة"
+    },
+    "bubbleClose": {
+      "message": "إغلاق"
+    },
+    "bubbleLoading": {
+      "message": "جارٍ الترجمة…"
+    },
+    "bubbleError": {
+      "message": "فشلت الترجمة: $ERROR$"
+    },
+    "settingOutputFolder": {
+      "message": "مجلد الترجمة"
+    },
+    "settingOutputFolderDesc": {
+      "message": "ضع النسخ المترجمة في مجلد فرعي بجوار الملاحظة المصدر."
+    },
+    "outputFolderSame": {
+      "message": "نفس مجلد المصدر"
+    },
+    "outputFolderSub": {
+      "message": "مجلد فرعي للترجمة"
+    },
+    "cmdCheckStale": {
+      "message": "فحص الترجمات القديمة"
+    },
+    "noticeStale": {
+      "message": "DualTran: ترجمة هذه الملاحظة قديمة — تغيّر المصدر بعد ترجمته."
+    },
+    "noticeStaleNone": {
+      "message": "DualTran: جميع الترجمات محدثة."
+    },
+    "noticeStaleEmpty": {
+      "message": "DualTran: لم تُسجَّل أي ترجمات بعد."
+    },
+    "noticeStaleCount": {
+      "message": "DualTran: $COUNT$ ترجمة قديمة."
+    },
+    "staleMissing": {
+      "message": "المخرجات مفقودة"
+    },
+    "staleOutdated": {
+      "message": "قديمة"
+    },
+    "staleUnreadable": {
+      "message": "المصدر غير قابل للقراءة"
     }
   },
   "ca": {
@@ -1346,6 +1460,63 @@ export const LOCALES: Record<string, LocaleCatalogue> = {
     },
     "noticeNoBatch": {
       "message": "DualTran: no hi ha cap lot inacabat."
+    },
+    "settingReadingBubble": {
+      "message": "Bombolla de selecció"
+    },
+    "settingReadingBubbleDesc": {
+      "message": "A la vista de lectura, mostra un petit botó de traducció després de seleccionar text (només escriptori; desactivat per defecte)."
+    },
+    "bubbleTranslate": {
+      "message": "Tradueix la selecció"
+    },
+    "bubbleCopy": {
+      "message": "Copia la traducció"
+    },
+    "bubbleClose": {
+      "message": "Tanca"
+    },
+    "bubbleLoading": {
+      "message": "S'està traduint…"
+    },
+    "bubbleError": {
+      "message": "La traducció ha fallat: $ERROR$"
+    },
+    "settingOutputFolder": {
+      "message": "Carpeta de traducció"
+    },
+    "settingOutputFolderDesc": {
+      "message": "Col·loca les còpies traduïdes en una subcarpeta al costat de la nota d'origen."
+    },
+    "outputFolderSame": {
+      "message": "Mateixa carpeta que l'origen"
+    },
+    "outputFolderSub": {
+      "message": "Subcarpeta de traducció"
+    },
+    "cmdCheckStale": {
+      "message": "Comprova traduccions desactualitzades"
+    },
+    "noticeStale": {
+      "message": "DualTran: la traducció d'aquesta nota està desactualitzada — l'origen ha canviat després de traduir-se."
+    },
+    "noticeStaleNone": {
+      "message": "DualTran: totes les traduccions estan al dia."
+    },
+    "noticeStaleEmpty": {
+      "message": "DualTran: encara no hi ha traduccions registrades."
+    },
+    "noticeStaleCount": {
+      "message": "DualTran: $COUNT$ traducció(ns) desactualitzada(es)."
+    },
+    "staleMissing": {
+      "message": "sortida absent"
+    },
+    "staleOutdated": {
+      "message": "desactualitzada"
+    },
+    "staleUnreadable": {
+      "message": "origen il·legible"
     }
   },
   "cs": {
@@ -1795,6 +1966,63 @@ export const LOCALES: Record<string, LocaleCatalogue> = {
     },
     "noticeNoBatch": {
       "message": "DualTran: žádná nedokončená dávka."
+    },
+    "settingReadingBubble": {
+      "message": "Bublina výběru"
+    },
+    "settingReadingBubbleDesc": {
+      "message": "V zobrazení pro čtení zobrazit po výběru textu malé tlačítko překladu (pouze desktop; ve výchozím nastavení vypnuto)."
+    },
+    "bubbleTranslate": {
+      "message": "Přeložit výběr"
+    },
+    "bubbleCopy": {
+      "message": "Kopírovat překlad"
+    },
+    "bubbleClose": {
+      "message": "Zavřít"
+    },
+    "bubbleLoading": {
+      "message": "Překládání…"
+    },
+    "bubbleError": {
+      "message": "Překlad se nezdařil: $ERROR$"
+    },
+    "settingOutputFolder": {
+      "message": "Složka překladů"
+    },
+    "settingOutputFolderDesc": {
+      "message": "Ukládat přeložené kopie do podsložky vedle zdrojové poznámky."
+    },
+    "outputFolderSame": {
+      "message": "Stejná složka jako zdroj"
+    },
+    "outputFolderSub": {
+      "message": "Podsložka překladu"
+    },
+    "cmdCheckStale": {
+      "message": "Zkontrolovat zastaralé překlady"
+    },
+    "noticeStale": {
+      "message": "DualTran: překlad této poznámky je zastaralý — zdroj se po přeložení změnil."
+    },
+    "noticeStaleNone": {
+      "message": "DualTran: všechny překlady jsou aktuální."
+    },
+    "noticeStaleEmpty": {
+      "message": "DualTran: zatím nejsou zaznamenány žádné překlady."
+    },
+    "noticeStaleCount": {
+      "message": "DualTran: $COUNT$ zastaralých překladů."
+    },
+    "staleMissing": {
+      "message": "výstup chybí"
+    },
+    "staleOutdated": {
+      "message": "zastaralé"
+    },
+    "staleUnreadable": {
+      "message": "nečitelný zdroj"
     }
   },
   "da": {
@@ -2244,6 +2472,63 @@ export const LOCALES: Record<string, LocaleCatalogue> = {
     },
     "noticeNoBatch": {
       "message": "DualTran: ingen uafsluttet batch."
+    },
+    "settingReadingBubble": {
+      "message": "Markeringsboble"
+    },
+    "settingReadingBubbleDesc": {
+      "message": "I læsevisning vises en lille oversæt-knap, når du markerer tekst (kun desktop; slået fra som standard)."
+    },
+    "bubbleTranslate": {
+      "message": "Oversæt markering"
+    },
+    "bubbleCopy": {
+      "message": "Kopiér oversættelse"
+    },
+    "bubbleClose": {
+      "message": "Luk"
+    },
+    "bubbleLoading": {
+      "message": "Oversætter…"
+    },
+    "bubbleError": {
+      "message": "Oversættelse mislykkedes: $ERROR$"
+    },
+    "settingOutputFolder": {
+      "message": "Oversættelsesmappe"
+    },
+    "settingOutputFolderDesc": {
+      "message": "Læg oversatte kopier i en undermappe ved siden af kildenoten."
+    },
+    "outputFolderSame": {
+      "message": "Samme mappe som kilden"
+    },
+    "outputFolderSub": {
+      "message": "Underundermappe til oversættelse"
+    },
+    "cmdCheckStale": {
+      "message": "Tjek forældede oversættelser"
+    },
+    "noticeStale": {
+      "message": "DualTran: denne notes oversættelse er forældet — kilden er ændret, efter den blev oversat."
+    },
+    "noticeStaleNone": {
+      "message": "DualTran: alle oversættelser er opdaterede."
+    },
+    "noticeStaleEmpty": {
+      "message": "DualTran: ingen oversættelser registreret endnu."
+    },
+    "noticeStaleCount": {
+      "message": "DualTran: $COUNT$ forældet oversættelse(r)."
+    },
+    "staleMissing": {
+      "message": "output mangler"
+    },
+    "staleOutdated": {
+      "message": "forældet"
+    },
+    "staleUnreadable": {
+      "message": "ulæselig kilde"
     }
   },
   "de": {
@@ -2693,6 +2978,63 @@ export const LOCALES: Record<string, LocaleCatalogue> = {
     },
     "noticeNoBatch": {
       "message": "DualTran: Kein unvollständiger Stapel."
+    },
+    "settingReadingBubble": {
+      "message": "Auswahlblase"
+    },
+    "settingReadingBubbleDesc": {
+      "message": "In der Leseansicht nach der Textauswahl eine kleine Übersetzungsschaltfläche anzeigen (nur Desktop; standardmäßig aus)."
+    },
+    "bubbleTranslate": {
+      "message": "Auswahl übersetzen"
+    },
+    "bubbleCopy": {
+      "message": "Übersetzung kopieren"
+    },
+    "bubbleClose": {
+      "message": "Schließen"
+    },
+    "bubbleLoading": {
+      "message": "Übersetze…"
+    },
+    "bubbleError": {
+      "message": "Übersetzung fehlgeschlagen: $ERROR$"
+    },
+    "settingOutputFolder": {
+      "message": "Übersetzungsordner"
+    },
+    "settingOutputFolderDesc": {
+      "message": "Übersetzte Kopien in einem Unterordner neben der Quellnotiz ablegen."
+    },
+    "outputFolderSame": {
+      "message": "Gleicher Ordner wie Quelle"
+    },
+    "outputFolderSub": {
+      "message": "Unterordner für Übersetzungen"
+    },
+    "cmdCheckStale": {
+      "message": "Veraltete Übersetzungen prüfen"
+    },
+    "noticeStale": {
+      "message": "DualTran: Die Übersetzung dieser Notiz ist veraltet — die Quelle wurde nach der Übersetzung geändert."
+    },
+    "noticeStaleNone": {
+      "message": "DualTran: Alle Übersetzungen sind aktuell."
+    },
+    "noticeStaleEmpty": {
+      "message": "DualTran: Noch keine Übersetzungen erfasst."
+    },
+    "noticeStaleCount": {
+      "message": "DualTran: $COUNT$ veraltete Übersetzung(en)."
+    },
+    "staleMissing": {
+      "message": "Ausgabe fehlt"
+    },
+    "staleOutdated": {
+      "message": "veraltet"
+    },
+    "staleUnreadable": {
+      "message": "Quelle nicht lesbar"
     }
   },
   "el": {
@@ -3142,6 +3484,63 @@ export const LOCALES: Record<string, LocaleCatalogue> = {
     },
     "noticeNoBatch": {
       "message": "DualTran: δεν υπάρχει ημιτελής παρτίδα."
+    },
+    "settingReadingBubble": {
+      "message": "Φυσαλίδα επιλογής"
+    },
+    "settingReadingBubbleDesc": {
+      "message": "Στην προβολή ανάγνωσης, εμφάνιση ενός μικρού κουμπιού μετάφρασης μετά την επιλογή κειμένου (μόνο για υπολογιστή· απενεργοποιημένο από προεπιλογή)."
+    },
+    "bubbleTranslate": {
+      "message": "Μετάφραση επιλογής"
+    },
+    "bubbleCopy": {
+      "message": "Αντιγραφή μετάφρασης"
+    },
+    "bubbleClose": {
+      "message": "Κλείσιμο"
+    },
+    "bubbleLoading": {
+      "message": "Μετάφραση…"
+    },
+    "bubbleError": {
+      "message": "Η μετάφραση απέτυχε: $ERROR$"
+    },
+    "settingOutputFolder": {
+      "message": "Φάκελος μετάφρασης"
+    },
+    "settingOutputFolderDesc": {
+      "message": "Τοποθέτηση των μεταφρασμένων αντιγράφων σε υποφάκελο δίπλα στη σημείωση προέλευσης."
+    },
+    "outputFolderSame": {
+      "message": "Ίδιος φάκελος με την προέλευση"
+    },
+    "outputFolderSub": {
+      "message": "Υποφάκελος μετάφρασης"
+    },
+    "cmdCheckStale": {
+      "message": "Έλεγχος παρωχημένων μεταφράσεων"
+    },
+    "noticeStale": {
+      "message": "DualTran: η μετάφραση αυτής της σημείωσης είναι παρωχημένη — η προέλευση άλλαξε μετά τη μετάφραση."
+    },
+    "noticeStaleNone": {
+      "message": "DualTran: όλες οι μεταφράσεις είναι ενημερωμένες."
+    },
+    "noticeStaleEmpty": {
+      "message": "DualTran: δεν έχουν καταγραφεί μεταφράσεις ακόμη."
+    },
+    "noticeStaleCount": {
+      "message": "DualTran: $COUNT$ παρωχημένες μεταφράσεις."
+    },
+    "staleMissing": {
+      "message": "λείπει η έξοδος"
+    },
+    "staleOutdated": {
+      "message": "παρωχημένη"
+    },
+    "staleUnreadable": {
+      "message": "μη αναγνώσιμη προέλευση"
     }
   },
   "en": {
@@ -3591,6 +3990,63 @@ export const LOCALES: Record<string, LocaleCatalogue> = {
     },
     "noticeNoBatch": {
       "message": "DualTran: no unfinished batch."
+    },
+    "settingReadingBubble": {
+      "message": "Selection bubble"
+    },
+    "settingReadingBubbleDesc": {
+      "message": "In reading view, show a small translate button after you select text (desktop only; off by default)."
+    },
+    "bubbleTranslate": {
+      "message": "Translate selection"
+    },
+    "bubbleCopy": {
+      "message": "Copy translation"
+    },
+    "bubbleClose": {
+      "message": "Close"
+    },
+    "bubbleLoading": {
+      "message": "Translating…"
+    },
+    "bubbleError": {
+      "message": "Translation failed: $ERROR$"
+    },
+    "settingOutputFolder": {
+      "message": "Translation folder"
+    },
+    "settingOutputFolderDesc": {
+      "message": "Put translated copies in a subfolder next to the source note."
+    },
+    "outputFolderSame": {
+      "message": "Same folder as source"
+    },
+    "outputFolderSub": {
+      "message": "Translation subfolder"
+    },
+    "cmdCheckStale": {
+      "message": "Check stale translations"
+    },
+    "noticeStale": {
+      "message": "DualTran: this note's translation is stale — the source changed after it was translated."
+    },
+    "noticeStaleNone": {
+      "message": "DualTran: all translations are up to date."
+    },
+    "noticeStaleEmpty": {
+      "message": "DualTran: no translations recorded yet."
+    },
+    "noticeStaleCount": {
+      "message": "DualTran: $COUNT$ stale translation(s)."
+    },
+    "staleMissing": {
+      "message": "output missing"
+    },
+    "staleOutdated": {
+      "message": "outdated"
+    },
+    "staleUnreadable": {
+      "message": "unreadable source"
     }
   },
   "es": {
@@ -4040,6 +4496,63 @@ export const LOCALES: Record<string, LocaleCatalogue> = {
     },
     "noticeNoBatch": {
       "message": "DualTran: no hay ningún lote sin terminar."
+    },
+    "settingReadingBubble": {
+      "message": "Burbuja de selección"
+    },
+    "settingReadingBubbleDesc": {
+      "message": "En la vista de lectura, muestra un pequeño botón de traducción después de seleccionar texto (solo escritorio; desactivado por defecto)."
+    },
+    "bubbleTranslate": {
+      "message": "Traducir selección"
+    },
+    "bubbleCopy": {
+      "message": "Copiar traducción"
+    },
+    "bubbleClose": {
+      "message": "Cerrar"
+    },
+    "bubbleLoading": {
+      "message": "Traduciendo…"
+    },
+    "bubbleError": {
+      "message": "Error de traducción: $ERROR$"
+    },
+    "settingOutputFolder": {
+      "message": "Carpeta de traducción"
+    },
+    "settingOutputFolderDesc": {
+      "message": "Coloca las copias traducidas en una subcarpeta junto a la nota de origen."
+    },
+    "outputFolderSame": {
+      "message": "Misma carpeta que el origen"
+    },
+    "outputFolderSub": {
+      "message": "Subcarpeta de traducción"
+    },
+    "cmdCheckStale": {
+      "message": "Comprobar traducciones obsoletas"
+    },
+    "noticeStale": {
+      "message": "DualTran: la traducción de esta nota está obsoleta — el origen cambió después de traducirse."
+    },
+    "noticeStaleNone": {
+      "message": "DualTran: todas las traducciones están actualizadas."
+    },
+    "noticeStaleEmpty": {
+      "message": "DualTran: aún no hay traducciones registradas."
+    },
+    "noticeStaleCount": {
+      "message": "DualTran: $COUNT$ traducción(es) obsoleta(s)."
+    },
+    "staleMissing": {
+      "message": "salida ausente"
+    },
+    "staleOutdated": {
+      "message": "obsoleta"
+    },
+    "staleUnreadable": {
+      "message": "origen ilegible"
     }
   },
   "fa": {
@@ -4489,6 +5002,63 @@ export const LOCALES: Record<string, LocaleCatalogue> = {
     },
     "noticeNoBatch": {
       "message": "DualTran: هیچ دسته ناتمامی وجود ندارد."
+    },
+    "settingReadingBubble": {
+      "message": "حباب انتخاب"
+    },
+    "settingReadingBubbleDesc": {
+      "message": "در نمای خواندن، پس از انتخاب متن یک دکمه ترجمه کوچک نمایش داده شود (فقط دسکتاپ؛ به طور پیش‌فرض خاموش)."
+    },
+    "bubbleTranslate": {
+      "message": "ترجمه انتخاب"
+    },
+    "bubbleCopy": {
+      "message": "کپی ترجمه"
+    },
+    "bubbleClose": {
+      "message": "بستن"
+    },
+    "bubbleLoading": {
+      "message": "در حال ترجمه…"
+    },
+    "bubbleError": {
+      "message": "ترجمه ناموفق بود: $ERROR$"
+    },
+    "settingOutputFolder": {
+      "message": "پوشه ترجمه"
+    },
+    "settingOutputFolderDesc": {
+      "message": "نسخه‌های ترجمه‌شده را در زیرپوشه‌ای کنار یادداشت مبدأ قرار بده."
+    },
+    "outputFolderSame": {
+      "message": "همان پوشه مبدأ"
+    },
+    "outputFolderSub": {
+      "message": "زیرپوشه ترجمه"
+    },
+    "cmdCheckStale": {
+      "message": "بررسی ترجمه‌های قدیمی"
+    },
+    "noticeStale": {
+      "message": "DualTran: ترجمه این یادداشت قدیمی شده است — مبدأ پس از ترجمه تغییر کرده است."
+    },
+    "noticeStaleNone": {
+      "message": "DualTran: همه ترجمه‌ها به‌روز هستند."
+    },
+    "noticeStaleEmpty": {
+      "message": "DualTran: هنوز هیچ ترجمه‌ای ثبت نشده است."
+    },
+    "noticeStaleCount": {
+      "message": "DualTran: $COUNT$ ترجمه قدیمی."
+    },
+    "staleMissing": {
+      "message": "خروجی موجود نیست"
+    },
+    "staleOutdated": {
+      "message": "قدیمی"
+    },
+    "staleUnreadable": {
+      "message": "مبدأ ناخوانا"
     }
   },
   "fi": {
@@ -4938,6 +5508,63 @@ export const LOCALES: Record<string, LocaleCatalogue> = {
     },
     "noticeNoBatch": {
       "message": "DualTran: ei keskeneräistä erää."
+    },
+    "settingReadingBubble": {
+      "message": "Valintakupla"
+    },
+    "settingReadingBubbleDesc": {
+      "message": "Näytä lukunäkymässä pieni käännöspainike, kun valitset tekstiä (vain työpöytäversiossa; oletuksena pois päältä)."
+    },
+    "bubbleTranslate": {
+      "message": "Käännä valinta"
+    },
+    "bubbleCopy": {
+      "message": "Kopioi käännös"
+    },
+    "bubbleClose": {
+      "message": "Sulje"
+    },
+    "bubbleLoading": {
+      "message": "Käännetään…"
+    },
+    "bubbleError": {
+      "message": "Käännös epäonnistui: $ERROR$"
+    },
+    "settingOutputFolder": {
+      "message": "Käännöskansio"
+    },
+    "settingOutputFolderDesc": {
+      "message": "Sijoita käännetyt kopiot lähdemuistiinpanon viereiseen alikansioon."
+    },
+    "outputFolderSame": {
+      "message": "Sama kansio kuin lähde"
+    },
+    "outputFolderSub": {
+      "message": "Käännöksen alikansio"
+    },
+    "cmdCheckStale": {
+      "message": "Tarkista vanhentuneet käännökset"
+    },
+    "noticeStale": {
+      "message": "DualTran: tämän muistiinpanon käännös on vanhentunut — lähde muuttui käännön jälkeen."
+    },
+    "noticeStaleNone": {
+      "message": "DualTran: kaikki käännökset ovat ajan tasalla."
+    },
+    "noticeStaleEmpty": {
+      "message": "DualTran: käännöksiä ei ole vielä tallennettu."
+    },
+    "noticeStaleCount": {
+      "message": "DualTran: $COUNT$ vanhentunutta käännöstä."
+    },
+    "staleMissing": {
+      "message": "tuloste puuttuu"
+    },
+    "staleOutdated": {
+      "message": "vanhentunut"
+    },
+    "staleUnreadable": {
+      "message": "lähde ei ole luettavissa"
     }
   },
   "fr": {
@@ -5387,6 +6014,63 @@ export const LOCALES: Record<string, LocaleCatalogue> = {
     },
     "noticeNoBatch": {
       "message": "DualTran : aucun lot inachevé."
+    },
+    "settingReadingBubble": {
+      "message": "Bulle de sélection"
+    },
+    "settingReadingBubbleDesc": {
+      "message": "En vue lecture, afficher un petit bouton de traduction après la sélection de texte (bureau uniquement ; désactivé par défaut)."
+    },
+    "bubbleTranslate": {
+      "message": "Traduire la sélection"
+    },
+    "bubbleCopy": {
+      "message": "Copier la traduction"
+    },
+    "bubbleClose": {
+      "message": "Fermer"
+    },
+    "bubbleLoading": {
+      "message": "Traduction en cours…"
+    },
+    "bubbleError": {
+      "message": "Échec de la traduction : $ERROR$"
+    },
+    "settingOutputFolder": {
+      "message": "Dossier de traduction"
+    },
+    "settingOutputFolderDesc": {
+      "message": "Placer les copies traduites dans un sous-dossier à côté de la note source."
+    },
+    "outputFolderSame": {
+      "message": "Même dossier que la source"
+    },
+    "outputFolderSub": {
+      "message": "Sous-dossier de traduction"
+    },
+    "cmdCheckStale": {
+      "message": "Vérifier les traductions obsolètes"
+    },
+    "noticeStale": {
+      "message": "DualTran : la traduction de cette note est obsolète — la source a changé après sa traduction."
+    },
+    "noticeStaleNone": {
+      "message": "DualTran : toutes les traductions sont à jour."
+    },
+    "noticeStaleEmpty": {
+      "message": "DualTran : aucune traduction enregistrée pour l'instant."
+    },
+    "noticeStaleCount": {
+      "message": "DualTran : $COUNT$ traduction(s) obsolète(s)."
+    },
+    "staleMissing": {
+      "message": "sortie manquante"
+    },
+    "staleOutdated": {
+      "message": "obsolète"
+    },
+    "staleUnreadable": {
+      "message": "source illisible"
     }
   },
   "he": {
@@ -5836,6 +6520,63 @@ export const LOCALES: Record<string, LocaleCatalogue> = {
     },
     "noticeNoBatch": {
       "message": "DualTran: אין אצווה לא גמורה."
+    },
+    "settingReadingBubble": {
+      "message": "בועת בחירה"
+    },
+    "settingReadingBubbleDesc": {
+      "message": "בתצוגת קריאה, הצג כפתור תרגום קטן לאחר בחירת טקסט (שולחני בלבד; כבוי כברירת מחדל)."
+    },
+    "bubbleTranslate": {
+      "message": "תרגם בחירה"
+    },
+    "bubbleCopy": {
+      "message": "העתק תרגום"
+    },
+    "bubbleClose": {
+      "message": "סגור"
+    },
+    "bubbleLoading": {
+      "message": "מתרגם…"
+    },
+    "bubbleError": {
+      "message": "התרגום נכשל: $ERROR$"
+    },
+    "settingOutputFolder": {
+      "message": "תיקיית תרגומים"
+    },
+    "settingOutputFolderDesc": {
+      "message": "שים עותקים מתורגמים בתיקיית משנה לצד הערה המקורית."
+    },
+    "outputFolderSame": {
+      "message": "אותה תיקייה כמו המקור"
+    },
+    "outputFolderSub": {
+      "message": "תיקיית משנה לתרגום"
+    },
+    "cmdCheckStale": {
+      "message": "בדוק תרגומים מיושנים"
+    },
+    "noticeStale": {
+      "message": "DualTran: התרגום של הערה זו מיושן — המקור השתנה לאחר שתורגם."
+    },
+    "noticeStaleNone": {
+      "message": "DualTran: כל התרגומים מעודכנים."
+    },
+    "noticeStaleEmpty": {
+      "message": "DualTran: אין תרגומים רשומים עדיין."
+    },
+    "noticeStaleCount": {
+      "message": "DualTran: $COUNT$ תרגומים מיושנים."
+    },
+    "staleMissing": {
+      "message": "פלט חסר"
+    },
+    "staleOutdated": {
+      "message": "מיושן"
+    },
+    "staleUnreadable": {
+      "message": "מקור לא קריא"
     }
   },
   "hi": {
@@ -6285,6 +7026,63 @@ export const LOCALES: Record<string, LocaleCatalogue> = {
     },
     "noticeNoBatch": {
       "message": "DualTran: कोई अपूर्ण बैच नहीं।"
+    },
+    "settingReadingBubble": {
+      "message": "चयन बबल"
+    },
+    "settingReadingBubbleDesc": {
+      "message": "रीडिंग व्यू में, टेक्स्ट चुनने के बाद एक छोटा अनुवाद बटन दिखाएँ (केवल डेस्कटॉप; डिफ़ॉल्ट रूप से बंद)।"
+    },
+    "bubbleTranslate": {
+      "message": "चयन का अनुवाद करें"
+    },
+    "bubbleCopy": {
+      "message": "अनुवाद कॉपी करें"
+    },
+    "bubbleClose": {
+      "message": "बंद करें"
+    },
+    "bubbleLoading": {
+      "message": "अनुवाद हो रहा है…"
+    },
+    "bubbleError": {
+      "message": "अनुवाद विफल: $ERROR$"
+    },
+    "settingOutputFolder": {
+      "message": "अनुवाद फ़ोल्डर"
+    },
+    "settingOutputFolderDesc": {
+      "message": "अनुवादित प्रतियाँ स्रोत नोट के बगल में एक सबफ़ोल्डर में रखें।"
+    },
+    "outputFolderSame": {
+      "message": "स्रोत के समान फ़ोल्डर"
+    },
+    "outputFolderSub": {
+      "message": "अनुवाद उपफ़ोल्डर"
+    },
+    "cmdCheckStale": {
+      "message": "पुराने अनुवाद जाँचें"
+    },
+    "noticeStale": {
+      "message": "DualTran: इस नोट का अनुवाद पुराना है — अनुवाद के बाद स्रोत बदल गया है।"
+    },
+    "noticeStaleNone": {
+      "message": "DualTran: सभी अनुवाद अद्यतित हैं।"
+    },
+    "noticeStaleEmpty": {
+      "message": "DualTran: अभी तक कोई अनुवाद दर्ज नहीं है।"
+    },
+    "noticeStaleCount": {
+      "message": "DualTran: $COUNT$ पुराने अनुवाद।"
+    },
+    "staleMissing": {
+      "message": "आउटपुट अनुपलब्ध"
+    },
+    "staleOutdated": {
+      "message": "पुराना"
+    },
+    "staleUnreadable": {
+      "message": "स्रोत अपठनीय"
     }
   },
   "hr": {
@@ -6734,6 +7532,63 @@ export const LOCALES: Record<string, LocaleCatalogue> = {
     },
     "noticeNoBatch": {
       "message": "DualTran: nema nedovršene skupine."
+    },
+    "settingReadingBubble": {
+      "message": "Mjehurić za odabir"
+    },
+    "settingReadingBubbleDesc": {
+      "message": "U prikazu za čitanje prikaži mali gumb za prijevod nakon odabira teksta (samo za stolna računala; prema zadanim postavkama isključeno)."
+    },
+    "bubbleTranslate": {
+      "message": "Prevedi odabir"
+    },
+    "bubbleCopy": {
+      "message": "Kopiraj prijevod"
+    },
+    "bubbleClose": {
+      "message": "Zatvori"
+    },
+    "bubbleLoading": {
+      "message": "Prevođenje…"
+    },
+    "bubbleError": {
+      "message": "Prijevod nije uspio: $ERROR$"
+    },
+    "settingOutputFolder": {
+      "message": "Mapa za prijevode"
+    },
+    "settingOutputFolderDesc": {
+      "message": "Prevedene kopije spremi u podmapu pored izvorne bilješke."
+    },
+    "outputFolderSame": {
+      "message": "Ista mapa kao izvor"
+    },
+    "outputFolderSub": {
+      "message": "Podmapa prijevoda"
+    },
+    "cmdCheckStale": {
+      "message": "Provjeri zastarjele prijevode"
+    },
+    "noticeStale": {
+      "message": "DualTran: prijevod ove bilješke je zastario — izvor se promijenio nakon prijevoda."
+    },
+    "noticeStaleNone": {
+      "message": "DualTran: svi su prijevodi ažurni."
+    },
+    "noticeStaleEmpty": {
+      "message": "DualTran: još nema zabilježenih prijevoda."
+    },
+    "noticeStaleCount": {
+      "message": "DualTran: $COUNT$ zastarjelih prijevoda."
+    },
+    "staleMissing": {
+      "message": "nedostaje izlaz"
+    },
+    "staleOutdated": {
+      "message": "zastarjelo"
+    },
+    "staleUnreadable": {
+      "message": "nečitljiv izvor"
     }
   },
   "hu": {
@@ -7183,6 +8038,63 @@ export const LOCALES: Record<string, LocaleCatalogue> = {
     },
     "noticeNoBatch": {
       "message": "DualTran: nincs befejezetlen köteg."
+    },
+    "settingReadingBubble": {
+      "message": "Kijelölési buborék"
+    },
+    "settingReadingBubbleDesc": {
+      "message": "Olvasási nézetben kis fordítás gomb megjelenítése szöveg kijelölése után (csak asztali gépen; alapértelmezés szerint kikapcsolva)."
+    },
+    "bubbleTranslate": {
+      "message": "Kijelölés fordítása"
+    },
+    "bubbleCopy": {
+      "message": "Fordítás másolása"
+    },
+    "bubbleClose": {
+      "message": "Bezárás"
+    },
+    "bubbleLoading": {
+      "message": "Fordítás…"
+    },
+    "bubbleError": {
+      "message": "A fordítás sikertelen: $ERROR$"
+    },
+    "settingOutputFolder": {
+      "message": "Fordítási mappa"
+    },
+    "settingOutputFolderDesc": {
+      "message": "A lefordított másolatokat a forrásjegyzet melletti almappába helyezi."
+    },
+    "outputFolderSame": {
+      "message": "Ugyanaz a mappa, mint a forrás"
+    },
+    "outputFolderSub": {
+      "message": "Fordítási almappa"
+    },
+    "cmdCheckStale": {
+      "message": "Elavult fordítások ellenőrzése"
+    },
+    "noticeStale": {
+      "message": "DualTran: ennek a jegyzetnek a fordítása elavult — a forrás a fordítás után megváltozott."
+    },
+    "noticeStaleNone": {
+      "message": "DualTran: minden fordítás naprakész."
+    },
+    "noticeStaleEmpty": {
+      "message": "DualTran: még nincsenek rögzített fordítások."
+    },
+    "noticeStaleCount": {
+      "message": "DualTran: $COUNT$ elavult fordítás."
+    },
+    "staleMissing": {
+      "message": "hiányzó kimenet"
+    },
+    "staleOutdated": {
+      "message": "elavult"
+    },
+    "staleUnreadable": {
+      "message": "olvashatatlan forrás"
     }
   },
   "is": {
@@ -7632,6 +8544,63 @@ export const LOCALES: Record<string, LocaleCatalogue> = {
     },
     "noticeNoBatch": {
       "message": "DualTran: engin ólokin runa."
+    },
+    "settingReadingBubble": {
+      "message": "Valtöflu"
+    },
+    "settingReadingBubbleDesc": {
+      "message": "Í lestrarsýn, sýndu litla þýðingarhnapp eftir að þú velur texta (aðeins á tölvu; slökkt sjálfgefið)."
+    },
+    "bubbleTranslate": {
+      "message": "Þýða val"
+    },
+    "bubbleCopy": {
+      "message": "Afrita þýðingu"
+    },
+    "bubbleClose": {
+      "message": "Loka"
+    },
+    "bubbleLoading": {
+      "message": "Þýði…"
+    },
+    "bubbleError": {
+      "message": "Þýðing mistókst: $ERROR$"
+    },
+    "settingOutputFolder": {
+      "message": "Þýðingarmappa"
+    },
+    "settingOutputFolderDesc": {
+      "message": "Setja þýdd eintök í undirmöppu við hlið upprunaskjalsins."
+    },
+    "outputFolderSame": {
+      "message": "Sama mappa og uppruni"
+    },
+    "outputFolderSub": {
+      "message": "Þýðingarundirmappa"
+    },
+    "cmdCheckStale": {
+      "message": "Athuga úreltar þýðingar"
+    },
+    "noticeStale": {
+      "message": "DualTran: þýðing þessa skjals er úrelt — uppruninn breyttist eftir þýðinguna."
+    },
+    "noticeStaleNone": {
+      "message": "DualTran: allar þýðingar eru uppfærðar."
+    },
+    "noticeStaleEmpty": {
+      "message": "DualTran: engar þýðingar skráðar ennþá."
+    },
+    "noticeStaleCount": {
+      "message": "DualTran: $COUNT$ úrelt(ar) þýðing(ar)."
+    },
+    "staleMissing": {
+      "message": "úttak vantar"
+    },
+    "staleOutdated": {
+      "message": "úrelt"
+    },
+    "staleUnreadable": {
+      "message": "ólesanlegur uppruni"
     }
   },
   "it": {
@@ -8081,6 +9050,63 @@ export const LOCALES: Record<string, LocaleCatalogue> = {
     },
     "noticeNoBatch": {
       "message": "DualTran: nessun batch incompleto."
+    },
+    "settingReadingBubble": {
+      "message": "Bolla di selezione"
+    },
+    "settingReadingBubbleDesc": {
+      "message": "Nella vista di lettura, mostra un piccolo pulsante di traduzione dopo aver selezionato il testo (solo desktop; disattivato per impostazione predefinita)."
+    },
+    "bubbleTranslate": {
+      "message": "Traduci selezione"
+    },
+    "bubbleCopy": {
+      "message": "Copia traduzione"
+    },
+    "bubbleClose": {
+      "message": "Chiudi"
+    },
+    "bubbleLoading": {
+      "message": "Traduzione in corso…"
+    },
+    "bubbleError": {
+      "message": "Traduzione non riuscita: $ERROR$"
+    },
+    "settingOutputFolder": {
+      "message": "Cartella traduzioni"
+    },
+    "settingOutputFolderDesc": {
+      "message": "Inserisci le copie tradotte in una sottocartella accanto alla nota di origine."
+    },
+    "outputFolderSame": {
+      "message": "Stessa cartella dell'origine"
+    },
+    "outputFolderSub": {
+      "message": "Sottocartella di traduzione"
+    },
+    "cmdCheckStale": {
+      "message": "Controlla traduzioni obsolete"
+    },
+    "noticeStale": {
+      "message": "DualTran: la traduzione di questa nota è obsoleta — l'origine è cambiata dopo la traduzione."
+    },
+    "noticeStaleNone": {
+      "message": "DualTran: tutte le traduzioni sono aggiornate."
+    },
+    "noticeStaleEmpty": {
+      "message": "DualTran: nessuna traduzione registrata."
+    },
+    "noticeStaleCount": {
+      "message": "DualTran: $COUNT$ traduzione/i obsoleta/e."
+    },
+    "staleMissing": {
+      "message": "output mancante"
+    },
+    "staleOutdated": {
+      "message": "obsoleto"
+    },
+    "staleUnreadable": {
+      "message": "origine illeggibile"
     }
   },
   "ja": {
@@ -8530,6 +9556,63 @@ export const LOCALES: Record<string, LocaleCatalogue> = {
     },
     "noticeNoBatch": {
       "message": "DualTran: 未完了のバッチはありません。"
+    },
+    "settingReadingBubble": {
+      "message": "選択バブル"
+    },
+    "settingReadingBubbleDesc": {
+      "message": "リーディングビューでテキストを選択すると小さな翻訳ボタンを表示します（デスクトップのみ、デフォルトはオフ）。"
+    },
+    "bubbleTranslate": {
+      "message": "選択範囲を翻訳"
+    },
+    "bubbleCopy": {
+      "message": "翻訳をコピー"
+    },
+    "bubbleClose": {
+      "message": "閉じる"
+    },
+    "bubbleLoading": {
+      "message": "翻訳中…"
+    },
+    "bubbleError": {
+      "message": "翻訳に失敗しました: $ERROR$"
+    },
+    "settingOutputFolder": {
+      "message": "翻訳フォルダー"
+    },
+    "settingOutputFolderDesc": {
+      "message": "翻訳済みコピーをソースノートと同じ場所のサブフォルダーに保存します。"
+    },
+    "outputFolderSame": {
+      "message": "ソースと同じフォルダー"
+    },
+    "outputFolderSub": {
+      "message": "翻訳サブフォルダー"
+    },
+    "cmdCheckStale": {
+      "message": "古い翻訳を確認"
+    },
+    "noticeStale": {
+      "message": "DualTran: このノートの翻訳は古くなっています — 翻訳後にソースが変更されました。"
+    },
+    "noticeStaleNone": {
+      "message": "DualTran: すべての翻訳は最新です。"
+    },
+    "noticeStaleEmpty": {
+      "message": "DualTran: 翻訳はまだ記録されていません。"
+    },
+    "noticeStaleCount": {
+      "message": "DualTran: $COUNT$ 件の古い翻訳があります。"
+    },
+    "staleMissing": {
+      "message": "出力が見つかりません"
+    },
+    "staleOutdated": {
+      "message": "古い"
+    },
+    "staleUnreadable": {
+      "message": "ソースを読み取れません"
     }
   },
   "ko": {
@@ -8979,6 +10062,63 @@ export const LOCALES: Record<string, LocaleCatalogue> = {
     },
     "noticeNoBatch": {
       "message": "DualTran: 미완료 배치가 없습니다."
+    },
+    "settingReadingBubble": {
+      "message": "선택 버블"
+    },
+    "settingReadingBubbleDesc": {
+      "message": "읽기 보기에서 텍스트를 선택하면 작은 번역 버튼을 표시합니다 (데스크톱 전용, 기본값 꺼짐)."
+    },
+    "bubbleTranslate": {
+      "message": "선택 항목 번역"
+    },
+    "bubbleCopy": {
+      "message": "번역 복사"
+    },
+    "bubbleClose": {
+      "message": "닫기"
+    },
+    "bubbleLoading": {
+      "message": "번역 중…"
+    },
+    "bubbleError": {
+      "message": "번역 실패: $ERROR$"
+    },
+    "settingOutputFolder": {
+      "message": "번역 폴더"
+    },
+    "settingOutputFolderDesc": {
+      "message": "번역된 사본을 원본 노트 옆의 하위 폴더에 저장합니다."
+    },
+    "outputFolderSame": {
+      "message": "원본과 같은 폴더"
+    },
+    "outputFolderSub": {
+      "message": "번역 하위 폴더"
+    },
+    "cmdCheckStale": {
+      "message": "오래된 번역 확인"
+    },
+    "noticeStale": {
+      "message": "DualTran: 이 노트의 번역이 오래되었습니다 — 번역 후 원본이 변경되었습니다."
+    },
+    "noticeStaleNone": {
+      "message": "DualTran: 모든 번역이 최신 상태입니다."
+    },
+    "noticeStaleEmpty": {
+      "message": "DualTran: 아직 기록된 번역이 없습니다."
+    },
+    "noticeStaleCount": {
+      "message": "DualTran: 오래된 번역 $COUNT$개."
+    },
+    "staleMissing": {
+      "message": "출력 누락"
+    },
+    "staleOutdated": {
+      "message": "오래됨"
+    },
+    "staleUnreadable": {
+      "message": "원본 읽기 불가"
     }
   },
   "lv": {
@@ -9428,6 +10568,63 @@ export const LOCALES: Record<string, LocaleCatalogue> = {
     },
     "noticeNoBatch": {
       "message": "DualTran: nav nepabeigtas paketes."
+    },
+    "settingReadingBubble": {
+      "message": "Atlases burbulis"
+    },
+    "settingReadingBubbleDesc": {
+      "message": "Lasīšanas skatā pēc teksta atlases rāda nelielu tulkošanas pogu (tikai datoram; pēc noklusējuma izslēgta)."
+    },
+    "bubbleTranslate": {
+      "message": "Tulkot atlasi"
+    },
+    "bubbleCopy": {
+      "message": "Kopēt tulkojumu"
+    },
+    "bubbleClose": {
+      "message": "Aizvērt"
+    },
+    "bubbleLoading": {
+      "message": "Tulko…"
+    },
+    "bubbleError": {
+      "message": "Tulkošana neizdevās: $ERROR$"
+    },
+    "settingOutputFolder": {
+      "message": "Tulkojumu mape"
+    },
+    "settingOutputFolderDesc": {
+      "message": "Ievieto tulkotās kopijas apakšmapē blakus avota piezīmei."
+    },
+    "outputFolderSame": {
+      "message": "Tajā pašā mapē kā avots"
+    },
+    "outputFolderSub": {
+      "message": "Tulkojuma apakšmape"
+    },
+    "cmdCheckStale": {
+      "message": "Pārbaudīt novecojušus tulkojumus"
+    },
+    "noticeStale": {
+      "message": "DualTran: šīs piezīmes tulkojums ir novecojis — avots tika mainīts pēc tulkošanas."
+    },
+    "noticeStaleNone": {
+      "message": "DualTran: visi tulkojumi ir aktuāli."
+    },
+    "noticeStaleEmpty": {
+      "message": "DualTran: vēl nav reģistrēts neviens tulkojums."
+    },
+    "noticeStaleCount": {
+      "message": "DualTran: $COUNT$ novecojis(-uši) tulkojums(-i)."
+    },
+    "staleMissing": {
+      "message": "izvade nav atrasta"
+    },
+    "staleOutdated": {
+      "message": "novecojis"
+    },
+    "staleUnreadable": {
+      "message": "avots nav nolasāms"
     }
   },
   "nl": {
@@ -9877,6 +11074,63 @@ export const LOCALES: Record<string, LocaleCatalogue> = {
     },
     "noticeNoBatch": {
       "message": "DualTran: geen onvoltooide batch."
+    },
+    "settingReadingBubble": {
+      "message": "Selectiebubbel"
+    },
+    "settingReadingBubbleDesc": {
+      "message": "Toon in leesweergave een kleine vertaalknop nadat je tekst selecteert (alleen desktop; standaard uit)."
+    },
+    "bubbleTranslate": {
+      "message": "Selectie vertalen"
+    },
+    "bubbleCopy": {
+      "message": "Vertaling kopiëren"
+    },
+    "bubbleClose": {
+      "message": "Sluiten"
+    },
+    "bubbleLoading": {
+      "message": "Vertalen…"
+    },
+    "bubbleError": {
+      "message": "Vertaling mislukt: $ERROR$"
+    },
+    "settingOutputFolder": {
+      "message": "Vertaalmap"
+    },
+    "settingOutputFolderDesc": {
+      "message": "Plaats vertaalde kopieën in een submap naast de bronnotitie."
+    },
+    "outputFolderSame": {
+      "message": "Zelfde map als bron"
+    },
+    "outputFolderSub": {
+      "message": "Vertaalsubmap"
+    },
+    "cmdCheckStale": {
+      "message": "Verouderde vertalingen controleren"
+    },
+    "noticeStale": {
+      "message": "DualTran: de vertaling van deze notitie is verouderd — de bron is gewijzigd na het vertalen."
+    },
+    "noticeStaleNone": {
+      "message": "DualTran: alle vertalingen zijn up-to-date."
+    },
+    "noticeStaleEmpty": {
+      "message": "DualTran: nog geen vertalingen geregistreerd."
+    },
+    "noticeStaleCount": {
+      "message": "DualTran: $COUNT$ verouderde vertaling(en)."
+    },
+    "staleMissing": {
+      "message": "uitvoer ontbreekt"
+    },
+    "staleOutdated": {
+      "message": "verouderd"
+    },
+    "staleUnreadable": {
+      "message": "bron onleesbaar"
     }
   },
   "no": {
@@ -10326,6 +11580,63 @@ export const LOCALES: Record<string, LocaleCatalogue> = {
     },
     "noticeNoBatch": {
       "message": "DualTran: ingen ufullstendig batch."
+    },
+    "settingReadingBubble": {
+      "message": "Utvalgsboble"
+    },
+    "settingReadingBubbleDesc": {
+      "message": "I lesevisning, vis en liten oversett-knapp etter at du har merket tekst (kun skrivebord; av som standard)."
+    },
+    "bubbleTranslate": {
+      "message": "Oversett utvalg"
+    },
+    "bubbleCopy": {
+      "message": "Kopier oversettelse"
+    },
+    "bubbleClose": {
+      "message": "Lukk"
+    },
+    "bubbleLoading": {
+      "message": "Oversetter…"
+    },
+    "bubbleError": {
+      "message": "Oversettelse mislyktes: $ERROR$"
+    },
+    "settingOutputFolder": {
+      "message": "Oversettelsesmappe"
+    },
+    "settingOutputFolderDesc": {
+      "message": "Legg oversatte kopier i en undermappe ved siden av kildenoten."
+    },
+    "outputFolderSame": {
+      "message": "Samme mappe som kilden"
+    },
+    "outputFolderSub": {
+      "message": "Underordnet mappe for oversettelse"
+    },
+    "cmdCheckStale": {
+      "message": "Sjekk utdaterte oversettelser"
+    },
+    "noticeStale": {
+      "message": "DualTran: oversettelsen av denne noten er utdatert — kilden ble endret etter at den ble oversatt."
+    },
+    "noticeStaleNone": {
+      "message": "DualTran: alle oversettelser er oppdaterte."
+    },
+    "noticeStaleEmpty": {
+      "message": "DualTran: ingen oversettelser registrert ennå."
+    },
+    "noticeStaleCount": {
+      "message": "DualTran: $COUNT$ utdaterte oversettelse(r)."
+    },
+    "staleMissing": {
+      "message": "utdata mangler"
+    },
+    "staleOutdated": {
+      "message": "utdatert"
+    },
+    "staleUnreadable": {
+      "message": "uleselig kilde"
     }
   },
   "pl": {
@@ -10775,6 +12086,63 @@ export const LOCALES: Record<string, LocaleCatalogue> = {
     },
     "noticeNoBatch": {
       "message": "DualTran: brak nieukończonej partii."
+    },
+    "settingReadingBubble": {
+      "message": "Dymek zaznaczenia"
+    },
+    "settingReadingBubbleDesc": {
+      "message": "W widoku czytania pokazuj mały przycisk tłumaczenia po zaznaczeniu tekstu (tylko komputer; domyślnie wyłączone)."
+    },
+    "bubbleTranslate": {
+      "message": "Przetłumacz zaznaczenie"
+    },
+    "bubbleCopy": {
+      "message": "Kopiuj tłumaczenie"
+    },
+    "bubbleClose": {
+      "message": "Zamknij"
+    },
+    "bubbleLoading": {
+      "message": "Tłumaczenie…"
+    },
+    "bubbleError": {
+      "message": "Tłumaczenie nie powiodło się: $ERROR$"
+    },
+    "settingOutputFolder": {
+      "message": "Folder tłumaczeń"
+    },
+    "settingOutputFolderDesc": {
+      "message": "Umieszczaj przetłumaczone kopie w podfolderze obok notatki źródłowej."
+    },
+    "outputFolderSame": {
+      "message": "Ten sam folder co źródło"
+    },
+    "outputFolderSub": {
+      "message": "Podfolder tłumaczeń"
+    },
+    "cmdCheckStale": {
+      "message": "Sprawdź nieaktualne tłumaczenia"
+    },
+    "noticeStale": {
+      "message": "DualTran: tłumaczenie tej notatki jest nieaktualne — źródło zmieniło się po przetłumaczeniu."
+    },
+    "noticeStaleNone": {
+      "message": "DualTran: wszystkie tłumaczenia są aktualne."
+    },
+    "noticeStaleEmpty": {
+      "message": "DualTran: nie zapisano jeszcze żadnych tłumaczeń."
+    },
+    "noticeStaleCount": {
+      "message": "DualTran: nieaktualne tłumaczenia: $COUNT$."
+    },
+    "staleMissing": {
+      "message": "brak pliku wyjściowego"
+    },
+    "staleOutdated": {
+      "message": "nieaktualne"
+    },
+    "staleUnreadable": {
+      "message": "nieczytelne źródło"
     }
   },
   "pt_BR": {
@@ -11224,6 +12592,63 @@ export const LOCALES: Record<string, LocaleCatalogue> = {
     },
     "noticeNoBatch": {
       "message": "DualTran: nenhum lote inacabado."
+    },
+    "settingReadingBubble": {
+      "message": "Balão de seleção"
+    },
+    "settingReadingBubbleDesc": {
+      "message": "No modo de leitura, mostra um pequeno botão de tradução após selecionar texto (apenas desktop; desativado por padrão)."
+    },
+    "bubbleTranslate": {
+      "message": "Traduzir seleção"
+    },
+    "bubbleCopy": {
+      "message": "Copiar tradução"
+    },
+    "bubbleClose": {
+      "message": "Fechar"
+    },
+    "bubbleLoading": {
+      "message": "Traduzindo…"
+    },
+    "bubbleError": {
+      "message": "Falha na tradução: $ERROR$"
+    },
+    "settingOutputFolder": {
+      "message": "Pasta de tradução"
+    },
+    "settingOutputFolderDesc": {
+      "message": "Coloca as cópias traduzidas em uma subpasta ao lado da nota de origem."
+    },
+    "outputFolderSame": {
+      "message": "Mesma pasta da origem"
+    },
+    "outputFolderSub": {
+      "message": "Subpasta de tradução"
+    },
+    "cmdCheckStale": {
+      "message": "Verificar traduções desatualizadas"
+    },
+    "noticeStale": {
+      "message": "DualTran: a tradução desta nota está desatualizada — a origem mudou após a tradução."
+    },
+    "noticeStaleNone": {
+      "message": "DualTran: todas as traduções estão atualizadas."
+    },
+    "noticeStaleEmpty": {
+      "message": "DualTran: nenhuma tradução registrada ainda."
+    },
+    "noticeStaleCount": {
+      "message": "DualTran: $COUNT$ tradução(ões) desatualizada(s)."
+    },
+    "staleMissing": {
+      "message": "saída ausente"
+    },
+    "staleOutdated": {
+      "message": "desatualizada"
+    },
+    "staleUnreadable": {
+      "message": "origem ilegível"
     }
   },
   "pt_PT": {
@@ -11673,6 +13098,63 @@ export const LOCALES: Record<string, LocaleCatalogue> = {
     },
     "noticeNoBatch": {
       "message": "DualTran: não há lote por concluir."
+    },
+    "settingReadingBubble": {
+      "message": "Balão de seleção"
+    },
+    "settingReadingBubbleDesc": {
+      "message": "Na vista de leitura, mostrar um pequeno botão de tradução após selecionar texto (apenas no computador; desativado por predefinição)."
+    },
+    "bubbleTranslate": {
+      "message": "Traduzir seleção"
+    },
+    "bubbleCopy": {
+      "message": "Copiar tradução"
+    },
+    "bubbleClose": {
+      "message": "Fechar"
+    },
+    "bubbleLoading": {
+      "message": "A traduzir…"
+    },
+    "bubbleError": {
+      "message": "Falha na tradução: $ERROR$"
+    },
+    "settingOutputFolder": {
+      "message": "Pasta de traduções"
+    },
+    "settingOutputFolderDesc": {
+      "message": "Colocar as cópias traduzidas numa subpasta junto da nota de origem."
+    },
+    "outputFolderSame": {
+      "message": "Mesma pasta da origem"
+    },
+    "outputFolderSub": {
+      "message": "Subpasta de tradução"
+    },
+    "cmdCheckStale": {
+      "message": "Verificar traduções desatualizadas"
+    },
+    "noticeStale": {
+      "message": "DualTran: a tradução desta nota está desatualizada — a origem foi alterada após a tradução."
+    },
+    "noticeStaleNone": {
+      "message": "DualTran: todas as traduções estão atualizadas."
+    },
+    "noticeStaleEmpty": {
+      "message": "DualTran: ainda não há traduções registadas."
+    },
+    "noticeStaleCount": {
+      "message": "DualTran: $COUNT$ tradução(ões) desatualizada(s)."
+    },
+    "staleMissing": {
+      "message": "saída em falta"
+    },
+    "staleOutdated": {
+      "message": "desatualizada"
+    },
+    "staleUnreadable": {
+      "message": "origem ilegível"
     }
   },
   "ro": {
@@ -12122,6 +13604,63 @@ export const LOCALES: Record<string, LocaleCatalogue> = {
     },
     "noticeNoBatch": {
       "message": "DualTran: niciun lot neterminat."
+    },
+    "settingReadingBubble": {
+      "message": "Bulină de selecție"
+    },
+    "settingReadingBubbleDesc": {
+      "message": "În vizualizarea de lectură, afișează un mic buton de traducere după ce selectezi textul (doar desktop; dezactivat implicit)."
+    },
+    "bubbleTranslate": {
+      "message": "Tradu selecția"
+    },
+    "bubbleCopy": {
+      "message": "Copiază traducerea"
+    },
+    "bubbleClose": {
+      "message": "Închide"
+    },
+    "bubbleLoading": {
+      "message": "Se traduce…"
+    },
+    "bubbleError": {
+      "message": "Traducerea a eșuat: $ERROR$"
+    },
+    "settingOutputFolder": {
+      "message": "Folder de traducere"
+    },
+    "settingOutputFolderDesc": {
+      "message": "Plasează copiile traduse într-un subfolder lângă nota sursă."
+    },
+    "outputFolderSame": {
+      "message": "Același folder ca sursa"
+    },
+    "outputFolderSub": {
+      "message": "Subfolder de traducere"
+    },
+    "cmdCheckStale": {
+      "message": "Verifică traducerile învechite"
+    },
+    "noticeStale": {
+      "message": "DualTran: traducerea acestei note este învechită — sursa s-a modificat după traducere."
+    },
+    "noticeStaleNone": {
+      "message": "DualTran: toate traducerile sunt actualizate."
+    },
+    "noticeStaleEmpty": {
+      "message": "DualTran: nicio traducere înregistrată încă."
+    },
+    "noticeStaleCount": {
+      "message": "DualTran: $COUNT$ traducere(i) învechită(e)."
+    },
+    "staleMissing": {
+      "message": "rezultat lipsă"
+    },
+    "staleOutdated": {
+      "message": "învechit"
+    },
+    "staleUnreadable": {
+      "message": "sursă ilizibilă"
     }
   },
   "ru": {
@@ -12571,6 +14110,63 @@ export const LOCALES: Record<string, LocaleCatalogue> = {
     },
     "noticeNoBatch": {
       "message": "DualTran: нет незавершённого пакета."
+    },
+    "settingReadingBubble": {
+      "message": "Пузырёк выделения"
+    },
+    "settingReadingBubbleDesc": {
+      "message": "В режиме чтения показывать небольшую кнопку перевода после выделения текста (только для десктопа; по умолчанию выключено)."
+    },
+    "bubbleTranslate": {
+      "message": "Перевести выделенное"
+    },
+    "bubbleCopy": {
+      "message": "Копировать перевод"
+    },
+    "bubbleClose": {
+      "message": "Закрыть"
+    },
+    "bubbleLoading": {
+      "message": "Перевод…"
+    },
+    "bubbleError": {
+      "message": "Ошибка перевода: $ERROR$"
+    },
+    "settingOutputFolder": {
+      "message": "Папка переводов"
+    },
+    "settingOutputFolderDesc": {
+      "message": "Помещать переведённые копии в подпапку рядом с исходной заметкой."
+    },
+    "outputFolderSame": {
+      "message": "Та же папка, что и исходная"
+    },
+    "outputFolderSub": {
+      "message": "Подпапка перевода"
+    },
+    "cmdCheckStale": {
+      "message": "Проверить устаревшие переводы"
+    },
+    "noticeStale": {
+      "message": "DualTran: перевод этой заметки устарел — исходный текст изменился после перевода."
+    },
+    "noticeStaleNone": {
+      "message": "DualTran: все переводы актуальны."
+    },
+    "noticeStaleEmpty": {
+      "message": "DualTran: переводы ещё не записаны."
+    },
+    "noticeStaleCount": {
+      "message": "DualTran: устаревших переводов: $COUNT$."
+    },
+    "staleMissing": {
+      "message": "результат отсутствует"
+    },
+    "staleOutdated": {
+      "message": "устарел"
+    },
+    "staleUnreadable": {
+      "message": "исходник не читается"
     }
   },
   "sl": {
@@ -13020,6 +14616,63 @@ export const LOCALES: Record<string, LocaleCatalogue> = {
     },
     "noticeNoBatch": {
       "message": "DualTran: ni nedokončanega paketa."
+    },
+    "settingReadingBubble": {
+      "message": "Mehurček za izbiro"
+    },
+    "settingReadingBubbleDesc": {
+      "message": "V pogledu za branje prikaži majhen gumb za prevajanje, ko izbereš besedilo (samo za namizje; privzeto izklopljeno)."
+    },
+    "bubbleTranslate": {
+      "message": "Prevedi izbiro"
+    },
+    "bubbleCopy": {
+      "message": "Kopiraj prevod"
+    },
+    "bubbleClose": {
+      "message": "Zapri"
+    },
+    "bubbleLoading": {
+      "message": "Prevajanje …"
+    },
+    "bubbleError": {
+      "message": "Prevajanje ni uspelo: $ERROR$"
+    },
+    "settingOutputFolder": {
+      "message": "Mapa prevodov"
+    },
+    "settingOutputFolderDesc": {
+      "message": "Prevedene kopije shrani v podmapo poleg izvorne opombe."
+    },
+    "outputFolderSame": {
+      "message": "Ista mapa kot izvor"
+    },
+    "outputFolderSub": {
+      "message": "Podmapa za prevode"
+    },
+    "cmdCheckStale": {
+      "message": "Preveri zastarele prevode"
+    },
+    "noticeStale": {
+      "message": "DualTran: prevod te opombe je zastarel — izvor se je spremenil po prevajanju."
+    },
+    "noticeStaleNone": {
+      "message": "DualTran: vsi prevodi so posodobljeni."
+    },
+    "noticeStaleEmpty": {
+      "message": "DualTran: še ni zabeleženih prevodov."
+    },
+    "noticeStaleCount": {
+      "message": "DualTran: $COUNT$ zastarelih prevodov."
+    },
+    "staleMissing": {
+      "message": "izhodna datoteka manjka"
+    },
+    "staleOutdated": {
+      "message": "zastarelo"
+    },
+    "staleUnreadable": {
+      "message": "izvor ni berljiv"
     }
   },
   "sr": {
@@ -13469,6 +15122,63 @@ export const LOCALES: Record<string, LocaleCatalogue> = {
     },
     "noticeNoBatch": {
       "message": "DualTran: nema nedovršene grupe."
+    },
+    "settingReadingBubble": {
+      "message": "Oblak za selekciju"
+    },
+    "settingReadingBubbleDesc": {
+      "message": "U prikazu za čitanje prikaži malo dugme za prevođenje nakon što izaberete tekst (samo za desktop; podrazumevano isključeno)."
+    },
+    "bubbleTranslate": {
+      "message": "Prevedi selekciju"
+    },
+    "bubbleCopy": {
+      "message": "Kopiraj prevod"
+    },
+    "bubbleClose": {
+      "message": "Zatvori"
+    },
+    "bubbleLoading": {
+      "message": "Prevođenje…"
+    },
+    "bubbleError": {
+      "message": "Prevođenje nije uspelo: $ERROR$"
+    },
+    "settingOutputFolder": {
+      "message": "Folder za prevode"
+    },
+    "settingOutputFolderDesc": {
+      "message": "Stavi prevedene kopije u podfolder pored izvorne beleške."
+    },
+    "outputFolderSame": {
+      "message": "Isti folder kao izvor"
+    },
+    "outputFolderSub": {
+      "message": "Podfolder za prevod"
+    },
+    "cmdCheckStale": {
+      "message": "Proveri zastarele prevode"
+    },
+    "noticeStale": {
+      "message": "DualTran: prevod ove beleške je zastareo — izvor je izmenjen nakon prevođenja."
+    },
+    "noticeStaleNone": {
+      "message": "DualTran: svi prevodi su ažurni."
+    },
+    "noticeStaleEmpty": {
+      "message": "DualTran: još nema evidentiranih prevoda."
+    },
+    "noticeStaleCount": {
+      "message": "DualTran: $COUNT$ zastarelih prevoda."
+    },
+    "staleMissing": {
+      "message": "nedostaje izlaz"
+    },
+    "staleOutdated": {
+      "message": "zastareo"
+    },
+    "staleUnreadable": {
+      "message": "izvor se ne može pročitati"
     }
   },
   "sv": {
@@ -13918,6 +15628,63 @@ export const LOCALES: Record<string, LocaleCatalogue> = {
     },
     "noticeNoBatch": {
       "message": "DualTran: ingen oavslutad batch."
+    },
+    "settingReadingBubble": {
+      "message": "Markeringsbubbla"
+    },
+    "settingReadingBubbleDesc": {
+      "message": "I läsningsvyn, visa en liten översättningsknapp efter att du markerat text (endast skrivbord; av som standard)."
+    },
+    "bubbleTranslate": {
+      "message": "Översätt markering"
+    },
+    "bubbleCopy": {
+      "message": "Kopiera översättning"
+    },
+    "bubbleClose": {
+      "message": "Stäng"
+    },
+    "bubbleLoading": {
+      "message": "Översätter…"
+    },
+    "bubbleError": {
+      "message": "Översättning misslyckades: $ERROR$"
+    },
+    "settingOutputFolder": {
+      "message": "Översättningsmapp"
+    },
+    "settingOutputFolderDesc": {
+      "message": "Placera översatta kopior i en undermapp bredvid källanteckningen."
+    },
+    "outputFolderSame": {
+      "message": "Samma mapp som källan"
+    },
+    "outputFolderSub": {
+      "message": "Underkatalog för översättning"
+    },
+    "cmdCheckStale": {
+      "message": "Kontrollera inaktuella översättningar"
+    },
+    "noticeStale": {
+      "message": "DualTran: denna antecknings översättning är inaktuell — källan ändrades efter att den översattes."
+    },
+    "noticeStaleNone": {
+      "message": "DualTran: alla översättningar är uppdaterade."
+    },
+    "noticeStaleEmpty": {
+      "message": "DualTran: inga översättningar registrerade ännu."
+    },
+    "noticeStaleCount": {
+      "message": "DualTran: $COUNT$ inaktuella översättning(ar)."
+    },
+    "staleMissing": {
+      "message": "utdata saknas"
+    },
+    "staleOutdated": {
+      "message": "inaktuell"
+    },
+    "staleUnreadable": {
+      "message": "oläsbar källa"
     }
   },
   "th": {
@@ -14367,6 +16134,63 @@ export const LOCALES: Record<string, LocaleCatalogue> = {
     },
     "noticeNoBatch": {
       "message": "DualTran: ไม่มีกลุ่มที่ยังไม่เสร็จสิ้น"
+    },
+    "settingReadingBubble": {
+      "message": "ปุ่มลอยเมื่อเลือกข้อความ"
+    },
+    "settingReadingBubbleDesc": {
+      "message": "ในมุมมองการอ่าน แสดงปุ่มแปลเล็กๆ หลังจากคุณเลือกข้อความ (เฉพาะเดสก์ท็อป; ปิดเป็นค่าเริ่มต้น)"
+    },
+    "bubbleTranslate": {
+      "message": "แปลข้อความที่เลือก"
+    },
+    "bubbleCopy": {
+      "message": "คัดลอกคำแปล"
+    },
+    "bubbleClose": {
+      "message": "ปิด"
+    },
+    "bubbleLoading": {
+      "message": "กำลังแปล…"
+    },
+    "bubbleError": {
+      "message": "การแปลล้มเหลว: $ERROR$"
+    },
+    "settingOutputFolder": {
+      "message": "โฟลเดอร์คำแปล"
+    },
+    "settingOutputFolderDesc": {
+      "message": "วางสำเนาที่แปลแล้วในโฟลเดอร์ย่อยถัดจากโน้ตต้นฉบับ"
+    },
+    "outputFolderSame": {
+      "message": "โฟลเดอร์เดียวกับต้นฉบับ"
+    },
+    "outputFolderSub": {
+      "message": "โฟลเดอร์ย่อยสำหรับคำแปล"
+    },
+    "cmdCheckStale": {
+      "message": "ตรวจสอบคำแปลที่ล้าสมัย"
+    },
+    "noticeStale": {
+      "message": "DualTran: คำแปลของโน้ตนี้ล้าสมัย — ต้นฉบับเปลี่ยนแปลงหลังจากแปลแล้ว"
+    },
+    "noticeStaleNone": {
+      "message": "DualTran: คำแปลทั้งหมดเป็นปัจจุบัน"
+    },
+    "noticeStaleEmpty": {
+      "message": "DualTran: ยังไม่มีบันทึกคำแปล"
+    },
+    "noticeStaleCount": {
+      "message": "DualTran: คำแปลที่ล้าสมัย $COUNT$ รายการ"
+    },
+    "staleMissing": {
+      "message": "ไม่พบไฟล์ผลลัพธ์"
+    },
+    "staleOutdated": {
+      "message": "ล้าสมัย"
+    },
+    "staleUnreadable": {
+      "message": "อ่านต้นฉบับไม่ได้"
     }
   },
   "tr": {
@@ -14816,6 +16640,63 @@ export const LOCALES: Record<string, LocaleCatalogue> = {
     },
     "noticeNoBatch": {
       "message": "DualTran: tamamlanmamış toplu iş yok."
+    },
+    "settingReadingBubble": {
+      "message": "Seçim balonu"
+    },
+    "settingReadingBubbleDesc": {
+      "message": "Okuma görünümünde, metin seçtikten sonra küçük bir çeviri düğmesi göster (yalnızca masaüstü; varsayılan olarak kapalı)."
+    },
+    "bubbleTranslate": {
+      "message": "Seçimi çevir"
+    },
+    "bubbleCopy": {
+      "message": "Çeviriyi kopyala"
+    },
+    "bubbleClose": {
+      "message": "Kapat"
+    },
+    "bubbleLoading": {
+      "message": "Çevriliyor…"
+    },
+    "bubbleError": {
+      "message": "Çeviri başarısız: $ERROR$"
+    },
+    "settingOutputFolder": {
+      "message": "Çeviri klasörü"
+    },
+    "settingOutputFolderDesc": {
+      "message": "Çevrilmiş kopyaları kaynak notun yanındaki bir alt klasöre koy."
+    },
+    "outputFolderSame": {
+      "message": "Kaynakla aynı klasör"
+    },
+    "outputFolderSub": {
+      "message": "Çeviri alt klasörü"
+    },
+    "cmdCheckStale": {
+      "message": "Eski çevirileri denetle"
+    },
+    "noticeStale": {
+      "message": "DualTran: bu notun çevirisi eski — kaynak, çevrildikten sonra değişti."
+    },
+    "noticeStaleNone": {
+      "message": "DualTran: tüm çeviriler güncel."
+    },
+    "noticeStaleEmpty": {
+      "message": "DualTran: henüz kayıtlı çeviri yok."
+    },
+    "noticeStaleCount": {
+      "message": "DualTran: $COUNT$ eski çeviri."
+    },
+    "staleMissing": {
+      "message": "çıktı eksik"
+    },
+    "staleOutdated": {
+      "message": "eski"
+    },
+    "staleUnreadable": {
+      "message": "kaynak okunamıyor"
     }
   },
   "ug": {
@@ -15265,6 +17146,63 @@ export const LOCALES: Record<string, LocaleCatalogue> = {
     },
     "noticeNoBatch": {
       "message": "DualTran: تاماملانمىغان توپ يوق."
+    },
+    "settingReadingBubble": {
+      "message": "تاللاش كۆپچىكى"
+    },
+    "settingReadingBubbleDesc": {
+      "message": "ئوقۇش كۆرۈنۈشىدە، تېكىستنى تاللىغاندىن كېيىن كىچىك تەرجىمە كۇنۇپكىسىنى كۆرسىتىدۇ (پەقەت ئۈستەلئۈستى؛ سۈكۈتتە ئېتىك)."
+    },
+    "bubbleTranslate": {
+      "message": "تاللانمىنى تەرجىمە قىل"
+    },
+    "bubbleCopy": {
+      "message": "تەرجىمىنى كۆچۈر"
+    },
+    "bubbleClose": {
+      "message": "تاقا"
+    },
+    "bubbleLoading": {
+      "message": "تەرجىمە قىلىنىۋاتىدۇ…"
+    },
+    "bubbleError": {
+      "message": "تەرجىمە مەغلۇپ بولدى: $ERROR$"
+    },
+    "settingOutputFolder": {
+      "message": "تەرجىمە قىسقۇچى"
+    },
+    "settingOutputFolderDesc": {
+      "message": "تەرجىمە قىلىنغان كۆچۈرمىلەرنى ئەسلى ئەسكەرتىش يېنىدىكى قىسقۇچقا قويىدۇ."
+    },
+    "outputFolderSame": {
+      "message": "ئەسلى بىلەن ئوخشاش قىسقۇچ"
+    },
+    "outputFolderSub": {
+      "message": "تەرجىمە قىسقۇچى"
+    },
+    "cmdCheckStale": {
+      "message": "كونا تەرجىمىلەرنى تەكشۈر"
+    },
+    "noticeStale": {
+      "message": "DualTran: بۇ ئەسكەرتىشنىڭ تەرجىمىسى كونا — ئەسلى تەرجىمە قىلىنغاندىن كېيىن ئۆزگەرگەن."
+    },
+    "noticeStaleNone": {
+      "message": "DualTran: بارلىق تەرجىمىلەر يېڭىلانغان."
+    },
+    "noticeStaleEmpty": {
+      "message": "DualTran: تېخى ھېچقانداق تەرجىمە خاتىرىلەنمىگەن."
+    },
+    "noticeStaleCount": {
+      "message": "DualTran: $COUNT$ كونا تەرجىمە بار."
+    },
+    "staleMissing": {
+      "message": "چىقىرىش يوق"
+    },
+    "staleOutdated": {
+      "message": "كونا"
+    },
+    "staleUnreadable": {
+      "message": "ئوقۇغىلى بولمايدىغان ئەسلى"
     }
   },
   "uk": {
@@ -15714,6 +17652,63 @@ export const LOCALES: Record<string, LocaleCatalogue> = {
     },
     "noticeNoBatch": {
       "message": "DualTran: немає незавершеного пакета."
+    },
+    "settingReadingBubble": {
+      "message": "Бульбашка виділення"
+    },
+    "settingReadingBubbleDesc": {
+      "message": "У режимі читання показувати невелику кнопку перекладу після виділення тексту (лише для комп'ютера; вимкнено за замовчуванням)."
+    },
+    "bubbleTranslate": {
+      "message": "Перекласти виділене"
+    },
+    "bubbleCopy": {
+      "message": "Копіювати переклад"
+    },
+    "bubbleClose": {
+      "message": "Закрити"
+    },
+    "bubbleLoading": {
+      "message": "Переклад…"
+    },
+    "bubbleError": {
+      "message": "Не вдалося перекласти: $ERROR$"
+    },
+    "settingOutputFolder": {
+      "message": "Папка перекладів"
+    },
+    "settingOutputFolderDesc": {
+      "message": "Розміщувати перекладені копії в підпапці поруч із вихідною нотаткою."
+    },
+    "outputFolderSame": {
+      "message": "Та сама папка, що й джерело"
+    },
+    "outputFolderSub": {
+      "message": "Підпапка перекладу"
+    },
+    "cmdCheckStale": {
+      "message": "Перевірити застарілі переклади"
+    },
+    "noticeStale": {
+      "message": "DualTran: переклад цієї нотатки застарів — джерело змінилося після перекладу."
+    },
+    "noticeStaleNone": {
+      "message": "DualTran: усі переклади актуальні."
+    },
+    "noticeStaleEmpty": {
+      "message": "DualTran: перекладів ще не записано."
+    },
+    "noticeStaleCount": {
+      "message": "DualTran: застарілих перекладів: $COUNT$."
+    },
+    "staleMissing": {
+      "message": "відсутній результат"
+    },
+    "staleOutdated": {
+      "message": "застарілий"
+    },
+    "staleUnreadable": {
+      "message": "нечитабельне джерело"
     }
   },
   "vi": {
@@ -16163,6 +18158,63 @@ export const LOCALES: Record<string, LocaleCatalogue> = {
     },
     "noticeNoBatch": {
       "message": "DualTran: không có lô chưa hoàn thành."
+    },
+    "settingReadingBubble": {
+      "message": "Bong bóng chọn văn bản"
+    },
+    "settingReadingBubbleDesc": {
+      "message": "Trong chế độ đọc, hiển thị nút dịch nhỏ sau khi bạn chọn văn bản (chỉ trên máy tính; mặc định tắt)."
+    },
+    "bubbleTranslate": {
+      "message": "Dịch văn bản đã chọn"
+    },
+    "bubbleCopy": {
+      "message": "Sao chép bản dịch"
+    },
+    "bubbleClose": {
+      "message": "Đóng"
+    },
+    "bubbleLoading": {
+      "message": "Đang dịch…"
+    },
+    "bubbleError": {
+      "message": "Dịch thất bại: $ERROR$"
+    },
+    "settingOutputFolder": {
+      "message": "Thư mục bản dịch"
+    },
+    "settingOutputFolderDesc": {
+      "message": "Đặt bản sao đã dịch vào thư mục con bên cạnh ghi chú nguồn."
+    },
+    "outputFolderSame": {
+      "message": "Cùng thư mục với nguồn"
+    },
+    "outputFolderSub": {
+      "message": "Thư mục con bản dịch"
+    },
+    "cmdCheckStale": {
+      "message": "Kiểm tra bản dịch cũ"
+    },
+    "noticeStale": {
+      "message": "DualTran: bản dịch của ghi chú này đã cũ — nguồn đã thay đổi sau khi được dịch."
+    },
+    "noticeStaleNone": {
+      "message": "DualTran: tất cả bản dịch đều đã cập nhật."
+    },
+    "noticeStaleEmpty": {
+      "message": "DualTran: chưa có bản dịch nào được ghi nhận."
+    },
+    "noticeStaleCount": {
+      "message": "DualTran: $COUNT$ bản dịch cũ."
+    },
+    "staleMissing": {
+      "message": "thiếu tệp đầu ra"
+    },
+    "staleOutdated": {
+      "message": "đã cũ"
+    },
+    "staleUnreadable": {
+      "message": "nguồn không đọc được"
     }
   },
   "zh_CN": {
@@ -16612,6 +18664,63 @@ export const LOCALES: Record<string, LocaleCatalogue> = {
     },
     "noticeNoBatch": {
       "message": "DualTran：没有未完成的批量任务。"
+    },
+    "settingReadingBubble": {
+      "message": "划词浮标"
+    },
+    "settingReadingBubbleDesc": {
+      "message": "阅读视图选中文字后显示小翻译按钮（仅桌面，默认关闭）。"
+    },
+    "bubbleTranslate": {
+      "message": "翻译选中"
+    },
+    "bubbleCopy": {
+      "message": "复制译文"
+    },
+    "bubbleClose": {
+      "message": "关闭"
+    },
+    "bubbleLoading": {
+      "message": "正在翻译…"
+    },
+    "bubbleError": {
+      "message": "翻译失败：$ERROR$"
+    },
+    "settingOutputFolder": {
+      "message": "译文目录"
+    },
+    "settingOutputFolderDesc": {
+      "message": "把译文副本放在原文旁边的子目录里。"
+    },
+    "outputFolderSame": {
+      "message": "与原文同目录"
+    },
+    "outputFolderSub": {
+      "message": "译文/ 子目录"
+    },
+    "cmdCheckStale": {
+      "message": "检查译文过期"
+    },
+    "noticeStale": {
+      "message": "DualTran：这篇笔记的译文已过期——源笔记在翻译后有修改。"
+    },
+    "noticeStaleNone": {
+      "message": "DualTran：所有译文都是最新的。"
+    },
+    "noticeStaleEmpty": {
+      "message": "DualTran：还没有记录任何译文。"
+    },
+    "noticeStaleCount": {
+      "message": "DualTran：发现 $COUNT$ 个过期译文。"
+    },
+    "staleMissing": {
+      "message": "输出缺失"
+    },
+    "staleOutdated": {
+      "message": "已过期"
+    },
+    "staleUnreadable": {
+      "message": "源文件不可读"
     }
   },
   "zh_TW": {
@@ -17061,6 +19170,63 @@ export const LOCALES: Record<string, LocaleCatalogue> = {
     },
     "noticeNoBatch": {
       "message": "DualTran：沒有未完成的批次任務。"
+    },
+    "settingReadingBubble": {
+      "message": "劃詞浮標"
+    },
+    "settingReadingBubbleDesc": {
+      "message": "閱讀檢視選取文字後顯示小翻譯按鈕（僅桌面，預設關閉）。"
+    },
+    "bubbleTranslate": {
+      "message": "翻譯選取"
+    },
+    "bubbleCopy": {
+      "message": "複製譯文"
+    },
+    "bubbleClose": {
+      "message": "關閉"
+    },
+    "bubbleLoading": {
+      "message": "正在翻譯…"
+    },
+    "bubbleError": {
+      "message": "翻譯失敗：$ERROR$"
+    },
+    "settingOutputFolder": {
+      "message": "譯文目錄"
+    },
+    "settingOutputFolderDesc": {
+      "message": "把譯文副本放在原文旁邊的子目錄裡。"
+    },
+    "outputFolderSame": {
+      "message": "與原文同目錄"
+    },
+    "outputFolderSub": {
+      "message": "譯文/ 子目錄"
+    },
+    "cmdCheckStale": {
+      "message": "檢查譯文過期"
+    },
+    "noticeStale": {
+      "message": "DualTran：這篇筆記的譯文已過期——來源筆記在翻譯後有修改。"
+    },
+    "noticeStaleNone": {
+      "message": "DualTran：所有譯文都是最新的。"
+    },
+    "noticeStaleEmpty": {
+      "message": "DualTran：還沒有記錄任何譯文。"
+    },
+    "noticeStaleCount": {
+      "message": "DualTran：發現 $COUNT$ 個過期譯文。"
+    },
+    "staleMissing": {
+      "message": "輸出缺失"
+    },
+    "staleOutdated": {
+      "message": "已過期"
+    },
+    "staleUnreadable": {
+      "message": "來源檔案不可讀"
     }
   }
 };

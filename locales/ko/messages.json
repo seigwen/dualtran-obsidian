@@ -445,5 +445,62 @@
   },
   "noticeNoBatch": {
     "message": "DualTran: 미완료 배치가 없습니다."
+  },
+  "settingReadingBubble": {
+    "message": "선택 버블"
+  },
+  "settingReadingBubbleDesc": {
+    "message": "읽기 보기에서 텍스트를 선택하면 작은 번역 버튼을 표시합니다 (데스크톱 전용, 기본값 꺼짐)."
+  },
+  "bubbleTranslate": {
+    "message": "선택 항목 번역"
+  },
+  "bubbleCopy": {
+    "message": "번역 복사"
+  },
+  "bubbleClose": {
+    "message": "닫기"
+  },
+  "bubbleLoading": {
+    "message": "번역 중…"
+  },
+  "bubbleError": {
+    "message": "번역 실패: $ERROR$"
+  },
+  "settingOutputFolder": {
+    "message": "번역 폴더"
+  },
+  "settingOutputFolderDesc": {
+    "message": "번역된 사본을 원본 노트 옆의 하위 폴더에 저장합니다."
+  },
+  "outputFolderSame": {
+    "message": "원본과 같은 폴더"
+  },
+  "outputFolderSub": {
+    "message": "번역 하위 폴더"
+  },
+  "cmdCheckStale": {
+    "message": "오래된 번역 확인"
+  },
+  "noticeStale": {
+    "message": "DualTran: 이 노트의 번역이 오래되었습니다 — 번역 후 원본이 변경되었습니다."
+  },
+  "noticeStaleNone": {
+    "message": "DualTran: 모든 번역이 최신 상태입니다."
+  },
+  "noticeStaleEmpty": {
+    "message": "DualTran: 아직 기록된 번역이 없습니다."
+  },
+  "noticeStaleCount": {
+    "message": "DualTran: 오래된 번역 $COUNT$개."
+  },
+  "staleMissing": {
+    "message": "출력 누락"
+  },
+  "staleOutdated": {
+    "message": "오래됨"
+  },
+  "staleUnreadable": {
+    "message": "원본 읽기 불가"
   }
 }

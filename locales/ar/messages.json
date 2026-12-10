@@ -445,5 +445,62 @@
   },
   "noticeNoBatch": {
     "message": "DualTran: لا توجد دفعة غير مكتملة."
+  },
+  "settingReadingBubble": {
+    "message": "فقاعة التحديد"
+  },
+  "settingReadingBubbleDesc": {
+    "message": "في عرض القراءة، اعرض زر ترجمة صغيرًا بعد تحديد النص (سطح المكتب فقط؛ معطل افتراضيًا)."
+  },
+  "bubbleTranslate": {
+    "message": "ترجمة التحديد"
+  },
+  "bubbleCopy": {
+    "message": "نسخ الترجمة"
+  },
+  "bubbleClose": {
+    "message": "إغلاق"
+  },
+  "bubbleLoading": {
+    "message": "جارٍ الترجمة…"
+  },
+  "bubbleError": {
+    "message": "فشلت الترجمة: $ERROR$"
+  },
+  "settingOutputFolder": {
+    "message": "مجلد الترجمة"
+  },
+  "settingOutputFolderDesc": {
+    "message": "ضع النسخ المترجمة في مجلد فرعي بجوار الملاحظة المصدر."
+  },
+  "outputFolderSame": {
+    "message": "نفس مجلد المصدر"
+  },
+  "outputFolderSub": {
+    "message": "مجلد فرعي للترجمة"
+  },
+  "cmdCheckStale": {
+    "message": "فحص الترجمات القديمة"
+  },
+  "noticeStale": {
+    "message": "DualTran: ترجمة هذه الملاحظة قديمة — تغيّر المصدر بعد ترجمته."
+  },
+  "noticeStaleNone": {
+    "message": "DualTran: جميع الترجمات محدثة."
+  },
+  "noticeStaleEmpty": {
+    "message": "DualTran: لم تُسجَّل أي ترجمات بعد."
+  },
+  "noticeStaleCount": {
+    "message": "DualTran: $COUNT$ ترجمة قديمة."
+  },
+  "staleMissing": {
+    "message": "المخرجات مفقودة"
+  },
+  "staleOutdated": {
+    "message": "قديمة"
+  },
+  "staleUnreadable": {
+    "message": "المصدر غير قابل للقراءة"
   }
 }
