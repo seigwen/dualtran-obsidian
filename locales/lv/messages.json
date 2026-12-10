@@ -160,5 +160,11 @@
   },
   "noticeExample": {
     "message": "DualTran: $TEXT$"
+  },
+  "btnFeedback": {
+    "message": "Ziņot par problēmu"
+  },
+  "feedbackIntro": {
+    "message": "Atradāt kļūdu? Atveriet GitHub problēmu ar jau aizpildītu versiju un sistēmu — vai arī rakstiet mums pa e-pastu."
   }
 }

@@ -160,5 +160,11 @@
   },
   "noticeExample": {
     "message": "DualTran: $TEXT$"
+  },
+  "btnFeedback": {
+    "message": "Informar de un problema"
+  },
+  "feedbackIntro": {
+    "message": "¿Encontraste un error? Abre un issue en GitHub con tu versión y sistema ya completados, o escríbenos por correo"
   }
 }

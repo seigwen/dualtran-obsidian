@@ -11,10 +11,11 @@
     "conformance": "vitest run tests/unit/conformance.test.ts",
     "test:dist": "node tests/dist/guards.mjs",
     "lint": "eslint src",
-    "verify": "npm run lint && npm run test && npm run build && npm run test:dist && npm run i18n:check && npm run conformance",
+    "verify": "npm run lint && npm run test && npm run build && npm run test:dist && npm run i18n:check && npm run feedback && npm run conformance",
     "e2e": "npm run build && node e2e/run.mjs",
     "i18n:sync": "node scripts/locale-kit.mjs",
-    "i18n:check": "node scripts/locale-kit.mjs --check"
+    "i18n:check": "node scripts/locale-kit.mjs --check",
+    "feedback": "vitest run tests/unit/feedback.test.ts"
   },
   "dependencies": {
     "dualtran": "file:vendor/dualtran-core.tgz"

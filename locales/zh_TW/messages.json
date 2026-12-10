@@ -160,5 +160,11 @@
   },
   "noticeExample": {
     "message": "DualTran：$TEXT$"
+  },
+  "btnFeedback": {
+    "message": "回報問題"
+  },
+  "feedbackIntro": {
+    "message": "發現問題？開啟已自動填入版本與系統資訊的 GitHub issue，或直接寄信給我們。"
   }
 }
