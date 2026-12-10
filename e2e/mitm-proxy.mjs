@@ -53,7 +53,11 @@ function answer(socket, raw) {
   const first = raw.split("\r\n")[0] || "";
   const url = first.split(" ")[1] || "/";
   const query = new URL(url, `https://${HOST}`).searchParams.get("q") || "";
-  const body = JSON.stringify([[["译文", query, null, null, 10]], null, "en"]);
+  // Echo the protection tokens so the plugin's placeholder validator can
+  // restore links/code exactly as it would with a well-behaved engine.
+  const tokens = (query.match(/⟦DT:\d+⟧/g) || []).join(" ");
+  const translated = tokens ? `译文 ${tokens}` : "译文";
+  const body = JSON.stringify([[[translated, query, null, null, 10]], null, "en"]);
   const response =
     "HTTP/1.1 200 OK\r\n" +
     "content-type: application/json\r\n" +

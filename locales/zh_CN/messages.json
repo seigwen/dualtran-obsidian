@@ -1,164 +1,94 @@
 {
-  "cmdTranslateReplace": {
-    "message": "翻译选区（替换原文）"
-  },
-  "cmdTranslateInsert": {
-    "message": "翻译选区（插入到下方）"
-  },
-  "cmdTranslateNote": {
-    "message": "整篇笔记翻译到新文件"
-  },
-  "noticeNothingSelected": {
-    "message": "DualTran：没有选中内容。"
-  },
-  "noticeNoteEmpty": {
-    "message": "DualTran：这篇笔记是空的。"
-  },
-  "noticeWrote": {
-    "message": "DualTran：已写入 $PATH$"
-  },
-  "noticeError": {
-    "message": "DualTran：$ERROR$"
-  },
-  "loadingSelection": {
-    "message": "DualTran：翻译中…"
-  },
-  "loadingNote": {
-    "message": "DualTran：正在翻译整篇…"
-  },
-  "settingEngine": {
-    "message": "引擎"
-  },
-  "settingEngineDesc": {
-    "message": "Google 免费且无需账号；AI 用你自己的服务商密钥（BYOK）。"
-  },
-  "engineGoogle": {
-    "message": "Google"
-  },
-  "engineAi": {
-    "message": "AI（BYOK）"
-  },
-  "settingSource": {
-    "message": "源语言"
-  },
-  "settingSourceDesc": {
-    "message": "原文所用语言代码 —— 填 \"auto\" 自动识别。"
-  },
-  "settingTarget": {
-    "message": "目标语言"
-  },
-  "settingTargetDesc": {
-    "message": "译文所用语言。"
-  },
-  "settingProvider": {
-    "message": "AI 服务商"
-  },
-  "settingProviderDesc": {
-    "message": "先列内置服务商，再列 models.dev 收录的全部服务商（每日刷新）。"
-  },
-  "providerPlaceholder": {
-    "message": "请选择 AI 提供商"
-  },
-  "providerRequiredForModel": {
-    "message": "请先选择提供商"
-  },
-  "providerRequiredError": {
-    "message": "翻译前请先在设置中选择 AI 提供商。"
-  },
-  "customProviderOption": {
-    "message": "自定义提供商"
-  },
-  "providerSeparator": {
-    "message": "──── 更多 ────"
-  },
-  "settingApiKey": {
-    "message": "AI API Key"
-  },
-  "settingApiKeyDesc": {
-    "message": "仅保存在本机。"
-  },
-  "settingModel": {
-    "message": "AI 模型"
-  },
-  "settingModelDescListed": {
-    "message": "models.dev 为该服务商列出的模型。"
-  },
-  "settingModelDescMissing": {
-    "message": "该服务商没有目录条目 —— 在下方填写模型 id。"
-  },
-  "customModelOption": {
-    "message": "自定义…"
-  },
-  "settingCustomModel": {
-    "message": "自定义模型 id"
-  },
-  "settingCustomModelDesc": {
-    "message": "原样传给服务商。"
-  },
-  "placeholderModelId": {
-    "message": "model-id"
-  },
-  "settingReasoning": {
-    "message": "AI 推理强度"
-  },
-  "settingReasoningDesc": {
-    "message": "模型回答前可以思考的程度。选「最低」可让翻译更快。"
-  },
-  "settingReasoningDescNone": {
-    "message": "该模型未声明推理档位，此项对它无效。"
-  },
-  "reasoningLowest": {
-    "message": "最低（默认）"
-  },
-  "reasoningProviderDefault": {
-    "message": "服务商默认"
-  },
-  "settingBaseUrl": {
-    "message": "AI base URL（可选）"
-  },
-  "settingBaseUrlDesc": {
-    "message": "留空则使用输入框中显示的服务商端点。"
-  },
-  "settingCatalog": {
-    "message": "服务商与模型列表"
-  },
-  "catalogLoading": {
-    "message": "正在加载服务商列表…"
-  },
-  "catalogOffline": {
-    "message": "models.dev 不可用 —— 只显示内置服务商。"
-  },
-  "catalogSummary": {
-    "message": "来自 models.dev 的 $PROVIDERS$ 个服务商 · $MODELS$ 个模型。"
-  },
-  "btnRefresh": {
-    "message": "刷新"
-  },
-  "btnRefreshing": {
-    "message": "刷新中…"
-  },
-  "settingLanguage": {
-    "message": "界面语言"
-  },
-  "settingLanguageDesc": {
-    "message": "默认跟随 Obsidian 的语言，也可以在这里单独指定。"
-  },
-  "languageAuto": {
-    "message": "跟随 Obsidian"
-  },
-  "settingTranslateNow": {
-    "message": "测试翻译"
-  },
-  "settingTranslateNowDesc": {
-    "message": "用上面的设置翻译一句示例文本。"
-  },
-  "btnTranslateNow": {
-    "message": "立即翻译"
-  },
-  "translateExampleText": {
-    "message": "你好，世界！"
-  },
-  "noticeExample": {
-    "message": "DualTran：$TEXT$"
-  }
+  "cmdTranslateReplace": { "message": "翻译选区（替换原文）" },
+  "cmdTranslateInsert": { "message": "翻译选区（插入到下方）" },
+  "cmdTranslateNote": { "message": "整篇翻译为副本…" },
+  "noticeNothingSelected": { "message": "DualTran：没有选中内容。" },
+  "noticeNoteEmpty": { "message": "DualTran：这篇笔记是空的。" },
+  "noticeWrote": { "message": "DualTran：已写入 $PATH$" },
+  "noticeError": { "message": "DualTran：$ERROR$" },
+  "loadingSelection": { "message": "DualTran：翻译中…" },
+  "loadingNote": { "message": "DualTran：正在翻译整篇…" },
+  "settingEngine": { "message": "引擎" },
+  "settingEngineDesc": { "message": "Google 免费且无需账号；AI 用你自己的服务商密钥（BYOK）。" },
+  "engineGoogle": { "message": "Google" },
+  "engineAi": { "message": "AI（BYOK）" },
+  "settingSource": { "message": "源语言" },
+  "settingSourceDesc": { "message": "原文所用语言代码 —— 填 \"auto\" 自动识别。" },
+  "settingTarget": { "message": "目标语言" },
+  "settingTargetDesc": { "message": "译文所用语言。" },
+  "settingProvider": { "message": "AI 服务商" },
+  "settingProviderDesc": { "message": "先列内置服务商，再列 models.dev 收录的全部服务商（每日刷新）。" },
+  "providerPlaceholder": { "message": "请选择 AI 提供商" },
+  "providerRequiredForModel": { "message": "请先选择提供商" },
+  "providerRequiredError": { "message": "翻译前请先在设置中选择 AI 提供商。" },
+  "customProviderOption": { "message": "自定义提供商" },
+  "providerSeparator": { "message": "──── 更多 ────" },
+  "settingApiKey": { "message": "AI API Key" },
+  "settingApiKeyDesc": { "message": "仅保存在本机。" },
+  "settingModel": { "message": "AI 模型" },
+  "settingModelDescListed": { "message": "models.dev 为该服务商列出的模型。" },
+  "settingModelDescMissing": { "message": "该服务商没有目录条目 —— 在下方填写模型 id。" },
+  "customModelOption": { "message": "自定义…" },
+  "settingCustomModel": { "message": "自定义模型 id" },
+  "settingCustomModelDesc": { "message": "原样传给服务商。" },
+  "placeholderModelId": { "message": "model-id" },
+  "settingReasoning": { "message": "AI 推理强度" },
+  "settingReasoningDesc": { "message": "模型回答前可以思考的程度。选「最低」可让翻译更快。" },
+  "settingReasoningDescNone": { "message": "该模型未声明推理档位，此项对它无效。" },
+  "reasoningLowest": { "message": "最低（默认）" },
+  "reasoningProviderDefault": { "message": "服务商默认" },
+  "settingBaseUrl": { "message": "AI base URL（可选）" },
+  "settingBaseUrlDesc": { "message": "留空则使用输入框中显示的服务商端点。" },
+  "settingCatalog": { "message": "服务商与模型列表" },
+  "catalogLoading": { "message": "正在加载服务商列表…" },
+  "catalogOffline": { "message": "models.dev 不可用 —— 只显示内置服务商。" },
+  "catalogSummary": { "message": "来自 models.dev 的 $PROVIDERS$ 个服务商 · $MODELS$ 个模型。" },
+  "btnRefresh": { "message": "刷新" },
+  "btnRefreshing": { "message": "刷新中…" },
+  "settingLanguage": { "message": "界面语言" },
+  "settingLanguageDesc": { "message": "默认跟随 Obsidian 的语言，也可以在这里单独指定。" },
+  "languageAuto": { "message": "跟随 Obsidian" },
+  "settingTranslateNow": { "message": "测试翻译" },
+  "settingTranslateNowDesc": { "message": "用上面的设置翻译一句示例文本。" },
+  "btnTranslateNow": { "message": "立即翻译" },
+  "translateExampleText": { "message": "你好，世界！" },
+  "noticeExample": { "message": "DualTran：$TEXT$" },
+  "cmdSelectionView": { "message": "翻译选中并查看" },
+  "ribbonTooltip": { "message": "DualTran：翻译" },
+  "settingsMenu": { "message": "设置" },
+  "noticeNoActiveNote": { "message": "DualTran：请先打开一篇 Markdown 笔记。" },
+  "noticeCancelled": { "message": "DualTran：已取消。" },
+  "noticePartial": { "message": "DualTran：$FAILED$ 段保留原文。" },
+  "noticeTooManyFailures": { "message": "DualTran：失败段落过多（$FAILED$/$TOTAL$），未生成文件。" },
+  "noticeTestOk": { "message": "连接正常（$MODEL$，$MS$ ms）" },
+  "loadingNoteProgress": { "message": "DualTran：正在翻译 $DONE$/$TOTAL$" },
+  "noteModalTitle": { "message": "整篇翻译为副本" },
+  "noteOutputMode": { "message": "输出" },
+  "noteOutputBilingual": { "message": "上下对照（原文+译文，推荐）" },
+  "noteOutputTranslation": { "message": "仅译文副本" },
+  "noteOutputSplit": { "message": "并排分屏" },
+  "noteEstimate": { "message": "$CHARS$ 字符 · $COST$" },
+  "costFree": { "message": "免费" },
+  "costUnknown": { "message": "费用未知" },
+  "costEstimate": { "message": "≈ $COST$" },
+  "btnTranslate": { "message": "开始翻译" },
+  "btnCancel": { "message": "取消" },
+  "btnCopy": { "message": "复制" },
+  "btnCopied": { "message": "已复制" },
+  "btnCopyFailed": { "message": "复制失败" },
+  "btnClose": { "message": "关闭" },
+  "selectionModalTitle": { "message": "译文" },
+  "sectionNote": { "message": "整篇翻译" },
+  "settingOutputMode": { "message": "默认输出" },
+  "settingOutputModeDesc": { "message": "运行「整篇翻译为副本…」时的默认输出方式。" },
+  "settingTranslateTitle": { "message": "翻译文件名" },
+  "settingBacklink": { "message": "添加原文回链" },
+  "settingTest": { "message": "测试连接" },
+  "settingTestDesc": { "message": "用当前设置发送一次短请求。" },
+  "settingTesting": { "message": "测试中…" },
+  "firstRunTitle": { "message": "先选一下翻译方向" },
+  "firstRunBody": { "message": "你的 Obsidian 界面是中文。要把外文笔记翻译成简体中文吗？之后可以在「设置 → DualTran」里修改。" },
+  "firstRunYes": { "message": "翻译成简体中文（推荐）" },
+  "firstRunNo": { "message": "保持英文" },
+  "firstRunLater": { "message": "稍后再说" }
 }

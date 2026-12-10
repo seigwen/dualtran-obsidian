@@ -7,3 +7,5 @@ main.js
 e2e-artifacts/
 .cache/
 .vscode-test/
+# One-off probes (reading-mode spike); not shipped.
+spike/

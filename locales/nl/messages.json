@@ -160,5 +160,119 @@
   },
   "noticeExample": {
     "message": "DualTran: $TEXT$"
+  },
+  "cmdSelectionView": {
+    "message": "Selectie vertalen (alleen weergave)"
+  },
+  "ribbonTooltip": {
+    "message": "DualTran: vertalen"
+  },
+  "settingsMenu": {
+    "message": "Instellingen"
+  },
+  "noticeNoActiveNote": {
+    "message": "DualTran: open eerst een Markdown-notitie."
+  },
+  "noticeCancelled": {
+    "message": "DualTran: geannuleerd."
+  },
+  "noticePartial": {
+    "message": "DualTran: $FAILED$ alinea's behielden de originele tekst."
+  },
+  "noticeTooManyFailures": {
+    "message": "DualTran: te veel alinea's mislukt ($FAILED$/$TOTAL$) — er is geen bestand geschreven."
+  },
+  "noticeTestOk": {
+    "message": "Verbinding OK ($MODEL$, $MS$ ms)"
+  },
+  "loadingNoteProgress": {
+    "message": "DualTran: vertalen $DONE$/$TOTAL$"
+  },
+  "noteModalTitle": {
+    "message": "Notitie vertalen naar een kopie"
+  },
+  "noteOutputMode": {
+    "message": "Uitvoer"
+  },
+  "noteOutputBilingual": {
+    "message": "Tweetalig (origineel + vertaling)"
+  },
+  "noteOutputTranslation": {
+    "message": "Alleen vertaling"
+  },
+  "noteOutputSplit": {
+    "message": "Gesplitste weergave"
+  },
+  "noteEstimate": {
+    "message": "$CHARS$ tekens · $COST$"
+  },
+  "costFree": {
+    "message": "gratis"
+  },
+  "costUnknown": {
+    "message": "kosten onbekend"
+  },
+  "costEstimate": {
+    "message": "≈ $COST$"
+  },
+  "btnTranslate": {
+    "message": "Vertalen"
+  },
+  "btnCancel": {
+    "message": "Annuleren"
+  },
+  "btnCopy": {
+    "message": "Kopiëren"
+  },
+  "btnCopied": {
+    "message": "Gekopieerd"
+  },
+  "btnCopyFailed": {
+    "message": "Kopiëren mislukt"
+  },
+  "btnClose": {
+    "message": "Sluiten"
+  },
+  "selectionModalTitle": {
+    "message": "Vertaling"
+  },
+  "sectionNote": {
+    "message": "Volledige notitie vertalen"
+  },
+  "settingOutputMode": {
+    "message": "Standaarduitvoer"
+  },
+  "settingOutputModeDesc": {
+    "message": "Wordt gebruikt wanneer je \"Notitie vertalen naar een kopie…\" uitvoert."
+  },
+  "settingTranslateTitle": {
+    "message": "Bestandsnaam vertalen"
+  },
+  "settingBacklink": {
+    "message": "Bronbacklink toevoegen"
+  },
+  "settingTest": {
+    "message": "Verbinding testen"
+  },
+  "settingTestDesc": {
+    "message": "Verstuurt één kort verzoek met de huidige instellingen."
+  },
+  "settingTesting": {
+    "message": "Testen…"
+  },
+  "firstRunTitle": {
+    "message": "Kies een vertaalrichting"
+  },
+  "firstRunBody": {
+    "message": "Je Obsidian-interface is Chinees. Buitenlandse notities naar Vereenvoudigd Chinees vertalen? Je kunt dit later wijzigen in Instellingen → DualTran."
+  },
+  "firstRunYes": {
+    "message": "Naar Vereenvoudigd Chinees vertalen (aanbevolen)"
+  },
+  "firstRunNo": {
+    "message": "Engels behouden"
+  },
+  "firstRunLater": {
+    "message": "Later"
   }
 }

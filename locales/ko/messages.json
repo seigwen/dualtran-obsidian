@@ -160,5 +160,119 @@
   },
   "noticeExample": {
     "message": "DualTran: $TEXT$"
+  },
+  "cmdSelectionView": {
+    "message": "선택 영역 번역 (보기 전용)"
+  },
+  "ribbonTooltip": {
+    "message": "DualTran: 번역"
+  },
+  "settingsMenu": {
+    "message": "설정"
+  },
+  "noticeNoActiveNote": {
+    "message": "DualTran: 먼저 Markdown 노트를 여세요."
+  },
+  "noticeCancelled": {
+    "message": "DualTran: 취소됨."
+  },
+  "noticePartial": {
+    "message": "DualTran: $FAILED$개 문단이 원문을 유지했습니다."
+  },
+  "noticeTooManyFailures": {
+    "message": "DualTran: 실패한 문단이 너무 많습니다 ($FAILED$/$TOTAL$) — 파일이 작성되지 않았습니다."
+  },
+  "noticeTestOk": {
+    "message": "연결 정상 ($MODEL$, $MS$ ms)"
+  },
+  "loadingNoteProgress": {
+    "message": "DualTran: 번역 중 $DONE$/$TOTAL$"
+  },
+  "noteModalTitle": {
+    "message": "노트를 사본으로 번역"
+  },
+  "noteOutputMode": {
+    "message": "출력"
+  },
+  "noteOutputBilingual": {
+    "message": "이중 언어 (원문 + 번역)"
+  },
+  "noteOutputTranslation": {
+    "message": "번역만"
+  },
+  "noteOutputSplit": {
+    "message": "분할 보기"
+  },
+  "noteEstimate": {
+    "message": "$CHARS$자 · $COST$"
+  },
+  "costFree": {
+    "message": "무료"
+  },
+  "costUnknown": {
+    "message": "비용 알 수 없음"
+  },
+  "costEstimate": {
+    "message": "≈ $COST$"
+  },
+  "btnTranslate": {
+    "message": "번역"
+  },
+  "btnCancel": {
+    "message": "취소"
+  },
+  "btnCopy": {
+    "message": "복사"
+  },
+  "btnCopied": {
+    "message": "복사됨"
+  },
+  "btnCopyFailed": {
+    "message": "복사 실패"
+  },
+  "btnClose": {
+    "message": "닫기"
+  },
+  "selectionModalTitle": {
+    "message": "번역"
+  },
+  "sectionNote": {
+    "message": "노트 전체 번역"
+  },
+  "settingOutputMode": {
+    "message": "기본 출력"
+  },
+  "settingOutputModeDesc": {
+    "message": "\"노트를 복사본으로 번역…\" 실행 시 사용됩니다."
+  },
+  "settingTranslateTitle": {
+    "message": "파일 이름 번역"
+  },
+  "settingBacklink": {
+    "message": "소스 백링크 추가"
+  },
+  "settingTest": {
+    "message": "연결 테스트"
+  },
+  "settingTestDesc": {
+    "message": "현재 설정으로 짧은 요청을 한 번 보냅니다."
+  },
+  "settingTesting": {
+    "message": "테스트 중…"
+  },
+  "firstRunTitle": {
+    "message": "번역 방향 선택"
+  },
+  "firstRunBody": {
+    "message": "Obsidian 인터페이스가 중국어입니다. 외국어 노트를 간체 중국어로 번역하시겠습니까? 나중에 설정 → DualTran에서 변경할 수 있습니다."
+  },
+  "firstRunYes": {
+    "message": "간체 중국어로 번역 (권장)"
+  },
+  "firstRunNo": {
+    "message": "영어 유지"
+  },
+  "firstRunLater": {
+    "message": "나중에"
   }
 }

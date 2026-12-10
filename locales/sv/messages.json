@@ -160,5 +160,119 @@
   },
   "noticeExample": {
     "message": "DualTran: $TEXT$"
+  },
+  "cmdSelectionView": {
+    "message": "Översätt markering (endast visning)"
+  },
+  "ribbonTooltip": {
+    "message": "DualTran: översätt"
+  },
+  "settingsMenu": {
+    "message": "inställningar"
+  },
+  "noticeNoActiveNote": {
+    "message": "DualTran: öppna en Markdown-anteckning först."
+  },
+  "noticeCancelled": {
+    "message": "DualTran: avbruten."
+  },
+  "noticePartial": {
+    "message": "DualTran: $FAILED$ stycken behöll originaltexten."
+  },
+  "noticeTooManyFailures": {
+    "message": "DualTran: för många stycken misslyckades ($FAILED$/$TOTAL$) — ingen fil skrevs."
+  },
+  "noticeTestOk": {
+    "message": "Anslutning OK ($MODEL$, $MS$ ms)"
+  },
+  "loadingNoteProgress": {
+    "message": "DualTran: översätter $DONE$/$TOTAL$"
+  },
+  "noteModalTitle": {
+    "message": "Översätt anteckning till en kopia"
+  },
+  "noteOutputMode": {
+    "message": "Utdata"
+  },
+  "noteOutputBilingual": {
+    "message": "Tvåspråkig (original + översättning)"
+  },
+  "noteOutputTranslation": {
+    "message": "Endast översättning"
+  },
+  "noteOutputSplit": {
+    "message": "Delad vy"
+  },
+  "noteEstimate": {
+    "message": "$CHARS$ tecken · $COST$"
+  },
+  "costFree": {
+    "message": "gratis"
+  },
+  "costUnknown": {
+    "message": "kostnad okänd"
+  },
+  "costEstimate": {
+    "message": "≈ $COST$"
+  },
+  "btnTranslate": {
+    "message": "Översätt"
+  },
+  "btnCancel": {
+    "message": "Avbryt"
+  },
+  "btnCopy": {
+    "message": "Kopiera"
+  },
+  "btnCopied": {
+    "message": "Kopierat"
+  },
+  "btnCopyFailed": {
+    "message": "Kopiering misslyckades"
+  },
+  "btnClose": {
+    "message": "Stäng"
+  },
+  "selectionModalTitle": {
+    "message": "Översättning"
+  },
+  "sectionNote": {
+    "message": "Översätt hela anteckningen"
+  },
+  "settingOutputMode": {
+    "message": "Standardutdata"
+  },
+  "settingOutputModeDesc": {
+    "message": "Används när du kör \"Översätt anteckning till en kopia…\"."
+  },
+  "settingTranslateTitle": {
+    "message": "Översätt filnamn"
+  },
+  "settingBacklink": {
+    "message": "Lägg till källbaklänk"
+  },
+  "settingTest": {
+    "message": "Testa anslutning"
+  },
+  "settingTestDesc": {
+    "message": "Skickar en kort förfrågan med aktuella inställningar."
+  },
+  "settingTesting": {
+    "message": "Testar…"
+  },
+  "firstRunTitle": {
+    "message": "Välj översättningsriktning"
+  },
+  "firstRunBody": {
+    "message": "Ditt Obsidian-gränssnitt är på kinesiska. Översätt utländska anteckningar till förenklad kinesiska? Du kan ändra detta senare i Inställningar → DualTran."
+  },
+  "firstRunYes": {
+    "message": "Översätt till förenklad kinesiska (rekommenderas)"
+  },
+  "firstRunNo": {
+    "message": "Behåll engelska"
+  },
+  "firstRunLater": {
+    "message": "Senare"
   }
 }

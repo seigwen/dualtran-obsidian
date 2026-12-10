@@ -160,5 +160,119 @@
   },
   "noticeExample": {
     "message": "DualTran: $TEXT$"
+  },
+  "cmdSelectionView": {
+    "message": "แปลข้อความที่เลือก (ดูเท่านั้น)"
+  },
+  "ribbonTooltip": {
+    "message": "DualTran: แปล"
+  },
+  "settingsMenu": {
+    "message": "การตั้งค่า"
+  },
+  "noticeNoActiveNote": {
+    "message": "DualTran: เปิดโน้ต Markdown ก่อน"
+  },
+  "noticeCancelled": {
+    "message": "DualTran: ยกเลิกแล้ว"
+  },
+  "noticePartial": {
+    "message": "DualTran: $FAILED$ ย่อหน้ายังคงข้อความเดิม"
+  },
+  "noticeTooManyFailures": {
+    "message": "DualTran: ย่อหน้าล้มเหลวมากเกินไป ($FAILED$/$TOTAL$) — ไม่มีการเขียนไฟล์"
+  },
+  "noticeTestOk": {
+    "message": "เชื่อมต่อสำเร็จ ($MODEL$, $MS$ ms)"
+  },
+  "loadingNoteProgress": {
+    "message": "DualTran: กำลังแปล $DONE$/$TOTAL$"
+  },
+  "noteModalTitle": {
+    "message": "แปลโน้ตเป็นสำเนา"
+  },
+  "noteOutputMode": {
+    "message": "เอาต์พุต"
+  },
+  "noteOutputBilingual": {
+    "message": "สองภาษา (ต้นฉบับ + คำแปล)"
+  },
+  "noteOutputTranslation": {
+    "message": "คำแปลเท่านั้น"
+  },
+  "noteOutputSplit": {
+    "message": "มุมมองแยก"
+  },
+  "noteEstimate": {
+    "message": "$CHARS$ ตัวอักษร · $COST$"
+  },
+  "costFree": {
+    "message": "ฟรี"
+  },
+  "costUnknown": {
+    "message": "ไม่ทราบค่าใช้จ่าย"
+  },
+  "costEstimate": {
+    "message": "≈ $COST$"
+  },
+  "btnTranslate": {
+    "message": "แปลภาษา"
+  },
+  "btnCancel": {
+    "message": "ยกเลิก"
+  },
+  "btnCopy": {
+    "message": "สำเนา"
+  },
+  "btnCopied": {
+    "message": "คัดลอกแล้ว"
+  },
+  "btnCopyFailed": {
+    "message": "คัดลอกไม่สำเร็จ"
+  },
+  "btnClose": {
+    "message": "ปิด"
+  },
+  "selectionModalTitle": {
+    "message": "การแปล"
+  },
+  "sectionNote": {
+    "message": "แปลทั้งโน้ต"
+  },
+  "settingOutputMode": {
+    "message": "เอาต์พุตเริ่มต้น"
+  },
+  "settingOutputModeDesc": {
+    "message": "ใช้เมื่อคุณเรียกใช้ \"แปลโน้ตเป็นสำเนา…\""
+  },
+  "settingTranslateTitle": {
+    "message": "แปลชื่อไฟล์"
+  },
+  "settingBacklink": {
+    "message": "เพิ่มลิงก์ย้อนกลับต้นทาง"
+  },
+  "settingTest": {
+    "message": "ทดสอบการเชื่อมต่อ"
+  },
+  "settingTestDesc": {
+    "message": "ส่งคำขอสั้นหนึ่งครั้งด้วยการตั้งค่าปัจจุบัน"
+  },
+  "settingTesting": {
+    "message": "กำลังทดสอบ…"
+  },
+  "firstRunTitle": {
+    "message": "เลือกทิศทางการแปล"
+  },
+  "firstRunBody": {
+    "message": "อินเทอร์เฟซ Obsidian ของคุณเป็นภาษาจีน แปลโน้ตภาษาต่างประเทศเป็นภาษาจีนตัวย่อหรือไม่ คุณสามารถเปลี่ยนได้ภายหลังในการตั้งค่า → DualTran"
+  },
+  "firstRunYes": {
+    "message": "แปลเป็นภาษาจีนตัวย่อ (แนะนำ)"
+  },
+  "firstRunNo": {
+    "message": "คงภาษาอังกฤษไว้"
+  },
+  "firstRunLater": {
+    "message": "ภายหลัง"
   }
 }

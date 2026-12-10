@@ -160,5 +160,119 @@
   },
   "noticeExample": {
     "message": "DualTran: $TEXT$"
+  },
+  "cmdSelectionView": {
+    "message": "Auswahl übersetzen (nur Ansicht)"
+  },
+  "ribbonTooltip": {
+    "message": "DualTran: übersetzen"
+  },
+  "settingsMenu": {
+    "message": "Einstellungen"
+  },
+  "noticeNoActiveNote": {
+    "message": "DualTran: zuerst eine Markdown-Notiz öffnen."
+  },
+  "noticeCancelled": {
+    "message": "DualTran: abgebrochen."
+  },
+  "noticePartial": {
+    "message": "DualTran: $FAILED$ Absätze behielten den Originaltext."
+  },
+  "noticeTooManyFailures": {
+    "message": "DualTran: zu viele Absätze fehlgeschlagen ($FAILED$/$TOTAL$) — keine Datei geschrieben."
+  },
+  "noticeTestOk": {
+    "message": "Verbindung OK ($MODEL$, $MS$ ms)"
+  },
+  "loadingNoteProgress": {
+    "message": "DualTran: übersetze $DONE$/$TOTAL$"
+  },
+  "noteModalTitle": {
+    "message": "Notiz in eine Kopie übersetzen"
+  },
+  "noteOutputMode": {
+    "message": "Ausgabe"
+  },
+  "noteOutputBilingual": {
+    "message": "Zweisprachig (Original + Übersetzung)"
+  },
+  "noteOutputTranslation": {
+    "message": "Nur Übersetzung"
+  },
+  "noteOutputSplit": {
+    "message": "Geteilte Ansicht"
+  },
+  "noteEstimate": {
+    "message": "$CHARS$ Zeichen · $COST$"
+  },
+  "costFree": {
+    "message": "kostenlos"
+  },
+  "costUnknown": {
+    "message": "Kosten unbekannt"
+  },
+  "costEstimate": {
+    "message": "≈ $COST$"
+  },
+  "btnTranslate": {
+    "message": "Übersetzen"
+  },
+  "btnCancel": {
+    "message": "Abbrechen"
+  },
+  "btnCopy": {
+    "message": "Kopieren"
+  },
+  "btnCopied": {
+    "message": "Kopiert"
+  },
+  "btnCopyFailed": {
+    "message": "Kopieren fehlgeschlagen"
+  },
+  "btnClose": {
+    "message": "Schließen"
+  },
+  "selectionModalTitle": {
+    "message": "Übersetzung"
+  },
+  "sectionNote": {
+    "message": "Übersetzung der gesamten Notiz"
+  },
+  "settingOutputMode": {
+    "message": "Standardausgabe"
+  },
+  "settingOutputModeDesc": {
+    "message": "Wird verwendet, wenn du \"Notiz in eine Kopie übersetzen…\" ausführst."
+  },
+  "settingTranslateTitle": {
+    "message": "Dateinamen übersetzen"
+  },
+  "settingBacklink": {
+    "message": "Quell-Backlink hinzufügen"
+  },
+  "settingTest": {
+    "message": "Verbindung testen"
+  },
+  "settingTestDesc": {
+    "message": "Sendet eine kurze Anfrage mit den aktuellen Einstellungen."
+  },
+  "settingTesting": {
+    "message": "Wird getestet…"
+  },
+  "firstRunTitle": {
+    "message": "Übersetzungsrichtung wählen"
+  },
+  "firstRunBody": {
+    "message": "Deine Obsidian-Oberfläche ist auf Chinesisch. Fremdsprachige Notizen ins vereinfachte Chinesisch übersetzen? Du kannst dies später unter Einstellungen → DualTran ändern."
+  },
+  "firstRunYes": {
+    "message": "Ins vereinfachte Chinesisch übersetzen (empfohlen)"
+  },
+  "firstRunNo": {
+    "message": "Englisch beibehalten"
+  },
+  "firstRunLater": {
+    "message": "Später"
   }
 }

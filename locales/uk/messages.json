@@ -160,5 +160,119 @@
   },
   "noticeExample": {
     "message": "DualTran: $TEXT$"
+  },
+  "cmdSelectionView": {
+    "message": "Перекласти виділене (лише перегляд)"
+  },
+  "ribbonTooltip": {
+    "message": "DualTran: перекласти"
+  },
+  "settingsMenu": {
+    "message": "Налаштування"
+  },
+  "noticeNoActiveNote": {
+    "message": "DualTran: спершу відкрийте нотатку Markdown."
+  },
+  "noticeCancelled": {
+    "message": "DualTran: скасовано."
+  },
+  "noticePartial": {
+    "message": "DualTran: $FAILED$ абзаців залишено без перекладу."
+  },
+  "noticeTooManyFailures": {
+    "message": "DualTran: забагато абзаців із помилками ($FAILED$/$TOTAL$) — файл не записано."
+  },
+  "noticeTestOk": {
+    "message": "З'єднання успішне ($MODEL$, $MS$ мс)"
+  },
+  "loadingNoteProgress": {
+    "message": "DualTran: переклад $DONE$/$TOTAL$"
+  },
+  "noteModalTitle": {
+    "message": "Перекласти нотатку в копію"
+  },
+  "noteOutputMode": {
+    "message": "Вивід"
+  },
+  "noteOutputBilingual": {
+    "message": "Двомовний (оригінал + переклад)"
+  },
+  "noteOutputTranslation": {
+    "message": "Лише переклад"
+  },
+  "noteOutputSplit": {
+    "message": "Розділений вигляд"
+  },
+  "noteEstimate": {
+    "message": "$CHARS$ символів · $COST$"
+  },
+  "costFree": {
+    "message": "безкоштовно"
+  },
+  "costUnknown": {
+    "message": "вартість невідома"
+  },
+  "costEstimate": {
+    "message": "≈ $COST$"
+  },
+  "btnTranslate": {
+    "message": "Перекласти"
+  },
+  "btnCancel": {
+    "message": "Скасувати"
+  },
+  "btnCopy": {
+    "message": "Копіювати"
+  },
+  "btnCopied": {
+    "message": "Скопійовано"
+  },
+  "btnCopyFailed": {
+    "message": "Не вдалося скопіювати"
+  },
+  "btnClose": {
+    "message": "Закрити"
+  },
+  "selectionModalTitle": {
+    "message": "Переклад"
+  },
+  "sectionNote": {
+    "message": "Переклад усього допису"
+  },
+  "settingOutputMode": {
+    "message": "Типові вихідні дані"
+  },
+  "settingOutputModeDesc": {
+    "message": "Використовується під час запуску «Перекласти допис у копію…»."
+  },
+  "settingTranslateTitle": {
+    "message": "Перекладати назву файлу"
+  },
+  "settingBacklink": {
+    "message": "Додавати зворотне посилання на джерело"
+  },
+  "settingTest": {
+    "message": "Перевірити з'єднання"
+  },
+  "settingTestDesc": {
+    "message": "Надсилає один короткий запит з поточними налаштуваннями."
+  },
+  "settingTesting": {
+    "message": "Перевірка…"
+  },
+  "firstRunTitle": {
+    "message": "Виберіть напрямок перекладу"
+  },
+  "firstRunBody": {
+    "message": "Ваш інтерфейс Obsidian китайською. Перекладати іноземні нотатки спрощеною китайською? Ви можете змінити це пізніше в Налаштування → DualTran."
+  },
+  "firstRunYes": {
+    "message": "Перекладати спрощеною китайською (рекомендовано)"
+  },
+  "firstRunNo": {
+    "message": "Залишити англійську"
+  },
+  "firstRunLater": {
+    "message": "Пізніше"
   }
 }

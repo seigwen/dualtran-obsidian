@@ -160,5 +160,119 @@
   },
   "noticeExample": {
     "message": "DualTran: $TEXT$"
+  },
+  "cmdSelectionView": {
+    "message": "Przetłumacz zaznaczenie (tylko podgląd)"
+  },
+  "ribbonTooltip": {
+    "message": "DualTran: przetłumacz"
+  },
+  "settingsMenu": {
+    "message": "Ustawienia"
+  },
+  "noticeNoActiveNote": {
+    "message": "DualTran: najpierw otwórz notatkę Markdown."
+  },
+  "noticeCancelled": {
+    "message": "DualTran: anulowano."
+  },
+  "noticePartial": {
+    "message": "DualTran: $FAILED$ akapitów zachowało oryginalny tekst."
+  },
+  "noticeTooManyFailures": {
+    "message": "DualTran: zbyt wiele akapitów nie powiodło się ($FAILED$/$TOTAL$) — plik nie został zapisany."
+  },
+  "noticeTestOk": {
+    "message": "Połączenie OK ($MODEL$, $MS$ ms)"
+  },
+  "loadingNoteProgress": {
+    "message": "DualTran: tłumaczenie $DONE$/$TOTAL$"
+  },
+  "noteModalTitle": {
+    "message": "Przetłumacz notatkę do kopii"
+  },
+  "noteOutputMode": {
+    "message": "Dane wyjściowe"
+  },
+  "noteOutputBilingual": {
+    "message": "Dwujęzyczna (oryginał + tłumaczenie)"
+  },
+  "noteOutputTranslation": {
+    "message": "Tylko tłumaczenie"
+  },
+  "noteOutputSplit": {
+    "message": "Widok podzielony"
+  },
+  "noteEstimate": {
+    "message": "$CHARS$ znaków · $COST$"
+  },
+  "costFree": {
+    "message": "bezpłatnie"
+  },
+  "costUnknown": {
+    "message": "koszt nieznany"
+  },
+  "costEstimate": {
+    "message": "≈ $COST$"
+  },
+  "btnTranslate": {
+    "message": "Tłumacz"
+  },
+  "btnCancel": {
+    "message": "Anuluj"
+  },
+  "btnCopy": {
+    "message": "Kopiuj"
+  },
+  "btnCopied": {
+    "message": "Skopiowano"
+  },
+  "btnCopyFailed": {
+    "message": "Kopiowanie nie powiodło się"
+  },
+  "btnClose": {
+    "message": "Zamknij"
+  },
+  "selectionModalTitle": {
+    "message": "Tłumaczenie"
+  },
+  "sectionNote": {
+    "message": "Tłumaczenie całej notatki"
+  },
+  "settingOutputMode": {
+    "message": "Domyślne dane wyjściowe"
+  },
+  "settingOutputModeDesc": {
+    "message": "Używane podczas uruchamiania „Przetłumacz notatkę do kopii…”."
+  },
+  "settingTranslateTitle": {
+    "message": "Tłumacz nazwę pliku"
+  },
+  "settingBacklink": {
+    "message": "Dodaj link źródłowy"
+  },
+  "settingTest": {
+    "message": "Testuj połączenie"
+  },
+  "settingTestDesc": {
+    "message": "Wysyła jedno krótkie żądanie z bieżącymi ustawieniami."
+  },
+  "settingTesting": {
+    "message": "Testowanie…"
+  },
+  "firstRunTitle": {
+    "message": "Wybierz kierunek tłumaczenia"
+  },
+  "firstRunBody": {
+    "message": "Twój interfejs Obsidian jest w języku chińskim. Tłumaczyć zagraniczne notatki na uproszczony chiński? Możesz to zmienić później w Ustawienia → DualTran."
+  },
+  "firstRunYes": {
+    "message": "Tłumacz na uproszczony chiński (zalecane)"
+  },
+  "firstRunNo": {
+    "message": "Pozostaw angielski"
+  },
+  "firstRunLater": {
+    "message": "Później"
   }
 }

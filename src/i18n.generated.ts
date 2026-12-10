@@ -163,6 +163,120 @@ export const LOCALES: Record<string, LocaleCatalogue> = {
     },
     "noticeExample": {
       "message": "DualTran: $TEXT$"
+    },
+    "cmdSelectionView": {
+      "message": "Vertaal seleksie (slegs aansig)"
+    },
+    "ribbonTooltip": {
+      "message": "DualTran: vertaal"
+    },
+    "settingsMenu": {
+      "message": "Instellings"
+    },
+    "noticeNoActiveNote": {
+      "message": "DualTran: maak eers 'n Markdown-nota oop."
+    },
+    "noticeCancelled": {
+      "message": "DualTran: gekanselleer."
+    },
+    "noticePartial": {
+      "message": "DualTran: $FAILED$ paragrawe het die oorspronklike teks behou."
+    },
+    "noticeTooManyFailures": {
+      "message": "DualTran: te veel paragrawe het misluk ($FAILED$/$TOTAL$) — geen lêer is geskryf nie."
+    },
+    "noticeTestOk": {
+      "message": "Verbinding OK ($MODEL$, $MS$ ms)"
+    },
+    "loadingNoteProgress": {
+      "message": "DualTran: vertaal $DONE$/$TOTAL$"
+    },
+    "noteModalTitle": {
+      "message": "Vertaal nota na 'n kopie"
+    },
+    "noteOutputMode": {
+      "message": "Uitset"
+    },
+    "noteOutputBilingual": {
+      "message": "Tweetalig (oorspronklik + vertaling)"
+    },
+    "noteOutputTranslation": {
+      "message": "Slegs vertaling"
+    },
+    "noteOutputSplit": {
+      "message": "Gesplete aansig"
+    },
+    "noteEstimate": {
+      "message": "$CHARS$ karakters · $COST$"
+    },
+    "costFree": {
+      "message": "gratis"
+    },
+    "costUnknown": {
+      "message": "koste onbekend"
+    },
+    "costEstimate": {
+      "message": "≈ $COST$"
+    },
+    "btnTranslate": {
+      "message": "Vertaal"
+    },
+    "btnCancel": {
+      "message": "Kanselleer"
+    },
+    "btnCopy": {
+      "message": "Kopieer"
+    },
+    "btnCopied": {
+      "message": "Gekopieer"
+    },
+    "btnCopyFailed": {
+      "message": "Kopiëring het misluk"
+    },
+    "btnClose": {
+      "message": "Sluit"
+    },
+    "selectionModalTitle": {
+      "message": "Vertaling"
+    },
+    "sectionNote": {
+      "message": "Volledige nota vertaling"
+    },
+    "settingOutputMode": {
+      "message": "Verstek uitvoer"
+    },
+    "settingOutputModeDesc": {
+      "message": "Word gebruik wanneer jy \"Vertaal nota na 'n kopie…\" uitvoer."
+    },
+    "settingTranslateTitle": {
+      "message": "Vertaal lêernaam"
+    },
+    "settingBacklink": {
+      "message": "Voeg bron-skakel by"
+    },
+    "settingTest": {
+      "message": "Toets verbinding"
+    },
+    "settingTestDesc": {
+      "message": "Stuur een kort versoek met die huidige instellings."
+    },
+    "settingTesting": {
+      "message": "Toets tans…"
+    },
+    "firstRunTitle": {
+      "message": "Kies 'n vertaalrigting"
+    },
+    "firstRunBody": {
+      "message": "Jou Obsidian-koppelvlak is Chinees. Vertaal vreemde notas na Vereenvoudigde Chinees? Jy kan dit later verander in Instellings → DualTran."
+    },
+    "firstRunYes": {
+      "message": "Vertaal na Vereenvoudigde Chinees (aanbeveel)"
+    },
+    "firstRunNo": {
+      "message": "Hou Engels"
+    },
+    "firstRunLater": {
+      "message": "Later"
     }
   },
   "ar": {
@@ -327,6 +441,120 @@ export const LOCALES: Record<string, LocaleCatalogue> = {
     },
     "noticeExample": {
       "message": "DualTran: $TEXT$"
+    },
+    "cmdSelectionView": {
+      "message": "ترجمة التحديد (عرض فقط)"
+    },
+    "ribbonTooltip": {
+      "message": "DualTran: ترجمة"
+    },
+    "settingsMenu": {
+      "message": "إعدادات"
+    },
+    "noticeNoActiveNote": {
+      "message": "DualTran: افتح ملاحظة Markdown أولاً."
+    },
+    "noticeCancelled": {
+      "message": "DualTran: تم الإلغاء."
+    },
+    "noticePartial": {
+      "message": "DualTran: $FAILED$ فقرة احتفظت بالنص الأصلي."
+    },
+    "noticeTooManyFailures": {
+      "message": "DualTran: فشل عدد كبير جداً من الفقرات ($FAILED$/$TOTAL$) — لم يتم كتابة أي ملف."
+    },
+    "noticeTestOk": {
+      "message": "الاتصال ناجح ($MODEL$، $MS$ مللي ثانية)"
+    },
+    "loadingNoteProgress": {
+      "message": "DualTran: جارٍ ترجمة $DONE$/$TOTAL$"
+    },
+    "noteModalTitle": {
+      "message": "ترجمة الملاحظة إلى نسخة"
+    },
+    "noteOutputMode": {
+      "message": "الإخراج"
+    },
+    "noteOutputBilingual": {
+      "message": "ثنائي اللغة (الأصل + الترجمة)"
+    },
+    "noteOutputTranslation": {
+      "message": "الترجمة فقط"
+    },
+    "noteOutputSplit": {
+      "message": "عرض مقسوم"
+    },
+    "noteEstimate": {
+      "message": "$CHARS$ حرف · $COST$"
+    },
+    "costFree": {
+      "message": "مجاني"
+    },
+    "costUnknown": {
+      "message": "التكلفة غير معروفة"
+    },
+    "costEstimate": {
+      "message": "≈ $COST$"
+    },
+    "btnTranslate": {
+      "message": "ترجم"
+    },
+    "btnCancel": {
+      "message": "إلغاء"
+    },
+    "btnCopy": {
+      "message": "نسخ"
+    },
+    "btnCopied": {
+      "message": "تم النسخ"
+    },
+    "btnCopyFailed": {
+      "message": "فشل النسخ"
+    },
+    "btnClose": {
+      "message": "إغلاق"
+    },
+    "selectionModalTitle": {
+      "message": "ترجمة"
+    },
+    "sectionNote": {
+      "message": "ترجمة الملاحظة كاملة"
+    },
+    "settingOutputMode": {
+      "message": "الإخراج الافتراضي"
+    },
+    "settingOutputModeDesc": {
+      "message": "يُستخدم عند تنفيذ \"ترجمة الملاحظة إلى نسخة…\"."
+    },
+    "settingTranslateTitle": {
+      "message": "ترجمة اسم الملف"
+    },
+    "settingBacklink": {
+      "message": "إضافة رابط المصدر"
+    },
+    "settingTest": {
+      "message": "اختبار الاتصال"
+    },
+    "settingTestDesc": {
+      "message": "يرسل طلبًا قصيرًا واحدًا باستخدام الإعدادات الحالية."
+    },
+    "settingTesting": {
+      "message": "جارٍ الاختبار…"
+    },
+    "firstRunTitle": {
+      "message": "اختر اتجاه الترجمة"
+    },
+    "firstRunBody": {
+      "message": "واجهة Obsidian لديك بالصينية. هل تريد ترجمة الملاحظات الأجنبية إلى الصينية المبسطة؟ يمكنك تغيير ذلك لاحقًا في الإعدادات → DualTran."
+    },
+    "firstRunYes": {
+      "message": "الترجمة إلى الصينية المبسطة (موصى به)"
+    },
+    "firstRunNo": {
+      "message": "الإبقاء على الإنجليزية"
+    },
+    "firstRunLater": {
+      "message": "لاحقًا"
     }
   },
   "ca": {
@@ -491,6 +719,120 @@ export const LOCALES: Record<string, LocaleCatalogue> = {
     },
     "noticeExample": {
       "message": "DualTran: $TEXT$"
+    },
+    "cmdSelectionView": {
+      "message": "Tradueix la selecció (només visualització)"
+    },
+    "ribbonTooltip": {
+      "message": "DualTran: tradueix"
+    },
+    "settingsMenu": {
+      "message": "Paràmetres"
+    },
+    "noticeNoActiveNote": {
+      "message": "DualTran: obre primer una nota Markdown."
+    },
+    "noticeCancelled": {
+      "message": "DualTran: cancel·lat."
+    },
+    "noticePartial": {
+      "message": "DualTran: $FAILED$ paràgrafs han conservat el text original."
+    },
+    "noticeTooManyFailures": {
+      "message": "DualTran: massa paràgrafs han fallat ($FAILED$/$TOTAL$) — no s'ha escrit cap fitxer."
+    },
+    "noticeTestOk": {
+      "message": "Connexió correcta ($MODEL$, $MS$ ms)"
+    },
+    "loadingNoteProgress": {
+      "message": "DualTran: traduint $DONE$/$TOTAL$"
+    },
+    "noteModalTitle": {
+      "message": "Tradueix la nota a una còpia"
+    },
+    "noteOutputMode": {
+      "message": "Sortida"
+    },
+    "noteOutputBilingual": {
+      "message": "Bilingüe (original + traducció)"
+    },
+    "noteOutputTranslation": {
+      "message": "Només traducció"
+    },
+    "noteOutputSplit": {
+      "message": "Vista dividida"
+    },
+    "noteEstimate": {
+      "message": "$CHARS$ caràcters · $COST$"
+    },
+    "costFree": {
+      "message": "gratuït"
+    },
+    "costUnknown": {
+      "message": "cost desconegut"
+    },
+    "costEstimate": {
+      "message": "≈ $COST$"
+    },
+    "btnTranslate": {
+      "message": "Tradueix"
+    },
+    "btnCancel": {
+      "message": "Cancel·la"
+    },
+    "btnCopy": {
+      "message": "Copia"
+    },
+    "btnCopied": {
+      "message": "Copiat"
+    },
+    "btnCopyFailed": {
+      "message": "No s'ha pogut copiar"
+    },
+    "btnClose": {
+      "message": "Tanca"
+    },
+    "selectionModalTitle": {
+      "message": "Traducció"
+    },
+    "sectionNote": {
+      "message": "Traducció de la nota sencera"
+    },
+    "settingOutputMode": {
+      "message": "Sortida per defecte"
+    },
+    "settingOutputModeDesc": {
+      "message": "S'utilitza quan executes \"Tradueix la nota a una còpia…\"."
+    },
+    "settingTranslateTitle": {
+      "message": "Tradueix el nom del fitxer"
+    },
+    "settingBacklink": {
+      "message": "Afegeix enllaç de retorn a l'origen"
+    },
+    "settingTest": {
+      "message": "Prova la connexió"
+    },
+    "settingTestDesc": {
+      "message": "Envia una sol·licitud curta amb la configuració actual."
+    },
+    "settingTesting": {
+      "message": "Provant…"
+    },
+    "firstRunTitle": {
+      "message": "Tria una direcció de traducció"
+    },
+    "firstRunBody": {
+      "message": "La interfície de l'Obsidian és en xinès. Vols traduir les notes estrangeres al xinès simplificat? Ho pots canviar més tard a Configuració → DualTran."
+    },
+    "firstRunYes": {
+      "message": "Tradueix al xinès simplificat (recomanat)"
+    },
+    "firstRunNo": {
+      "message": "Mantén l'anglès"
+    },
+    "firstRunLater": {
+      "message": "Més tard"
     }
   },
   "cs": {
@@ -655,6 +997,120 @@ export const LOCALES: Record<string, LocaleCatalogue> = {
     },
     "noticeExample": {
       "message": "DualTran: $TEXT$"
+    },
+    "cmdSelectionView": {
+      "message": "Přeložit výběr (pouze zobrazení)"
+    },
+    "ribbonTooltip": {
+      "message": "DualTran: přeložit"
+    },
+    "settingsMenu": {
+      "message": "Nastavení"
+    },
+    "noticeNoActiveNote": {
+      "message": "DualTran: nejprve otevřete poznámku Markdown."
+    },
+    "noticeCancelled": {
+      "message": "DualTran: zrušeno."
+    },
+    "noticePartial": {
+      "message": "DualTran: $FAILED$ odstavců si ponechalo původní text."
+    },
+    "noticeTooManyFailures": {
+      "message": "DualTran: příliš mnoho odstavců selhalo ($FAILED$/$TOTAL$) — žádný soubor nebyl zapsán."
+    },
+    "noticeTestOk": {
+      "message": "Připojení OK ($MODEL$, $MS$ ms)"
+    },
+    "loadingNoteProgress": {
+      "message": "DualTran: překládání $DONE$/$TOTAL$"
+    },
+    "noteModalTitle": {
+      "message": "Přeložit poznámku do kopie"
+    },
+    "noteOutputMode": {
+      "message": "Výstup"
+    },
+    "noteOutputBilingual": {
+      "message": "Dvojjazyčný (originál + překlad)"
+    },
+    "noteOutputTranslation": {
+      "message": "Pouze překlad"
+    },
+    "noteOutputSplit": {
+      "message": "Rozdělené zobrazení"
+    },
+    "noteEstimate": {
+      "message": "$CHARS$ znaků · $COST$"
+    },
+    "costFree": {
+      "message": "zdarma"
+    },
+    "costUnknown": {
+      "message": "cena neznámá"
+    },
+    "costEstimate": {
+      "message": "≈ $COST$"
+    },
+    "btnTranslate": {
+      "message": "Přeložit"
+    },
+    "btnCancel": {
+      "message": "Zrušit"
+    },
+    "btnCopy": {
+      "message": "Kopírovat"
+    },
+    "btnCopied": {
+      "message": "Zkopírováno"
+    },
+    "btnCopyFailed": {
+      "message": "Kopírování selhalo"
+    },
+    "btnClose": {
+      "message": "Zavřít"
+    },
+    "selectionModalTitle": {
+      "message": "Překlad"
+    },
+    "sectionNote": {
+      "message": "Překlad celé poznámky"
+    },
+    "settingOutputMode": {
+      "message": "Výchozí výstup"
+    },
+    "settingOutputModeDesc": {
+      "message": "Použije se při spuštění \"Přeložit poznámku do kopie…\"."
+    },
+    "settingTranslateTitle": {
+      "message": "Přeložit název souboru"
+    },
+    "settingBacklink": {
+      "message": "Přidat zpětný odkaz na zdroj"
+    },
+    "settingTest": {
+      "message": "Otestovat připojení"
+    },
+    "settingTestDesc": {
+      "message": "Odešle jeden krátký požadavek s aktuálním nastavením."
+    },
+    "settingTesting": {
+      "message": "Testování…"
+    },
+    "firstRunTitle": {
+      "message": "Zvolte směr překladu"
+    },
+    "firstRunBody": {
+      "message": "Vaše rozhraní Obsidian je v čínštině. Přeložit cizí poznámky do zjednodušené čínštiny? Toto můžete později změnit v Nastavení → DualTran."
+    },
+    "firstRunYes": {
+      "message": "Přeložit do zjednodušené čínštiny (doporučeno)"
+    },
+    "firstRunNo": {
+      "message": "Ponechat angličtinu"
+    },
+    "firstRunLater": {
+      "message": "Později"
     }
   },
   "da": {
@@ -819,6 +1275,120 @@ export const LOCALES: Record<string, LocaleCatalogue> = {
     },
     "noticeExample": {
       "message": "DualTran: $TEXT$"
+    },
+    "cmdSelectionView": {
+      "message": "Oversæt markering (kun visning)"
+    },
+    "ribbonTooltip": {
+      "message": "DualTran: oversæt"
+    },
+    "settingsMenu": {
+      "message": "Indstillinger"
+    },
+    "noticeNoActiveNote": {
+      "message": "DualTran: åbn først et Markdown-notat."
+    },
+    "noticeCancelled": {
+      "message": "DualTran: annulleret."
+    },
+    "noticePartial": {
+      "message": "DualTran: $FAILED$ afsnit beholdt den oprindelige tekst."
+    },
+    "noticeTooManyFailures": {
+      "message": "DualTran: for mange afsnit mislykkedes ($FAILED$/$TOTAL$) — ingen fil blev skrevet."
+    },
+    "noticeTestOk": {
+      "message": "Forbindelse OK ($MODEL$, $MS$ ms)"
+    },
+    "loadingNoteProgress": {
+      "message": "DualTran: oversætter $DONE$/$TOTAL$"
+    },
+    "noteModalTitle": {
+      "message": "Oversæt notat til en kopi"
+    },
+    "noteOutputMode": {
+      "message": "Output"
+    },
+    "noteOutputBilingual": {
+      "message": "Tosproget (original + oversættelse)"
+    },
+    "noteOutputTranslation": {
+      "message": "Kun oversættelse"
+    },
+    "noteOutputSplit": {
+      "message": "Opdelt visning"
+    },
+    "noteEstimate": {
+      "message": "$CHARS$ tegn · $COST$"
+    },
+    "costFree": {
+      "message": "gratis"
+    },
+    "costUnknown": {
+      "message": "pris ukendt"
+    },
+    "costEstimate": {
+      "message": "≈ $COST$"
+    },
+    "btnTranslate": {
+      "message": "Oversæt"
+    },
+    "btnCancel": {
+      "message": "Annuller"
+    },
+    "btnCopy": {
+      "message": "Kopier"
+    },
+    "btnCopied": {
+      "message": "Kopieret"
+    },
+    "btnCopyFailed": {
+      "message": "Kopiering mislykkedes"
+    },
+    "btnClose": {
+      "message": "Luk"
+    },
+    "selectionModalTitle": {
+      "message": "Oversættelse"
+    },
+    "sectionNote": {
+      "message": "Oversættelse af hele noten"
+    },
+    "settingOutputMode": {
+      "message": "Standardoutput"
+    },
+    "settingOutputModeDesc": {
+      "message": "Bruges når du kører \"Oversæt note til en kopi…\"."
+    },
+    "settingTranslateTitle": {
+      "message": "Oversæt filnavn"
+    },
+    "settingBacklink": {
+      "message": "Tilføj kildebacklink"
+    },
+    "settingTest": {
+      "message": "Test forbindelse"
+    },
+    "settingTestDesc": {
+      "message": "Sender én kort anmodning med de aktuelle indstillinger."
+    },
+    "settingTesting": {
+      "message": "Tester…"
+    },
+    "firstRunTitle": {
+      "message": "Vælg en oversættelsesretning"
+    },
+    "firstRunBody": {
+      "message": "Din Obsidian-grænseflade er på kinesisk. Skal fremmedsprogede noter oversættes til forenklet kinesisk? Du kan ændre dette senere i Indstillinger → DualTran."
+    },
+    "firstRunYes": {
+      "message": "Oversæt til forenklet kinesisk (anbefalet)"
+    },
+    "firstRunNo": {
+      "message": "Behold engelsk"
+    },
+    "firstRunLater": {
+      "message": "Senere"
     }
   },
   "de": {
@@ -983,6 +1553,120 @@ export const LOCALES: Record<string, LocaleCatalogue> = {
     },
     "noticeExample": {
       "message": "DualTran: $TEXT$"
+    },
+    "cmdSelectionView": {
+      "message": "Auswahl übersetzen (nur Ansicht)"
+    },
+    "ribbonTooltip": {
+      "message": "DualTran: übersetzen"
+    },
+    "settingsMenu": {
+      "message": "Einstellungen"
+    },
+    "noticeNoActiveNote": {
+      "message": "DualTran: zuerst eine Markdown-Notiz öffnen."
+    },
+    "noticeCancelled": {
+      "message": "DualTran: abgebrochen."
+    },
+    "noticePartial": {
+      "message": "DualTran: $FAILED$ Absätze behielten den Originaltext."
+    },
+    "noticeTooManyFailures": {
+      "message": "DualTran: zu viele Absätze fehlgeschlagen ($FAILED$/$TOTAL$) — keine Datei geschrieben."
+    },
+    "noticeTestOk": {
+      "message": "Verbindung OK ($MODEL$, $MS$ ms)"
+    },
+    "loadingNoteProgress": {
+      "message": "DualTran: übersetze $DONE$/$TOTAL$"
+    },
+    "noteModalTitle": {
+      "message": "Notiz in eine Kopie übersetzen"
+    },
+    "noteOutputMode": {
+      "message": "Ausgabe"
+    },
+    "noteOutputBilingual": {
+      "message": "Zweisprachig (Original + Übersetzung)"
+    },
+    "noteOutputTranslation": {
+      "message": "Nur Übersetzung"
+    },
+    "noteOutputSplit": {
+      "message": "Geteilte Ansicht"
+    },
+    "noteEstimate": {
+      "message": "$CHARS$ Zeichen · $COST$"
+    },
+    "costFree": {
+      "message": "kostenlos"
+    },
+    "costUnknown": {
+      "message": "Kosten unbekannt"
+    },
+    "costEstimate": {
+      "message": "≈ $COST$"
+    },
+    "btnTranslate": {
+      "message": "Übersetzen"
+    },
+    "btnCancel": {
+      "message": "Abbrechen"
+    },
+    "btnCopy": {
+      "message": "Kopieren"
+    },
+    "btnCopied": {
+      "message": "Kopiert"
+    },
+    "btnCopyFailed": {
+      "message": "Kopieren fehlgeschlagen"
+    },
+    "btnClose": {
+      "message": "Schließen"
+    },
+    "selectionModalTitle": {
+      "message": "Übersetzung"
+    },
+    "sectionNote": {
+      "message": "Übersetzung der gesamten Notiz"
+    },
+    "settingOutputMode": {
+      "message": "Standardausgabe"
+    },
+    "settingOutputModeDesc": {
+      "message": "Wird verwendet, wenn du \"Notiz in eine Kopie übersetzen…\" ausführst."
+    },
+    "settingTranslateTitle": {
+      "message": "Dateinamen übersetzen"
+    },
+    "settingBacklink": {
+      "message": "Quell-Backlink hinzufügen"
+    },
+    "settingTest": {
+      "message": "Verbindung testen"
+    },
+    "settingTestDesc": {
+      "message": "Sendet eine kurze Anfrage mit den aktuellen Einstellungen."
+    },
+    "settingTesting": {
+      "message": "Wird getestet…"
+    },
+    "firstRunTitle": {
+      "message": "Übersetzungsrichtung wählen"
+    },
+    "firstRunBody": {
+      "message": "Deine Obsidian-Oberfläche ist auf Chinesisch. Fremdsprachige Notizen ins vereinfachte Chinesisch übersetzen? Du kannst dies später unter Einstellungen → DualTran ändern."
+    },
+    "firstRunYes": {
+      "message": "Ins vereinfachte Chinesisch übersetzen (empfohlen)"
+    },
+    "firstRunNo": {
+      "message": "Englisch beibehalten"
+    },
+    "firstRunLater": {
+      "message": "Später"
     }
   },
   "el": {
@@ -1147,6 +1831,120 @@ export const LOCALES: Record<string, LocaleCatalogue> = {
     },
     "noticeExample": {
       "message": "DualTran: $TEXT$"
+    },
+    "cmdSelectionView": {
+      "message": "Μετάφραση επιλογής (μόνο προβολή)"
+    },
+    "ribbonTooltip": {
+      "message": "DualTran: μετάφραση"
+    },
+    "settingsMenu": {
+      "message": "Ρυθμίσεις"
+    },
+    "noticeNoActiveNote": {
+      "message": "DualTran: ανοίξτε πρώτα ένα σημείωμα Markdown."
+    },
+    "noticeCancelled": {
+      "message": "DualTran: ακυρώθηκε."
+    },
+    "noticePartial": {
+      "message": "DualTran: $FAILED$ παράγραφοι διατήρησαν το αρχικό κείμενο."
+    },
+    "noticeTooManyFailures": {
+      "message": "DualTran: πάρα πολλές παράγραφοι απέτυχαν ($FAILED$/$TOTAL$) — δεν γράφτηκε αρχείο."
+    },
+    "noticeTestOk": {
+      "message": "Η σύνδεση είναι εντάξει ($MODEL$, $MS$ ms)"
+    },
+    "loadingNoteProgress": {
+      "message": "DualTran: μετάφραση $DONE$/$TOTAL$"
+    },
+    "noteModalTitle": {
+      "message": "Μετάφραση σημειώματος σε αντίγραφο"
+    },
+    "noteOutputMode": {
+      "message": "Έξοδος"
+    },
+    "noteOutputBilingual": {
+      "message": "Δίγλωσσο (πρωτότυπο + μετάφραση)"
+    },
+    "noteOutputTranslation": {
+      "message": "Μόνο μετάφραση"
+    },
+    "noteOutputSplit": {
+      "message": "Διαχωρισμένη προβολή"
+    },
+    "noteEstimate": {
+      "message": "$CHARS$ χαρακτήρες · $COST$"
+    },
+    "costFree": {
+      "message": "δωρεάν"
+    },
+    "costUnknown": {
+      "message": "άγνωστο κόστος"
+    },
+    "costEstimate": {
+      "message": "≈ $COST$"
+    },
+    "btnTranslate": {
+      "message": "Μετάφραση"
+    },
+    "btnCancel": {
+      "message": "Ακύρωση"
+    },
+    "btnCopy": {
+      "message": "Αντιγραφή"
+    },
+    "btnCopied": {
+      "message": "Αντιγράφηκε"
+    },
+    "btnCopyFailed": {
+      "message": "Η αντιγραφή απέτυχε"
+    },
+    "btnClose": {
+      "message": "Κλείσιμο"
+    },
+    "selectionModalTitle": {
+      "message": "Μετάφραση"
+    },
+    "sectionNote": {
+      "message": "Μετάφραση ολόκληρης σημείωσης"
+    },
+    "settingOutputMode": {
+      "message": "Προεπιλεγμένη έξοδος"
+    },
+    "settingOutputModeDesc": {
+      "message": "Χρησιμοποιείται όταν εκτελείτε \"Μετάφραση σημείωσης σε αντίγραφο…\"."
+    },
+    "settingTranslateTitle": {
+      "message": "Μετάφραση ονόματος αρχείου"
+    },
+    "settingBacklink": {
+      "message": "Προσθήκη συνδέσμου πηγής"
+    },
+    "settingTest": {
+      "message": "Δοκιμή σύνδεσης"
+    },
+    "settingTestDesc": {
+      "message": "Στέλνει ένα σύντομο αίτημα με τις τρέχουσες ρυθμίσεις."
+    },
+    "settingTesting": {
+      "message": "Δοκιμή…"
+    },
+    "firstRunTitle": {
+      "message": "Επιλέξτε κατεύθυνση μετάφρασης"
+    },
+    "firstRunBody": {
+      "message": "Η διεπαφή του Obsidian είναι στα κινεζικά. Να μεταφράζονται οι ξένες σημειώσεις στα Απλοποιημένα Κινεζικά; Μπορείτε να το αλλάξετε αργότερα στις Ρυθμίσεις → DualTran."
+    },
+    "firstRunYes": {
+      "message": "Μετάφραση στα Απλοποιημένα Κινεζικά (προτείνεται)"
+    },
+    "firstRunNo": {
+      "message": "Διατήρηση Αγγλικών"
+    },
+    "firstRunLater": {
+      "message": "Αργότερα"
     }
   },
   "en": {
@@ -1157,7 +1955,7 @@ export const LOCALES: Record<string, LocaleCatalogue> = {
       "message": "Translate selection (insert below)"
     },
     "cmdTranslateNote": {
-      "message": "Translate note to a new file"
+      "message": "Translate note to a copy…"
     },
     "noticeNothingSelected": {
       "message": "DualTran: nothing selected."
@@ -1311,6 +2109,120 @@ export const LOCALES: Record<string, LocaleCatalogue> = {
     },
     "noticeExample": {
       "message": "DualTran: $TEXT$"
+    },
+    "cmdSelectionView": {
+      "message": "Translate selection (view only)"
+    },
+    "ribbonTooltip": {
+      "message": "DualTran: translate"
+    },
+    "settingsMenu": {
+      "message": "Settings"
+    },
+    "noticeNoActiveNote": {
+      "message": "DualTran: open a Markdown note first."
+    },
+    "noticeCancelled": {
+      "message": "DualTran: cancelled."
+    },
+    "noticePartial": {
+      "message": "DualTran: $FAILED$ paragraphs kept the original text."
+    },
+    "noticeTooManyFailures": {
+      "message": "DualTran: too many paragraphs failed ($FAILED$/$TOTAL$) — no file was written."
+    },
+    "noticeTestOk": {
+      "message": "Connection OK ($MODEL$, $MS$ ms)"
+    },
+    "loadingNoteProgress": {
+      "message": "DualTran: translating $DONE$/$TOTAL$"
+    },
+    "noteModalTitle": {
+      "message": "Translate note to a copy"
+    },
+    "noteOutputMode": {
+      "message": "Output"
+    },
+    "noteOutputBilingual": {
+      "message": "Bilingual (original + translation)"
+    },
+    "noteOutputTranslation": {
+      "message": "Translation only"
+    },
+    "noteOutputSplit": {
+      "message": "Split view"
+    },
+    "noteEstimate": {
+      "message": "$CHARS$ characters · $COST$"
+    },
+    "costFree": {
+      "message": "free"
+    },
+    "costUnknown": {
+      "message": "cost unknown"
+    },
+    "costEstimate": {
+      "message": "≈ $COST$"
+    },
+    "btnTranslate": {
+      "message": "Translate"
+    },
+    "btnCancel": {
+      "message": "Cancel"
+    },
+    "btnCopy": {
+      "message": "Copy"
+    },
+    "btnCopied": {
+      "message": "Copied"
+    },
+    "btnCopyFailed": {
+      "message": "Copy failed"
+    },
+    "btnClose": {
+      "message": "Close"
+    },
+    "selectionModalTitle": {
+      "message": "Translation"
+    },
+    "sectionNote": {
+      "message": "Whole-note translation"
+    },
+    "settingOutputMode": {
+      "message": "Default output"
+    },
+    "settingOutputModeDesc": {
+      "message": "Used when you run \"Translate note to a copy…\"."
+    },
+    "settingTranslateTitle": {
+      "message": "Translate file name"
+    },
+    "settingBacklink": {
+      "message": "Add source backlink"
+    },
+    "settingTest": {
+      "message": "Test connection"
+    },
+    "settingTestDesc": {
+      "message": "Sends one short request with the current settings."
+    },
+    "settingTesting": {
+      "message": "Testing…"
+    },
+    "firstRunTitle": {
+      "message": "Choose a translation direction"
+    },
+    "firstRunBody": {
+      "message": "Your Obsidian interface is Chinese. Translate foreign notes into Simplified Chinese? You can change this later in Settings → DualTran."
+    },
+    "firstRunYes": {
+      "message": "Translate into Simplified Chinese (recommended)"
+    },
+    "firstRunNo": {
+      "message": "Keep English"
+    },
+    "firstRunLater": {
+      "message": "Later"
     }
   },
   "es": {
@@ -1475,6 +2387,120 @@ export const LOCALES: Record<string, LocaleCatalogue> = {
     },
     "noticeExample": {
       "message": "DualTran: $TEXT$"
+    },
+    "cmdSelectionView": {
+      "message": "Traducir selección (solo vista)"
+    },
+    "ribbonTooltip": {
+      "message": "DualTran: traducir"
+    },
+    "settingsMenu": {
+      "message": "Ajustes"
+    },
+    "noticeNoActiveNote": {
+      "message": "DualTran: abre primero una nota Markdown."
+    },
+    "noticeCancelled": {
+      "message": "DualTran: cancelado."
+    },
+    "noticePartial": {
+      "message": "DualTran: $FAILED$ párrafos conservaron el texto original."
+    },
+    "noticeTooManyFailures": {
+      "message": "DualTran: demasiados párrafos fallaron ($FAILED$/$TOTAL$) — no se escribió ningún archivo."
+    },
+    "noticeTestOk": {
+      "message": "Conexión correcta ($MODEL$, $MS$ ms)"
+    },
+    "loadingNoteProgress": {
+      "message": "DualTran: traduciendo $DONE$/$TOTAL$"
+    },
+    "noteModalTitle": {
+      "message": "Traducir nota a una copia"
+    },
+    "noteOutputMode": {
+      "message": "Salida"
+    },
+    "noteOutputBilingual": {
+      "message": "Bilingüe (original + traducción)"
+    },
+    "noteOutputTranslation": {
+      "message": "Solo traducción"
+    },
+    "noteOutputSplit": {
+      "message": "Vista dividida"
+    },
+    "noteEstimate": {
+      "message": "$CHARS$ caracteres · $COST$"
+    },
+    "costFree": {
+      "message": "gratis"
+    },
+    "costUnknown": {
+      "message": "coste desconocido"
+    },
+    "costEstimate": {
+      "message": "≈ $COST$"
+    },
+    "btnTranslate": {
+      "message": "Traducir"
+    },
+    "btnCancel": {
+      "message": "Cancelar"
+    },
+    "btnCopy": {
+      "message": "Copiar"
+    },
+    "btnCopied": {
+      "message": "Copiado"
+    },
+    "btnCopyFailed": {
+      "message": "Error al copiar"
+    },
+    "btnClose": {
+      "message": "Cerrar"
+    },
+    "selectionModalTitle": {
+      "message": "Traducción"
+    },
+    "sectionNote": {
+      "message": "Traducción de nota completa"
+    },
+    "settingOutputMode": {
+      "message": "Salida predeterminada"
+    },
+    "settingOutputModeDesc": {
+      "message": "Se usa al ejecutar \"Traducir nota a una copia…\"."
+    },
+    "settingTranslateTitle": {
+      "message": "Traducir nombre de archivo"
+    },
+    "settingBacklink": {
+      "message": "Añadir enlace de origen"
+    },
+    "settingTest": {
+      "message": "Probar conexión"
+    },
+    "settingTestDesc": {
+      "message": "Envía una solicitud corta con la configuración actual."
+    },
+    "settingTesting": {
+      "message": "Probando…"
+    },
+    "firstRunTitle": {
+      "message": "Elige una dirección de traducción"
+    },
+    "firstRunBody": {
+      "message": "Tu interfaz de Obsidian está en chino. ¿Traducir notas extranjeras al chino simplificado? Puedes cambiarlo más tarde en Ajustes → DualTran."
+    },
+    "firstRunYes": {
+      "message": "Traducir al chino simplificado (recomendado)"
+    },
+    "firstRunNo": {
+      "message": "Mantener inglés"
+    },
+    "firstRunLater": {
+      "message": "Más tarde"
     }
   },
   "fa": {
@@ -1639,6 +2665,120 @@ export const LOCALES: Record<string, LocaleCatalogue> = {
     },
     "noticeExample": {
       "message": "DualTran: $TEXT$"
+    },
+    "cmdSelectionView": {
+      "message": "ترجمه انتخاب (فقط نمایش)"
+    },
+    "ribbonTooltip": {
+      "message": "DualTran: ترجمه"
+    },
+    "settingsMenu": {
+      "message": "تنظیمات"
+    },
+    "noticeNoActiveNote": {
+      "message": "DualTran: ابتدا یک یادداشت Markdown باز کنید."
+    },
+    "noticeCancelled": {
+      "message": "DualTran: لغو شد."
+    },
+    "noticePartial": {
+      "message": "DualTran: $FAILED$ پاراگراف متن اصلی را حفظ کردند."
+    },
+    "noticeTooManyFailures": {
+      "message": "DualTran: پاراگراف‌های ناموفق بیش از حد بود ($FAILED$/$TOTAL$) — فایلی نوشته نشد."
+    },
+    "noticeTestOk": {
+      "message": "اتصال برقرار است ($MODEL$، $MS$ میلی‌ثانیه)"
+    },
+    "loadingNoteProgress": {
+      "message": "DualTran: در حال ترجمه $DONE$/$TOTAL$"
+    },
+    "noteModalTitle": {
+      "message": "ترجمه یادداشت به یک کپی"
+    },
+    "noteOutputMode": {
+      "message": "خروجی"
+    },
+    "noteOutputBilingual": {
+      "message": "دوزبانه (متن اصلی + ترجمه)"
+    },
+    "noteOutputTranslation": {
+      "message": "فقط ترجمه"
+    },
+    "noteOutputSplit": {
+      "message": "نمای تقسیم‌شده"
+    },
+    "noteEstimate": {
+      "message": "$CHARS$ کاراکتر · $COST$"
+    },
+    "costFree": {
+      "message": "رایگان"
+    },
+    "costUnknown": {
+      "message": "هزینه نامشخص"
+    },
+    "costEstimate": {
+      "message": "≈ $COST$"
+    },
+    "btnTranslate": {
+      "message": "ترجمه"
+    },
+    "btnCancel": {
+      "message": "لغو"
+    },
+    "btnCopy": {
+      "message": "کپی (رونوشت)"
+    },
+    "btnCopied": {
+      "message": "کپی شد"
+    },
+    "btnCopyFailed": {
+      "message": "کپی ناموفق بود"
+    },
+    "btnClose": {
+      "message": "بستن"
+    },
+    "selectionModalTitle": {
+      "message": "ترجمه"
+    },
+    "sectionNote": {
+      "message": "ترجمه کل یادداشت"
+    },
+    "settingOutputMode": {
+      "message": "خروجی پیش‌فرض"
+    },
+    "settingOutputModeDesc": {
+      "message": "هنگام اجرای «ترجمه یادداشت به یک کپی…» استفاده می‌شود."
+    },
+    "settingTranslateTitle": {
+      "message": "ترجمه نام فایل"
+    },
+    "settingBacklink": {
+      "message": "افزودن پیوند بازگشتی منبع"
+    },
+    "settingTest": {
+      "message": "تست اتصال"
+    },
+    "settingTestDesc": {
+      "message": "یک درخواست کوتاه با تنظیمات فعلی ارسال می‌کند."
+    },
+    "settingTesting": {
+      "message": "در حال تست…"
+    },
+    "firstRunTitle": {
+      "message": "جهت ترجمه را انتخاب کنید"
+    },
+    "firstRunBody": {
+      "message": "رابط Obsidian شما چینی است. یادداشت‌های خارجی را به چینی ساده‌شده ترجمه کنید؟ بعداً می‌توانید این را در تنظیمات → DualTran تغییر دهید."
+    },
+    "firstRunYes": {
+      "message": "ترجمه به چینی ساده‌شده (توصیه‌شده)"
+    },
+    "firstRunNo": {
+      "message": "حفظ انگلیسی"
+    },
+    "firstRunLater": {
+      "message": "بعداً"
     }
   },
   "fi": {
@@ -1803,6 +2943,120 @@ export const LOCALES: Record<string, LocaleCatalogue> = {
     },
     "noticeExample": {
       "message": "DualTran: $TEXT$"
+    },
+    "cmdSelectionView": {
+      "message": "Käännä valinta (vain näkymä)"
+    },
+    "ribbonTooltip": {
+      "message": "DualTran: käännä"
+    },
+    "settingsMenu": {
+      "message": "Asetukset"
+    },
+    "noticeNoActiveNote": {
+      "message": "DualTran: avaa ensin Markdown-muistiinpano."
+    },
+    "noticeCancelled": {
+      "message": "DualTran: peruutettu."
+    },
+    "noticePartial": {
+      "message": "DualTran: $FAILED$ kappaletta säilytti alkuperäisen tekstin."
+    },
+    "noticeTooManyFailures": {
+      "message": "DualTran: liian monta kappaletta epäonnistui ($FAILED$/$TOTAL$) — tiedostoa ei kirjoitettu."
+    },
+    "noticeTestOk": {
+      "message": "Yhteys OK ($MODEL$, $MS$ ms)"
+    },
+    "loadingNoteProgress": {
+      "message": "DualTran: käännetään $DONE$/$TOTAL$"
+    },
+    "noteModalTitle": {
+      "message": "Käännä muistiinpano kopioksi"
+    },
+    "noteOutputMode": {
+      "message": "Tuloste"
+    },
+    "noteOutputBilingual": {
+      "message": "Kaksikielinen (alkuperäinen + käännös)"
+    },
+    "noteOutputTranslation": {
+      "message": "Vain käännös"
+    },
+    "noteOutputSplit": {
+      "message": "Jaettu näkymä"
+    },
+    "noteEstimate": {
+      "message": "$CHARS$ merkkiä · $COST$"
+    },
+    "costFree": {
+      "message": "ilmainen"
+    },
+    "costUnknown": {
+      "message": "hinta tuntematon"
+    },
+    "costEstimate": {
+      "message": "≈ $COST$"
+    },
+    "btnTranslate": {
+      "message": "Käännä"
+    },
+    "btnCancel": {
+      "message": "Peruuta"
+    },
+    "btnCopy": {
+      "message": "Kopio"
+    },
+    "btnCopied": {
+      "message": "Kopioitu"
+    },
+    "btnCopyFailed": {
+      "message": "Kopiointi epäonnistui"
+    },
+    "btnClose": {
+      "message": "Sulje"
+    },
+    "selectionModalTitle": {
+      "message": "Käännös"
+    },
+    "sectionNote": {
+      "message": "Koko muistiinpanon käännös"
+    },
+    "settingOutputMode": {
+      "message": "Oletustuloste"
+    },
+    "settingOutputModeDesc": {
+      "message": "Käytetään, kun suoritat \"Käännä muistiinpano kopioksi…\"."
+    },
+    "settingTranslateTitle": {
+      "message": "Käännä tiedostonimi"
+    },
+    "settingBacklink": {
+      "message": "Lisää lähdelinkki"
+    },
+    "settingTest": {
+      "message": "Testaa yhteys"
+    },
+    "settingTestDesc": {
+      "message": "Lähettää yhden lyhyen pyynnön nykyisillä asetuksilla."
+    },
+    "settingTesting": {
+      "message": "Testataan…"
+    },
+    "firstRunTitle": {
+      "message": "Valitse käännössuunta"
+    },
+    "firstRunBody": {
+      "message": "Obsidian-käyttöliittymäsi on kiinaksi. Käännetäänkö vieraskieliset muistiinpanot yksinkertaistetuksi kiinaksi? Voit muuttaa tämän myöhemmin kohdassa Asetukset → DualTran."
+    },
+    "firstRunYes": {
+      "message": "Käännä yksinkertaistetuksi kiinaksi (suositus)"
+    },
+    "firstRunNo": {
+      "message": "Pidä englanti"
+    },
+    "firstRunLater": {
+      "message": "Myöhemmin"
     }
   },
   "fr": {
@@ -1967,6 +3221,120 @@ export const LOCALES: Record<string, LocaleCatalogue> = {
     },
     "noticeExample": {
       "message": "DualTran : $TEXT$"
+    },
+    "cmdSelectionView": {
+      "message": "Traduire la sélection (vue seule)"
+    },
+    "ribbonTooltip": {
+      "message": "DualTran : traduire"
+    },
+    "settingsMenu": {
+      "message": "Paramètres"
+    },
+    "noticeNoActiveNote": {
+      "message": "DualTran : ouvrez d'abord une note Markdown."
+    },
+    "noticeCancelled": {
+      "message": "DualTran : annulé."
+    },
+    "noticePartial": {
+      "message": "DualTran : $FAILED$ paragraphes ont conservé le texte original."
+    },
+    "noticeTooManyFailures": {
+      "message": "DualTran : trop de paragraphes en échec ($FAILED$/$TOTAL$) — aucun fichier n'a été écrit."
+    },
+    "noticeTestOk": {
+      "message": "Connexion OK ($MODEL$, $MS$ ms)"
+    },
+    "loadingNoteProgress": {
+      "message": "DualTran : traduction $DONE$/$TOTAL$"
+    },
+    "noteModalTitle": {
+      "message": "Traduire la note vers une copie"
+    },
+    "noteOutputMode": {
+      "message": "Sortie"
+    },
+    "noteOutputBilingual": {
+      "message": "Bilingue (original + traduction)"
+    },
+    "noteOutputTranslation": {
+      "message": "Traduction seule"
+    },
+    "noteOutputSplit": {
+      "message": "Vue fractionnée"
+    },
+    "noteEstimate": {
+      "message": "$CHARS$ caractères · $COST$"
+    },
+    "costFree": {
+      "message": "gratuit"
+    },
+    "costUnknown": {
+      "message": "coût inconnu"
+    },
+    "costEstimate": {
+      "message": "≈ $COST$"
+    },
+    "btnTranslate": {
+      "message": "Traduire"
+    },
+    "btnCancel": {
+      "message": "Annuler"
+    },
+    "btnCopy": {
+      "message": "Copier"
+    },
+    "btnCopied": {
+      "message": "Copié"
+    },
+    "btnCopyFailed": {
+      "message": "Échec de la copie"
+    },
+    "btnClose": {
+      "message": "Fermer"
+    },
+    "selectionModalTitle": {
+      "message": "Traduction"
+    },
+    "sectionNote": {
+      "message": "Traduction de la note entière"
+    },
+    "settingOutputMode": {
+      "message": "Sortie par défaut"
+    },
+    "settingOutputModeDesc": {
+      "message": "Utilisé lorsque vous exécutez « Traduire la note vers une copie… »."
+    },
+    "settingTranslateTitle": {
+      "message": "Traduire le nom du fichier"
+    },
+    "settingBacklink": {
+      "message": "Ajouter un rétrolien source"
+    },
+    "settingTest": {
+      "message": "Tester la connexion"
+    },
+    "settingTestDesc": {
+      "message": "Envoie une courte requête avec les paramètres actuels."
+    },
+    "settingTesting": {
+      "message": "Test en cours…"
+    },
+    "firstRunTitle": {
+      "message": "Choisir une direction de traduction"
+    },
+    "firstRunBody": {
+      "message": "Votre interface Obsidian est en chinois. Traduire les notes étrangères en chinois simplifié ? Vous pourrez modifier ceci plus tard dans Paramètres → DualTran."
+    },
+    "firstRunYes": {
+      "message": "Traduire en chinois simplifié (recommandé)"
+    },
+    "firstRunNo": {
+      "message": "Conserver l'anglais"
+    },
+    "firstRunLater": {
+      "message": "Plus tard"
     }
   },
   "he": {
@@ -2131,6 +3499,120 @@ export const LOCALES: Record<string, LocaleCatalogue> = {
     },
     "noticeExample": {
       "message": "DualTran: $TEXT$"
+    },
+    "cmdSelectionView": {
+      "message": "תרגם בחירה (תצוגה בלבד)"
+    },
+    "ribbonTooltip": {
+      "message": "DualTran: תרגם"
+    },
+    "settingsMenu": {
+      "message": "הגדרות"
+    },
+    "noticeNoActiveNote": {
+      "message": "DualTran: פתח תחילה פתק Markdown."
+    },
+    "noticeCancelled": {
+      "message": "DualTran: בוטל."
+    },
+    "noticePartial": {
+      "message": "DualTran: $FAILED$ פסקאות שמרו על הטקסט המקורי."
+    },
+    "noticeTooManyFailures": {
+      "message": "DualTran: יותר מדי פסקאות נכשלו ($FAILED$/$TOTAL$) — לא נכתב קובץ."
+    },
+    "noticeTestOk": {
+      "message": "החיבור תקין ($MODEL$, $MS$ ms)"
+    },
+    "loadingNoteProgress": {
+      "message": "DualTran: מתרגם $DONE$/$TOTAL$"
+    },
+    "noteModalTitle": {
+      "message": "תרגם פתק לעותק"
+    },
+    "noteOutputMode": {
+      "message": "פלט"
+    },
+    "noteOutputBilingual": {
+      "message": "דו-לשוני (מקור + תרגום)"
+    },
+    "noteOutputTranslation": {
+      "message": "תרגום בלבד"
+    },
+    "noteOutputSplit": {
+      "message": "תצוגה מפוצלת"
+    },
+    "noteEstimate": {
+      "message": "$CHARS$ תווים · $COST$"
+    },
+    "costFree": {
+      "message": "חינם"
+    },
+    "costUnknown": {
+      "message": "עלות לא ידועה"
+    },
+    "costEstimate": {
+      "message": "≈ $COST$"
+    },
+    "btnTranslate": {
+      "message": "תרגם"
+    },
+    "btnCancel": {
+      "message": "ביטול"
+    },
+    "btnCopy": {
+      "message": "עותק"
+    },
+    "btnCopied": {
+      "message": "הועתק"
+    },
+    "btnCopyFailed": {
+      "message": "ההעתקה נכשלה"
+    },
+    "btnClose": {
+      "message": "סגירה"
+    },
+    "selectionModalTitle": {
+      "message": "תרגום"
+    },
+    "sectionNote": {
+      "message": "תרגום הערה שלמה"
+    },
+    "settingOutputMode": {
+      "message": "פלט ברירת מחדל"
+    },
+    "settingOutputModeDesc": {
+      "message": "משמש כאשר אתה מפעיל \"תרגם הערה לעותק…\"."
+    },
+    "settingTranslateTitle": {
+      "message": "תרגם שם קובץ"
+    },
+    "settingBacklink": {
+      "message": "הוסף קישור מקור"
+    },
+    "settingTest": {
+      "message": "בדוק חיבור"
+    },
+    "settingTestDesc": {
+      "message": "שולח בקשה קצרה אחת עם ההגדרות הנוכחיות."
+    },
+    "settingTesting": {
+      "message": "בודק…"
+    },
+    "firstRunTitle": {
+      "message": "בחר כיוון תרגום"
+    },
+    "firstRunBody": {
+      "message": "ממשק ה-Obsidian שלך בסינית. לתרגם הערות זרות לסינית מפושטת? ניתן לשנות זאת מאוחר יותר בהגדרות → DualTran."
+    },
+    "firstRunYes": {
+      "message": "תרגם לסינית מפושטת (מומלץ)"
+    },
+    "firstRunNo": {
+      "message": "השאר באנגלית"
+    },
+    "firstRunLater": {
+      "message": "מאוחר יותר"
     }
   },
   "hi": {
@@ -2295,6 +3777,120 @@ export const LOCALES: Record<string, LocaleCatalogue> = {
     },
     "noticeExample": {
       "message": "DualTran: $TEXT$"
+    },
+    "cmdSelectionView": {
+      "message": "चयन का अनुवाद करें (केवल दृश्य)"
+    },
+    "ribbonTooltip": {
+      "message": "DualTran: अनुवाद करें"
+    },
+    "settingsMenu": {
+      "message": "समायोजन"
+    },
+    "noticeNoActiveNote": {
+      "message": "DualTran: पहले एक Markdown नोट खोलें।"
+    },
+    "noticeCancelled": {
+      "message": "DualTran: रद्द किया गया।"
+    },
+    "noticePartial": {
+      "message": "DualTran: $FAILED$ पैराग्राफ़ों ने मूल पाठ रखा।"
+    },
+    "noticeTooManyFailures": {
+      "message": "DualTran: बहुत अधिक पैराग्राफ़ विफल हुए ($FAILED$/$TOTAL$) — कोई फ़ाइल नहीं लिखी गई।"
+    },
+    "noticeTestOk": {
+      "message": "कनेक्शन ठीक है ($MODEL$, $MS$ ms)"
+    },
+    "loadingNoteProgress": {
+      "message": "DualTran: $DONE$/$TOTAL$ का अनुवाद हो रहा है"
+    },
+    "noteModalTitle": {
+      "message": "नोट को प्रतिलिपि में अनुवाद करें"
+    },
+    "noteOutputMode": {
+      "message": "आउटपुट"
+    },
+    "noteOutputBilingual": {
+      "message": "द्विभाषी (मूल + अनुवाद)"
+    },
+    "noteOutputTranslation": {
+      "message": "केवल अनुवाद"
+    },
+    "noteOutputSplit": {
+      "message": "विभाजित दृश्य"
+    },
+    "noteEstimate": {
+      "message": "$CHARS$ अक्षर · $COST$"
+    },
+    "costFree": {
+      "message": "निःशुल्क"
+    },
+    "costUnknown": {
+      "message": "लागत अज्ञात"
+    },
+    "costEstimate": {
+      "message": "≈ $COST$"
+    },
+    "btnTranslate": {
+      "message": "अनुवाद करना"
+    },
+    "btnCancel": {
+      "message": "रद्द करें"
+    },
+    "btnCopy": {
+      "message": "प्रतिलिपि"
+    },
+    "btnCopied": {
+      "message": "कॉपी किया गया"
+    },
+    "btnCopyFailed": {
+      "message": "कॉपी विफल"
+    },
+    "btnClose": {
+      "message": "बंद करें"
+    },
+    "selectionModalTitle": {
+      "message": "अनुवाद"
+    },
+    "sectionNote": {
+      "message": "पूरे नोट का अनुवाद"
+    },
+    "settingOutputMode": {
+      "message": "डिफ़ॉल्ट आउटपुट"
+    },
+    "settingOutputModeDesc": {
+      "message": "\"नोट को प्रतिलिपि में अनुवाद करें…\" चलाने पर उपयोग होता है।"
+    },
+    "settingTranslateTitle": {
+      "message": "फ़ाइल नाम का अनुवाद करें"
+    },
+    "settingBacklink": {
+      "message": "स्रोत बैकलिंक जोड़ें"
+    },
+    "settingTest": {
+      "message": "कनेक्शन जाँचें"
+    },
+    "settingTestDesc": {
+      "message": "वर्तमान सेटिंग्स के साथ एक छोटा अनुरोध भेजता है।"
+    },
+    "settingTesting": {
+      "message": "जाँच हो रही है…"
+    },
+    "firstRunTitle": {
+      "message": "अनुवाद की दिशा चुनें"
+    },
+    "firstRunBody": {
+      "message": "आपका Obsidian इंटरफ़ेस चीनी में है। विदेशी नोट्स का सरलीकृत चीनी में अनुवाद करें? आप इसे बाद में सेटिंग्स → DualTran में बदल सकते हैं।"
+    },
+    "firstRunYes": {
+      "message": "सरलीकृत चीनी में अनुवाद करें (अनुशंसित)"
+    },
+    "firstRunNo": {
+      "message": "अंग्रेज़ी रखें"
+    },
+    "firstRunLater": {
+      "message": "बाद में"
     }
   },
   "hr": {
@@ -2459,6 +4055,120 @@ export const LOCALES: Record<string, LocaleCatalogue> = {
     },
     "noticeExample": {
       "message": "DualTran: $TEXT$"
+    },
+    "cmdSelectionView": {
+      "message": "Prevedi odabir (samo prikaz)"
+    },
+    "ribbonTooltip": {
+      "message": "DualTran: prevedi"
+    },
+    "settingsMenu": {
+      "message": "Postavke"
+    },
+    "noticeNoActiveNote": {
+      "message": "DualTran: prvo otvori Markdown bilješku."
+    },
+    "noticeCancelled": {
+      "message": "DualTran: otkazano."
+    },
+    "noticePartial": {
+      "message": "DualTran: $FAILED$ odlomaka zadržalo je izvorni tekst."
+    },
+    "noticeTooManyFailures": {
+      "message": "DualTran: previše odlomaka nije uspjelo ($FAILED$/$TOTAL$) — datoteka nije zapisana."
+    },
+    "noticeTestOk": {
+      "message": "Veza OK ($MODEL$, $MS$ ms)"
+    },
+    "loadingNoteProgress": {
+      "message": "DualTran: prevodim $DONE$/$TOTAL$"
+    },
+    "noteModalTitle": {
+      "message": "Prevedi bilješku u kopiju"
+    },
+    "noteOutputMode": {
+      "message": "Izlaz"
+    },
+    "noteOutputBilingual": {
+      "message": "Dvojezično (izvornik + prijevod)"
+    },
+    "noteOutputTranslation": {
+      "message": "Samo prijevod"
+    },
+    "noteOutputSplit": {
+      "message": "Podijeljeni prikaz"
+    },
+    "noteEstimate": {
+      "message": "$CHARS$ znakova · $COST$"
+    },
+    "costFree": {
+      "message": "besplatno"
+    },
+    "costUnknown": {
+      "message": "trošak nepoznat"
+    },
+    "costEstimate": {
+      "message": "≈ $COST$"
+    },
+    "btnTranslate": {
+      "message": "Prevedi"
+    },
+    "btnCancel": {
+      "message": "Odustani"
+    },
+    "btnCopy": {
+      "message": "Kopirati"
+    },
+    "btnCopied": {
+      "message": "Kopirano"
+    },
+    "btnCopyFailed": {
+      "message": "Kopiranje nije uspjelo"
+    },
+    "btnClose": {
+      "message": "Zatvori"
+    },
+    "selectionModalTitle": {
+      "message": "Prijevod"
+    },
+    "sectionNote": {
+      "message": "Prijevod cijele bilješke"
+    },
+    "settingOutputMode": {
+      "message": "Zadani izlaz"
+    },
+    "settingOutputModeDesc": {
+      "message": "Koristi se pri pokretanju \"Prevedi bilješku u kopiju…\"."
+    },
+    "settingTranslateTitle": {
+      "message": "Prevedi naziv datoteke"
+    },
+    "settingBacklink": {
+      "message": "Dodaj poveznicu na izvor"
+    },
+    "settingTest": {
+      "message": "Testiraj vezu"
+    },
+    "settingTestDesc": {
+      "message": "Šalje jedan kratki zahtjev s trenutnim postavkama."
+    },
+    "settingTesting": {
+      "message": "Testiranje…"
+    },
+    "firstRunTitle": {
+      "message": "Odaberite smjer prevođenja"
+    },
+    "firstRunBody": {
+      "message": "Vaše Obsidian sučelje je na kineskom. Prevesti strane bilješke na pojednostavljeni kineski? To možete kasnije promijeniti u Postavke → DualTran."
+    },
+    "firstRunYes": {
+      "message": "Prevedi na pojednostavljeni kineski (preporučeno)"
+    },
+    "firstRunNo": {
+      "message": "Zadrži engleski"
+    },
+    "firstRunLater": {
+      "message": "Kasnije"
     }
   },
   "hu": {
@@ -2623,6 +4333,120 @@ export const LOCALES: Record<string, LocaleCatalogue> = {
     },
     "noticeExample": {
       "message": "DualTran: $TEXT$"
+    },
+    "cmdSelectionView": {
+      "message": "Kijelölés fordítása (csak megtekintés)"
+    },
+    "ribbonTooltip": {
+      "message": "DualTran: fordítás"
+    },
+    "settingsMenu": {
+      "message": "Beállítások"
+    },
+    "noticeNoActiveNote": {
+      "message": "DualTran: először nyiss meg egy Markdown jegyzetet."
+    },
+    "noticeCancelled": {
+      "message": "DualTran: megszakítva."
+    },
+    "noticePartial": {
+      "message": "DualTran: $FAILED$ bekezdés megtartotta az eredeti szöveget."
+    },
+    "noticeTooManyFailures": {
+      "message": "DualTran: túl sok bekezdés sikertelen ($FAILED$/$TOTAL$) — nem íródott fájl."
+    },
+    "noticeTestOk": {
+      "message": "Kapcsolat rendben ($MODEL$, $MS$ ms)"
+    },
+    "loadingNoteProgress": {
+      "message": "DualTran: fordítás $DONE$/$TOTAL$"
+    },
+    "noteModalTitle": {
+      "message": "Jegyzet fordítása másolatba"
+    },
+    "noteOutputMode": {
+      "message": "Kimenet"
+    },
+    "noteOutputBilingual": {
+      "message": "Kétnyelvű (eredeti + fordítás)"
+    },
+    "noteOutputTranslation": {
+      "message": "Csak fordítás"
+    },
+    "noteOutputSplit": {
+      "message": "Osztott nézet"
+    },
+    "noteEstimate": {
+      "message": "$CHARS$ karakter · $COST$"
+    },
+    "costFree": {
+      "message": "ingyenes"
+    },
+    "costUnknown": {
+      "message": "költség ismeretlen"
+    },
+    "costEstimate": {
+      "message": "≈ $COST$"
+    },
+    "btnTranslate": {
+      "message": "Lefordítás"
+    },
+    "btnCancel": {
+      "message": "Mégse"
+    },
+    "btnCopy": {
+      "message": "Másolás"
+    },
+    "btnCopied": {
+      "message": "Másolva"
+    },
+    "btnCopyFailed": {
+      "message": "Másolás sikertelen"
+    },
+    "btnClose": {
+      "message": "Bezárás"
+    },
+    "selectionModalTitle": {
+      "message": "Fordítás"
+    },
+    "sectionNote": {
+      "message": "Teljes jegyzet fordítása"
+    },
+    "settingOutputMode": {
+      "message": "Alapértelmezett kimenet"
+    },
+    "settingOutputModeDesc": {
+      "message": "A \"Jegyzet fordítása másolatba…\" futtatásakor használatos."
+    },
+    "settingTranslateTitle": {
+      "message": "Fájlnév fordítása"
+    },
+    "settingBacklink": {
+      "message": "Forrás visszahivatkozás hozzáadása"
+    },
+    "settingTest": {
+      "message": "Kapcsolat tesztelése"
+    },
+    "settingTestDesc": {
+      "message": "Egy rövid kérést küld a jelenlegi beállításokkal."
+    },
+    "settingTesting": {
+      "message": "Tesztelés…"
+    },
+    "firstRunTitle": {
+      "message": "Válasszon fordítási irányt"
+    },
+    "firstRunBody": {
+      "message": "Az Obsidian felülete kínai. Lefordítja a külföldi jegyzeteket egyszerűsített kínaira? Ezt később módosíthatja a Beállítások → DualTran menüben."
+    },
+    "firstRunYes": {
+      "message": "Fordítás egyszerűsített kínaira (ajánlott)"
+    },
+    "firstRunNo": {
+      "message": "Maradjon angol"
+    },
+    "firstRunLater": {
+      "message": "Később"
     }
   },
   "is": {
@@ -2787,6 +4611,120 @@ export const LOCALES: Record<string, LocaleCatalogue> = {
     },
     "noticeExample": {
       "message": "DualTran: $TEXT$"
+    },
+    "cmdSelectionView": {
+      "message": "Þýða val (aðeins skoðun)"
+    },
+    "ribbonTooltip": {
+      "message": "DualTran: þýða"
+    },
+    "settingsMenu": {
+      "message": "Stillingar"
+    },
+    "noticeNoActiveNote": {
+      "message": "DualTran: opnaðu Markdown skýrslu fyrst."
+    },
+    "noticeCancelled": {
+      "message": "DualTran: hætt við."
+    },
+    "noticePartial": {
+      "message": "DualTran: $FAILED$ málsgreinar héldu upprunalega textanum."
+    },
+    "noticeTooManyFailures": {
+      "message": "DualTran: of margar málsgreinar mistókust ($FAILED$/$TOTAL$) — engin skrá var skrifuð."
+    },
+    "noticeTestOk": {
+      "message": "Tenging í lagi ($MODEL$, $MS$ ms)"
+    },
+    "loadingNoteProgress": {
+      "message": "DualTran: þýði $DONE$/$TOTAL$"
+    },
+    "noteModalTitle": {
+      "message": "Þýða skýrslu í afrit"
+    },
+    "noteOutputMode": {
+      "message": "Úttak"
+    },
+    "noteOutputBilingual": {
+      "message": "Tvítyngt (upprunalegt + þýðing)"
+    },
+    "noteOutputTranslation": {
+      "message": "Aðeins þýðing"
+    },
+    "noteOutputSplit": {
+      "message": "Skipt skjá"
+    },
+    "noteEstimate": {
+      "message": "$CHARS$ stafir · $COST$"
+    },
+    "costFree": {
+      "message": "ókeypis"
+    },
+    "costUnknown": {
+      "message": "kostnaður óþekktur"
+    },
+    "costEstimate": {
+      "message": "≈ $COST$"
+    },
+    "btnTranslate": {
+      "message": "Þýða"
+    },
+    "btnCancel": {
+      "message": "Hætta við"
+    },
+    "btnCopy": {
+      "message": "Afrita"
+    },
+    "btnCopied": {
+      "message": "Afritað"
+    },
+    "btnCopyFailed": {
+      "message": "Afritun mistókst"
+    },
+    "btnClose": {
+      "message": "Loka"
+    },
+    "selectionModalTitle": {
+      "message": "Þýðing"
+    },
+    "sectionNote": {
+      "message": "Þýðing á öllu skjali"
+    },
+    "settingOutputMode": {
+      "message": "Sjálfgefin úttak"
+    },
+    "settingOutputModeDesc": {
+      "message": "Notað þegar þú keyrir \"Þýða skjal í afrit…\"."
+    },
+    "settingTranslateTitle": {
+      "message": "Þýða skráarnafn"
+    },
+    "settingBacklink": {
+      "message": "Bæta við upprunatengli"
+    },
+    "settingTest": {
+      "message": "Prófa tengingu"
+    },
+    "settingTestDesc": {
+      "message": "Sendir eina stutta beiðni með núverandi stillingum."
+    },
+    "settingTesting": {
+      "message": "Prófar…"
+    },
+    "firstRunTitle": {
+      "message": "Veldu þýðingarstefnu"
+    },
+    "firstRunBody": {
+      "message": "Obsidian viðmótið þitt er á kínversku. Þýða erlendar glósur yfir á einfaldaða kínversku? Þú getur breytt þessu síðar í Stillingar → DualTran."
+    },
+    "firstRunYes": {
+      "message": "Þýða yfir á einfaldaða kínversku (mælt með)"
+    },
+    "firstRunNo": {
+      "message": "Halda ensku"
+    },
+    "firstRunLater": {
+      "message": "Síðar"
     }
   },
   "it": {
@@ -2951,6 +4889,120 @@ export const LOCALES: Record<string, LocaleCatalogue> = {
     },
     "noticeExample": {
       "message": "DualTran: $TEXT$"
+    },
+    "cmdSelectionView": {
+      "message": "Traduci selezione (solo visualizzazione)"
+    },
+    "ribbonTooltip": {
+      "message": "DualTran: traduci"
+    },
+    "settingsMenu": {
+      "message": "Impostazioni"
+    },
+    "noticeNoActiveNote": {
+      "message": "DualTran: apri prima una nota Markdown."
+    },
+    "noticeCancelled": {
+      "message": "DualTran: annullato."
+    },
+    "noticePartial": {
+      "message": "DualTran: $FAILED$ paragrafi hanno mantenuto il testo originale."
+    },
+    "noticeTooManyFailures": {
+      "message": "DualTran: troppi paragrafi non riusciti ($FAILED$/$TOTAL$) — nessun file è stato scritto."
+    },
+    "noticeTestOk": {
+      "message": "Connessione OK ($MODEL$, $MS$ ms)"
+    },
+    "loadingNoteProgress": {
+      "message": "DualTran: traduzione $DONE$/$TOTAL$"
+    },
+    "noteModalTitle": {
+      "message": "Traduci nota in una copia"
+    },
+    "noteOutputMode": {
+      "message": "Output"
+    },
+    "noteOutputBilingual": {
+      "message": "Bilingue (originale + traduzione)"
+    },
+    "noteOutputTranslation": {
+      "message": "Solo traduzione"
+    },
+    "noteOutputSplit": {
+      "message": "Vista divisa"
+    },
+    "noteEstimate": {
+      "message": "$CHARS$ caratteri · $COST$"
+    },
+    "costFree": {
+      "message": "gratuito"
+    },
+    "costUnknown": {
+      "message": "costo sconosciuto"
+    },
+    "costEstimate": {
+      "message": "≈ $COST$"
+    },
+    "btnTranslate": {
+      "message": "Traduci"
+    },
+    "btnCancel": {
+      "message": "Annulla"
+    },
+    "btnCopy": {
+      "message": "Copia"
+    },
+    "btnCopied": {
+      "message": "Copiato"
+    },
+    "btnCopyFailed": {
+      "message": "Copia non riuscita"
+    },
+    "btnClose": {
+      "message": "Chiudi"
+    },
+    "selectionModalTitle": {
+      "message": "Traduzione"
+    },
+    "sectionNote": {
+      "message": "Traduzione dell'intera nota"
+    },
+    "settingOutputMode": {
+      "message": "Output predefinito"
+    },
+    "settingOutputModeDesc": {
+      "message": "Usato quando esegui \"Traduci nota in una copia…\"."
+    },
+    "settingTranslateTitle": {
+      "message": "Traduci nome file"
+    },
+    "settingBacklink": {
+      "message": "Aggiungi backlink alla fonte"
+    },
+    "settingTest": {
+      "message": "Verifica connessione"
+    },
+    "settingTestDesc": {
+      "message": "Invia una breve richiesta con le impostazioni correnti."
+    },
+    "settingTesting": {
+      "message": "Verifica in corso…"
+    },
+    "firstRunTitle": {
+      "message": "Scegli una direzione di traduzione"
+    },
+    "firstRunBody": {
+      "message": "L'interfaccia di Obsidian è in cinese. Tradurre le note straniere in cinese semplificato? Puoi modificarlo in seguito in Impostazioni → DualTran."
+    },
+    "firstRunYes": {
+      "message": "Traduci in cinese semplificato (consigliato)"
+    },
+    "firstRunNo": {
+      "message": "Mantieni inglese"
+    },
+    "firstRunLater": {
+      "message": "Più tardi"
     }
   },
   "ja": {
@@ -3115,6 +5167,120 @@ export const LOCALES: Record<string, LocaleCatalogue> = {
     },
     "noticeExample": {
       "message": "DualTran: $TEXT$"
+    },
+    "cmdSelectionView": {
+      "message": "選択範囲を翻訳（表示のみ）"
+    },
+    "ribbonTooltip": {
+      "message": "DualTran: 翻訳"
+    },
+    "settingsMenu": {
+      "message": "設定"
+    },
+    "noticeNoActiveNote": {
+      "message": "DualTran: 先にMarkdownノートを開いてください"
+    },
+    "noticeCancelled": {
+      "message": "DualTran: キャンセルしました"
+    },
+    "noticePartial": {
+      "message": "DualTran: $FAILED$個の段落は原文のままです"
+    },
+    "noticeTooManyFailures": {
+      "message": "DualTran: 失敗した段落が多すぎます（$FAILED$/$TOTAL$）— ファイルは書き込まれませんでした"
+    },
+    "noticeTestOk": {
+      "message": "接続OK（$MODEL$、$MS$ ms）"
+    },
+    "loadingNoteProgress": {
+      "message": "DualTran: 翻訳中 $DONE$/$TOTAL$"
+    },
+    "noteModalTitle": {
+      "message": "ノートをコピーに翻訳"
+    },
+    "noteOutputMode": {
+      "message": "出力"
+    },
+    "noteOutputBilingual": {
+      "message": "バイリンガル（原文＋翻訳）"
+    },
+    "noteOutputTranslation": {
+      "message": "翻訳のみ"
+    },
+    "noteOutputSplit": {
+      "message": "分割ビュー"
+    },
+    "noteEstimate": {
+      "message": "$CHARS$文字 · $COST$"
+    },
+    "costFree": {
+      "message": "無料"
+    },
+    "costUnknown": {
+      "message": "コスト不明"
+    },
+    "costEstimate": {
+      "message": "≈ $COST$"
+    },
+    "btnTranslate": {
+      "message": "翻訳"
+    },
+    "btnCancel": {
+      "message": "キャンセル"
+    },
+    "btnCopy": {
+      "message": "コピー"
+    },
+    "btnCopied": {
+      "message": "コピーしました"
+    },
+    "btnCopyFailed": {
+      "message": "コピー失敗"
+    },
+    "btnClose": {
+      "message": "閉じる"
+    },
+    "selectionModalTitle": {
+      "message": "翻訳"
+    },
+    "sectionNote": {
+      "message": "ノート全体の翻訳"
+    },
+    "settingOutputMode": {
+      "message": "デフォルト出力"
+    },
+    "settingOutputModeDesc": {
+      "message": "「ノートをコピーに翻訳…」を実行したときに使用されます。"
+    },
+    "settingTranslateTitle": {
+      "message": "ファイル名を翻訳"
+    },
+    "settingBacklink": {
+      "message": "ソースのバックリンクを追加"
+    },
+    "settingTest": {
+      "message": "接続をテスト"
+    },
+    "settingTestDesc": {
+      "message": "現在の設定で短いリクエストを1回送信します"
+    },
+    "settingTesting": {
+      "message": "テスト中…"
+    },
+    "firstRunTitle": {
+      "message": "翻訳方向を選択"
+    },
+    "firstRunBody": {
+      "message": "Obsidianのインターフェースは中国語です。外国語のノートを簡体字中国語に翻訳しますか？この設定は後で設定 → DualTranから変更できます"
+    },
+    "firstRunYes": {
+      "message": "簡体字中国語に翻訳（推奨）"
+    },
+    "firstRunNo": {
+      "message": "英語のままにする"
+    },
+    "firstRunLater": {
+      "message": "後で"
     }
   },
   "ko": {
@@ -3279,6 +5445,120 @@ export const LOCALES: Record<string, LocaleCatalogue> = {
     },
     "noticeExample": {
       "message": "DualTran: $TEXT$"
+    },
+    "cmdSelectionView": {
+      "message": "선택 영역 번역 (보기 전용)"
+    },
+    "ribbonTooltip": {
+      "message": "DualTran: 번역"
+    },
+    "settingsMenu": {
+      "message": "설정"
+    },
+    "noticeNoActiveNote": {
+      "message": "DualTran: 먼저 Markdown 노트를 여세요."
+    },
+    "noticeCancelled": {
+      "message": "DualTran: 취소됨."
+    },
+    "noticePartial": {
+      "message": "DualTran: $FAILED$개 문단이 원문을 유지했습니다."
+    },
+    "noticeTooManyFailures": {
+      "message": "DualTran: 실패한 문단이 너무 많습니다 ($FAILED$/$TOTAL$) — 파일이 작성되지 않았습니다."
+    },
+    "noticeTestOk": {
+      "message": "연결 정상 ($MODEL$, $MS$ ms)"
+    },
+    "loadingNoteProgress": {
+      "message": "DualTran: 번역 중 $DONE$/$TOTAL$"
+    },
+    "noteModalTitle": {
+      "message": "노트를 사본으로 번역"
+    },
+    "noteOutputMode": {
+      "message": "출력"
+    },
+    "noteOutputBilingual": {
+      "message": "이중 언어 (원문 + 번역)"
+    },
+    "noteOutputTranslation": {
+      "message": "번역만"
+    },
+    "noteOutputSplit": {
+      "message": "분할 보기"
+    },
+    "noteEstimate": {
+      "message": "$CHARS$자 · $COST$"
+    },
+    "costFree": {
+      "message": "무료"
+    },
+    "costUnknown": {
+      "message": "비용 알 수 없음"
+    },
+    "costEstimate": {
+      "message": "≈ $COST$"
+    },
+    "btnTranslate": {
+      "message": "번역"
+    },
+    "btnCancel": {
+      "message": "취소"
+    },
+    "btnCopy": {
+      "message": "복사"
+    },
+    "btnCopied": {
+      "message": "복사됨"
+    },
+    "btnCopyFailed": {
+      "message": "복사 실패"
+    },
+    "btnClose": {
+      "message": "닫기"
+    },
+    "selectionModalTitle": {
+      "message": "번역"
+    },
+    "sectionNote": {
+      "message": "노트 전체 번역"
+    },
+    "settingOutputMode": {
+      "message": "기본 출력"
+    },
+    "settingOutputModeDesc": {
+      "message": "\"노트를 복사본으로 번역…\" 실행 시 사용됩니다."
+    },
+    "settingTranslateTitle": {
+      "message": "파일 이름 번역"
+    },
+    "settingBacklink": {
+      "message": "소스 백링크 추가"
+    },
+    "settingTest": {
+      "message": "연결 테스트"
+    },
+    "settingTestDesc": {
+      "message": "현재 설정으로 짧은 요청을 한 번 보냅니다."
+    },
+    "settingTesting": {
+      "message": "테스트 중…"
+    },
+    "firstRunTitle": {
+      "message": "번역 방향 선택"
+    },
+    "firstRunBody": {
+      "message": "Obsidian 인터페이스가 중국어입니다. 외국어 노트를 간체 중국어로 번역하시겠습니까? 나중에 설정 → DualTran에서 변경할 수 있습니다."
+    },
+    "firstRunYes": {
+      "message": "간체 중국어로 번역 (권장)"
+    },
+    "firstRunNo": {
+      "message": "영어 유지"
+    },
+    "firstRunLater": {
+      "message": "나중에"
     }
   },
   "lv": {
@@ -3443,6 +5723,120 @@ export const LOCALES: Record<string, LocaleCatalogue> = {
     },
     "noticeExample": {
       "message": "DualTran: $TEXT$"
+    },
+    "cmdSelectionView": {
+      "message": "Tulkot atlasi (tikai skatīšanās)"
+    },
+    "ribbonTooltip": {
+      "message": "DualTran: tulkot"
+    },
+    "settingsMenu": {
+      "message": "Iestatījumi"
+    },
+    "noticeNoActiveNote": {
+      "message": "DualTran: vispirms atveriet Markdown piezīmi."
+    },
+    "noticeCancelled": {
+      "message": "DualTran: atcelts."
+    },
+    "noticePartial": {
+      "message": "DualTran: $FAILED$ rindkopām saglabāts oriģinālais teksts."
+    },
+    "noticeTooManyFailures": {
+      "message": "DualTran: pārāk daudz rindkopu neizdevās ($FAILED$/$TOTAL$) — fails netika ierakstīts."
+    },
+    "noticeTestOk": {
+      "message": "Savienojums OK ($MODEL$, $MS$ ms)"
+    },
+    "loadingNoteProgress": {
+      "message": "DualTran: tulko $DONE$/$TOTAL$"
+    },
+    "noteModalTitle": {
+      "message": "Tulkot piezīmi uz kopiju"
+    },
+    "noteOutputMode": {
+      "message": "Izvade"
+    },
+    "noteOutputBilingual": {
+      "message": "Divvalodu (oriģināls + tulkojums)"
+    },
+    "noteOutputTranslation": {
+      "message": "Tikai tulkojums"
+    },
+    "noteOutputSplit": {
+      "message": "Dalīts skats"
+    },
+    "noteEstimate": {
+      "message": "$CHARS$ rakstzīmes · $COST$"
+    },
+    "costFree": {
+      "message": "bezmaksas"
+    },
+    "costUnknown": {
+      "message": "izmaksas nav zināmas"
+    },
+    "costEstimate": {
+      "message": "≈ $COST$"
+    },
+    "btnTranslate": {
+      "message": "Tulkot"
+    },
+    "btnCancel": {
+      "message": "Atcelt"
+    },
+    "btnCopy": {
+      "message": "Kopēt"
+    },
+    "btnCopied": {
+      "message": "Kopēts"
+    },
+    "btnCopyFailed": {
+      "message": "Kopēšana neizdevās"
+    },
+    "btnClose": {
+      "message": "Aizvērt"
+    },
+    "selectionModalTitle": {
+      "message": "Tulkojums"
+    },
+    "sectionNote": {
+      "message": "Visas piezīmes tulkojums"
+    },
+    "settingOutputMode": {
+      "message": "Noklusējuma izvade"
+    },
+    "settingOutputModeDesc": {
+      "message": "Tiek izmantots, kad palaižat \"Tulkot piezīmi uz kopiju…\"."
+    },
+    "settingTranslateTitle": {
+      "message": "Tulkot faila nosaukumu"
+    },
+    "settingBacklink": {
+      "message": "Pievienot avota atpakaļsaiti"
+    },
+    "settingTest": {
+      "message": "Pārbaudīt savienojumu"
+    },
+    "settingTestDesc": {
+      "message": "Nosūta vienu īsu pieprasījumu ar pašreizējiem iestatījumiem."
+    },
+    "settingTesting": {
+      "message": "Pārbauda…"
+    },
+    "firstRunTitle": {
+      "message": "Izvēlieties tulkošanas virzienu"
+    },
+    "firstRunBody": {
+      "message": "Jūsu Obsidian saskarne ir ķīniešu valodā. Tulkot ārzemju piezīmes vienkāršotajā ķīniešu valodā? To varat mainīt vēlāk sadaļā Iestatījumi → DualTran."
+    },
+    "firstRunYes": {
+      "message": "Tulkot vienkāršotajā ķīniešu valodā (ieteicams)"
+    },
+    "firstRunNo": {
+      "message": "Saglabāt angļu valodā"
+    },
+    "firstRunLater": {
+      "message": "Vēlāk"
     }
   },
   "nl": {
@@ -3607,6 +6001,120 @@ export const LOCALES: Record<string, LocaleCatalogue> = {
     },
     "noticeExample": {
       "message": "DualTran: $TEXT$"
+    },
+    "cmdSelectionView": {
+      "message": "Selectie vertalen (alleen weergave)"
+    },
+    "ribbonTooltip": {
+      "message": "DualTran: vertalen"
+    },
+    "settingsMenu": {
+      "message": "Instellingen"
+    },
+    "noticeNoActiveNote": {
+      "message": "DualTran: open eerst een Markdown-notitie."
+    },
+    "noticeCancelled": {
+      "message": "DualTran: geannuleerd."
+    },
+    "noticePartial": {
+      "message": "DualTran: $FAILED$ alinea's behielden de originele tekst."
+    },
+    "noticeTooManyFailures": {
+      "message": "DualTran: te veel alinea's mislukt ($FAILED$/$TOTAL$) — er is geen bestand geschreven."
+    },
+    "noticeTestOk": {
+      "message": "Verbinding OK ($MODEL$, $MS$ ms)"
+    },
+    "loadingNoteProgress": {
+      "message": "DualTran: vertalen $DONE$/$TOTAL$"
+    },
+    "noteModalTitle": {
+      "message": "Notitie vertalen naar een kopie"
+    },
+    "noteOutputMode": {
+      "message": "Uitvoer"
+    },
+    "noteOutputBilingual": {
+      "message": "Tweetalig (origineel + vertaling)"
+    },
+    "noteOutputTranslation": {
+      "message": "Alleen vertaling"
+    },
+    "noteOutputSplit": {
+      "message": "Gesplitste weergave"
+    },
+    "noteEstimate": {
+      "message": "$CHARS$ tekens · $COST$"
+    },
+    "costFree": {
+      "message": "gratis"
+    },
+    "costUnknown": {
+      "message": "kosten onbekend"
+    },
+    "costEstimate": {
+      "message": "≈ $COST$"
+    },
+    "btnTranslate": {
+      "message": "Vertalen"
+    },
+    "btnCancel": {
+      "message": "Annuleren"
+    },
+    "btnCopy": {
+      "message": "Kopiëren"
+    },
+    "btnCopied": {
+      "message": "Gekopieerd"
+    },
+    "btnCopyFailed": {
+      "message": "Kopiëren mislukt"
+    },
+    "btnClose": {
+      "message": "Sluiten"
+    },
+    "selectionModalTitle": {
+      "message": "Vertaling"
+    },
+    "sectionNote": {
+      "message": "Volledige notitie vertalen"
+    },
+    "settingOutputMode": {
+      "message": "Standaarduitvoer"
+    },
+    "settingOutputModeDesc": {
+      "message": "Wordt gebruikt wanneer je \"Notitie vertalen naar een kopie…\" uitvoert."
+    },
+    "settingTranslateTitle": {
+      "message": "Bestandsnaam vertalen"
+    },
+    "settingBacklink": {
+      "message": "Bronbacklink toevoegen"
+    },
+    "settingTest": {
+      "message": "Verbinding testen"
+    },
+    "settingTestDesc": {
+      "message": "Verstuurt één kort verzoek met de huidige instellingen."
+    },
+    "settingTesting": {
+      "message": "Testen…"
+    },
+    "firstRunTitle": {
+      "message": "Kies een vertaalrichting"
+    },
+    "firstRunBody": {
+      "message": "Je Obsidian-interface is Chinees. Buitenlandse notities naar Vereenvoudigd Chinees vertalen? Je kunt dit later wijzigen in Instellingen → DualTran."
+    },
+    "firstRunYes": {
+      "message": "Naar Vereenvoudigd Chinees vertalen (aanbevolen)"
+    },
+    "firstRunNo": {
+      "message": "Engels behouden"
+    },
+    "firstRunLater": {
+      "message": "Later"
     }
   },
   "no": {
@@ -3771,6 +6279,120 @@ export const LOCALES: Record<string, LocaleCatalogue> = {
     },
     "noticeExample": {
       "message": "DualTran: $TEXT$"
+    },
+    "cmdSelectionView": {
+      "message": "Oversett utvalg (kun visning)"
+    },
+    "ribbonTooltip": {
+      "message": "DualTran: oversett"
+    },
+    "settingsMenu": {
+      "message": "Innstillinger"
+    },
+    "noticeNoActiveNote": {
+      "message": "DualTran: åpne et Markdown-notat først."
+    },
+    "noticeCancelled": {
+      "message": "DualTran: avbrutt."
+    },
+    "noticePartial": {
+      "message": "DualTran: $FAILED$ avsnitt beholdt originalteksten."
+    },
+    "noticeTooManyFailures": {
+      "message": "DualTran: for mange avsnitt feilet ($FAILED$/$TOTAL$) — ingen fil ble skrevet."
+    },
+    "noticeTestOk": {
+      "message": "Tilkobling OK ($MODEL$, $MS$ ms)"
+    },
+    "loadingNoteProgress": {
+      "message": "DualTran: oversetter $DONE$/$TOTAL$"
+    },
+    "noteModalTitle": {
+      "message": "Oversett notat til en kopi"
+    },
+    "noteOutputMode": {
+      "message": "Utdata"
+    },
+    "noteOutputBilingual": {
+      "message": "Tospråklig (original + oversettelse)"
+    },
+    "noteOutputTranslation": {
+      "message": "Kun oversettelse"
+    },
+    "noteOutputSplit": {
+      "message": "Delt visning"
+    },
+    "noteEstimate": {
+      "message": "$CHARS$ tegn · $COST$"
+    },
+    "costFree": {
+      "message": "gratis"
+    },
+    "costUnknown": {
+      "message": "kostnad ukjent"
+    },
+    "costEstimate": {
+      "message": "≈ $COST$"
+    },
+    "btnTranslate": {
+      "message": "Oversette"
+    },
+    "btnCancel": {
+      "message": "Avbryt"
+    },
+    "btnCopy": {
+      "message": "Kopiere"
+    },
+    "btnCopied": {
+      "message": "Kopiert"
+    },
+    "btnCopyFailed": {
+      "message": "Kopiering mislyktes"
+    },
+    "btnClose": {
+      "message": "Lukk"
+    },
+    "selectionModalTitle": {
+      "message": "Oversettelse"
+    },
+    "sectionNote": {
+      "message": "Oversettelse av hele notatet"
+    },
+    "settingOutputMode": {
+      "message": "Standard utdata"
+    },
+    "settingOutputModeDesc": {
+      "message": "Brukes når du kjører \"Oversett notat til en kopi…\"."
+    },
+    "settingTranslateTitle": {
+      "message": "Oversett filnavn"
+    },
+    "settingBacklink": {
+      "message": "Legg til kildebacklink"
+    },
+    "settingTest": {
+      "message": "Test tilkobling"
+    },
+    "settingTestDesc": {
+      "message": "Sender én kort forespørsel med gjeldende innstillinger."
+    },
+    "settingTesting": {
+      "message": "Tester…"
+    },
+    "firstRunTitle": {
+      "message": "Velg en oversettelsesretning"
+    },
+    "firstRunBody": {
+      "message": "Obsidian-grensesnittet ditt er på kinesisk. Oversette fremmedspråklige notater til forenklet kinesisk? Du kan endre dette senere i Innstillinger → DualTran."
+    },
+    "firstRunYes": {
+      "message": "Oversett til forenklet kinesisk (anbefalt)"
+    },
+    "firstRunNo": {
+      "message": "Behold engelsk"
+    },
+    "firstRunLater": {
+      "message": "Senere"
     }
   },
   "pl": {
@@ -3935,6 +6557,120 @@ export const LOCALES: Record<string, LocaleCatalogue> = {
     },
     "noticeExample": {
       "message": "DualTran: $TEXT$"
+    },
+    "cmdSelectionView": {
+      "message": "Przetłumacz zaznaczenie (tylko podgląd)"
+    },
+    "ribbonTooltip": {
+      "message": "DualTran: przetłumacz"
+    },
+    "settingsMenu": {
+      "message": "Ustawienia"
+    },
+    "noticeNoActiveNote": {
+      "message": "DualTran: najpierw otwórz notatkę Markdown."
+    },
+    "noticeCancelled": {
+      "message": "DualTran: anulowano."
+    },
+    "noticePartial": {
+      "message": "DualTran: $FAILED$ akapitów zachowało oryginalny tekst."
+    },
+    "noticeTooManyFailures": {
+      "message": "DualTran: zbyt wiele akapitów nie powiodło się ($FAILED$/$TOTAL$) — plik nie został zapisany."
+    },
+    "noticeTestOk": {
+      "message": "Połączenie OK ($MODEL$, $MS$ ms)"
+    },
+    "loadingNoteProgress": {
+      "message": "DualTran: tłumaczenie $DONE$/$TOTAL$"
+    },
+    "noteModalTitle": {
+      "message": "Przetłumacz notatkę do kopii"
+    },
+    "noteOutputMode": {
+      "message": "Dane wyjściowe"
+    },
+    "noteOutputBilingual": {
+      "message": "Dwujęzyczna (oryginał + tłumaczenie)"
+    },
+    "noteOutputTranslation": {
+      "message": "Tylko tłumaczenie"
+    },
+    "noteOutputSplit": {
+      "message": "Widok podzielony"
+    },
+    "noteEstimate": {
+      "message": "$CHARS$ znaków · $COST$"
+    },
+    "costFree": {
+      "message": "bezpłatnie"
+    },
+    "costUnknown": {
+      "message": "koszt nieznany"
+    },
+    "costEstimate": {
+      "message": "≈ $COST$"
+    },
+    "btnTranslate": {
+      "message": "Tłumacz"
+    },
+    "btnCancel": {
+      "message": "Anuluj"
+    },
+    "btnCopy": {
+      "message": "Kopiuj"
+    },
+    "btnCopied": {
+      "message": "Skopiowano"
+    },
+    "btnCopyFailed": {
+      "message": "Kopiowanie nie powiodło się"
+    },
+    "btnClose": {
+      "message": "Zamknij"
+    },
+    "selectionModalTitle": {
+      "message": "Tłumaczenie"
+    },
+    "sectionNote": {
+      "message": "Tłumaczenie całej notatki"
+    },
+    "settingOutputMode": {
+      "message": "Domyślne dane wyjściowe"
+    },
+    "settingOutputModeDesc": {
+      "message": "Używane podczas uruchamiania „Przetłumacz notatkę do kopii…”."
+    },
+    "settingTranslateTitle": {
+      "message": "Tłumacz nazwę pliku"
+    },
+    "settingBacklink": {
+      "message": "Dodaj link źródłowy"
+    },
+    "settingTest": {
+      "message": "Testuj połączenie"
+    },
+    "settingTestDesc": {
+      "message": "Wysyła jedno krótkie żądanie z bieżącymi ustawieniami."
+    },
+    "settingTesting": {
+      "message": "Testowanie…"
+    },
+    "firstRunTitle": {
+      "message": "Wybierz kierunek tłumaczenia"
+    },
+    "firstRunBody": {
+      "message": "Twój interfejs Obsidian jest w języku chińskim. Tłumaczyć zagraniczne notatki na uproszczony chiński? Możesz to zmienić później w Ustawienia → DualTran."
+    },
+    "firstRunYes": {
+      "message": "Tłumacz na uproszczony chiński (zalecane)"
+    },
+    "firstRunNo": {
+      "message": "Pozostaw angielski"
+    },
+    "firstRunLater": {
+      "message": "Później"
     }
   },
   "pt_BR": {
@@ -4099,6 +6835,120 @@ export const LOCALES: Record<string, LocaleCatalogue> = {
     },
     "noticeExample": {
       "message": "DualTran: $TEXT$"
+    },
+    "cmdSelectionView": {
+      "message": "Traduzir seleção (somente visualização)"
+    },
+    "ribbonTooltip": {
+      "message": "DualTran: traduzir"
+    },
+    "settingsMenu": {
+      "message": "Configurações"
+    },
+    "noticeNoActiveNote": {
+      "message": "DualTran: abra uma nota Markdown primeiro."
+    },
+    "noticeCancelled": {
+      "message": "DualTran: cancelado."
+    },
+    "noticePartial": {
+      "message": "DualTran: $FAILED$ parágrafos mantiveram o texto original."
+    },
+    "noticeTooManyFailures": {
+      "message": "DualTran: muitos parágrafos falharam ($FAILED$/$TOTAL$) — nenhum arquivo foi gravado."
+    },
+    "noticeTestOk": {
+      "message": "Conexão OK ($MODEL$, $MS$ ms)"
+    },
+    "loadingNoteProgress": {
+      "message": "DualTran: traduzindo $DONE$/$TOTAL$"
+    },
+    "noteModalTitle": {
+      "message": "Traduzir nota para uma cópia"
+    },
+    "noteOutputMode": {
+      "message": "Saída"
+    },
+    "noteOutputBilingual": {
+      "message": "Bilíngue (original + tradução)"
+    },
+    "noteOutputTranslation": {
+      "message": "Somente tradução"
+    },
+    "noteOutputSplit": {
+      "message": "Visão dividida"
+    },
+    "noteEstimate": {
+      "message": "$CHARS$ caracteres · $COST$"
+    },
+    "costFree": {
+      "message": "grátis"
+    },
+    "costUnknown": {
+      "message": "custo desconhecido"
+    },
+    "costEstimate": {
+      "message": "≈ $COST$"
+    },
+    "btnTranslate": {
+      "message": "Traduzir"
+    },
+    "btnCancel": {
+      "message": "Cancelar"
+    },
+    "btnCopy": {
+      "message": "Copiar"
+    },
+    "btnCopied": {
+      "message": "Copiado"
+    },
+    "btnCopyFailed": {
+      "message": "Falha ao copiar"
+    },
+    "btnClose": {
+      "message": "Fechar"
+    },
+    "selectionModalTitle": {
+      "message": "Tradução"
+    },
+    "sectionNote": {
+      "message": "Tradução da nota inteira"
+    },
+    "settingOutputMode": {
+      "message": "Saída padrão"
+    },
+    "settingOutputModeDesc": {
+      "message": "Usado quando você executa \"Traduzir nota para uma cópia…\"."
+    },
+    "settingTranslateTitle": {
+      "message": "Traduzir nome do arquivo"
+    },
+    "settingBacklink": {
+      "message": "Adicionar backlink de origem"
+    },
+    "settingTest": {
+      "message": "Testar conexão"
+    },
+    "settingTestDesc": {
+      "message": "Envia uma requisição curta com as configurações atuais."
+    },
+    "settingTesting": {
+      "message": "Testando…"
+    },
+    "firstRunTitle": {
+      "message": "Escolha uma direção de tradução"
+    },
+    "firstRunBody": {
+      "message": "Sua interface do Obsidian está em chinês. Traduzir notas estrangeiras para chinês simplificado? Você pode alterar isso depois em Configurações → DualTran."
+    },
+    "firstRunYes": {
+      "message": "Traduzir para chinês simplificado (recomendado)"
+    },
+    "firstRunNo": {
+      "message": "Manter inglês"
+    },
+    "firstRunLater": {
+      "message": "Depois"
     }
   },
   "pt_PT": {
@@ -4263,6 +7113,120 @@ export const LOCALES: Record<string, LocaleCatalogue> = {
     },
     "noticeExample": {
       "message": "DualTran: $TEXT$"
+    },
+    "cmdSelectionView": {
+      "message": "Traduzir seleção (apenas visualização)"
+    },
+    "ribbonTooltip": {
+      "message": "DualTran: traduzir"
+    },
+    "settingsMenu": {
+      "message": "Configurações"
+    },
+    "noticeNoActiveNote": {
+      "message": "DualTran: abra primeiro uma nota Markdown."
+    },
+    "noticeCancelled": {
+      "message": "DualTran: cancelado."
+    },
+    "noticePartial": {
+      "message": "DualTran: $FAILED$ parágrafos mantiveram o texto original."
+    },
+    "noticeTooManyFailures": {
+      "message": "DualTran: demasiados parágrafos falharam ($FAILED$/$TOTAL$) — nenhum ficheiro foi escrito."
+    },
+    "noticeTestOk": {
+      "message": "Ligação OK ($MODEL$, $MS$ ms)"
+    },
+    "loadingNoteProgress": {
+      "message": "DualTran: a traduzir $DONE$/$TOTAL$"
+    },
+    "noteModalTitle": {
+      "message": "Traduzir nota para uma cópia"
+    },
+    "noteOutputMode": {
+      "message": "Saída"
+    },
+    "noteOutputBilingual": {
+      "message": "Bilingue (original + tradução)"
+    },
+    "noteOutputTranslation": {
+      "message": "Apenas tradução"
+    },
+    "noteOutputSplit": {
+      "message": "Vista dividida"
+    },
+    "noteEstimate": {
+      "message": "$CHARS$ caracteres · $COST$"
+    },
+    "costFree": {
+      "message": "gratuito"
+    },
+    "costUnknown": {
+      "message": "custo desconhecido"
+    },
+    "costEstimate": {
+      "message": "≈ $COST$"
+    },
+    "btnTranslate": {
+      "message": "Traduzir"
+    },
+    "btnCancel": {
+      "message": "Cancelar"
+    },
+    "btnCopy": {
+      "message": "Copiar"
+    },
+    "btnCopied": {
+      "message": "Copiado"
+    },
+    "btnCopyFailed": {
+      "message": "Falha ao copiar"
+    },
+    "btnClose": {
+      "message": "Fechar"
+    },
+    "selectionModalTitle": {
+      "message": "Tradução"
+    },
+    "sectionNote": {
+      "message": "Tradução da nota completa"
+    },
+    "settingOutputMode": {
+      "message": "Saída predefinida"
+    },
+    "settingOutputModeDesc": {
+      "message": "Usado quando executa \"Traduzir nota para uma cópia…\"."
+    },
+    "settingTranslateTitle": {
+      "message": "Traduzir nome do ficheiro"
+    },
+    "settingBacklink": {
+      "message": "Adicionar backlink de origem"
+    },
+    "settingTest": {
+      "message": "Testar ligação"
+    },
+    "settingTestDesc": {
+      "message": "Envia um pedido curto com as definições atuais."
+    },
+    "settingTesting": {
+      "message": "A testar…"
+    },
+    "firstRunTitle": {
+      "message": "Escolha uma direção de tradução"
+    },
+    "firstRunBody": {
+      "message": "A interface do seu Obsidian está em chinês. Traduzir notas estrangeiras para chinês simplificado? Pode alterar isto mais tarde em Definições → DualTran."
+    },
+    "firstRunYes": {
+      "message": "Traduzir para chinês simplificado (recomendado)"
+    },
+    "firstRunNo": {
+      "message": "Manter inglês"
+    },
+    "firstRunLater": {
+      "message": "Mais tarde"
     }
   },
   "ro": {
@@ -4427,6 +7391,120 @@ export const LOCALES: Record<string, LocaleCatalogue> = {
     },
     "noticeExample": {
       "message": "DualTran: $TEXT$"
+    },
+    "cmdSelectionView": {
+      "message": "Tradu selecția (doar vizualizare)"
+    },
+    "ribbonTooltip": {
+      "message": "DualTran: traduce"
+    },
+    "settingsMenu": {
+      "message": "Reglări"
+    },
+    "noticeNoActiveNote": {
+      "message": "DualTran: deschide mai întâi o notă Markdown."
+    },
+    "noticeCancelled": {
+      "message": "DualTran: anulat."
+    },
+    "noticePartial": {
+      "message": "DualTran: $FAILED$ paragrafe au păstrat textul original."
+    },
+    "noticeTooManyFailures": {
+      "message": "DualTran: prea multe paragrafe au eșuat ($FAILED$/$TOTAL$) — niciun fișier nu a fost scris."
+    },
+    "noticeTestOk": {
+      "message": "Conexiune OK ($MODEL$, $MS$ ms)"
+    },
+    "loadingNoteProgress": {
+      "message": "DualTran: traducere $DONE$/$TOTAL$"
+    },
+    "noteModalTitle": {
+      "message": "Tradu nota într-o copie"
+    },
+    "noteOutputMode": {
+      "message": "Ieșire"
+    },
+    "noteOutputBilingual": {
+      "message": "Bilingv (original + traducere)"
+    },
+    "noteOutputTranslation": {
+      "message": "Doar traducere"
+    },
+    "noteOutputSplit": {
+      "message": "Vizualizare divizată"
+    },
+    "noteEstimate": {
+      "message": "$CHARS$ caractere · $COST$"
+    },
+    "costFree": {
+      "message": "gratuit"
+    },
+    "costUnknown": {
+      "message": "cost necunoscut"
+    },
+    "costEstimate": {
+      "message": "≈ $COST$"
+    },
+    "btnTranslate": {
+      "message": "Tradu"
+    },
+    "btnCancel": {
+      "message": "Anulează"
+    },
+    "btnCopy": {
+      "message": "Copiază"
+    },
+    "btnCopied": {
+      "message": "Copiat"
+    },
+    "btnCopyFailed": {
+      "message": "Copierea a eșuat"
+    },
+    "btnClose": {
+      "message": "Închide"
+    },
+    "selectionModalTitle": {
+      "message": "Traducere"
+    },
+    "sectionNote": {
+      "message": "Traducerea întregii note"
+    },
+    "settingOutputMode": {
+      "message": "Ieșire implicită"
+    },
+    "settingOutputModeDesc": {
+      "message": "Folosit când rulezi „Tradu notă într-o copie…”."
+    },
+    "settingTranslateTitle": {
+      "message": "Traducere nume fișier"
+    },
+    "settingBacklink": {
+      "message": "Adaugă link sursă"
+    },
+    "settingTest": {
+      "message": "Testează conexiunea"
+    },
+    "settingTestDesc": {
+      "message": "Trimite o cerere scurtă cu setările curente."
+    },
+    "settingTesting": {
+      "message": "Se testează…"
+    },
+    "firstRunTitle": {
+      "message": "Alege o direcție de traducere"
+    },
+    "firstRunBody": {
+      "message": "Interfața Obsidian este în chineză. Traduci notele străine în chineză simplificată? Poți schimba asta mai târziu în Setări → DualTran."
+    },
+    "firstRunYes": {
+      "message": "Tradu în chineză simplificată (recomandat)"
+    },
+    "firstRunNo": {
+      "message": "Păstrează engleza"
+    },
+    "firstRunLater": {
+      "message": "Mai târziu"
     }
   },
   "ru": {
@@ -4591,6 +7669,120 @@ export const LOCALES: Record<string, LocaleCatalogue> = {
     },
     "noticeExample": {
       "message": "DualTran: $TEXT$"
+    },
+    "cmdSelectionView": {
+      "message": "Перевести выделение (только просмотр)"
+    },
+    "ribbonTooltip": {
+      "message": "DualTran: перевести"
+    },
+    "settingsMenu": {
+      "message": "Настройки"
+    },
+    "noticeNoActiveNote": {
+      "message": "DualTran: сначала откройте заметку Markdown."
+    },
+    "noticeCancelled": {
+      "message": "DualTran: отменено."
+    },
+    "noticePartial": {
+      "message": "DualTran: $FAILED$ абзацев оставлены без перевода."
+    },
+    "noticeTooManyFailures": {
+      "message": "DualTran: слишком много абзацев с ошибками ($FAILED$/$TOTAL$) — файл не записан."
+    },
+    "noticeTestOk": {
+      "message": "Соединение установлено ($MODEL$, $MS$ мс)"
+    },
+    "loadingNoteProgress": {
+      "message": "DualTran: перевод $DONE$/$TOTAL$"
+    },
+    "noteModalTitle": {
+      "message": "Перевести заметку в копию"
+    },
+    "noteOutputMode": {
+      "message": "Вывод"
+    },
+    "noteOutputBilingual": {
+      "message": "Двуязычный (оригинал + перевод)"
+    },
+    "noteOutputTranslation": {
+      "message": "Только перевод"
+    },
+    "noteOutputSplit": {
+      "message": "Разделенный вид"
+    },
+    "noteEstimate": {
+      "message": "$CHARS$ символов · $COST$"
+    },
+    "costFree": {
+      "message": "бесплатно"
+    },
+    "costUnknown": {
+      "message": "стоимость неизвестна"
+    },
+    "costEstimate": {
+      "message": "≈ $COST$"
+    },
+    "btnTranslate": {
+      "message": "Перевести"
+    },
+    "btnCancel": {
+      "message": "Отмена"
+    },
+    "btnCopy": {
+      "message": "Копировать"
+    },
+    "btnCopied": {
+      "message": "Скопировано"
+    },
+    "btnCopyFailed": {
+      "message": "Не удалось скопировать"
+    },
+    "btnClose": {
+      "message": "Закрыть"
+    },
+    "selectionModalTitle": {
+      "message": "Перевод"
+    },
+    "sectionNote": {
+      "message": "Перевод всей заметки"
+    },
+    "settingOutputMode": {
+      "message": "Вывод по умолчанию"
+    },
+    "settingOutputModeDesc": {
+      "message": "Используется при выполнении «Перевести заметку в копию…»."
+    },
+    "settingTranslateTitle": {
+      "message": "Переводить имя файла"
+    },
+    "settingBacklink": {
+      "message": "Добавлять обратную ссылку на источник"
+    },
+    "settingTest": {
+      "message": "Проверить соединение"
+    },
+    "settingTestDesc": {
+      "message": "Отправляет один короткий запрос с текущими настройками."
+    },
+    "settingTesting": {
+      "message": "Проверка…"
+    },
+    "firstRunTitle": {
+      "message": "Выберите направление перевода"
+    },
+    "firstRunBody": {
+      "message": "Ваш интерфейс Obsidian на китайском. Переводить иностранные заметки на упрощённый китайский? Это можно изменить позже в Настройки → DualTran."
+    },
+    "firstRunYes": {
+      "message": "Переводить на упрощённый китайский (рекомендуется)"
+    },
+    "firstRunNo": {
+      "message": "Оставить английский"
+    },
+    "firstRunLater": {
+      "message": "Позже"
     }
   },
   "sl": {
@@ -4755,6 +7947,120 @@ export const LOCALES: Record<string, LocaleCatalogue> = {
     },
     "noticeExample": {
       "message": "DualTran: $TEXT$"
+    },
+    "cmdSelectionView": {
+      "message": "Prevedi izbor (samo pogled)"
+    },
+    "ribbonTooltip": {
+      "message": "DualTran: prevedi"
+    },
+    "settingsMenu": {
+      "message": "Nastavitve"
+    },
+    "noticeNoActiveNote": {
+      "message": "DualTran: najprej odprite opombo Markdown."
+    },
+    "noticeCancelled": {
+      "message": "DualTran: preklicano."
+    },
+    "noticePartial": {
+      "message": "DualTran: $FAILED$ odstavkov je obdržalo izvirno besedilo."
+    },
+    "noticeTooManyFailures": {
+      "message": "DualTran: preveč odstavkov ni uspelo ($FAILED$/$TOTAL$) — datoteka ni bila zapisana."
+    },
+    "noticeTestOk": {
+      "message": "Povezava OK ($MODEL$, $MS$ ms)"
+    },
+    "loadingNoteProgress": {
+      "message": "DualTran: prevajanje $DONE$/$TOTAL$"
+    },
+    "noteModalTitle": {
+      "message": "Prevedi opombo v kopijo"
+    },
+    "noteOutputMode": {
+      "message": "Izhod"
+    },
+    "noteOutputBilingual": {
+      "message": "Dvojezično (izvirnik + prevod)"
+    },
+    "noteOutputTranslation": {
+      "message": "Samo prevod"
+    },
+    "noteOutputSplit": {
+      "message": "Razdeljen pogled"
+    },
+    "noteEstimate": {
+      "message": "$CHARS$ znakov · $COST$"
+    },
+    "costFree": {
+      "message": "brezplačno"
+    },
+    "costUnknown": {
+      "message": "strošek neznan"
+    },
+    "costEstimate": {
+      "message": "≈ $COST$"
+    },
+    "btnTranslate": {
+      "message": "Prevedi"
+    },
+    "btnCancel": {
+      "message": "Prekliči"
+    },
+    "btnCopy": {
+      "message": "Kopirati"
+    },
+    "btnCopied": {
+      "message": "Kopirano"
+    },
+    "btnCopyFailed": {
+      "message": "Kopiranje ni uspelo"
+    },
+    "btnClose": {
+      "message": "Zapri"
+    },
+    "selectionModalTitle": {
+      "message": "Prevod"
+    },
+    "sectionNote": {
+      "message": "Prevod celotne beležke"
+    },
+    "settingOutputMode": {
+      "message": "Privzeti izhod"
+    },
+    "settingOutputModeDesc": {
+      "message": "Uporabljeno, ko zaženete »Prevedi beležko v kopijo …«."
+    },
+    "settingTranslateTitle": {
+      "message": "Prevedi ime datoteke"
+    },
+    "settingBacklink": {
+      "message": "Dodaj povratno povezavo na vir"
+    },
+    "settingTest": {
+      "message": "Preveri povezavo"
+    },
+    "settingTestDesc": {
+      "message": "Pošlje eno kratko zahtevo s trenutnimi nastavitvami."
+    },
+    "settingTesting": {
+      "message": "Preverjanje…"
+    },
+    "firstRunTitle": {
+      "message": "Izberite smer prevajanja"
+    },
+    "firstRunBody": {
+      "message": "Vaš vmesnik Obsidian je v kitajščini. Ali želite tuje zapiske prevesti v poenostavljeno kitajščino? To lahko pozneje spremenite v Nastavitve → DualTran."
+    },
+    "firstRunYes": {
+      "message": "Prevedi v poenostavljeno kitajščino (priporočeno)"
+    },
+    "firstRunNo": {
+      "message": "Ohrani angleščino"
+    },
+    "firstRunLater": {
+      "message": "Pozneje"
     }
   },
   "sr": {
@@ -4919,6 +8225,120 @@ export const LOCALES: Record<string, LocaleCatalogue> = {
     },
     "noticeExample": {
       "message": "DualTran: $TEXT$"
+    },
+    "cmdSelectionView": {
+      "message": "Prevedi selekciju (samo prikaz)"
+    },
+    "ribbonTooltip": {
+      "message": "DualTran: prevedi"
+    },
+    "settingsMenu": {
+      "message": "Подешавања"
+    },
+    "noticeNoActiveNote": {
+      "message": "DualTran: prvo otvori Markdown belešku."
+    },
+    "noticeCancelled": {
+      "message": "DualTran: otkazano."
+    },
+    "noticePartial": {
+      "message": "DualTran: $FAILED$ pasusa je zadržalo originalni tekst."
+    },
+    "noticeTooManyFailures": {
+      "message": "DualTran: previše pasusa nije uspelo ($FAILED$/$TOTAL$) — datoteka nije sačuvana."
+    },
+    "noticeTestOk": {
+      "message": "Veza je uspešna ($MODEL$, $MS$ ms)"
+    },
+    "loadingNoteProgress": {
+      "message": "DualTran: prevodim $DONE$/$TOTAL$"
+    },
+    "noteModalTitle": {
+      "message": "Prevedi belešku u kopiju"
+    },
+    "noteOutputMode": {
+      "message": "Izlaz"
+    },
+    "noteOutputBilingual": {
+      "message": "Dvojezično (original + prevod)"
+    },
+    "noteOutputTranslation": {
+      "message": "Samo prevod"
+    },
+    "noteOutputSplit": {
+      "message": "Podeljeni prikaz"
+    },
+    "noteEstimate": {
+      "message": "$CHARS$ znakova · $COST$"
+    },
+    "costFree": {
+      "message": "besplatno"
+    },
+    "costUnknown": {
+      "message": "cena nepoznata"
+    },
+    "costEstimate": {
+      "message": "≈ $COST$"
+    },
+    "btnTranslate": {
+      "message": "превести"
+    },
+    "btnCancel": {
+      "message": "Otkaži"
+    },
+    "btnCopy": {
+      "message": "Копирај"
+    },
+    "btnCopied": {
+      "message": "Копирано"
+    },
+    "btnCopyFailed": {
+      "message": "Kopiranje nije uspelo"
+    },
+    "btnClose": {
+      "message": "Zatvori"
+    },
+    "selectionModalTitle": {
+      "message": "Prevod"
+    },
+    "sectionNote": {
+      "message": "Prevod cele beleške"
+    },
+    "settingOutputMode": {
+      "message": "Podrazumevani izlaz"
+    },
+    "settingOutputModeDesc": {
+      "message": "Koristi se kada pokrenete „Prevedi belešku u kopiju…“."
+    },
+    "settingTranslateTitle": {
+      "message": "Prevedi naziv datoteke"
+    },
+    "settingBacklink": {
+      "message": "Dodaj povratni link izvora"
+    },
+    "settingTest": {
+      "message": "Testiraj vezu"
+    },
+    "settingTestDesc": {
+      "message": "Šalje jedan kratak zahtev sa trenutnim podešavanjima."
+    },
+    "settingTesting": {
+      "message": "Testiranje…"
+    },
+    "firstRunTitle": {
+      "message": "Izaberite smer prevođenja"
+    },
+    "firstRunBody": {
+      "message": "Vaš Obsidian interfejs je na kineskom. Prevesti strane beleške na pojednostavljeni kineski? Ovo možete kasnije promeniti u Podešavanja → DualTran."
+    },
+    "firstRunYes": {
+      "message": "Prevedi na pojednostavljeni kineski (preporučeno)"
+    },
+    "firstRunNo": {
+      "message": "Zadrži engleski"
+    },
+    "firstRunLater": {
+      "message": "Kasnije"
     }
   },
   "sv": {
@@ -5083,6 +8503,120 @@ export const LOCALES: Record<string, LocaleCatalogue> = {
     },
     "noticeExample": {
       "message": "DualTran: $TEXT$"
+    },
+    "cmdSelectionView": {
+      "message": "Översätt markering (endast visning)"
+    },
+    "ribbonTooltip": {
+      "message": "DualTran: översätt"
+    },
+    "settingsMenu": {
+      "message": "inställningar"
+    },
+    "noticeNoActiveNote": {
+      "message": "DualTran: öppna en Markdown-anteckning först."
+    },
+    "noticeCancelled": {
+      "message": "DualTran: avbruten."
+    },
+    "noticePartial": {
+      "message": "DualTran: $FAILED$ stycken behöll originaltexten."
+    },
+    "noticeTooManyFailures": {
+      "message": "DualTran: för många stycken misslyckades ($FAILED$/$TOTAL$) — ingen fil skrevs."
+    },
+    "noticeTestOk": {
+      "message": "Anslutning OK ($MODEL$, $MS$ ms)"
+    },
+    "loadingNoteProgress": {
+      "message": "DualTran: översätter $DONE$/$TOTAL$"
+    },
+    "noteModalTitle": {
+      "message": "Översätt anteckning till en kopia"
+    },
+    "noteOutputMode": {
+      "message": "Utdata"
+    },
+    "noteOutputBilingual": {
+      "message": "Tvåspråkig (original + översättning)"
+    },
+    "noteOutputTranslation": {
+      "message": "Endast översättning"
+    },
+    "noteOutputSplit": {
+      "message": "Delad vy"
+    },
+    "noteEstimate": {
+      "message": "$CHARS$ tecken · $COST$"
+    },
+    "costFree": {
+      "message": "gratis"
+    },
+    "costUnknown": {
+      "message": "kostnad okänd"
+    },
+    "costEstimate": {
+      "message": "≈ $COST$"
+    },
+    "btnTranslate": {
+      "message": "Översätt"
+    },
+    "btnCancel": {
+      "message": "Avbryt"
+    },
+    "btnCopy": {
+      "message": "Kopiera"
+    },
+    "btnCopied": {
+      "message": "Kopierat"
+    },
+    "btnCopyFailed": {
+      "message": "Kopiering misslyckades"
+    },
+    "btnClose": {
+      "message": "Stäng"
+    },
+    "selectionModalTitle": {
+      "message": "Översättning"
+    },
+    "sectionNote": {
+      "message": "Översätt hela anteckningen"
+    },
+    "settingOutputMode": {
+      "message": "Standardutdata"
+    },
+    "settingOutputModeDesc": {
+      "message": "Används när du kör \"Översätt anteckning till en kopia…\"."
+    },
+    "settingTranslateTitle": {
+      "message": "Översätt filnamn"
+    },
+    "settingBacklink": {
+      "message": "Lägg till källbaklänk"
+    },
+    "settingTest": {
+      "message": "Testa anslutning"
+    },
+    "settingTestDesc": {
+      "message": "Skickar en kort förfrågan med aktuella inställningar."
+    },
+    "settingTesting": {
+      "message": "Testar…"
+    },
+    "firstRunTitle": {
+      "message": "Välj översättningsriktning"
+    },
+    "firstRunBody": {
+      "message": "Ditt Obsidian-gränssnitt är på kinesiska. Översätt utländska anteckningar till förenklad kinesiska? Du kan ändra detta senare i Inställningar → DualTran."
+    },
+    "firstRunYes": {
+      "message": "Översätt till förenklad kinesiska (rekommenderas)"
+    },
+    "firstRunNo": {
+      "message": "Behåll engelska"
+    },
+    "firstRunLater": {
+      "message": "Senare"
     }
   },
   "th": {
@@ -5247,6 +8781,120 @@ export const LOCALES: Record<string, LocaleCatalogue> = {
     },
     "noticeExample": {
       "message": "DualTran: $TEXT$"
+    },
+    "cmdSelectionView": {
+      "message": "แปลข้อความที่เลือก (ดูเท่านั้น)"
+    },
+    "ribbonTooltip": {
+      "message": "DualTran: แปล"
+    },
+    "settingsMenu": {
+      "message": "การตั้งค่า"
+    },
+    "noticeNoActiveNote": {
+      "message": "DualTran: เปิดโน้ต Markdown ก่อน"
+    },
+    "noticeCancelled": {
+      "message": "DualTran: ยกเลิกแล้ว"
+    },
+    "noticePartial": {
+      "message": "DualTran: $FAILED$ ย่อหน้ายังคงข้อความเดิม"
+    },
+    "noticeTooManyFailures": {
+      "message": "DualTran: ย่อหน้าล้มเหลวมากเกินไป ($FAILED$/$TOTAL$) — ไม่มีการเขียนไฟล์"
+    },
+    "noticeTestOk": {
+      "message": "เชื่อมต่อสำเร็จ ($MODEL$, $MS$ ms)"
+    },
+    "loadingNoteProgress": {
+      "message": "DualTran: กำลังแปล $DONE$/$TOTAL$"
+    },
+    "noteModalTitle": {
+      "message": "แปลโน้ตเป็นสำเนา"
+    },
+    "noteOutputMode": {
+      "message": "เอาต์พุต"
+    },
+    "noteOutputBilingual": {
+      "message": "สองภาษา (ต้นฉบับ + คำแปล)"
+    },
+    "noteOutputTranslation": {
+      "message": "คำแปลเท่านั้น"
+    },
+    "noteOutputSplit": {
+      "message": "มุมมองแยก"
+    },
+    "noteEstimate": {
+      "message": "$CHARS$ ตัวอักษร · $COST$"
+    },
+    "costFree": {
+      "message": "ฟรี"
+    },
+    "costUnknown": {
+      "message": "ไม่ทราบค่าใช้จ่าย"
+    },
+    "costEstimate": {
+      "message": "≈ $COST$"
+    },
+    "btnTranslate": {
+      "message": "แปลภาษา"
+    },
+    "btnCancel": {
+      "message": "ยกเลิก"
+    },
+    "btnCopy": {
+      "message": "สำเนา"
+    },
+    "btnCopied": {
+      "message": "คัดลอกแล้ว"
+    },
+    "btnCopyFailed": {
+      "message": "คัดลอกไม่สำเร็จ"
+    },
+    "btnClose": {
+      "message": "ปิด"
+    },
+    "selectionModalTitle": {
+      "message": "การแปล"
+    },
+    "sectionNote": {
+      "message": "แปลทั้งโน้ต"
+    },
+    "settingOutputMode": {
+      "message": "เอาต์พุตเริ่มต้น"
+    },
+    "settingOutputModeDesc": {
+      "message": "ใช้เมื่อคุณเรียกใช้ \"แปลโน้ตเป็นสำเนา…\""
+    },
+    "settingTranslateTitle": {
+      "message": "แปลชื่อไฟล์"
+    },
+    "settingBacklink": {
+      "message": "เพิ่มลิงก์ย้อนกลับต้นทาง"
+    },
+    "settingTest": {
+      "message": "ทดสอบการเชื่อมต่อ"
+    },
+    "settingTestDesc": {
+      "message": "ส่งคำขอสั้นหนึ่งครั้งด้วยการตั้งค่าปัจจุบัน"
+    },
+    "settingTesting": {
+      "message": "กำลังทดสอบ…"
+    },
+    "firstRunTitle": {
+      "message": "เลือกทิศทางการแปล"
+    },
+    "firstRunBody": {
+      "message": "อินเทอร์เฟซ Obsidian ของคุณเป็นภาษาจีน แปลโน้ตภาษาต่างประเทศเป็นภาษาจีนตัวย่อหรือไม่ คุณสามารถเปลี่ยนได้ภายหลังในการตั้งค่า → DualTran"
+    },
+    "firstRunYes": {
+      "message": "แปลเป็นภาษาจีนตัวย่อ (แนะนำ)"
+    },
+    "firstRunNo": {
+      "message": "คงภาษาอังกฤษไว้"
+    },
+    "firstRunLater": {
+      "message": "ภายหลัง"
     }
   },
   "tr": {
@@ -5411,6 +9059,120 @@ export const LOCALES: Record<string, LocaleCatalogue> = {
     },
     "noticeExample": {
       "message": "DualTran: $TEXT$"
+    },
+    "cmdSelectionView": {
+      "message": "Seçimi çevir (yalnızca görüntüle)"
+    },
+    "ribbonTooltip": {
+      "message": "DualTran: çevir"
+    },
+    "settingsMenu": {
+      "message": "Ayarlar"
+    },
+    "noticeNoActiveNote": {
+      "message": "DualTran: önce bir Markdown notu açın."
+    },
+    "noticeCancelled": {
+      "message": "DualTran: iptal edildi."
+    },
+    "noticePartial": {
+      "message": "DualTran: $FAILED$ paragraf orijinal metni korudu."
+    },
+    "noticeTooManyFailures": {
+      "message": "DualTran: çok fazla paragraf başarısız oldu ($FAILED$/$TOTAL$) — hiçbir dosya yazılmadı."
+    },
+    "noticeTestOk": {
+      "message": "Bağlantı tamam ($MODEL$, $MS$ ms)"
+    },
+    "loadingNoteProgress": {
+      "message": "DualTran: $DONE$/$TOTAL$ çevriliyor"
+    },
+    "noteModalTitle": {
+      "message": "Notu bir kopyaya çevir"
+    },
+    "noteOutputMode": {
+      "message": "Çıktı"
+    },
+    "noteOutputBilingual": {
+      "message": "İki dilli (orijinal + çeviri)"
+    },
+    "noteOutputTranslation": {
+      "message": "Yalnızca çeviri"
+    },
+    "noteOutputSplit": {
+      "message": "Bölünmüş görünüm"
+    },
+    "noteEstimate": {
+      "message": "$CHARS$ karakter · $COST$"
+    },
+    "costFree": {
+      "message": "ücretsiz"
+    },
+    "costUnknown": {
+      "message": "maliyet bilinmiyor"
+    },
+    "costEstimate": {
+      "message": "≈ $COST$"
+    },
+    "btnTranslate": {
+      "message": "Çevir"
+    },
+    "btnCancel": {
+      "message": "İptal"
+    },
+    "btnCopy": {
+      "message": "Kopyala"
+    },
+    "btnCopied": {
+      "message": "Kopyalandı"
+    },
+    "btnCopyFailed": {
+      "message": "Kopyalama başarısız"
+    },
+    "btnClose": {
+      "message": "Kapat"
+    },
+    "selectionModalTitle": {
+      "message": "Çeviri"
+    },
+    "sectionNote": {
+      "message": "Tüm not çevirisi"
+    },
+    "settingOutputMode": {
+      "message": "Varsayılan çıktı"
+    },
+    "settingOutputModeDesc": {
+      "message": "\"Notu bir kopyaya çevir…\" komutunu çalıştırdığınızda kullanılır."
+    },
+    "settingTranslateTitle": {
+      "message": "Dosya adını çevir"
+    },
+    "settingBacklink": {
+      "message": "Kaynak geri bağlantısı ekle"
+    },
+    "settingTest": {
+      "message": "Bağlantıyı test et"
+    },
+    "settingTestDesc": {
+      "message": "Mevcut ayarlarla kısa bir istek gönderir."
+    },
+    "settingTesting": {
+      "message": "Test ediliyor…"
+    },
+    "firstRunTitle": {
+      "message": "Bir çeviri yönü seçin"
+    },
+    "firstRunBody": {
+      "message": "Obsidian arayüzünüz Çince. Yabancı notları Basitleştirilmiş Çinceye çevirelim mi? Bunu daha sonra Ayarlar → DualTran bölümünden değiştirebilirsiniz."
+    },
+    "firstRunYes": {
+      "message": "Basitleştirilmiş Çinceye çevir (önerilir)"
+    },
+    "firstRunNo": {
+      "message": "İngilizce olarak bırak"
+    },
+    "firstRunLater": {
+      "message": "Daha sonra"
     }
   },
   "ug": {
@@ -5575,6 +9337,120 @@ export const LOCALES: Record<string, LocaleCatalogue> = {
     },
     "noticeExample": {
       "message": "DualTran: $TEXT$"
+    },
+    "cmdSelectionView": {
+      "message": "تاللانمىنى تەرجىمە قىلىش (پەقەت كۆرۈش)"
+    },
+    "ribbonTooltip": {
+      "message": "DualTran: تەرجىمە قىلىش"
+    },
+    "settingsMenu": {
+      "message": "تەڭشەك"
+    },
+    "noticeNoActiveNote": {
+      "message": "DualTran: ئاۋۋال بىر Markdown خاتىرىسىنى ئېچىڭ."
+    },
+    "noticeCancelled": {
+      "message": "DualTran: بىكار قىلىندى."
+    },
+    "noticePartial": {
+      "message": "DualTran: $FAILED$ پاراگراف ئەسلى تېكىستنى ساقلاپ قالدى."
+    },
+    "noticeTooManyFailures": {
+      "message": "DualTran: بەك كۆپ پاراگراف مەغلۇپ بولدى ($FAILED$/$TOTAL$) — ھېچقانداق ھۆججەت يېزىلمىدى."
+    },
+    "noticeTestOk": {
+      "message": "ئۇلىنىش نورمال ($MODEL$, $MS$ ms)"
+    },
+    "loadingNoteProgress": {
+      "message": "DualTran: تەرجىمە قىلىنىۋاتىدۇ $DONE$/$TOTAL$"
+    },
+    "noteModalTitle": {
+      "message": "خاتىرىنى كۆچۈرمىگە تەرجىمە قىلىش"
+    },
+    "noteOutputMode": {
+      "message": "چىقىرىش"
+    },
+    "noteOutputBilingual": {
+      "message": "ئىككى تىللىق (ئەسلى + تەرجىمە)"
+    },
+    "noteOutputTranslation": {
+      "message": "پەقەت تەرجىمە"
+    },
+    "noteOutputSplit": {
+      "message": "بۆلۈنگەن كۆرۈنۈش"
+    },
+    "noteEstimate": {
+      "message": "$CHARS$ ھەرپ · $COST$"
+    },
+    "costFree": {
+      "message": "ھەقسىز"
+    },
+    "costUnknown": {
+      "message": "چىقىم نامەلۇم"
+    },
+    "costEstimate": {
+      "message": "≈ $COST$"
+    },
+    "btnTranslate": {
+      "message": "تەرجىمە"
+    },
+    "btnCancel": {
+      "message": "بىكار قىلىش"
+    },
+    "btnCopy": {
+      "message": "كۆچۈرۈڭ"
+    },
+    "btnCopied": {
+      "message": "كۆچۈرۈلدى"
+    },
+    "btnCopyFailed": {
+      "message": "كۆچۈرۈش مەغلۇپ بولدى"
+    },
+    "btnClose": {
+      "message": "تاقاش"
+    },
+    "selectionModalTitle": {
+      "message": "تەرجىمە"
+    },
+    "sectionNote": {
+      "message": "پۈتۈن خاتىرىنى تەرجىمە قىلىش"
+    },
+    "settingOutputMode": {
+      "message": "كۆڭۈلدىكى چىقىرىش"
+    },
+    "settingOutputModeDesc": {
+      "message": "«خاتىرىنى كۆچۈرمىگە تەرجىمە قىلىش…» نى ئىجرا قىلغاندا ئىشلىتىلىدۇ."
+    },
+    "settingTranslateTitle": {
+      "message": "ھۆججەت نامىنى تەرجىمە قىلىش"
+    },
+    "settingBacklink": {
+      "message": "مەنبە ئۇلانمىسىنى قوشۇش"
+    },
+    "settingTest": {
+      "message": "ئۇلىنىشنى سىناش"
+    },
+    "settingTestDesc": {
+      "message": "نۆۋەتتىكى تەڭشەكلەر بىلەن بىر قىسقا تەلەپ ئەۋەتىدۇ."
+    },
+    "settingTesting": {
+      "message": "سىنىلىۋاتىدۇ…"
+    },
+    "firstRunTitle": {
+      "message": "تەرجىمە يۆنىلىشىنى تاللاڭ"
+    },
+    "firstRunBody": {
+      "message": "سىزنىڭ Obsidian كۆرۈنمە يۈزىڭىز خەنزۇچە. چەتئەل خاتىرىلىرىنى ئاددىيلاشتۇرۇلغان خەنزۇچىغا تەرجىمە قىلامسىز؟ بۇنى كېيىن تەڭشەكلەر → DualTran دىن ئۆزگەرتەلەيسىز."
+    },
+    "firstRunYes": {
+      "message": "ئاددىيلاشتۇرۇلغان خەنزۇچىغا تەرجىمە قىلىش (تەۋسىيە قىلىنىدۇ)"
+    },
+    "firstRunNo": {
+      "message": "ئىنگلىزچىنى ساقلاپ قېلىش"
+    },
+    "firstRunLater": {
+      "message": "كېيىن"
     }
   },
   "uk": {
@@ -5739,6 +9615,120 @@ export const LOCALES: Record<string, LocaleCatalogue> = {
     },
     "noticeExample": {
       "message": "DualTran: $TEXT$"
+    },
+    "cmdSelectionView": {
+      "message": "Перекласти виділене (лише перегляд)"
+    },
+    "ribbonTooltip": {
+      "message": "DualTran: перекласти"
+    },
+    "settingsMenu": {
+      "message": "Налаштування"
+    },
+    "noticeNoActiveNote": {
+      "message": "DualTran: спершу відкрийте нотатку Markdown."
+    },
+    "noticeCancelled": {
+      "message": "DualTran: скасовано."
+    },
+    "noticePartial": {
+      "message": "DualTran: $FAILED$ абзаців залишено без перекладу."
+    },
+    "noticeTooManyFailures": {
+      "message": "DualTran: забагато абзаців із помилками ($FAILED$/$TOTAL$) — файл не записано."
+    },
+    "noticeTestOk": {
+      "message": "З'єднання успішне ($MODEL$, $MS$ мс)"
+    },
+    "loadingNoteProgress": {
+      "message": "DualTran: переклад $DONE$/$TOTAL$"
+    },
+    "noteModalTitle": {
+      "message": "Перекласти нотатку в копію"
+    },
+    "noteOutputMode": {
+      "message": "Вивід"
+    },
+    "noteOutputBilingual": {
+      "message": "Двомовний (оригінал + переклад)"
+    },
+    "noteOutputTranslation": {
+      "message": "Лише переклад"
+    },
+    "noteOutputSplit": {
+      "message": "Розділений вигляд"
+    },
+    "noteEstimate": {
+      "message": "$CHARS$ символів · $COST$"
+    },
+    "costFree": {
+      "message": "безкоштовно"
+    },
+    "costUnknown": {
+      "message": "вартість невідома"
+    },
+    "costEstimate": {
+      "message": "≈ $COST$"
+    },
+    "btnTranslate": {
+      "message": "Перекласти"
+    },
+    "btnCancel": {
+      "message": "Скасувати"
+    },
+    "btnCopy": {
+      "message": "Копіювати"
+    },
+    "btnCopied": {
+      "message": "Скопійовано"
+    },
+    "btnCopyFailed": {
+      "message": "Не вдалося скопіювати"
+    },
+    "btnClose": {
+      "message": "Закрити"
+    },
+    "selectionModalTitle": {
+      "message": "Переклад"
+    },
+    "sectionNote": {
+      "message": "Переклад усього допису"
+    },
+    "settingOutputMode": {
+      "message": "Типові вихідні дані"
+    },
+    "settingOutputModeDesc": {
+      "message": "Використовується під час запуску «Перекласти допис у копію…»."
+    },
+    "settingTranslateTitle": {
+      "message": "Перекладати назву файлу"
+    },
+    "settingBacklink": {
+      "message": "Додавати зворотне посилання на джерело"
+    },
+    "settingTest": {
+      "message": "Перевірити з'єднання"
+    },
+    "settingTestDesc": {
+      "message": "Надсилає один короткий запит з поточними налаштуваннями."
+    },
+    "settingTesting": {
+      "message": "Перевірка…"
+    },
+    "firstRunTitle": {
+      "message": "Виберіть напрямок перекладу"
+    },
+    "firstRunBody": {
+      "message": "Ваш інтерфейс Obsidian китайською. Перекладати іноземні нотатки спрощеною китайською? Ви можете змінити це пізніше в Налаштування → DualTran."
+    },
+    "firstRunYes": {
+      "message": "Перекладати спрощеною китайською (рекомендовано)"
+    },
+    "firstRunNo": {
+      "message": "Залишити англійську"
+    },
+    "firstRunLater": {
+      "message": "Пізніше"
     }
   },
   "vi": {
@@ -5903,6 +9893,120 @@ export const LOCALES: Record<string, LocaleCatalogue> = {
     },
     "noticeExample": {
       "message": "DualTran: $TEXT$"
+    },
+    "cmdSelectionView": {
+      "message": "Dịch phần đã chọn (chỉ xem)"
+    },
+    "ribbonTooltip": {
+      "message": "DualTran: dịch"
+    },
+    "settingsMenu": {
+      "message": "Cài đặt"
+    },
+    "noticeNoActiveNote": {
+      "message": "DualTran: hãy mở một ghi chú Markdown trước."
+    },
+    "noticeCancelled": {
+      "message": "DualTran: đã hủy."
+    },
+    "noticePartial": {
+      "message": "DualTran: $FAILED$ đoạn vẫn giữ nguyên văn bản gốc."
+    },
+    "noticeTooManyFailures": {
+      "message": "DualTran: quá nhiều đoạn bị lỗi ($FAILED$/$TOTAL$) — không có tệp nào được ghi."
+    },
+    "noticeTestOk": {
+      "message": "Kết nối thành công ($MODEL$, $MS$ ms)"
+    },
+    "loadingNoteProgress": {
+      "message": "DualTran: đang dịch $DONE$/$TOTAL$"
+    },
+    "noteModalTitle": {
+      "message": "Dịch ghi chú thành bản sao"
+    },
+    "noteOutputMode": {
+      "message": "Đầu ra"
+    },
+    "noteOutputBilingual": {
+      "message": "Song ngữ (bản gốc + bản dịch)"
+    },
+    "noteOutputTranslation": {
+      "message": "Chỉ bản dịch"
+    },
+    "noteOutputSplit": {
+      "message": "Chế độ chia đôi"
+    },
+    "noteEstimate": {
+      "message": "$CHARS$ ký tự · $COST$"
+    },
+    "costFree": {
+      "message": "miễn phí"
+    },
+    "costUnknown": {
+      "message": "không rõ chi phí"
+    },
+    "costEstimate": {
+      "message": "≈ $COST$"
+    },
+    "btnTranslate": {
+      "message": "Dịch "
+    },
+    "btnCancel": {
+      "message": "Hủy"
+    },
+    "btnCopy": {
+      "message": "Sao Chép"
+    },
+    "btnCopied": {
+      "message": "Đã sao chép"
+    },
+    "btnCopyFailed": {
+      "message": "Sao chép thất bại"
+    },
+    "btnClose": {
+      "message": "Đóng"
+    },
+    "selectionModalTitle": {
+      "message": "Dịch"
+    },
+    "sectionNote": {
+      "message": "Dịch toàn bộ ghi chú"
+    },
+    "settingOutputMode": {
+      "message": "Đầu ra mặc định"
+    },
+    "settingOutputModeDesc": {
+      "message": "Được dùng khi bạn chạy \"Dịch ghi chú thành bản sao…\"."
+    },
+    "settingTranslateTitle": {
+      "message": "Dịch tên tệp"
+    },
+    "settingBacklink": {
+      "message": "Thêm liên kết nguồn"
+    },
+    "settingTest": {
+      "message": "Kiểm tra kết nối"
+    },
+    "settingTestDesc": {
+      "message": "Gửi một yêu cầu ngắn với cài đặt hiện tại."
+    },
+    "settingTesting": {
+      "message": "Đang kiểm tra…"
+    },
+    "firstRunTitle": {
+      "message": "Chọn hướng dịch"
+    },
+    "firstRunBody": {
+      "message": "Giao diện Obsidian của bạn là tiếng Trung. Dịch ghi chú nước ngoài sang tiếng Trung giản thể? Bạn có thể thay đổi sau trong Cài đặt → DualTran."
+    },
+    "firstRunYes": {
+      "message": "Dịch sang tiếng Trung giản thể (khuyến nghị)"
+    },
+    "firstRunNo": {
+      "message": "Giữ tiếng Anh"
+    },
+    "firstRunLater": {
+      "message": "Để sau"
     }
   },
   "zh_CN": {
@@ -5913,7 +10017,7 @@ export const LOCALES: Record<string, LocaleCatalogue> = {
       "message": "翻译选区（插入到下方）"
     },
     "cmdTranslateNote": {
-      "message": "整篇笔记翻译到新文件"
+      "message": "整篇翻译为副本…"
     },
     "noticeNothingSelected": {
       "message": "DualTran：没有选中内容。"
@@ -6067,6 +10171,120 @@ export const LOCALES: Record<string, LocaleCatalogue> = {
     },
     "noticeExample": {
       "message": "DualTran：$TEXT$"
+    },
+    "cmdSelectionView": {
+      "message": "翻译选中并查看"
+    },
+    "ribbonTooltip": {
+      "message": "DualTran：翻译"
+    },
+    "settingsMenu": {
+      "message": "设置"
+    },
+    "noticeNoActiveNote": {
+      "message": "DualTran：请先打开一篇 Markdown 笔记。"
+    },
+    "noticeCancelled": {
+      "message": "DualTran：已取消。"
+    },
+    "noticePartial": {
+      "message": "DualTran：$FAILED$ 段保留原文。"
+    },
+    "noticeTooManyFailures": {
+      "message": "DualTran：失败段落过多（$FAILED$/$TOTAL$），未生成文件。"
+    },
+    "noticeTestOk": {
+      "message": "连接正常（$MODEL$，$MS$ ms）"
+    },
+    "loadingNoteProgress": {
+      "message": "DualTran：正在翻译 $DONE$/$TOTAL$"
+    },
+    "noteModalTitle": {
+      "message": "整篇翻译为副本"
+    },
+    "noteOutputMode": {
+      "message": "输出"
+    },
+    "noteOutputBilingual": {
+      "message": "上下对照（原文+译文，推荐）"
+    },
+    "noteOutputTranslation": {
+      "message": "仅译文副本"
+    },
+    "noteOutputSplit": {
+      "message": "并排分屏"
+    },
+    "noteEstimate": {
+      "message": "$CHARS$ 字符 · $COST$"
+    },
+    "costFree": {
+      "message": "免费"
+    },
+    "costUnknown": {
+      "message": "费用未知"
+    },
+    "costEstimate": {
+      "message": "≈ $COST$"
+    },
+    "btnTranslate": {
+      "message": "开始翻译"
+    },
+    "btnCancel": {
+      "message": "取消"
+    },
+    "btnCopy": {
+      "message": "复制"
+    },
+    "btnCopied": {
+      "message": "已复制"
+    },
+    "btnCopyFailed": {
+      "message": "复制失败"
+    },
+    "btnClose": {
+      "message": "关闭"
+    },
+    "selectionModalTitle": {
+      "message": "译文"
+    },
+    "sectionNote": {
+      "message": "整篇翻译"
+    },
+    "settingOutputMode": {
+      "message": "默认输出"
+    },
+    "settingOutputModeDesc": {
+      "message": "运行「整篇翻译为副本…」时的默认输出方式。"
+    },
+    "settingTranslateTitle": {
+      "message": "翻译文件名"
+    },
+    "settingBacklink": {
+      "message": "添加原文回链"
+    },
+    "settingTest": {
+      "message": "测试连接"
+    },
+    "settingTestDesc": {
+      "message": "用当前设置发送一次短请求。"
+    },
+    "settingTesting": {
+      "message": "测试中…"
+    },
+    "firstRunTitle": {
+      "message": "先选一下翻译方向"
+    },
+    "firstRunBody": {
+      "message": "你的 Obsidian 界面是中文。要把外文笔记翻译成简体中文吗？之后可以在「设置 → DualTran」里修改。"
+    },
+    "firstRunYes": {
+      "message": "翻译成简体中文（推荐）"
+    },
+    "firstRunNo": {
+      "message": "保持英文"
+    },
+    "firstRunLater": {
+      "message": "稍后再说"
     }
   },
   "zh_TW": {
@@ -6077,7 +10295,7 @@ export const LOCALES: Record<string, LocaleCatalogue> = {
       "message": "翻譯選取範圍（插入下方）"
     },
     "cmdTranslateNote": {
-      "message": "整篇筆記翻譯到新檔案"
+      "message": "整篇翻譯為副本…"
     },
     "noticeNothingSelected": {
       "message": "DualTran：沒有選取內容。"
@@ -6231,6 +10449,120 @@ export const LOCALES: Record<string, LocaleCatalogue> = {
     },
     "noticeExample": {
       "message": "DualTran：$TEXT$"
+    },
+    "cmdSelectionView": {
+      "message": "翻譯選取範圍（檢視）"
+    },
+    "ribbonTooltip": {
+      "message": "DualTran：翻譯"
+    },
+    "settingsMenu": {
+      "message": "設定"
+    },
+    "noticeNoActiveNote": {
+      "message": "DualTran：請先開啟一篇 Markdown 筆記。"
+    },
+    "noticeCancelled": {
+      "message": "DualTran：已取消。"
+    },
+    "noticePartial": {
+      "message": "DualTran：$FAILED$ 段保留原文。"
+    },
+    "noticeTooManyFailures": {
+      "message": "DualTran：失敗段落過多（$FAILED$/$TOTAL$），未產生檔案。"
+    },
+    "noticeTestOk": {
+      "message": "連線正常（$MODEL$，$MS$ ms）"
+    },
+    "loadingNoteProgress": {
+      "message": "DualTran：正在翻譯 $DONE$/$TOTAL$"
+    },
+    "noteModalTitle": {
+      "message": "整篇翻譯為副本"
+    },
+    "noteOutputMode": {
+      "message": "輸出"
+    },
+    "noteOutputBilingual": {
+      "message": "上下對照（原文+譯文，推薦）"
+    },
+    "noteOutputTranslation": {
+      "message": "僅譯文副本"
+    },
+    "noteOutputSplit": {
+      "message": "並排分屏"
+    },
+    "noteEstimate": {
+      "message": "$CHARS$ 字元 · $COST$"
+    },
+    "costFree": {
+      "message": "免費"
+    },
+    "costUnknown": {
+      "message": "費用未知"
+    },
+    "costEstimate": {
+      "message": "≈ $COST$"
+    },
+    "btnTranslate": {
+      "message": "開始翻譯"
+    },
+    "btnCancel": {
+      "message": "取消"
+    },
+    "btnCopy": {
+      "message": "複製"
+    },
+    "btnCopied": {
+      "message": "已複製"
+    },
+    "btnCopyFailed": {
+      "message": "複製失敗"
+    },
+    "btnClose": {
+      "message": "關閉"
+    },
+    "selectionModalTitle": {
+      "message": "譯文"
+    },
+    "sectionNote": {
+      "message": "整篇翻譯"
+    },
+    "settingOutputMode": {
+      "message": "預設輸出"
+    },
+    "settingOutputModeDesc": {
+      "message": "執行「整篇翻譯為副本…」時的預設輸出方式。"
+    },
+    "settingTranslateTitle": {
+      "message": "翻譯檔名"
+    },
+    "settingBacklink": {
+      "message": "新增原文回鏈"
+    },
+    "settingTest": {
+      "message": "測試連線"
+    },
+    "settingTestDesc": {
+      "message": "用目前設定傳送一次短請求。"
+    },
+    "settingTesting": {
+      "message": "測試中…"
+    },
+    "firstRunTitle": {
+      "message": "先選一下翻譯方向"
+    },
+    "firstRunBody": {
+      "message": "你的 Obsidian 介面是中文。要把外文筆記翻譯成簡體中文嗎？之後可以在「設定 → DualTran」裡修改。"
+    },
+    "firstRunYes": {
+      "message": "翻譯成簡體中文（推薦）"
+    },
+    "firstRunNo": {
+      "message": "保持英文"
+    },
+    "firstRunLater": {
+      "message": "稍後再說"
     }
   }
 };

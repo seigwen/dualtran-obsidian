@@ -37,7 +37,7 @@ assert.ok(sizeMb <= 4, `main.js is ${sizeMb.toFixed(2)} MB — over the 4 MB cap
 assert.ok(!/node:fs|node:path/.test(main), "main.js must not reference node: built-ins (mobile)");
 
 // Wiring smoke: public command ids survive bundling.
-for (const id of ["translate-selection-replace", "translate-selection-insert", "translate-note"]) {
+for (const id of ["translate-selection-replace", "translate-selection-insert", "translate-note", "translate-selection-view"]) {
   assert.ok(main.includes(id), `main.js is missing command id ${id}`);
 }
 
@@ -72,5 +72,5 @@ const coversFloor =
 assert.ok(coversFloor, `manifest.minAppVersion ${manifest.minAppVersion} is below the 1.8.7 API floor`);
 
 console.log(
-  `[guards] PASS — main.js ${sizeMb.toFixed(2)} MB, ${manifest.id}@${manifest.version}, 3 command ids present, styles.css + minAppVersion ${manifest.minAppVersion} ok`
+  `[guards] PASS — main.js ${sizeMb.toFixed(2)} MB, ${manifest.id}@${manifest.version}, 4 command ids present, styles.css + minAppVersion ${manifest.minAppVersion} ok`
 );

@@ -160,5 +160,119 @@
   },
   "noticeExample": {
     "message": "DualTran: $TEXT$"
+  },
+  "cmdSelectionView": {
+    "message": "תרגם בחירה (תצוגה בלבד)"
+  },
+  "ribbonTooltip": {
+    "message": "DualTran: תרגם"
+  },
+  "settingsMenu": {
+    "message": "הגדרות"
+  },
+  "noticeNoActiveNote": {
+    "message": "DualTran: פתח תחילה פתק Markdown."
+  },
+  "noticeCancelled": {
+    "message": "DualTran: בוטל."
+  },
+  "noticePartial": {
+    "message": "DualTran: $FAILED$ פסקאות שמרו על הטקסט המקורי."
+  },
+  "noticeTooManyFailures": {
+    "message": "DualTran: יותר מדי פסקאות נכשלו ($FAILED$/$TOTAL$) — לא נכתב קובץ."
+  },
+  "noticeTestOk": {
+    "message": "החיבור תקין ($MODEL$, $MS$ ms)"
+  },
+  "loadingNoteProgress": {
+    "message": "DualTran: מתרגם $DONE$/$TOTAL$"
+  },
+  "noteModalTitle": {
+    "message": "תרגם פתק לעותק"
+  },
+  "noteOutputMode": {
+    "message": "פלט"
+  },
+  "noteOutputBilingual": {
+    "message": "דו-לשוני (מקור + תרגום)"
+  },
+  "noteOutputTranslation": {
+    "message": "תרגום בלבד"
+  },
+  "noteOutputSplit": {
+    "message": "תצוגה מפוצלת"
+  },
+  "noteEstimate": {
+    "message": "$CHARS$ תווים · $COST$"
+  },
+  "costFree": {
+    "message": "חינם"
+  },
+  "costUnknown": {
+    "message": "עלות לא ידועה"
+  },
+  "costEstimate": {
+    "message": "≈ $COST$"
+  },
+  "btnTranslate": {
+    "message": "תרגם"
+  },
+  "btnCancel": {
+    "message": "ביטול"
+  },
+  "btnCopy": {
+    "message": "עותק"
+  },
+  "btnCopied": {
+    "message": "הועתק"
+  },
+  "btnCopyFailed": {
+    "message": "ההעתקה נכשלה"
+  },
+  "btnClose": {
+    "message": "סגירה"
+  },
+  "selectionModalTitle": {
+    "message": "תרגום"
+  },
+  "sectionNote": {
+    "message": "תרגום הערה שלמה"
+  },
+  "settingOutputMode": {
+    "message": "פלט ברירת מחדל"
+  },
+  "settingOutputModeDesc": {
+    "message": "משמש כאשר אתה מפעיל \"תרגם הערה לעותק…\"."
+  },
+  "settingTranslateTitle": {
+    "message": "תרגם שם קובץ"
+  },
+  "settingBacklink": {
+    "message": "הוסף קישור מקור"
+  },
+  "settingTest": {
+    "message": "בדוק חיבור"
+  },
+  "settingTestDesc": {
+    "message": "שולח בקשה קצרה אחת עם ההגדרות הנוכחיות."
+  },
+  "settingTesting": {
+    "message": "בודק…"
+  },
+  "firstRunTitle": {
+    "message": "בחר כיוון תרגום"
+  },
+  "firstRunBody": {
+    "message": "ממשק ה-Obsidian שלך בסינית. לתרגם הערות זרות לסינית מפושטת? ניתן לשנות זאת מאוחר יותר בהגדרות → DualTran."
+  },
+  "firstRunYes": {
+    "message": "תרגם לסינית מפושטת (מומלץ)"
+  },
+  "firstRunNo": {
+    "message": "השאר באנגלית"
+  },
+  "firstRunLater": {
+    "message": "מאוחר יותר"
   }
 }

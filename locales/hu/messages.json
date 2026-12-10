@@ -160,5 +160,119 @@
   },
   "noticeExample": {
     "message": "DualTran: $TEXT$"
+  },
+  "cmdSelectionView": {
+    "message": "Kijelölés fordítása (csak megtekintés)"
+  },
+  "ribbonTooltip": {
+    "message": "DualTran: fordítás"
+  },
+  "settingsMenu": {
+    "message": "Beállítások"
+  },
+  "noticeNoActiveNote": {
+    "message": "DualTran: először nyiss meg egy Markdown jegyzetet."
+  },
+  "noticeCancelled": {
+    "message": "DualTran: megszakítva."
+  },
+  "noticePartial": {
+    "message": "DualTran: $FAILED$ bekezdés megtartotta az eredeti szöveget."
+  },
+  "noticeTooManyFailures": {
+    "message": "DualTran: túl sok bekezdés sikertelen ($FAILED$/$TOTAL$) — nem íródott fájl."
+  },
+  "noticeTestOk": {
+    "message": "Kapcsolat rendben ($MODEL$, $MS$ ms)"
+  },
+  "loadingNoteProgress": {
+    "message": "DualTran: fordítás $DONE$/$TOTAL$"
+  },
+  "noteModalTitle": {
+    "message": "Jegyzet fordítása másolatba"
+  },
+  "noteOutputMode": {
+    "message": "Kimenet"
+  },
+  "noteOutputBilingual": {
+    "message": "Kétnyelvű (eredeti + fordítás)"
+  },
+  "noteOutputTranslation": {
+    "message": "Csak fordítás"
+  },
+  "noteOutputSplit": {
+    "message": "Osztott nézet"
+  },
+  "noteEstimate": {
+    "message": "$CHARS$ karakter · $COST$"
+  },
+  "costFree": {
+    "message": "ingyenes"
+  },
+  "costUnknown": {
+    "message": "költség ismeretlen"
+  },
+  "costEstimate": {
+    "message": "≈ $COST$"
+  },
+  "btnTranslate": {
+    "message": "Lefordítás"
+  },
+  "btnCancel": {
+    "message": "Mégse"
+  },
+  "btnCopy": {
+    "message": "Másolás"
+  },
+  "btnCopied": {
+    "message": "Másolva"
+  },
+  "btnCopyFailed": {
+    "message": "Másolás sikertelen"
+  },
+  "btnClose": {
+    "message": "Bezárás"
+  },
+  "selectionModalTitle": {
+    "message": "Fordítás"
+  },
+  "sectionNote": {
+    "message": "Teljes jegyzet fordítása"
+  },
+  "settingOutputMode": {
+    "message": "Alapértelmezett kimenet"
+  },
+  "settingOutputModeDesc": {
+    "message": "A \"Jegyzet fordítása másolatba…\" futtatásakor használatos."
+  },
+  "settingTranslateTitle": {
+    "message": "Fájlnév fordítása"
+  },
+  "settingBacklink": {
+    "message": "Forrás visszahivatkozás hozzáadása"
+  },
+  "settingTest": {
+    "message": "Kapcsolat tesztelése"
+  },
+  "settingTestDesc": {
+    "message": "Egy rövid kérést küld a jelenlegi beállításokkal."
+  },
+  "settingTesting": {
+    "message": "Tesztelés…"
+  },
+  "firstRunTitle": {
+    "message": "Válasszon fordítási irányt"
+  },
+  "firstRunBody": {
+    "message": "Az Obsidian felülete kínai. Lefordítja a külföldi jegyzeteket egyszerűsített kínaira? Ezt később módosíthatja a Beállítások → DualTran menüben."
+  },
+  "firstRunYes": {
+    "message": "Fordítás egyszerűsített kínaira (ajánlott)"
+  },
+  "firstRunNo": {
+    "message": "Maradjon angol"
+  },
+  "firstRunLater": {
+    "message": "Később"
   }
 }

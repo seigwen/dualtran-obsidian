@@ -160,5 +160,119 @@
   },
   "noticeExample": {
     "message": "DualTran: $TEXT$"
+  },
+  "cmdSelectionView": {
+    "message": "Přeložit výběr (pouze zobrazení)"
+  },
+  "ribbonTooltip": {
+    "message": "DualTran: přeložit"
+  },
+  "settingsMenu": {
+    "message": "Nastavení"
+  },
+  "noticeNoActiveNote": {
+    "message": "DualTran: nejprve otevřete poznámku Markdown."
+  },
+  "noticeCancelled": {
+    "message": "DualTran: zrušeno."
+  },
+  "noticePartial": {
+    "message": "DualTran: $FAILED$ odstavců si ponechalo původní text."
+  },
+  "noticeTooManyFailures": {
+    "message": "DualTran: příliš mnoho odstavců selhalo ($FAILED$/$TOTAL$) — žádný soubor nebyl zapsán."
+  },
+  "noticeTestOk": {
+    "message": "Připojení OK ($MODEL$, $MS$ ms)"
+  },
+  "loadingNoteProgress": {
+    "message": "DualTran: překládání $DONE$/$TOTAL$"
+  },
+  "noteModalTitle": {
+    "message": "Přeložit poznámku do kopie"
+  },
+  "noteOutputMode": {
+    "message": "Výstup"
+  },
+  "noteOutputBilingual": {
+    "message": "Dvojjazyčný (originál + překlad)"
+  },
+  "noteOutputTranslation": {
+    "message": "Pouze překlad"
+  },
+  "noteOutputSplit": {
+    "message": "Rozdělené zobrazení"
+  },
+  "noteEstimate": {
+    "message": "$CHARS$ znaků · $COST$"
+  },
+  "costFree": {
+    "message": "zdarma"
+  },
+  "costUnknown": {
+    "message": "cena neznámá"
+  },
+  "costEstimate": {
+    "message": "≈ $COST$"
+  },
+  "btnTranslate": {
+    "message": "Přeložit"
+  },
+  "btnCancel": {
+    "message": "Zrušit"
+  },
+  "btnCopy": {
+    "message": "Kopírovat"
+  },
+  "btnCopied": {
+    "message": "Zkopírováno"
+  },
+  "btnCopyFailed": {
+    "message": "Kopírování selhalo"
+  },
+  "btnClose": {
+    "message": "Zavřít"
+  },
+  "selectionModalTitle": {
+    "message": "Překlad"
+  },
+  "sectionNote": {
+    "message": "Překlad celé poznámky"
+  },
+  "settingOutputMode": {
+    "message": "Výchozí výstup"
+  },
+  "settingOutputModeDesc": {
+    "message": "Použije se při spuštění \"Přeložit poznámku do kopie…\"."
+  },
+  "settingTranslateTitle": {
+    "message": "Přeložit název souboru"
+  },
+  "settingBacklink": {
+    "message": "Přidat zpětný odkaz na zdroj"
+  },
+  "settingTest": {
+    "message": "Otestovat připojení"
+  },
+  "settingTestDesc": {
+    "message": "Odešle jeden krátký požadavek s aktuálním nastavením."
+  },
+  "settingTesting": {
+    "message": "Testování…"
+  },
+  "firstRunTitle": {
+    "message": "Zvolte směr překladu"
+  },
+  "firstRunBody": {
+    "message": "Vaše rozhraní Obsidian je v čínštině. Přeložit cizí poznámky do zjednodušené čínštiny? Toto můžete později změnit v Nastavení → DualTran."
+  },
+  "firstRunYes": {
+    "message": "Přeložit do zjednodušené čínštiny (doporučeno)"
+  },
+  "firstRunNo": {
+    "message": "Ponechat angličtinu"
+  },
+  "firstRunLater": {
+    "message": "Později"
   }
 }

@@ -33,19 +33,24 @@ npm run i18n:check   # 缺键 / 空值 / 丢失占位符 / 中文残留 → 失�
 |---|---|
 | `Translate selection (insert below)` | 选中文本 → 译文插在下面（对照，推荐） |
 | `Translate selection (replace)` | 选中文本 → 直接替换成译文 |
-| `Translate note to a new file` | 整篇笔记翻译成新文件，原文保留 |
+| `Translate selection (view only)` | 选中文本 → 弹窗查看译文，不改文档 |
+| `Translate note to a copy…` | 整篇翻译为副本：上下对照 / 仅译文 / 并排分屏 |
+
+整篇翻译会先解析 Markdown：frontmatter、代码块、公式、双链、嵌入、链接、标签、表格分隔行都不会被翻译或破坏；原文一个字都不改；同名文件自动编号，**永不覆盖**。中文界面首次启用会询问是否把目标语言改为简体中文。
 
 在 设置 → DualTran 里：
 
-- **Target language** 下拉选目标语言（默认 `en`，中文用户请改 `zh-CN`）。
+- **Target language** 下拉选目标语言（默认 `en`；中文界面首次启用会自动询问改成 `zh-CN`）。
 - **AI provider / AI model** 下拉：先列内置服务商，再接 models.dev 目录里的全部服务商；
   Provider 切换后会自动挑一个合适的模型，选 `自定义…` 可手填目录里没有的模型 id。
 - **AI reasoning effort**：推理强度，默认 `Lowest`（模型允许的最低档，翻译更快）；
   选 `Provider default` 则不下发推理参数；只有模型声明了推理档位时才会出现更多选项。
-- 翻译期间右上角会有带转圈的进行中提示，完成后自动消失。
+- **整篇翻译**：默认输出（上下对照 / 仅译文 / 并排分屏）、是否翻译文件名、是否添加原文回链。
+- **测试连接**：用当前设置发一次短请求，确认 Key/端点可用。
+- 翻译期间右上角会有带转圈和「取消」按钮的进行中提示，完成后自动消失。
 - **AI base URL** 留空即用该服务商的默认端点（输入框里的占位符就是实际会用的地址）。
 - 目录列表每天自动刷新一次；想立刻拉最新可点 **Provider & model list → Refresh**。
-- **AI API key** 只存本机。
+- **AI API key** 只存本机；若库通过 Obsidian Sync/iCloud 同步，`data.json` 会一起上云，介意请用单独 Key 或自建端点。
 
 ## 浏览器里也想用？
 
@@ -64,8 +69,12 @@ extracted from the [DualTran browser extension](https://github.com/seigwen/DualT
 - **Translate selection (replace)** — replaces the selection with the translation.
 - **Translate selection (insert below)** — keeps the original and inserts the
   translation right below it.
-- **Translate note to a new file** — translates the whole note into a new file
-  next to the original.
+- **Translate selection (view only)** — shows the translation in a dialog without
+  touching the note.
+- **Translate note to a copy…** — opens the whole-note dialog: bilingual
+  (original + translation), translation-only, or split view. The source note is
+  never modified; frontmatter, code, math, wikilinks, embeds, links, tags and
+  table separators are protected; existing files are never overwritten.
 
 The e2e run drives the real Obsidian app and finishes with a language switch
 (settings dropdown path → German settings labels, German command names).

@@ -160,5 +160,119 @@
   },
   "noticeExample": {
     "message": "DualTran: $TEXT$"
+  },
+  "cmdSelectionView": {
+    "message": "Tulkot atlasi (tikai skatīšanās)"
+  },
+  "ribbonTooltip": {
+    "message": "DualTran: tulkot"
+  },
+  "settingsMenu": {
+    "message": "Iestatījumi"
+  },
+  "noticeNoActiveNote": {
+    "message": "DualTran: vispirms atveriet Markdown piezīmi."
+  },
+  "noticeCancelled": {
+    "message": "DualTran: atcelts."
+  },
+  "noticePartial": {
+    "message": "DualTran: $FAILED$ rindkopām saglabāts oriģinālais teksts."
+  },
+  "noticeTooManyFailures": {
+    "message": "DualTran: pārāk daudz rindkopu neizdevās ($FAILED$/$TOTAL$) — fails netika ierakstīts."
+  },
+  "noticeTestOk": {
+    "message": "Savienojums OK ($MODEL$, $MS$ ms)"
+  },
+  "loadingNoteProgress": {
+    "message": "DualTran: tulko $DONE$/$TOTAL$"
+  },
+  "noteModalTitle": {
+    "message": "Tulkot piezīmi uz kopiju"
+  },
+  "noteOutputMode": {
+    "message": "Izvade"
+  },
+  "noteOutputBilingual": {
+    "message": "Divvalodu (oriģināls + tulkojums)"
+  },
+  "noteOutputTranslation": {
+    "message": "Tikai tulkojums"
+  },
+  "noteOutputSplit": {
+    "message": "Dalīts skats"
+  },
+  "noteEstimate": {
+    "message": "$CHARS$ rakstzīmes · $COST$"
+  },
+  "costFree": {
+    "message": "bezmaksas"
+  },
+  "costUnknown": {
+    "message": "izmaksas nav zināmas"
+  },
+  "costEstimate": {
+    "message": "≈ $COST$"
+  },
+  "btnTranslate": {
+    "message": "Tulkot"
+  },
+  "btnCancel": {
+    "message": "Atcelt"
+  },
+  "btnCopy": {
+    "message": "Kopēt"
+  },
+  "btnCopied": {
+    "message": "Kopēts"
+  },
+  "btnCopyFailed": {
+    "message": "Kopēšana neizdevās"
+  },
+  "btnClose": {
+    "message": "Aizvērt"
+  },
+  "selectionModalTitle": {
+    "message": "Tulkojums"
+  },
+  "sectionNote": {
+    "message": "Visas piezīmes tulkojums"
+  },
+  "settingOutputMode": {
+    "message": "Noklusējuma izvade"
+  },
+  "settingOutputModeDesc": {
+    "message": "Tiek izmantots, kad palaižat \"Tulkot piezīmi uz kopiju…\"."
+  },
+  "settingTranslateTitle": {
+    "message": "Tulkot faila nosaukumu"
+  },
+  "settingBacklink": {
+    "message": "Pievienot avota atpakaļsaiti"
+  },
+  "settingTest": {
+    "message": "Pārbaudīt savienojumu"
+  },
+  "settingTestDesc": {
+    "message": "Nosūta vienu īsu pieprasījumu ar pašreizējiem iestatījumiem."
+  },
+  "settingTesting": {
+    "message": "Pārbauda…"
+  },
+  "firstRunTitle": {
+    "message": "Izvēlieties tulkošanas virzienu"
+  },
+  "firstRunBody": {
+    "message": "Jūsu Obsidian saskarne ir ķīniešu valodā. Tulkot ārzemju piezīmes vienkāršotajā ķīniešu valodā? To varat mainīt vēlāk sadaļā Iestatījumi → DualTran."
+  },
+  "firstRunYes": {
+    "message": "Tulkot vienkāršotajā ķīniešu valodā (ieteicams)"
+  },
+  "firstRunNo": {
+    "message": "Saglabāt angļu valodā"
+  },
+  "firstRunLater": {
+    "message": "Vēlāk"
   }
 }

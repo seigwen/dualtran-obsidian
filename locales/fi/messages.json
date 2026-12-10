@@ -160,5 +160,119 @@
   },
   "noticeExample": {
     "message": "DualTran: $TEXT$"
+  },
+  "cmdSelectionView": {
+    "message": "Käännä valinta (vain näkymä)"
+  },
+  "ribbonTooltip": {
+    "message": "DualTran: käännä"
+  },
+  "settingsMenu": {
+    "message": "Asetukset"
+  },
+  "noticeNoActiveNote": {
+    "message": "DualTran: avaa ensin Markdown-muistiinpano."
+  },
+  "noticeCancelled": {
+    "message": "DualTran: peruutettu."
+  },
+  "noticePartial": {
+    "message": "DualTran: $FAILED$ kappaletta säilytti alkuperäisen tekstin."
+  },
+  "noticeTooManyFailures": {
+    "message": "DualTran: liian monta kappaletta epäonnistui ($FAILED$/$TOTAL$) — tiedostoa ei kirjoitettu."
+  },
+  "noticeTestOk": {
+    "message": "Yhteys OK ($MODEL$, $MS$ ms)"
+  },
+  "loadingNoteProgress": {
+    "message": "DualTran: käännetään $DONE$/$TOTAL$"
+  },
+  "noteModalTitle": {
+    "message": "Käännä muistiinpano kopioksi"
+  },
+  "noteOutputMode": {
+    "message": "Tuloste"
+  },
+  "noteOutputBilingual": {
+    "message": "Kaksikielinen (alkuperäinen + käännös)"
+  },
+  "noteOutputTranslation": {
+    "message": "Vain käännös"
+  },
+  "noteOutputSplit": {
+    "message": "Jaettu näkymä"
+  },
+  "noteEstimate": {
+    "message": "$CHARS$ merkkiä · $COST$"
+  },
+  "costFree": {
+    "message": "ilmainen"
+  },
+  "costUnknown": {
+    "message": "hinta tuntematon"
+  },
+  "costEstimate": {
+    "message": "≈ $COST$"
+  },
+  "btnTranslate": {
+    "message": "Käännä"
+  },
+  "btnCancel": {
+    "message": "Peruuta"
+  },
+  "btnCopy": {
+    "message": "Kopio"
+  },
+  "btnCopied": {
+    "message": "Kopioitu"
+  },
+  "btnCopyFailed": {
+    "message": "Kopiointi epäonnistui"
+  },
+  "btnClose": {
+    "message": "Sulje"
+  },
+  "selectionModalTitle": {
+    "message": "Käännös"
+  },
+  "sectionNote": {
+    "message": "Koko muistiinpanon käännös"
+  },
+  "settingOutputMode": {
+    "message": "Oletustuloste"
+  },
+  "settingOutputModeDesc": {
+    "message": "Käytetään, kun suoritat \"Käännä muistiinpano kopioksi…\"."
+  },
+  "settingTranslateTitle": {
+    "message": "Käännä tiedostonimi"
+  },
+  "settingBacklink": {
+    "message": "Lisää lähdelinkki"
+  },
+  "settingTest": {
+    "message": "Testaa yhteys"
+  },
+  "settingTestDesc": {
+    "message": "Lähettää yhden lyhyen pyynnön nykyisillä asetuksilla."
+  },
+  "settingTesting": {
+    "message": "Testataan…"
+  },
+  "firstRunTitle": {
+    "message": "Valitse käännössuunta"
+  },
+  "firstRunBody": {
+    "message": "Obsidian-käyttöliittymäsi on kiinaksi. Käännetäänkö vieraskieliset muistiinpanot yksinkertaistetuksi kiinaksi? Voit muuttaa tämän myöhemmin kohdassa Asetukset → DualTran."
+  },
+  "firstRunYes": {
+    "message": "Käännä yksinkertaistetuksi kiinaksi (suositus)"
+  },
+  "firstRunNo": {
+    "message": "Pidä englanti"
+  },
+  "firstRunLater": {
+    "message": "Myöhemmin"
   }
 }

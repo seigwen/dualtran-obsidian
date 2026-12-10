@@ -160,5 +160,119 @@
   },
   "noticeExample": {
     "message": "DualTran: $TEXT$"
+  },
+  "cmdSelectionView": {
+    "message": "चयन का अनुवाद करें (केवल दृश्य)"
+  },
+  "ribbonTooltip": {
+    "message": "DualTran: अनुवाद करें"
+  },
+  "settingsMenu": {
+    "message": "समायोजन"
+  },
+  "noticeNoActiveNote": {
+    "message": "DualTran: पहले एक Markdown नोट खोलें।"
+  },
+  "noticeCancelled": {
+    "message": "DualTran: रद्द किया गया।"
+  },
+  "noticePartial": {
+    "message": "DualTran: $FAILED$ पैराग्राफ़ों ने मूल पाठ रखा।"
+  },
+  "noticeTooManyFailures": {
+    "message": "DualTran: बहुत अधिक पैराग्राफ़ विफल हुए ($FAILED$/$TOTAL$) — कोई फ़ाइल नहीं लिखी गई।"
+  },
+  "noticeTestOk": {
+    "message": "कनेक्शन ठीक है ($MODEL$, $MS$ ms)"
+  },
+  "loadingNoteProgress": {
+    "message": "DualTran: $DONE$/$TOTAL$ का अनुवाद हो रहा है"
+  },
+  "noteModalTitle": {
+    "message": "नोट को प्रतिलिपि में अनुवाद करें"
+  },
+  "noteOutputMode": {
+    "message": "आउटपुट"
+  },
+  "noteOutputBilingual": {
+    "message": "द्विभाषी (मूल + अनुवाद)"
+  },
+  "noteOutputTranslation": {
+    "message": "केवल अनुवाद"
+  },
+  "noteOutputSplit": {
+    "message": "विभाजित दृश्य"
+  },
+  "noteEstimate": {
+    "message": "$CHARS$ अक्षर · $COST$"
+  },
+  "costFree": {
+    "message": "निःशुल्क"
+  },
+  "costUnknown": {
+    "message": "लागत अज्ञात"
+  },
+  "costEstimate": {
+    "message": "≈ $COST$"
+  },
+  "btnTranslate": {
+    "message": "अनुवाद करना"
+  },
+  "btnCancel": {
+    "message": "रद्द करें"
+  },
+  "btnCopy": {
+    "message": "प्रतिलिपि"
+  },
+  "btnCopied": {
+    "message": "कॉपी किया गया"
+  },
+  "btnCopyFailed": {
+    "message": "कॉपी विफल"
+  },
+  "btnClose": {
+    "message": "बंद करें"
+  },
+  "selectionModalTitle": {
+    "message": "अनुवाद"
+  },
+  "sectionNote": {
+    "message": "पूरे नोट का अनुवाद"
+  },
+  "settingOutputMode": {
+    "message": "डिफ़ॉल्ट आउटपुट"
+  },
+  "settingOutputModeDesc": {
+    "message": "\"नोट को प्रतिलिपि में अनुवाद करें…\" चलाने पर उपयोग होता है।"
+  },
+  "settingTranslateTitle": {
+    "message": "फ़ाइल नाम का अनुवाद करें"
+  },
+  "settingBacklink": {
+    "message": "स्रोत बैकलिंक जोड़ें"
+  },
+  "settingTest": {
+    "message": "कनेक्शन जाँचें"
+  },
+  "settingTestDesc": {
+    "message": "वर्तमान सेटिंग्स के साथ एक छोटा अनुरोध भेजता है।"
+  },
+  "settingTesting": {
+    "message": "जाँच हो रही है…"
+  },
+  "firstRunTitle": {
+    "message": "अनुवाद की दिशा चुनें"
+  },
+  "firstRunBody": {
+    "message": "आपका Obsidian इंटरफ़ेस चीनी में है। विदेशी नोट्स का सरलीकृत चीनी में अनुवाद करें? आप इसे बाद में सेटिंग्स → DualTran में बदल सकते हैं।"
+  },
+  "firstRunYes": {
+    "message": "सरलीकृत चीनी में अनुवाद करें (अनुशंसित)"
+  },
+  "firstRunNo": {
+    "message": "अंग्रेज़ी रखें"
+  },
+  "firstRunLater": {
+    "message": "बाद में"
   }
 }

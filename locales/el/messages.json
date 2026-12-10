@@ -160,5 +160,119 @@
   },
   "noticeExample": {
     "message": "DualTran: $TEXT$"
+  },
+  "cmdSelectionView": {
+    "message": "Μετάφραση επιλογής (μόνο προβολή)"
+  },
+  "ribbonTooltip": {
+    "message": "DualTran: μετάφραση"
+  },
+  "settingsMenu": {
+    "message": "Ρυθμίσεις"
+  },
+  "noticeNoActiveNote": {
+    "message": "DualTran: ανοίξτε πρώτα ένα σημείωμα Markdown."
+  },
+  "noticeCancelled": {
+    "message": "DualTran: ακυρώθηκε."
+  },
+  "noticePartial": {
+    "message": "DualTran: $FAILED$ παράγραφοι διατήρησαν το αρχικό κείμενο."
+  },
+  "noticeTooManyFailures": {
+    "message": "DualTran: πάρα πολλές παράγραφοι απέτυχαν ($FAILED$/$TOTAL$) — δεν γράφτηκε αρχείο."
+  },
+  "noticeTestOk": {
+    "message": "Η σύνδεση είναι εντάξει ($MODEL$, $MS$ ms)"
+  },
+  "loadingNoteProgress": {
+    "message": "DualTran: μετάφραση $DONE$/$TOTAL$"
+  },
+  "noteModalTitle": {
+    "message": "Μετάφραση σημειώματος σε αντίγραφο"
+  },
+  "noteOutputMode": {
+    "message": "Έξοδος"
+  },
+  "noteOutputBilingual": {
+    "message": "Δίγλωσσο (πρωτότυπο + μετάφραση)"
+  },
+  "noteOutputTranslation": {
+    "message": "Μόνο μετάφραση"
+  },
+  "noteOutputSplit": {
+    "message": "Διαχωρισμένη προβολή"
+  },
+  "noteEstimate": {
+    "message": "$CHARS$ χαρακτήρες · $COST$"
+  },
+  "costFree": {
+    "message": "δωρεάν"
+  },
+  "costUnknown": {
+    "message": "άγνωστο κόστος"
+  },
+  "costEstimate": {
+    "message": "≈ $COST$"
+  },
+  "btnTranslate": {
+    "message": "Μετάφραση"
+  },
+  "btnCancel": {
+    "message": "Ακύρωση"
+  },
+  "btnCopy": {
+    "message": "Αντιγραφή"
+  },
+  "btnCopied": {
+    "message": "Αντιγράφηκε"
+  },
+  "btnCopyFailed": {
+    "message": "Η αντιγραφή απέτυχε"
+  },
+  "btnClose": {
+    "message": "Κλείσιμο"
+  },
+  "selectionModalTitle": {
+    "message": "Μετάφραση"
+  },
+  "sectionNote": {
+    "message": "Μετάφραση ολόκληρης σημείωσης"
+  },
+  "settingOutputMode": {
+    "message": "Προεπιλεγμένη έξοδος"
+  },
+  "settingOutputModeDesc": {
+    "message": "Χρησιμοποιείται όταν εκτελείτε \"Μετάφραση σημείωσης σε αντίγραφο…\"."
+  },
+  "settingTranslateTitle": {
+    "message": "Μετάφραση ονόματος αρχείου"
+  },
+  "settingBacklink": {
+    "message": "Προσθήκη συνδέσμου πηγής"
+  },
+  "settingTest": {
+    "message": "Δοκιμή σύνδεσης"
+  },
+  "settingTestDesc": {
+    "message": "Στέλνει ένα σύντομο αίτημα με τις τρέχουσες ρυθμίσεις."
+  },
+  "settingTesting": {
+    "message": "Δοκιμή…"
+  },
+  "firstRunTitle": {
+    "message": "Επιλέξτε κατεύθυνση μετάφρασης"
+  },
+  "firstRunBody": {
+    "message": "Η διεπαφή του Obsidian είναι στα κινεζικά. Να μεταφράζονται οι ξένες σημειώσεις στα Απλοποιημένα Κινεζικά; Μπορείτε να το αλλάξετε αργότερα στις Ρυθμίσεις → DualTran."
+  },
+  "firstRunYes": {
+    "message": "Μετάφραση στα Απλοποιημένα Κινεζικά (προτείνεται)"
+  },
+  "firstRunNo": {
+    "message": "Διατήρηση Αγγλικών"
+  },
+  "firstRunLater": {
+    "message": "Αργότερα"
   }
 }

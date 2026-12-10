@@ -160,5 +160,119 @@
   },
   "noticeExample": {
     "message": "DualTran: $TEXT$"
+  },
+  "cmdSelectionView": {
+    "message": "Перевести выделение (только просмотр)"
+  },
+  "ribbonTooltip": {
+    "message": "DualTran: перевести"
+  },
+  "settingsMenu": {
+    "message": "Настройки"
+  },
+  "noticeNoActiveNote": {
+    "message": "DualTran: сначала откройте заметку Markdown."
+  },
+  "noticeCancelled": {
+    "message": "DualTran: отменено."
+  },
+  "noticePartial": {
+    "message": "DualTran: $FAILED$ абзацев оставлены без перевода."
+  },
+  "noticeTooManyFailures": {
+    "message": "DualTran: слишком много абзацев с ошибками ($FAILED$/$TOTAL$) — файл не записан."
+  },
+  "noticeTestOk": {
+    "message": "Соединение установлено ($MODEL$, $MS$ мс)"
+  },
+  "loadingNoteProgress": {
+    "message": "DualTran: перевод $DONE$/$TOTAL$"
+  },
+  "noteModalTitle": {
+    "message": "Перевести заметку в копию"
+  },
+  "noteOutputMode": {
+    "message": "Вывод"
+  },
+  "noteOutputBilingual": {
+    "message": "Двуязычный (оригинал + перевод)"
+  },
+  "noteOutputTranslation": {
+    "message": "Только перевод"
+  },
+  "noteOutputSplit": {
+    "message": "Разделенный вид"
+  },
+  "noteEstimate": {
+    "message": "$CHARS$ символов · $COST$"
+  },
+  "costFree": {
+    "message": "бесплатно"
+  },
+  "costUnknown": {
+    "message": "стоимость неизвестна"
+  },
+  "costEstimate": {
+    "message": "≈ $COST$"
+  },
+  "btnTranslate": {
+    "message": "Перевести"
+  },
+  "btnCancel": {
+    "message": "Отмена"
+  },
+  "btnCopy": {
+    "message": "Копировать"
+  },
+  "btnCopied": {
+    "message": "Скопировано"
+  },
+  "btnCopyFailed": {
+    "message": "Не удалось скопировать"
+  },
+  "btnClose": {
+    "message": "Закрыть"
+  },
+  "selectionModalTitle": {
+    "message": "Перевод"
+  },
+  "sectionNote": {
+    "message": "Перевод всей заметки"
+  },
+  "settingOutputMode": {
+    "message": "Вывод по умолчанию"
+  },
+  "settingOutputModeDesc": {
+    "message": "Используется при выполнении «Перевести заметку в копию…»."
+  },
+  "settingTranslateTitle": {
+    "message": "Переводить имя файла"
+  },
+  "settingBacklink": {
+    "message": "Добавлять обратную ссылку на источник"
+  },
+  "settingTest": {
+    "message": "Проверить соединение"
+  },
+  "settingTestDesc": {
+    "message": "Отправляет один короткий запрос с текущими настройками."
+  },
+  "settingTesting": {
+    "message": "Проверка…"
+  },
+  "firstRunTitle": {
+    "message": "Выберите направление перевода"
+  },
+  "firstRunBody": {
+    "message": "Ваш интерфейс Obsidian на китайском. Переводить иностранные заметки на упрощённый китайский? Это можно изменить позже в Настройки → DualTran."
+  },
+  "firstRunYes": {
+    "message": "Переводить на упрощённый китайский (рекомендуется)"
+  },
+  "firstRunNo": {
+    "message": "Оставить английский"
+  },
+  "firstRunLater": {
+    "message": "Позже"
   }
 }

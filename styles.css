@@ -24,3 +24,27 @@
     transform: rotate(360deg);
   }
 }
+
+.dualtran-notice-cancel {
+  margin-left: 8px;
+  padding: 0 6px;
+  font-size: var(--font-ui-smaller);
+}
+
+.dualtran-note-estimate {
+  margin: 8px 0 16px;
+  color: var(--text-muted);
+  font-size: var(--font-ui-small);
+}
+
+.dualtran-selection-text {
+  max-height: 50vh;
+  overflow: auto;
+  white-space: pre-wrap;
+  user-select: text;
+  padding: 8px 0;
+}
+
+.dualtran-first-run-later {
+  margin-top: 12px;
+}

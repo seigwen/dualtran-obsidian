@@ -160,5 +160,119 @@
   },
   "noticeExample": {
     "message": "DualTran: $TEXT$"
+  },
+  "cmdSelectionView": {
+    "message": "Tradu selecția (doar vizualizare)"
+  },
+  "ribbonTooltip": {
+    "message": "DualTran: traduce"
+  },
+  "settingsMenu": {
+    "message": "Reglări"
+  },
+  "noticeNoActiveNote": {
+    "message": "DualTran: deschide mai întâi o notă Markdown."
+  },
+  "noticeCancelled": {
+    "message": "DualTran: anulat."
+  },
+  "noticePartial": {
+    "message": "DualTran: $FAILED$ paragrafe au păstrat textul original."
+  },
+  "noticeTooManyFailures": {
+    "message": "DualTran: prea multe paragrafe au eșuat ($FAILED$/$TOTAL$) — niciun fișier nu a fost scris."
+  },
+  "noticeTestOk": {
+    "message": "Conexiune OK ($MODEL$, $MS$ ms)"
+  },
+  "loadingNoteProgress": {
+    "message": "DualTran: traducere $DONE$/$TOTAL$"
+  },
+  "noteModalTitle": {
+    "message": "Tradu nota într-o copie"
+  },
+  "noteOutputMode": {
+    "message": "Ieșire"
+  },
+  "noteOutputBilingual": {
+    "message": "Bilingv (original + traducere)"
+  },
+  "noteOutputTranslation": {
+    "message": "Doar traducere"
+  },
+  "noteOutputSplit": {
+    "message": "Vizualizare divizată"
+  },
+  "noteEstimate": {
+    "message": "$CHARS$ caractere · $COST$"
+  },
+  "costFree": {
+    "message": "gratuit"
+  },
+  "costUnknown": {
+    "message": "cost necunoscut"
+  },
+  "costEstimate": {
+    "message": "≈ $COST$"
+  },
+  "btnTranslate": {
+    "message": "Tradu"
+  },
+  "btnCancel": {
+    "message": "Anulează"
+  },
+  "btnCopy": {
+    "message": "Copiază"
+  },
+  "btnCopied": {
+    "message": "Copiat"
+  },
+  "btnCopyFailed": {
+    "message": "Copierea a eșuat"
+  },
+  "btnClose": {
+    "message": "Închide"
+  },
+  "selectionModalTitle": {
+    "message": "Traducere"
+  },
+  "sectionNote": {
+    "message": "Traducerea întregii note"
+  },
+  "settingOutputMode": {
+    "message": "Ieșire implicită"
+  },
+  "settingOutputModeDesc": {
+    "message": "Folosit când rulezi „Tradu notă într-o copie…”."
+  },
+  "settingTranslateTitle": {
+    "message": "Traducere nume fișier"
+  },
+  "settingBacklink": {
+    "message": "Adaugă link sursă"
+  },
+  "settingTest": {
+    "message": "Testează conexiunea"
+  },
+  "settingTestDesc": {
+    "message": "Trimite o cerere scurtă cu setările curente."
+  },
+  "settingTesting": {
+    "message": "Se testează…"
+  },
+  "firstRunTitle": {
+    "message": "Alege o direcție de traducere"
+  },
+  "firstRunBody": {
+    "message": "Interfața Obsidian este în chineză. Traduci notele străine în chineză simplificată? Poți schimba asta mai târziu în Setări → DualTran."
+  },
+  "firstRunYes": {
+    "message": "Tradu în chineză simplificată (recomandat)"
+  },
+  "firstRunNo": {
+    "message": "Păstrează engleza"
+  },
+  "firstRunLater": {
+    "message": "Mai târziu"
   }
 }

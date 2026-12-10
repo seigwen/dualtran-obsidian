@@ -160,5 +160,119 @@
   },
   "noticeExample": {
     "message": "DualTran: $TEXT$"
+  },
+  "cmdSelectionView": {
+    "message": "Tradueix la selecció (només visualització)"
+  },
+  "ribbonTooltip": {
+    "message": "DualTran: tradueix"
+  },
+  "settingsMenu": {
+    "message": "Paràmetres"
+  },
+  "noticeNoActiveNote": {
+    "message": "DualTran: obre primer una nota Markdown."
+  },
+  "noticeCancelled": {
+    "message": "DualTran: cancel·lat."
+  },
+  "noticePartial": {
+    "message": "DualTran: $FAILED$ paràgrafs han conservat el text original."
+  },
+  "noticeTooManyFailures": {
+    "message": "DualTran: massa paràgrafs han fallat ($FAILED$/$TOTAL$) — no s'ha escrit cap fitxer."
+  },
+  "noticeTestOk": {
+    "message": "Connexió correcta ($MODEL$, $MS$ ms)"
+  },
+  "loadingNoteProgress": {
+    "message": "DualTran: traduint $DONE$/$TOTAL$"
+  },
+  "noteModalTitle": {
+    "message": "Tradueix la nota a una còpia"
+  },
+  "noteOutputMode": {
+    "message": "Sortida"
+  },
+  "noteOutputBilingual": {
+    "message": "Bilingüe (original + traducció)"
+  },
+  "noteOutputTranslation": {
+    "message": "Només traducció"
+  },
+  "noteOutputSplit": {
+    "message": "Vista dividida"
+  },
+  "noteEstimate": {
+    "message": "$CHARS$ caràcters · $COST$"
+  },
+  "costFree": {
+    "message": "gratuït"
+  },
+  "costUnknown": {
+    "message": "cost desconegut"
+  },
+  "costEstimate": {
+    "message": "≈ $COST$"
+  },
+  "btnTranslate": {
+    "message": "Tradueix"
+  },
+  "btnCancel": {
+    "message": "Cancel·la"
+  },
+  "btnCopy": {
+    "message": "Copia"
+  },
+  "btnCopied": {
+    "message": "Copiat"
+  },
+  "btnCopyFailed": {
+    "message": "No s'ha pogut copiar"
+  },
+  "btnClose": {
+    "message": "Tanca"
+  },
+  "selectionModalTitle": {
+    "message": "Traducció"
+  },
+  "sectionNote": {
+    "message": "Traducció de la nota sencera"
+  },
+  "settingOutputMode": {
+    "message": "Sortida per defecte"
+  },
+  "settingOutputModeDesc": {
+    "message": "S'utilitza quan executes \"Tradueix la nota a una còpia…\"."
+  },
+  "settingTranslateTitle": {
+    "message": "Tradueix el nom del fitxer"
+  },
+  "settingBacklink": {
+    "message": "Afegeix enllaç de retorn a l'origen"
+  },
+  "settingTest": {
+    "message": "Prova la connexió"
+  },
+  "settingTestDesc": {
+    "message": "Envia una sol·licitud curta amb la configuració actual."
+  },
+  "settingTesting": {
+    "message": "Provant…"
+  },
+  "firstRunTitle": {
+    "message": "Tria una direcció de traducció"
+  },
+  "firstRunBody": {
+    "message": "La interfície de l'Obsidian és en xinès. Vols traduir les notes estrangeres al xinès simplificat? Ho pots canviar més tard a Configuració → DualTran."
+  },
+  "firstRunYes": {
+    "message": "Tradueix al xinès simplificat (recomanat)"
+  },
+  "firstRunNo": {
+    "message": "Mantén l'anglès"
+  },
+  "firstRunLater": {
+    "message": "Més tard"
   }
 }

@@ -27,11 +27,32 @@ const ARTIFACTS = path.join(ROOT, "e2e-artifacts");
 const PLUGIN_ID = "dualtran-translate";
 const DEBUG_PORT = Number(process.env.DT_OBSIDIAN_PORT || 9333);
 
+const V05_NOTE = [
+  "---",
+  "title: V05 note",
+  "description: A fixture",
+  "tags: [test]",
+  "---",
+  "",
+  "# Heading",
+  "",
+  "Hello world with `code` and [[Wiki]].",
+  "",
+  "```js",
+  "const x = 1;",
+  "```",
+  "",
+  "| A | B |",
+  "| --- | --- |",
+  "| 1 | 2 |",
+  "",
+].join("\n");
+
 const sleep = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
 
 async function startMock() {
   const requests = [];
-  let ai = { status: 200, delayMs: 0, content: "译文" };
+  let ai = { status: 200, delayMs: 0, content: "译文", echoTokens: false };
   const server = http.createServer((req, res) => {
     const chunks = [];
     req.on("data", (chunk) => chunks.push(chunk));
@@ -52,6 +73,11 @@ async function startMock() {
           return;
         }
         // The plugin consumes the AI SDK stream, not a JSON body: answer as SSE.
+        const lastUser = Array.isArray(body?.messages)
+          ? String(body.messages[body.messages.length - 1]?.content || "")
+          : "";
+        const tokens = (lastUser.match(/⟦DT:\d+⟧/g) || []).join(" ");
+        const content = ai.echoTokens && tokens ? `译文 ${tokens}` : ai.content;
         res.writeHead(200, {
           "content-type": "text/event-stream",
           "cache-control": "no-cache",
@@ -60,7 +86,7 @@ async function startMock() {
         // The AI SDK needs a chunk carrying finish_reason before [DONE],
         // otherwise it throws "Response stream ended without a finish reason".
         res.write(
-          `data: ${JSON.stringify({ id: "e2e", object: "chat.completion.chunk", choices: [{ index: 0, delta: { content: ai.content }, finish_reason: null }] })}\n\n`
+          `data: ${JSON.stringify({ id: "e2e", object: "chat.completion.chunk", choices: [{ index: 0, delta: { content }, finish_reason: null }] })}\n\n`
         );
         res.write(
           `data: ${JSON.stringify({ id: "e2e", object: "chat.completion.chunk", choices: [{ index: 0, delta: {}, finish_reason: "stop" }] })}\n\n`
@@ -88,6 +114,7 @@ function seedVault(base) {
   const pluginDir = path.join(vault, ".obsidian", "plugins", PLUGIN_ID);
   fs.mkdirSync(pluginDir, { recursive: true });
   fs.writeFileSync(path.join(vault, "note.md"), "Hello world, this is a test note.\n", "utf8");
+  fs.writeFileSync(path.join(vault, "v05-note.md"), V05_NOTE, "utf8");
   fs.writeFileSync(path.join(pluginDir, "main.js"), fs.readFileSync(path.join(ROOT, "main.js")));
   fs.writeFileSync(path.join(pluginDir, "manifest.json"), fs.readFileSync(path.join(ROOT, "manifest.json")));
   // Obsidian loads the plugin's styles.css from its folder; the e2e asserts the
@@ -206,8 +233,53 @@ async function main() {
     // 1) commands registered
     const commands = await page.evaluate(() => Object.keys(window.app.commands.commands));
     const pluginCommands = commands.filter((id) => id.startsWith("dualtran-translate:"));
-    assert(pluginCommands.length === 3, `expected 3 plugin commands, got ${pluginCommands.join(", ")}`);
+    assert(pluginCommands.length === 4, `expected 4 plugin commands, got ${pluginCommands.join(", ")}`);
     fs.writeFileSync(path.join(ARTIFACTS, "commands.json"), JSON.stringify(pluginCommands, null, 2));
+
+    // 1b) the whole-note command opens the v0.5 dialog (wiring smoke)
+    const modalProbe = await page.evaluate(async () => {
+      const file = window.app.vault.getAbstractFileByPath("v05-note.md");
+      const leaf = window.app.workspace.getLeaf(true);
+      await leaf.openFile(file);
+      window.app.workspace.setActiveLeaf(leaf, { focus: true });
+      leaf.view.editor.focus();
+      await window.app.commands.executeCommandById("dualtran-translate:translate-note");
+      await new Promise((resolve) => setTimeout(resolve, 500));
+      const plugin = window.app.plugins.plugins["dualtran-translate"];
+      let directError = null;
+      try {
+        plugin.translateNote(leaf.view.editor, window.app.vault.getAbstractFileByPath("v05-note.md"));
+      } catch (error) {
+        directError = String(error);
+      }
+      await new Promise((resolve) => setTimeout(resolve, 500));
+      return {
+        active: window.app.workspace.activeEditor?.file?.path || null,
+        viewType: leaf.view.getViewType(),
+        mode: leaf.view.getMode ? leaf.view.getMode() : null,
+        valueLength: leaf.view.editor ? leaf.view.editor.getValue().length : -1,
+        modalCount: document.querySelectorAll(".modal-container, .modal").length,
+        fn: String(plugin.translateNote).slice(0, 300),
+        directError,
+      };
+    });
+    let modalText = null;
+    for (const candidate of browser.contexts()[0].pages()) {
+      const texts = await candidate
+        .evaluate(() => Array.from(document.querySelectorAll(".modal")).map((node) => node.textContent))
+        .catch(() => []);
+      const match = texts.find((text) => text.includes("Translate note to a copy"));
+      if (match) {
+        modalText = match;
+        break;
+      }
+    }
+    assert(
+      typeof modalText === "string" && modalText.includes("Translate note to a copy"),
+      `the whole-note command must open its dialog, got ${JSON.stringify({ modalText, modalProbe, pages: browser.contexts()[0].pages().length })}`
+    );
+    await page.keyboard.press("Escape");
+    await sleep(300);
 
     // 2) Google translation replaces the selection
     const googleResult = await page.evaluate(async () => {
@@ -446,6 +518,60 @@ async function main() {
       plugin.applyLanguage();
       plugin.registerCommands();
     });
+
+    // 5) v0.5 whole-note copy: source untouched, structure preserved, never overwrite
+    mock.setAi({ status: 200, echoTokens: true });
+    const v05 = await page.evaluate(async (origin) => {
+      const plugin = window.app.plugins.plugins["dualtran-translate"];
+      Object.assign(plugin.settings, {
+        engine: "ai",
+        targetLanguage: "zh-CN",
+        aiProvider: "openai",
+        aiApiKey: "test-key",
+        aiModel: "gpt-5",
+        aiBaseUrl: origin + "/v1",
+        aiReasoningDepth: "high",
+      });
+      await plugin.saveSettings();
+      const file = window.app.vault.getAbstractFileByPath("v05-note.md");
+      const before = await window.app.vault.read(file);
+      const options = {
+        mode: "bilingual",
+        targetLanguage: "zh-CN",
+        translateFileName: false,
+        addBacklink: true,
+      };
+      await plugin.translateNoteToCopy(before, file, options);
+      const after = await window.app.vault.read(file);
+      const outFile = window.app.vault.getAbstractFileByPath("v05-note.bilingual.md");
+      const first = outFile ? await window.app.vault.read(outFile) : "";
+      await plugin.translateNoteToCopy(before, file, options);
+      const secondExists = !!window.app.vault.getAbstractFileByPath("v05-note.bilingual (2).md");
+      const notices = Array.from(document.querySelectorAll(".notice")).map((node) => node.textContent);
+      const files = window.app.vault.getFiles().map((entry) => entry.path);
+      const debug = {
+        provider: plugin.settings.aiProvider,
+        base: plugin.settings.aiBaseUrl,
+        chars: plugin.estimateForNote(before).chars,
+        loading: plugin.loadingNotice ? plugin.loadingNotice.messageEl.textContent : null,
+      };
+      try {
+        debug.direct = await plugin.bridge.translateTexts(["Hello"], { preservePlaceholders: true });
+      } catch (error) {
+        debug.directError = String(error);
+      }
+      return { before, after, first, secondExists, notices, files, debug };
+    }, mock.origin);
+    assert(v05.before === v05.after, "the source note must be byte-identical after translation");
+    assert(v05.first.includes("译文"), `the copy must contain a translation: ${JSON.stringify({ notices: v05.notices, files: v05.files, debug: v05.debug, first: v05.first.slice(0, 200) })}`);
+    assert(v05.first.includes("`code`"), "inline code must survive");
+    assert(v05.first.includes("[[Wiki]]"), "wikilink must survive");
+    assert(v05.first.includes("const x = 1;"), "fenced code must survive");
+    assert(v05.first.includes("| A | B |"), "table header must survive");
+    assert(v05.first.includes("tags: [test]"), "frontmatter tags must survive");
+    assert(v05.secondExists, "a second run must create a numbered copy, never overwrite");
+    fs.writeFileSync(path.join(ARTIFACTS, "v05-note-output.md"), v05.first);
+    await page.screenshot({ path: path.join(ARTIFACTS, "v05-note.png") });
 
     fs.writeFileSync(path.join(ARTIFACTS, "ok.txt"), "obsidian e2e passed\n");
     console.log("\nObsidian E2E: all checks passed");

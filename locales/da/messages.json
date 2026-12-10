@@ -160,5 +160,119 @@
   },
   "noticeExample": {
     "message": "DualTran: $TEXT$"
+  },
+  "cmdSelectionView": {
+    "message": "Oversæt markering (kun visning)"
+  },
+  "ribbonTooltip": {
+    "message": "DualTran: oversæt"
+  },
+  "settingsMenu": {
+    "message": "Indstillinger"
+  },
+  "noticeNoActiveNote": {
+    "message": "DualTran: åbn først et Markdown-notat."
+  },
+  "noticeCancelled": {
+    "message": "DualTran: annulleret."
+  },
+  "noticePartial": {
+    "message": "DualTran: $FAILED$ afsnit beholdt den oprindelige tekst."
+  },
+  "noticeTooManyFailures": {
+    "message": "DualTran: for mange afsnit mislykkedes ($FAILED$/$TOTAL$) — ingen fil blev skrevet."
+  },
+  "noticeTestOk": {
+    "message": "Forbindelse OK ($MODEL$, $MS$ ms)"
+  },
+  "loadingNoteProgress": {
+    "message": "DualTran: oversætter $DONE$/$TOTAL$"
+  },
+  "noteModalTitle": {
+    "message": "Oversæt notat til en kopi"
+  },
+  "noteOutputMode": {
+    "message": "Output"
+  },
+  "noteOutputBilingual": {
+    "message": "Tosproget (original + oversættelse)"
+  },
+  "noteOutputTranslation": {
+    "message": "Kun oversættelse"
+  },
+  "noteOutputSplit": {
+    "message": "Opdelt visning"
+  },
+  "noteEstimate": {
+    "message": "$CHARS$ tegn · $COST$"
+  },
+  "costFree": {
+    "message": "gratis"
+  },
+  "costUnknown": {
+    "message": "pris ukendt"
+  },
+  "costEstimate": {
+    "message": "≈ $COST$"
+  },
+  "btnTranslate": {
+    "message": "Oversæt"
+  },
+  "btnCancel": {
+    "message": "Annuller"
+  },
+  "btnCopy": {
+    "message": "Kopier"
+  },
+  "btnCopied": {
+    "message": "Kopieret"
+  },
+  "btnCopyFailed": {
+    "message": "Kopiering mislykkedes"
+  },
+  "btnClose": {
+    "message": "Luk"
+  },
+  "selectionModalTitle": {
+    "message": "Oversættelse"
+  },
+  "sectionNote": {
+    "message": "Oversættelse af hele noten"
+  },
+  "settingOutputMode": {
+    "message": "Standardoutput"
+  },
+  "settingOutputModeDesc": {
+    "message": "Bruges når du kører \"Oversæt note til en kopi…\"."
+  },
+  "settingTranslateTitle": {
+    "message": "Oversæt filnavn"
+  },
+  "settingBacklink": {
+    "message": "Tilføj kildebacklink"
+  },
+  "settingTest": {
+    "message": "Test forbindelse"
+  },
+  "settingTestDesc": {
+    "message": "Sender én kort anmodning med de aktuelle indstillinger."
+  },
+  "settingTesting": {
+    "message": "Tester…"
+  },
+  "firstRunTitle": {
+    "message": "Vælg en oversættelsesretning"
+  },
+  "firstRunBody": {
+    "message": "Din Obsidian-grænseflade er på kinesisk. Skal fremmedsprogede noter oversættes til forenklet kinesisk? Du kan ændre dette senere i Indstillinger → DualTran."
+  },
+  "firstRunYes": {
+    "message": "Oversæt til forenklet kinesisk (anbefalet)"
+  },
+  "firstRunNo": {
+    "message": "Behold engelsk"
+  },
+  "firstRunLater": {
+    "message": "Senere"
   }
 }

@@ -160,5 +160,119 @@
   },
   "noticeExample": {
     "message": "DualTran: $TEXT$"
+  },
+  "cmdSelectionView": {
+    "message": "Traduzir seleção (somente visualização)"
+  },
+  "ribbonTooltip": {
+    "message": "DualTran: traduzir"
+  },
+  "settingsMenu": {
+    "message": "Configurações"
+  },
+  "noticeNoActiveNote": {
+    "message": "DualTran: abra uma nota Markdown primeiro."
+  },
+  "noticeCancelled": {
+    "message": "DualTran: cancelado."
+  },
+  "noticePartial": {
+    "message": "DualTran: $FAILED$ parágrafos mantiveram o texto original."
+  },
+  "noticeTooManyFailures": {
+    "message": "DualTran: muitos parágrafos falharam ($FAILED$/$TOTAL$) — nenhum arquivo foi gravado."
+  },
+  "noticeTestOk": {
+    "message": "Conexão OK ($MODEL$, $MS$ ms)"
+  },
+  "loadingNoteProgress": {
+    "message": "DualTran: traduzindo $DONE$/$TOTAL$"
+  },
+  "noteModalTitle": {
+    "message": "Traduzir nota para uma cópia"
+  },
+  "noteOutputMode": {
+    "message": "Saída"
+  },
+  "noteOutputBilingual": {
+    "message": "Bilíngue (original + tradução)"
+  },
+  "noteOutputTranslation": {
+    "message": "Somente tradução"
+  },
+  "noteOutputSplit": {
+    "message": "Visão dividida"
+  },
+  "noteEstimate": {
+    "message": "$CHARS$ caracteres · $COST$"
+  },
+  "costFree": {
+    "message": "grátis"
+  },
+  "costUnknown": {
+    "message": "custo desconhecido"
+  },
+  "costEstimate": {
+    "message": "≈ $COST$"
+  },
+  "btnTranslate": {
+    "message": "Traduzir"
+  },
+  "btnCancel": {
+    "message": "Cancelar"
+  },
+  "btnCopy": {
+    "message": "Copiar"
+  },
+  "btnCopied": {
+    "message": "Copiado"
+  },
+  "btnCopyFailed": {
+    "message": "Falha ao copiar"
+  },
+  "btnClose": {
+    "message": "Fechar"
+  },
+  "selectionModalTitle": {
+    "message": "Tradução"
+  },
+  "sectionNote": {
+    "message": "Tradução da nota inteira"
+  },
+  "settingOutputMode": {
+    "message": "Saída padrão"
+  },
+  "settingOutputModeDesc": {
+    "message": "Usado quando você executa \"Traduzir nota para uma cópia…\"."
+  },
+  "settingTranslateTitle": {
+    "message": "Traduzir nome do arquivo"
+  },
+  "settingBacklink": {
+    "message": "Adicionar backlink de origem"
+  },
+  "settingTest": {
+    "message": "Testar conexão"
+  },
+  "settingTestDesc": {
+    "message": "Envia uma requisição curta com as configurações atuais."
+  },
+  "settingTesting": {
+    "message": "Testando…"
+  },
+  "firstRunTitle": {
+    "message": "Escolha uma direção de tradução"
+  },
+  "firstRunBody": {
+    "message": "Sua interface do Obsidian está em chinês. Traduzir notas estrangeiras para chinês simplificado? Você pode alterar isso depois em Configurações → DualTran."
+  },
+  "firstRunYes": {
+    "message": "Traduzir para chinês simplificado (recomendado)"
+  },
+  "firstRunNo": {
+    "message": "Manter inglês"
+  },
+  "firstRunLater": {
+    "message": "Depois"
   }
 }

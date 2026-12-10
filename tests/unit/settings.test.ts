@@ -51,3 +51,43 @@ describe("sanitizeSettings", () => {
     expect(sanitizeSettings(undefined).aiReasoningDepth).toBe(LOWEST_REASONING);
   });
 });
+
+describe("v0.5 settings", () => {
+  it("defaults to a bilingual copy with title/backlink on and no first-run answer", () => {
+    expect(DEFAULT_SETTINGS.noteOutputMode).toBe("bilingual");
+    expect(DEFAULT_SETTINGS.translateFileName).toBe(true);
+    expect(DEFAULT_SETTINGS.addBacklink).toBe(true);
+    expect(DEFAULT_SETTINGS.firstRunDone).toBe(false);
+    expect(DEFAULT_SETTINGS.firstRunSkips).toBe(0);
+  });
+
+  it("keeps valid output modes and rejects unknown ones", () => {
+    expect(sanitizeSettings({ noteOutputMode: "translation" }).noteOutputMode).toBe("translation");
+    expect(sanitizeSettings({ noteOutputMode: "split" }).noteOutputMode).toBe("split");
+    expect(sanitizeSettings({ noteOutputMode: "pdf" }).noteOutputMode).toBe("bilingual");
+  });
+
+  it("keeps booleans and rejects non-booleans", () => {
+    expect(sanitizeSettings({ translateFileName: false }).translateFileName).toBe(false);
+    expect(sanitizeSettings({ addBacklink: false }).addBacklink).toBe(false);
+    expect(sanitizeSettings({ firstRunDone: true }).firstRunDone).toBe(true);
+    expect(sanitizeSettings({ translateFileName: "no" }).translateFileName).toBe(true);
+  });
+
+  it("accepts a non-negative firstRunSkips and floors it", () => {
+    expect(sanitizeSettings({ firstRunSkips: 2 }).firstRunSkips).toBe(2);
+    expect(sanitizeSettings({ firstRunSkips: 2.9 }).firstRunSkips).toBe(2);
+    expect(sanitizeSettings({ firstRunSkips: -1 }).firstRunSkips).toBe(0);
+    expect(sanitizeSettings({ firstRunSkips: "3" }).firstRunSkips).toBe(0);
+  });
+
+  it("loads an old data.json without losing existing values", () => {
+    const old = { engine: "ai", aiProvider: "openai", aiModel: "gpt-5", targetLanguage: "zh-CN" };
+    const settings = sanitizeSettings(old);
+    expect(settings.engine).toBe("ai");
+    expect(settings.aiProvider).toBe("openai");
+    expect(settings.aiModel).toBe("gpt-5");
+    expect(settings.targetLanguage).toBe("zh-CN");
+    expect(settings.noteOutputMode).toBe("bilingual");
+  });
+});
