@@ -280,5 +280,53 @@
   },
   "feedbackIntro": {
     "message": "Ai găsit o eroare? Deschide un tichet pe GitHub cu versiunea și sistemul deja completate — sau trimite-ne un e-mail"
+  },
+  "sectionReading": {
+    "message": "Vizualizare lectură"
+  },
+  "settingReadingStyle": {
+    "message": "Stil traducere"
+  },
+  "settingReadingStyleDesc": {
+    "message": "Cum este afișată traducerea sub fiecare paragraf în vizualizarea lectură."
+  },
+  "readingStyleAccent": {
+    "message": "Linie de accent"
+  },
+  "readingStyleQuote": {
+    "message": "Bloc citat"
+  },
+  "readingStyleMuted": {
+    "message": "Atenuat"
+  },
+  "readingStyleUnderline": {
+    "message": "Subliniere punctată"
+  },
+  "settingReadingButton": {
+    "message": "Buton flotant"
+  },
+  "settingReadingButtonDesc": {
+    "message": "Afișează un buton de traducere în colțul din dreapta jos al vizualizării lectură (util pe mobil)."
+  },
+  "cmdReadingTranslate": {
+    "message": "Tradu această notă (vizualizare lectură)"
+  },
+  "cmdReadingRestore": {
+    "message": "Restabilește originalul (vizualizare lectură)"
+  },
+  "readingFabLabel": {
+    "message": "DualTran: tradu această notă"
+  },
+  "loadingReading": {
+    "message": "DualTran: se traduce nota…"
+  },
+  "noticeReadingMode": {
+    "message": "DualTran: comută mai întâi la vizualizarea lectură."
+  },
+  "noticeReadingDone": {
+    "message": "DualTran: $COUNT$ paragrafe traduse."
+  },
+  "noticeReadingRestored": {
+    "message": "DualTran: vizualizarea lectură a fost restabilită."
   }
 }

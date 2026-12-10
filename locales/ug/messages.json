@@ -280,5 +280,53 @@
   },
   "feedbackIntro": {
     "message": "خاتالىق بايقىدىڭىزمۇ؟ GitHub تە نەشرىڭىز ۋە سىستېمىڭىز تولدۇرۇلغان ھالدا مەسىلە ئېچىڭ — ياكى بىزگە ئېلخەت ئەۋەتسىڭىزمۇ بولىدۇ."
+  },
+  "sectionReading": {
+    "message": "ئوقۇش كۆرۈنۈشى"
+  },
+  "settingReadingStyle": {
+    "message": "تەرجىمە ئۇسلۇبى"
+  },
+  "settingReadingStyleDesc": {
+    "message": "ئوقۇش كۆرۈنۈشىدە ھەر بىر پاراگرافنىڭ ئاستىدا تەرجىمە قانداق كۆرسىتىلىدۇ."
+  },
+  "readingStyleAccent": {
+    "message": "ئۇرغۇتۇلغان سىزىق"
+  },
+  "readingStyleQuote": {
+    "message": "نەقىل بلوكى"
+  },
+  "readingStyleMuted": {
+    "message": "سۇسلاشتۇرۇلغان"
+  },
+  "readingStyleUnderline": {
+    "message": "نۇقتىلىق ئاستى سىزىق"
+  },
+  "settingReadingButton": {
+    "message": "لەيلىمە كۇنۇپكا"
+  },
+  "settingReadingButtonDesc": {
+    "message": "ئوقۇش كۆرۈنۈشىنىڭ ئاستى-ئوڭ بۇلۇڭىدا تەرجىمە كۇنۇپكىسىنى كۆرسىتىش (يانفوندا پايدىلىق)."
+  },
+  "cmdReadingTranslate": {
+    "message": "بۇ خاتىرىنى تەرجىمە قىلىش (ئوقۇش كۆرۈنۈشى)"
+  },
+  "cmdReadingRestore": {
+    "message": "ئەسلىنى ئەسلىگە كەلتۈرۈش (ئوقۇش كۆرۈنۈشى)"
+  },
+  "readingFabLabel": {
+    "message": "DualTran: بۇ خاتىرىنى تەرجىمە قىلىش"
+  },
+  "loadingReading": {
+    "message": "DualTran: خاتىرە تەرجىمە قىلىنىۋاتىدۇ…"
+  },
+  "noticeReadingMode": {
+    "message": "DualTran: ئالدى بىلەن ئوقۇش كۆرۈنۈشىگە ئالماشتۇرۇڭ."
+  },
+  "noticeReadingDone": {
+    "message": "DualTran: $COUNT$ پاراگراف تەرجىمە قىلىندى."
+  },
+  "noticeReadingRestored": {
+    "message": "DualTran: ئوقۇش كۆرۈنۈشى ئەسلىگە كەلتۈرۈلدى."
   }
 }

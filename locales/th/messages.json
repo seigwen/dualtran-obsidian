@@ -280,5 +280,53 @@
   },
   "feedbackIntro": {
     "message": "พบข้อบกพร่องใช่ไหม เปิด issue บน GitHub พร้อมเวอร์ชันและระบบที่กรอกไว้แล้ว หรือส่งอีเมลถึงเราแทน"
+  },
+  "sectionReading": {
+    "message": "มุมมองการอ่าน"
+  },
+  "settingReadingStyle": {
+    "message": "สไตล์การแปล"
+  },
+  "settingReadingStyleDesc": {
+    "message": "วิธีการแสดงคำแปลใต้แต่ละย่อหน้าในมุมมองการอ่าน"
+  },
+  "readingStyleAccent": {
+    "message": "เส้นเน้น"
+  },
+  "readingStyleQuote": {
+    "message": "บล็อกอ้างอิง"
+  },
+  "readingStyleMuted": {
+    "message": "จางลง"
+  },
+  "readingStyleUnderline": {
+    "message": "ขีดเส้นใต้แบบจุด"
+  },
+  "settingReadingButton": {
+    "message": "ปุ่มลอย"
+  },
+  "settingReadingButtonDesc": {
+    "message": "แสดงปุ่มแปลที่มุมขวาล่างของมุมมองการอ่าน (มีประโยชน์บนมือถือ)"
+  },
+  "cmdReadingTranslate": {
+    "message": "แปลโน้ตนี้ (มุมมองการอ่าน)"
+  },
+  "cmdReadingRestore": {
+    "message": "คืนค่าต้นฉบับ (มุมมองการอ่าน)"
+  },
+  "readingFabLabel": {
+    "message": "DualTran: แปลโน้ตนี้"
+  },
+  "loadingReading": {
+    "message": "DualTran: กำลังแปลโน้ต…"
+  },
+  "noticeReadingMode": {
+    "message": "DualTran: กรุณาสลับไปที่มุมมองการอ่านก่อน"
+  },
+  "noticeReadingDone": {
+    "message": "DualTran: แปลแล้ว $COUNT$ ย่อหน้า"
+  },
+  "noticeReadingRestored": {
+    "message": "DualTran: คืนค่ามุมมองการอ่านแล้ว"
   }
 }

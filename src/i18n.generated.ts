@@ -283,6 +283,54 @@ export const LOCALES: Record<string, LocaleCatalogue> = {
     },
     "feedbackIntro": {
       "message": "Fout gevind? Open 'n GitHub-kwessie met jou weergawe en stelsel reeds ingevul — of stuur eerder vir ons 'n e-pos"
+    },
+    "sectionReading": {
+      "message": "Lees-aansig"
+    },
+    "settingReadingStyle": {
+      "message": "Vertalingstyl"
+    },
+    "settingReadingStyleDesc": {
+      "message": "Hoe die vertaling onder elke paragraaf in lees-aansig vertoon word."
+    },
+    "readingStyleAccent": {
+      "message": "Aksentlyn"
+    },
+    "readingStyleQuote": {
+      "message": "Aangehaalde blok"
+    },
+    "readingStyleMuted": {
+      "message": "Gedemp"
+    },
+    "readingStyleUnderline": {
+      "message": "Stippel-onderstreping"
+    },
+    "settingReadingButton": {
+      "message": "Drywende knoppie"
+    },
+    "settingReadingButtonDesc": {
+      "message": "Wys 'n vertaalknoppie in die regteronderhoek van lees-aansig (nuttig op selfoon)."
+    },
+    "cmdReadingTranslate": {
+      "message": "Vertaal hierdie nota (lees-aansig)"
+    },
+    "cmdReadingRestore": {
+      "message": "Herstel oorspronklike (lees-aansig)"
+    },
+    "readingFabLabel": {
+      "message": "DualTran: vertaal hierdie nota"
+    },
+    "loadingReading": {
+      "message": "DualTran: vertaal nota…"
+    },
+    "noticeReadingMode": {
+      "message": "DualTran: skakel eers na lees-aansig."
+    },
+    "noticeReadingDone": {
+      "message": "DualTran: $COUNT$ paragrawe vertaal."
+    },
+    "noticeReadingRestored": {
+      "message": "DualTran: lees-aansig herstel."
     }
   },
   "ar": {
@@ -567,6 +615,54 @@ export const LOCALES: Record<string, LocaleCatalogue> = {
     },
     "feedbackIntro": {
       "message": "هل وجدت خطأ؟ افتح مشكلة على GitHub مع تعبئة إصدارك ونظامك مسبقًا — أو راسلنا عبر البريد الإلكتروني بدلًا من ذلك."
+    },
+    "sectionReading": {
+      "message": "عرض القراءة"
+    },
+    "settingReadingStyle": {
+      "message": "نمط الترجمة"
+    },
+    "settingReadingStyleDesc": {
+      "message": "كيفية عرض الترجمة أسفل كل فقرة في عرض القراءة."
+    },
+    "readingStyleAccent": {
+      "message": "خط التمييز"
+    },
+    "readingStyleQuote": {
+      "message": "كتلة مقتبسة"
+    },
+    "readingStyleMuted": {
+      "message": "باهت"
+    },
+    "readingStyleUnderline": {
+      "message": "تسطير منقّط"
+    },
+    "settingReadingButton": {
+      "message": "زر عائم"
+    },
+    "settingReadingButtonDesc": {
+      "message": "إظهار زر ترجمة في الزاوية السفلية اليمنى من عرض القراءة (مفيد على الهاتف المحمول)."
+    },
+    "cmdReadingTranslate": {
+      "message": "ترجمة هذه الملاحظة (عرض القراءة)"
+    },
+    "cmdReadingRestore": {
+      "message": "استعادة الأصل (عرض القراءة)"
+    },
+    "readingFabLabel": {
+      "message": "DualTran: ترجمة هذه الملاحظة"
+    },
+    "loadingReading": {
+      "message": "DualTran: جارٍ ترجمة الملاحظة…"
+    },
+    "noticeReadingMode": {
+      "message": "DualTran: انتقل إلى عرض القراءة أولاً."
+    },
+    "noticeReadingDone": {
+      "message": "DualTran: تمت ترجمة $COUNT$ فقرة."
+    },
+    "noticeReadingRestored": {
+      "message": "DualTran: تمت استعادة عرض القراءة."
     }
   },
   "ca": {
@@ -851,6 +947,54 @@ export const LOCALES: Record<string, LocaleCatalogue> = {
     },
     "feedbackIntro": {
       "message": "Has trobat un error? Obre una incidència a GitHub amb la teva versió i sistema ja emplenats, o envia'ns un correu electrònic"
+    },
+    "sectionReading": {
+      "message": "Vista de lectura"
+    },
+    "settingReadingStyle": {
+      "message": "Estil de traducció"
+    },
+    "settingReadingStyleDesc": {
+      "message": "Com es dibuixa la traducció sota cada paràgraf a la vista de lectura."
+    },
+    "readingStyleAccent": {
+      "message": "Línia d'accent"
+    },
+    "readingStyleQuote": {
+      "message": "Bloc citat"
+    },
+    "readingStyleMuted": {
+      "message": "Atenuat"
+    },
+    "readingStyleUnderline": {
+      "message": "Subratllat puntejat"
+    },
+    "settingReadingButton": {
+      "message": "Botó flotant"
+    },
+    "settingReadingButtonDesc": {
+      "message": "Mostra un botó de traducció a la cantonada inferior dreta de la vista de lectura (útil al mòbil)."
+    },
+    "cmdReadingTranslate": {
+      "message": "Tradueix aquesta nota (vista de lectura)"
+    },
+    "cmdReadingRestore": {
+      "message": "Restaura l'original (vista de lectura)"
+    },
+    "readingFabLabel": {
+      "message": "DualTran: tradueix aquesta nota"
+    },
+    "loadingReading": {
+      "message": "DualTran: traduint la nota…"
+    },
+    "noticeReadingMode": {
+      "message": "DualTran: canvia primer a la vista de lectura."
+    },
+    "noticeReadingDone": {
+      "message": "DualTran: $COUNT$ paràgrafs traduïts."
+    },
+    "noticeReadingRestored": {
+      "message": "DualTran: vista de lectura restaurada."
     }
   },
   "cs": {
@@ -1135,6 +1279,54 @@ export const LOCALES: Record<string, LocaleCatalogue> = {
     },
     "feedbackIntro": {
       "message": "Našli jste chybu? Otevřete issue na GitHubu s již vyplněnou verzí a systémem — nebo nám napište e-mailem."
+    },
+    "sectionReading": {
+      "message": "Zobrazení čtení"
+    },
+    "settingReadingStyle": {
+      "message": "Styl překladu"
+    },
+    "settingReadingStyleDesc": {
+      "message": "Jak se překlad zobrazuje pod každým odstavcem v zobrazení čtení."
+    },
+    "readingStyleAccent": {
+      "message": "Zvýrazňující čára"
+    },
+    "readingStyleQuote": {
+      "message": "Citovaný blok"
+    },
+    "readingStyleMuted": {
+      "message": "Ztlumený"
+    },
+    "readingStyleUnderline": {
+      "message": "Tečkované podtržení"
+    },
+    "settingReadingButton": {
+      "message": "Plovoucí tlačítko"
+    },
+    "settingReadingButtonDesc": {
+      "message": "Zobrazit tlačítko překladu v pravém dolním rohu zobrazení čtení (užitečné na mobilu)."
+    },
+    "cmdReadingTranslate": {
+      "message": "Přeložit tuto poznámku (zobrazení čtení)"
+    },
+    "cmdReadingRestore": {
+      "message": "Obnovit originál (zobrazení čtení)"
+    },
+    "readingFabLabel": {
+      "message": "DualTran: přeložit tuto poznámku"
+    },
+    "loadingReading": {
+      "message": "DualTran: překládání poznámky…"
+    },
+    "noticeReadingMode": {
+      "message": "DualTran: nejprve přepněte do zobrazení čtení."
+    },
+    "noticeReadingDone": {
+      "message": "DualTran: přeloženo $COUNT$ odstavců."
+    },
+    "noticeReadingRestored": {
+      "message": "DualTran: zobrazení čtení obnoveno."
     }
   },
   "da": {
@@ -1419,6 +1611,54 @@ export const LOCALES: Record<string, LocaleCatalogue> = {
     },
     "feedbackIntro": {
       "message": "Fundet en fejl? Opret et GitHub-issue med din version og dit system allerede udfyldt — eller send os en e-mail i stedet."
+    },
+    "sectionReading": {
+      "message": "Læsevisning"
+    },
+    "settingReadingStyle": {
+      "message": "Oversættelsesstil"
+    },
+    "settingReadingStyleDesc": {
+      "message": "Hvordan oversættelsen vises under hvert afsnit i læsevisning."
+    },
+    "readingStyleAccent": {
+      "message": "Accentlinje"
+    },
+    "readingStyleQuote": {
+      "message": "Citatblok"
+    },
+    "readingStyleMuted": {
+      "message": "Dæmpet"
+    },
+    "readingStyleUnderline": {
+      "message": "Prikket understregning"
+    },
+    "settingReadingButton": {
+      "message": "Flydende knap"
+    },
+    "settingReadingButtonDesc": {
+      "message": "Vis en oversæt-knap i nederste højre hjørne af læsevisning (nyttig på mobil)."
+    },
+    "cmdReadingTranslate": {
+      "message": "Oversæt dette notat (læsevisning)"
+    },
+    "cmdReadingRestore": {
+      "message": "Gendan original (læsevisning)"
+    },
+    "readingFabLabel": {
+      "message": "DualTran: oversæt dette notat"
+    },
+    "loadingReading": {
+      "message": "DualTran: oversætter notat…"
+    },
+    "noticeReadingMode": {
+      "message": "DualTran: skift til læsevisning først."
+    },
+    "noticeReadingDone": {
+      "message": "DualTran: oversatte $COUNT$ afsnit."
+    },
+    "noticeReadingRestored": {
+      "message": "DualTran: læsevisning gendannet."
     }
   },
   "de": {
@@ -1703,6 +1943,54 @@ export const LOCALES: Record<string, LocaleCatalogue> = {
     },
     "feedbackIntro": {
       "message": "Einen Fehler gefunden? Öffne ein GitHub-Issue mit bereits eingetragener Version und System — oder schreib uns stattdessen eine E-Mail"
+    },
+    "sectionReading": {
+      "message": "Leseansicht"
+    },
+    "settingReadingStyle": {
+      "message": "Übersetzungsstil"
+    },
+    "settingReadingStyleDesc": {
+      "message": "Wie die Übersetzung in der Leseansicht unter jedem Absatz dargestellt wird."
+    },
+    "readingStyleAccent": {
+      "message": "Akzentlinie"
+    },
+    "readingStyleQuote": {
+      "message": "Zitatblock"
+    },
+    "readingStyleMuted": {
+      "message": "Gedämpft"
+    },
+    "readingStyleUnderline": {
+      "message": "Gepunktete Unterstreichung"
+    },
+    "settingReadingButton": {
+      "message": "Schwebende Schaltfläche"
+    },
+    "settingReadingButtonDesc": {
+      "message": "Zeigt eine Übersetzen-Schaltfläche in der unteren rechten Ecke der Leseansicht an (nützlich auf Mobilgeräten)."
+    },
+    "cmdReadingTranslate": {
+      "message": "Diese Notiz übersetzen (Leseansicht)"
+    },
+    "cmdReadingRestore": {
+      "message": "Original wiederherstellen (Leseansicht)"
+    },
+    "readingFabLabel": {
+      "message": "DualTran: diese Notiz übersetzen"
+    },
+    "loadingReading": {
+      "message": "DualTran: Notiz wird übersetzt…"
+    },
+    "noticeReadingMode": {
+      "message": "DualTran: Wechseln Sie zuerst in die Leseansicht."
+    },
+    "noticeReadingDone": {
+      "message": "DualTran: $COUNT$ Absätze übersetzt."
+    },
+    "noticeReadingRestored": {
+      "message": "DualTran: Leseansicht wiederhergestellt."
     }
   },
   "el": {
@@ -1987,6 +2275,54 @@ export const LOCALES: Record<string, LocaleCatalogue> = {
     },
     "feedbackIntro": {
       "message": "Βρήκατε κάποιο σφάλμα; Ανοίξτε ένα ζήτημα στο GitHub με την έκδοση και το σύστημά σας ήδη συμπληρωμένα — ή στείλτε μας email."
+    },
+    "sectionReading": {
+      "message": "Προβολή ανάγνωσης"
+    },
+    "settingReadingStyle": {
+      "message": "Στυλ μετάφρασης"
+    },
+    "settingReadingStyleDesc": {
+      "message": "Πώς εμφανίζεται η μετάφραση κάτω από κάθε παράγραφο στην προβολή ανάγνωσης."
+    },
+    "readingStyleAccent": {
+      "message": "Γραμμή τονισμού"
+    },
+    "readingStyleQuote": {
+      "message": "Πλαίσιο παράθεσης"
+    },
+    "readingStyleMuted": {
+      "message": "Απαλό"
+    },
+    "readingStyleUnderline": {
+      "message": "Διακεκομμένη υπογράμμιση"
+    },
+    "settingReadingButton": {
+      "message": "Αιωρούμενο κουμπί"
+    },
+    "settingReadingButtonDesc": {
+      "message": "Εμφάνιση κουμπιού μετάφρασης στην κάτω δεξιά γωνία της προβολής ανάγνωσης (χρήσιμο σε κινητά)."
+    },
+    "cmdReadingTranslate": {
+      "message": "Μετάφραση αυτής της σημείωσης (προβολή ανάγνωσης)"
+    },
+    "cmdReadingRestore": {
+      "message": "Επαναφορά πρωτοτύπου (προβολή ανάγνωσης)"
+    },
+    "readingFabLabel": {
+      "message": "DualTran: μετάφραση αυτής της σημείωσης"
+    },
+    "loadingReading": {
+      "message": "DualTran: μετάφραση σημείωσης…"
+    },
+    "noticeReadingMode": {
+      "message": "DualTran: μεταβείτε πρώτα στην προβολή ανάγνωσης."
+    },
+    "noticeReadingDone": {
+      "message": "DualTran: μεταφράστηκαν $COUNT$ παράγραφοι."
+    },
+    "noticeReadingRestored": {
+      "message": "DualTran: η προβολή ανάγνωσης επαναφέρθηκε."
     }
   },
   "en": {
@@ -2271,6 +2607,54 @@ export const LOCALES: Record<string, LocaleCatalogue> = {
     },
     "feedbackIntro": {
       "message": "Found a bug? Open a GitHub issue with your version and system already filled in — or email us instead."
+    },
+    "sectionReading": {
+      "message": "Reading view"
+    },
+    "settingReadingStyle": {
+      "message": "Translation style"
+    },
+    "settingReadingStyleDesc": {
+      "message": "How the translation is drawn under each paragraph in reading view."
+    },
+    "readingStyleAccent": {
+      "message": "Accent line"
+    },
+    "readingStyleQuote": {
+      "message": "Quoted block"
+    },
+    "readingStyleMuted": {
+      "message": "Muted"
+    },
+    "readingStyleUnderline": {
+      "message": "Dotted underline"
+    },
+    "settingReadingButton": {
+      "message": "Floating button"
+    },
+    "settingReadingButtonDesc": {
+      "message": "Show a translate button in the bottom-right corner of reading view (useful on mobile)."
+    },
+    "cmdReadingTranslate": {
+      "message": "Translate this note (reading view)"
+    },
+    "cmdReadingRestore": {
+      "message": "Restore original (reading view)"
+    },
+    "readingFabLabel": {
+      "message": "DualTran: translate this note"
+    },
+    "loadingReading": {
+      "message": "DualTran: translating note…"
+    },
+    "noticeReadingMode": {
+      "message": "DualTran: switch to reading view first."
+    },
+    "noticeReadingDone": {
+      "message": "DualTran: translated $COUNT$ paragraphs."
+    },
+    "noticeReadingRestored": {
+      "message": "DualTran: reading view restored."
     }
   },
   "es": {
@@ -2555,6 +2939,54 @@ export const LOCALES: Record<string, LocaleCatalogue> = {
     },
     "feedbackIntro": {
       "message": "¿Encontraste un error? Abre un issue en GitHub con tu versión y sistema ya completados, o escríbenos por correo"
+    },
+    "sectionReading": {
+      "message": "Vista de lectura"
+    },
+    "settingReadingStyle": {
+      "message": "Estilo de traducción"
+    },
+    "settingReadingStyleDesc": {
+      "message": "Cómo se muestra la traducción debajo de cada párrafo en la vista de lectura."
+    },
+    "readingStyleAccent": {
+      "message": "Línea de acento"
+    },
+    "readingStyleQuote": {
+      "message": "Bloque entrecomillado"
+    },
+    "readingStyleMuted": {
+      "message": "Atenuado"
+    },
+    "readingStyleUnderline": {
+      "message": "Subrayado punteado"
+    },
+    "settingReadingButton": {
+      "message": "Botón flotante"
+    },
+    "settingReadingButtonDesc": {
+      "message": "Mostrar un botón de traducción en la esquina inferior derecha de la vista de lectura (útil en móvil)."
+    },
+    "cmdReadingTranslate": {
+      "message": "Traducir esta nota (vista de lectura)"
+    },
+    "cmdReadingRestore": {
+      "message": "Restaurar original (vista de lectura)"
+    },
+    "readingFabLabel": {
+      "message": "DualTran: traducir esta nota"
+    },
+    "loadingReading": {
+      "message": "DualTran: traduciendo nota…"
+    },
+    "noticeReadingMode": {
+      "message": "DualTran: cambia primero a la vista de lectura."
+    },
+    "noticeReadingDone": {
+      "message": "DualTran: $COUNT$ párrafos traducidos."
+    },
+    "noticeReadingRestored": {
+      "message": "DualTran: vista de lectura restaurada."
     }
   },
   "fa": {
@@ -2839,6 +3271,54 @@ export const LOCALES: Record<string, LocaleCatalogue> = {
     },
     "feedbackIntro": {
       "message": "باگ پیدا کردید؟ یک ایشو در GitHub باز کنید که نسخه و سیستم شما از قبل در آن پر شده باشد — یا به‌جایش به ما ایمیل بزنید"
+    },
+    "sectionReading": {
+      "message": "نمای مطالعه"
+    },
+    "settingReadingStyle": {
+      "message": "سبک ترجمه"
+    },
+    "settingReadingStyleDesc": {
+      "message": "نحوه نمایش ترجمه زیر هر پاراگراف در نمای مطالعه."
+    },
+    "readingStyleAccent": {
+      "message": "خط تأکید"
+    },
+    "readingStyleQuote": {
+      "message": "بلوک نقل‌قول"
+    },
+    "readingStyleMuted": {
+      "message": "محو"
+    },
+    "readingStyleUnderline": {
+      "message": "زیرخط نقطه‌چین"
+    },
+    "settingReadingButton": {
+      "message": "دکمه شناور"
+    },
+    "settingReadingButtonDesc": {
+      "message": "نمایش دکمه ترجمه در گوشه پایین‌راست نمای مطالعه (مناسب برای موبایل)."
+    },
+    "cmdReadingTranslate": {
+      "message": "ترجمه این یادداشت (نمای مطالعه)"
+    },
+    "cmdReadingRestore": {
+      "message": "بازیابی نسخه اصلی (نمای مطالعه)"
+    },
+    "readingFabLabel": {
+      "message": "DualTran: ترجمه این یادداشت"
+    },
+    "loadingReading": {
+      "message": "DualTran: در حال ترجمه یادداشت…"
+    },
+    "noticeReadingMode": {
+      "message": "DualTran: ابتدا به نمای مطالعه بروید."
+    },
+    "noticeReadingDone": {
+      "message": "DualTran: $COUNT$ پاراگراف ترجمه شد."
+    },
+    "noticeReadingRestored": {
+      "message": "DualTran: نمای مطالعه بازیابی شد."
     }
   },
   "fi": {
@@ -3123,6 +3603,54 @@ export const LOCALES: Record<string, LocaleCatalogue> = {
     },
     "feedbackIntro": {
       "message": "Löysitkö virheen? Avaa GitHub-issue, johon versionsi ja järjestelmäsi on jo täytetty — tai lähetä meille sähköpostia."
+    },
+    "sectionReading": {
+      "message": "Lukunäkymä"
+    },
+    "settingReadingStyle": {
+      "message": "Käännöksen tyyli"
+    },
+    "settingReadingStyleDesc": {
+      "message": "Miten käännös piirretään kunkin kappaleen alle lukunäkymässä."
+    },
+    "readingStyleAccent": {
+      "message": "Korostusviiva"
+    },
+    "readingStyleQuote": {
+      "message": "Lainattu lohko"
+    },
+    "readingStyleMuted": {
+      "message": "Himmeä"
+    },
+    "readingStyleUnderline": {
+      "message": "Pisteviiva-alleviivaus"
+    },
+    "settingReadingButton": {
+      "message": "Kelluva painike"
+    },
+    "settingReadingButtonDesc": {
+      "message": "Näytä käännä-painike lukunäkymän oikeassa alakulmassa (hyödyllinen mobiilissa)."
+    },
+    "cmdReadingTranslate": {
+      "message": "Käännä tämä muistiinpano (lukunäkymä)"
+    },
+    "cmdReadingRestore": {
+      "message": "Palauta alkuperäinen (lukunäkymä)"
+    },
+    "readingFabLabel": {
+      "message": "DualTran: käännä tämä muistiinpano"
+    },
+    "loadingReading": {
+      "message": "DualTran: käännetään muistiinpanoa…"
+    },
+    "noticeReadingMode": {
+      "message": "DualTran: vaihda ensin lukunäkymään."
+    },
+    "noticeReadingDone": {
+      "message": "DualTran: käännettiin $COUNT$ kappaletta."
+    },
+    "noticeReadingRestored": {
+      "message": "DualTran: lukunäkymä palautettu."
     }
   },
   "fr": {
@@ -3407,6 +3935,54 @@ export const LOCALES: Record<string, LocaleCatalogue> = {
     },
     "feedbackIntro": {
       "message": "Un bug trouvé ? Ouvrez un ticket GitHub avec votre version et votre système déjà renseignés — ou écrivez-nous plutôt par e-mail."
+    },
+    "sectionReading": {
+      "message": "Vue lecture"
+    },
+    "settingReadingStyle": {
+      "message": "Style de traduction"
+    },
+    "settingReadingStyleDesc": {
+      "message": "Comment la traduction est affichée sous chaque paragraphe en vue lecture."
+    },
+    "readingStyleAccent": {
+      "message": "Ligne d'accent"
+    },
+    "readingStyleQuote": {
+      "message": "Bloc citation"
+    },
+    "readingStyleMuted": {
+      "message": "Atténué"
+    },
+    "readingStyleUnderline": {
+      "message": "Soulignement pointillé"
+    },
+    "settingReadingButton": {
+      "message": "Bouton flottant"
+    },
+    "settingReadingButtonDesc": {
+      "message": "Afficher un bouton de traduction dans le coin inférieur droit de la vue lecture (utile sur mobile)."
+    },
+    "cmdReadingTranslate": {
+      "message": "Traduire cette note (vue lecture)"
+    },
+    "cmdReadingRestore": {
+      "message": "Restaurer l'original (vue lecture)"
+    },
+    "readingFabLabel": {
+      "message": "DualTran : traduire cette note"
+    },
+    "loadingReading": {
+      "message": "DualTran : traduction de la note…"
+    },
+    "noticeReadingMode": {
+      "message": "DualTran : passez d'abord en vue lecture."
+    },
+    "noticeReadingDone": {
+      "message": "DualTran : $COUNT$ paragraphes traduits."
+    },
+    "noticeReadingRestored": {
+      "message": "DualTran : vue lecture restaurée."
     }
   },
   "he": {
@@ -3691,6 +4267,54 @@ export const LOCALES: Record<string, LocaleCatalogue> = {
     },
     "feedbackIntro": {
       "message": "מצאתם באג? פתחו issue ב-GitHub כשהגרסה והמערכת שלכם כבר ממולאות — או שלחו לנו אימייל במקום"
+    },
+    "sectionReading": {
+      "message": "תצוגת קריאה"
+    },
+    "settingReadingStyle": {
+      "message": "סגנון תרגום"
+    },
+    "settingReadingStyleDesc": {
+      "message": "כיצד התרגום מוצג מתחת לכל פסקה בתצוגת קריאה."
+    },
+    "readingStyleAccent": {
+      "message": "קו הדגשה"
+    },
+    "readingStyleQuote": {
+      "message": "בלוק מצוטט"
+    },
+    "readingStyleMuted": {
+      "message": "מרוסן"
+    },
+    "readingStyleUnderline": {
+      "message": "קו תחתון מקווקו"
+    },
+    "settingReadingButton": {
+      "message": "כפתור צף"
+    },
+    "settingReadingButtonDesc": {
+      "message": "הצג כפתור תרגום בפינה הימנית התחתונה של תצוגת קריאה (שימושי בנייד)."
+    },
+    "cmdReadingTranslate": {
+      "message": "תרגם פתק זה (תצוגת קריאה)"
+    },
+    "cmdReadingRestore": {
+      "message": "שחזר מקור (תצוגת קריאה)"
+    },
+    "readingFabLabel": {
+      "message": "DualTran: תרגם פתק זה"
+    },
+    "loadingReading": {
+      "message": "DualTran: מתרגם פתק…"
+    },
+    "noticeReadingMode": {
+      "message": "DualTran: עבור תחילה לתצוגת קריאה."
+    },
+    "noticeReadingDone": {
+      "message": "DualTran: תורגמו $COUNT$ פסקאות."
+    },
+    "noticeReadingRestored": {
+      "message": "DualTran: תצוגת הקריאה שוחזרה."
     }
   },
   "hi": {
@@ -3975,6 +4599,54 @@ export const LOCALES: Record<string, LocaleCatalogue> = {
     },
     "feedbackIntro": {
       "message": "बग मिला? अपना संस्करण और सिस्टम पहले से भरकर GitHub पर issue खोलें — या हमें ईमेल करें।"
+    },
+    "sectionReading": {
+      "message": "पठन दृश्य"
+    },
+    "settingReadingStyle": {
+      "message": "अनुवाद शैली"
+    },
+    "settingReadingStyleDesc": {
+      "message": "पठन दृश्य में प्रत्येक अनुच्छेद के नीचे अनुवाद कैसे दिखाया जाए।"
+    },
+    "readingStyleAccent": {
+      "message": "उच्चारण रेखा"
+    },
+    "readingStyleQuote": {
+      "message": "उद्धृत ब्लॉक"
+    },
+    "readingStyleMuted": {
+      "message": "मंद"
+    },
+    "readingStyleUnderline": {
+      "message": "बिंदुयुक्त रेखांकन"
+    },
+    "settingReadingButton": {
+      "message": "फ्लोटिंग बटन"
+    },
+    "settingReadingButtonDesc": {
+      "message": "पठन दृश्य के निचले-दाएँ कोने में अनुवाद बटन दिखाएँ (मोबाइल पर उपयोगी)।"
+    },
+    "cmdReadingTranslate": {
+      "message": "इस नोट का अनुवाद करें (पठन दृश्य)"
+    },
+    "cmdReadingRestore": {
+      "message": "मूल पुनर्स्थापित करें (पठन दृश्य)"
+    },
+    "readingFabLabel": {
+      "message": "DualTran: इस नोट का अनुवाद करें"
+    },
+    "loadingReading": {
+      "message": "DualTran: नोट का अनुवाद हो रहा है…"
+    },
+    "noticeReadingMode": {
+      "message": "DualTran: पहले पठन दृश्य पर स्विच करें।"
+    },
+    "noticeReadingDone": {
+      "message": "DualTran: $COUNT$ अनुच्छेदों का अनुवाद किया गया।"
+    },
+    "noticeReadingRestored": {
+      "message": "DualTran: पठन दृश्य पुनर्स्थापित किया गया।"
     }
   },
   "hr": {
@@ -4259,6 +4931,54 @@ export const LOCALES: Record<string, LocaleCatalogue> = {
     },
     "feedbackIntro": {
       "message": "Pronašli ste grešku? Otvorite GitHub issue s već ispunjenom verzijom i sustavom — ili nam radije pošaljite e-mail"
+    },
+    "sectionReading": {
+      "message": "Prikaz za čitanje"
+    },
+    "settingReadingStyle": {
+      "message": "Stil prijevoda"
+    },
+    "settingReadingStyleDesc": {
+      "message": "Kako se prijevod prikazuje ispod svakog odlomka u prikazu za čitanje."
+    },
+    "readingStyleAccent": {
+      "message": "Naglašena linija"
+    },
+    "readingStyleQuote": {
+      "message": "Citirani blok"
+    },
+    "readingStyleMuted": {
+      "message": "Zatamnjeno"
+    },
+    "readingStyleUnderline": {
+      "message": "Točkasto podcrtano"
+    },
+    "settingReadingButton": {
+      "message": "Plutajući gumb"
+    },
+    "settingReadingButtonDesc": {
+      "message": "Prikaži gumb za prijevod u donjem desnom kutu prikaza za čitanje (korisno na mobilnim uređajima)."
+    },
+    "cmdReadingTranslate": {
+      "message": "Prevedi ovu bilješku (prikaz za čitanje)"
+    },
+    "cmdReadingRestore": {
+      "message": "Vrati izvorno (prikaz za čitanje)"
+    },
+    "readingFabLabel": {
+      "message": "DualTran: prevedi ovu bilješku"
+    },
+    "loadingReading": {
+      "message": "DualTran: prevođenje bilješke…"
+    },
+    "noticeReadingMode": {
+      "message": "DualTran: prvo se prebacite na prikaz za čitanje."
+    },
+    "noticeReadingDone": {
+      "message": "DualTran: prevedeno $COUNT$ odlomaka."
+    },
+    "noticeReadingRestored": {
+      "message": "DualTran: prikaz za čitanje vraćen."
     }
   },
   "hu": {
@@ -4543,6 +5263,54 @@ export const LOCALES: Record<string, LocaleCatalogue> = {
     },
     "feedbackIntro": {
       "message": "Hibát talált? Nyisson GitHub-issue-t az verzió és rendszer már kitöltve — vagy írjon nekünk e-mailt helyette."
+    },
+    "sectionReading": {
+      "message": "Olvasási nézet"
+    },
+    "settingReadingStyle": {
+      "message": "Fordítási stílus"
+    },
+    "settingReadingStyleDesc": {
+      "message": "Hogyan jelenjen meg a fordítás az egyes bekezdések alatt olvasási nézetben."
+    },
+    "readingStyleAccent": {
+      "message": "Kiemelő vonal"
+    },
+    "readingStyleQuote": {
+      "message": "Idézett blokk"
+    },
+    "readingStyleMuted": {
+      "message": "Halvány"
+    },
+    "readingStyleUnderline": {
+      "message": "Pontozott aláhúzás"
+    },
+    "settingReadingButton": {
+      "message": "Lebegő gomb"
+    },
+    "settingReadingButtonDesc": {
+      "message": "Fordítás gomb megjelenítése az olvasási nézet jobb alsó sarkában (mobilon hasznos)."
+    },
+    "cmdReadingTranslate": {
+      "message": "Jegyzet fordítása (olvasási nézet)"
+    },
+    "cmdReadingRestore": {
+      "message": "Eredeti visszaállítása (olvasási nézet)"
+    },
+    "readingFabLabel": {
+      "message": "DualTran: jegyzet fordítása"
+    },
+    "loadingReading": {
+      "message": "DualTran: jegyzet fordítása…"
+    },
+    "noticeReadingMode": {
+      "message": "DualTran: először váltson olvasási nézetre."
+    },
+    "noticeReadingDone": {
+      "message": "DualTran: $COUNT$ bekezdés lefordítva."
+    },
+    "noticeReadingRestored": {
+      "message": "DualTran: olvasási nézet visszaállítva."
     }
   },
   "is": {
@@ -4827,6 +5595,54 @@ export const LOCALES: Record<string, LocaleCatalogue> = {
     },
     "feedbackIntro": {
       "message": "Fannstu villu? Opnaðu GitHub-issue með útgáfunni þinni og kerfinu þegar fyllt út — eða sendu okkur tölvupóst í staðinn."
+    },
+    "sectionReading": {
+      "message": "Lestrarviðmót"
+    },
+    "settingReadingStyle": {
+      "message": "Þýðingarstíll"
+    },
+    "settingReadingStyleDesc": {
+      "message": "Hvernig þýðingin birtist undir hverri málsgrein í lestrarviðmóti."
+    },
+    "readingStyleAccent": {
+      "message": "Áherslulína"
+    },
+    "readingStyleQuote": {
+      "message": "Tilvitnunarblokk"
+    },
+    "readingStyleMuted": {
+      "message": "Daufur"
+    },
+    "readingStyleUnderline": {
+      "message": "Punktuð undirstrikun"
+    },
+    "settingReadingButton": {
+      "message": "Fljótandi hnappur"
+    },
+    "settingReadingButtonDesc": {
+      "message": "Sýna þýðingarhnapp í neðra hægra horni lestrarviðmóts (gagnlegt í farsíma)."
+    },
+    "cmdReadingTranslate": {
+      "message": "Þýða þessa athugasemd (lestrarviðmót)"
+    },
+    "cmdReadingRestore": {
+      "message": "Endurheimta upprunalegt (lestrarviðmót)"
+    },
+    "readingFabLabel": {
+      "message": "DualTran: þýða þessa athugasemd"
+    },
+    "loadingReading": {
+      "message": "DualTran: þýði athugasemd…"
+    },
+    "noticeReadingMode": {
+      "message": "DualTran: skiptu fyrst yfir í lestrarviðmót."
+    },
+    "noticeReadingDone": {
+      "message": "DualTran: þýddi $COUNT$ málsgreinar."
+    },
+    "noticeReadingRestored": {
+      "message": "DualTran: lestrarviðmót endurheimt."
     }
   },
   "it": {
@@ -5111,6 +5927,54 @@ export const LOCALES: Record<string, LocaleCatalogue> = {
     },
     "feedbackIntro": {
       "message": "Hai trovato un bug? Apri una segnalazione su GitHub con versione e sistema già compilati — oppure scrivici via email"
+    },
+    "sectionReading": {
+      "message": "Vista di lettura"
+    },
+    "settingReadingStyle": {
+      "message": "Stile di traduzione"
+    },
+    "settingReadingStyleDesc": {
+      "message": "Come viene visualizzata la traduzione sotto ogni paragrafo nella vista di lettura."
+    },
+    "readingStyleAccent": {
+      "message": "Linea di accento"
+    },
+    "readingStyleQuote": {
+      "message": "Blocco citato"
+    },
+    "readingStyleMuted": {
+      "message": "Attenuato"
+    },
+    "readingStyleUnderline": {
+      "message": "Sottolineatura punteggiata"
+    },
+    "settingReadingButton": {
+      "message": "Pulsante flottante"
+    },
+    "settingReadingButtonDesc": {
+      "message": "Mostra un pulsante di traduzione nell'angolo in basso a destra della vista di lettura (utile su mobile)."
+    },
+    "cmdReadingTranslate": {
+      "message": "Traduci questa nota (vista di lettura)"
+    },
+    "cmdReadingRestore": {
+      "message": "Ripristina originale (vista di lettura)"
+    },
+    "readingFabLabel": {
+      "message": "DualTran: traduci questa nota"
+    },
+    "loadingReading": {
+      "message": "DualTran: traduzione nota…"
+    },
+    "noticeReadingMode": {
+      "message": "DualTran: passa prima alla vista di lettura."
+    },
+    "noticeReadingDone": {
+      "message": "DualTran: tradotti $COUNT$ paragrafi."
+    },
+    "noticeReadingRestored": {
+      "message": "DualTran: vista di lettura ripristinata."
     }
   },
   "ja": {
@@ -5395,6 +6259,54 @@ export const LOCALES: Record<string, LocaleCatalogue> = {
     },
     "feedbackIntro": {
       "message": "バグを見つけましたか？バージョンとシステムを入力済みの状態でGitHub issueを作成するか、メールでお知らせください"
+    },
+    "sectionReading": {
+      "message": "閲覧ビュー"
+    },
+    "settingReadingStyle": {
+      "message": "翻訳スタイル"
+    },
+    "settingReadingStyleDesc": {
+      "message": "閲覧ビューで各段落の下に翻訳を表示する方法"
+    },
+    "readingStyleAccent": {
+      "message": "アクセントライン"
+    },
+    "readingStyleQuote": {
+      "message": "引用ブロック"
+    },
+    "readingStyleMuted": {
+      "message": "控えめ"
+    },
+    "readingStyleUnderline": {
+      "message": "点線下線"
+    },
+    "settingReadingButton": {
+      "message": "フローティングボタン"
+    },
+    "settingReadingButtonDesc": {
+      "message": "閲覧ビューの右下に翻訳ボタンを表示します（モバイルで便利）"
+    },
+    "cmdReadingTranslate": {
+      "message": "このノートを翻訳（閲覧ビュー）"
+    },
+    "cmdReadingRestore": {
+      "message": "原文を復元（閲覧ビュー）"
+    },
+    "readingFabLabel": {
+      "message": "DualTran: このノートを翻訳"
+    },
+    "loadingReading": {
+      "message": "DualTran: ノートを翻訳中…"
+    },
+    "noticeReadingMode": {
+      "message": "DualTran: 先に閲覧ビューに切り替えてください"
+    },
+    "noticeReadingDone": {
+      "message": "DualTran: $COUNT$ 段落を翻訳しました"
+    },
+    "noticeReadingRestored": {
+      "message": "DualTran: 閲覧ビューを復元しました"
     }
   },
   "ko": {
@@ -5679,6 +6591,54 @@ export const LOCALES: Record<string, LocaleCatalogue> = {
     },
     "feedbackIntro": {
       "message": "버그를 발견하셨나요? 버전과 시스템이 미리 입력된 상태로 GitHub 이슈를 열거나 이메일로 문의해 주세요"
+    },
+    "sectionReading": {
+      "message": "읽기 보기"
+    },
+    "settingReadingStyle": {
+      "message": "번역 스타일"
+    },
+    "settingReadingStyleDesc": {
+      "message": "읽기 보기에서 각 문단 아래에 번역이 표시되는 방식입니다."
+    },
+    "readingStyleAccent": {
+      "message": "강조선"
+    },
+    "readingStyleQuote": {
+      "message": "인용 블록"
+    },
+    "readingStyleMuted": {
+      "message": "흐리게"
+    },
+    "readingStyleUnderline": {
+      "message": "점선 밑줄"
+    },
+    "settingReadingButton": {
+      "message": "플로팅 버튼"
+    },
+    "settingReadingButtonDesc": {
+      "message": "읽기 보기의 오른쪽 아래 모서리에 번역 버튼을 표시합니다 (모바일에서 유용)."
+    },
+    "cmdReadingTranslate": {
+      "message": "이 노트 번역 (읽기 보기)"
+    },
+    "cmdReadingRestore": {
+      "message": "원본 복원 (읽기 보기)"
+    },
+    "readingFabLabel": {
+      "message": "DualTran: 이 노트 번역"
+    },
+    "loadingReading": {
+      "message": "DualTran: 노트 번역 중…"
+    },
+    "noticeReadingMode": {
+      "message": "DualTran: 먼저 읽기 보기로 전환하세요."
+    },
+    "noticeReadingDone": {
+      "message": "DualTran: $COUNT$개 문단을 번역했습니다."
+    },
+    "noticeReadingRestored": {
+      "message": "DualTran: 읽기 보기가 복원되었습니다."
     }
   },
   "lv": {
@@ -5963,6 +6923,54 @@ export const LOCALES: Record<string, LocaleCatalogue> = {
     },
     "feedbackIntro": {
       "message": "Atradāt kļūdu? Atveriet GitHub problēmu ar jau aizpildītu versiju un sistēmu — vai arī rakstiet mums pa e-pastu."
+    },
+    "sectionReading": {
+      "message": "Lasīšanas skats"
+    },
+    "settingReadingStyle": {
+      "message": "Tulkojuma stils"
+    },
+    "settingReadingStyleDesc": {
+      "message": "Kā tulkojums tiek attēlots zem katra rindkopas lasīšanas skatā."
+    },
+    "readingStyleAccent": {
+      "message": "Akcenta līnija"
+    },
+    "readingStyleQuote": {
+      "message": "Citēts bloks"
+    },
+    "readingStyleMuted": {
+      "message": "Klusināts"
+    },
+    "readingStyleUnderline": {
+      "message": "Punktēts pasvītrojums"
+    },
+    "settingReadingButton": {
+      "message": "Peldošā poga"
+    },
+    "settingReadingButtonDesc": {
+      "message": "Rādīt tulkošanas pogu lasīšanas skata apakšējā labajā stūrī (noderīgi mobilajā ierīcē)."
+    },
+    "cmdReadingTranslate": {
+      "message": "Tulkot šo piezīmi (lasīšanas skats)"
+    },
+    "cmdReadingRestore": {
+      "message": "Atjaunot oriģinālu (lasīšanas skats)"
+    },
+    "readingFabLabel": {
+      "message": "DualTran: tulkot šo piezīmi"
+    },
+    "loadingReading": {
+      "message": "DualTran: tulko piezīmi…"
+    },
+    "noticeReadingMode": {
+      "message": "DualTran: vispirms pārslēdzieties uz lasīšanas skatu."
+    },
+    "noticeReadingDone": {
+      "message": "DualTran: tulkotas $COUNT$ rindkopas."
+    },
+    "noticeReadingRestored": {
+      "message": "DualTran: lasīšanas skats atjaunots."
     }
   },
   "nl": {
@@ -6247,6 +7255,54 @@ export const LOCALES: Record<string, LocaleCatalogue> = {
     },
     "feedbackIntro": {
       "message": "Een bug gevonden? Open een GitHub-issue met je versie en systeem al ingevuld — of stuur ons een e-mail"
+    },
+    "sectionReading": {
+      "message": "Leesweergave"
+    },
+    "settingReadingStyle": {
+      "message": "Vertaalstijl"
+    },
+    "settingReadingStyleDesc": {
+      "message": "Hoe de vertaling onder elke alinea in de leesweergave wordt weergegeven."
+    },
+    "readingStyleAccent": {
+      "message": "Accentlijn"
+    },
+    "readingStyleQuote": {
+      "message": "Geciteerd blok"
+    },
+    "readingStyleMuted": {
+      "message": "Gedempt"
+    },
+    "readingStyleUnderline": {
+      "message": "Gestippelde onderstreping"
+    },
+    "settingReadingButton": {
+      "message": "Zwevende knop"
+    },
+    "settingReadingButtonDesc": {
+      "message": "Toon een vertaalknop in de rechteronderhoek van de leesweergave (handig op mobiel)."
+    },
+    "cmdReadingTranslate": {
+      "message": "Deze notitie vertalen (leesweergave)"
+    },
+    "cmdReadingRestore": {
+      "message": "Origineel herstellen (leesweergave)"
+    },
+    "readingFabLabel": {
+      "message": "DualTran: deze notitie vertalen"
+    },
+    "loadingReading": {
+      "message": "DualTran: notitie vertalen…"
+    },
+    "noticeReadingMode": {
+      "message": "DualTran: schakel eerst over naar de leesweergave."
+    },
+    "noticeReadingDone": {
+      "message": "DualTran: $COUNT$ alinea's vertaald."
+    },
+    "noticeReadingRestored": {
+      "message": "DualTran: leesweergave hersteld."
     }
   },
   "no": {
@@ -6531,6 +7587,54 @@ export const LOCALES: Record<string, LocaleCatalogue> = {
     },
     "feedbackIntro": {
       "message": "Funnet en feil? Åpne en GitHub-sak med versjonen og systemet ditt allerede fylt ut – eller send oss en e-post i stedet."
+    },
+    "sectionReading": {
+      "message": "Leservisning"
+    },
+    "settingReadingStyle": {
+      "message": "Oversettelsesstil"
+    },
+    "settingReadingStyleDesc": {
+      "message": "Hvordan oversettelsen vises under hvert avsnitt i leservisning."
+    },
+    "readingStyleAccent": {
+      "message": "Aksentlinje"
+    },
+    "readingStyleQuote": {
+      "message": "Sitatblokk"
+    },
+    "readingStyleMuted": {
+      "message": "Dempet"
+    },
+    "readingStyleUnderline": {
+      "message": "Stiplet understreking"
+    },
+    "settingReadingButton": {
+      "message": "Flytende knapp"
+    },
+    "settingReadingButtonDesc": {
+      "message": "Vis en oversett-knapp nederst til høyre i leservisning (nyttig på mobil)."
+    },
+    "cmdReadingTranslate": {
+      "message": "Oversett dette notatet (leservisning)"
+    },
+    "cmdReadingRestore": {
+      "message": "Gjenopprett original (leservisning)"
+    },
+    "readingFabLabel": {
+      "message": "DualTran: oversett dette notatet"
+    },
+    "loadingReading": {
+      "message": "DualTran: oversetter notat…"
+    },
+    "noticeReadingMode": {
+      "message": "DualTran: bytt til leservisning først."
+    },
+    "noticeReadingDone": {
+      "message": "DualTran: oversatte $COUNT$ avsnitt."
+    },
+    "noticeReadingRestored": {
+      "message": "DualTran: leservisning gjenopprettet."
     }
   },
   "pl": {
@@ -6815,6 +7919,54 @@ export const LOCALES: Record<string, LocaleCatalogue> = {
     },
     "feedbackIntro": {
       "message": "Znalazłeś błąd? Otwórz zgłoszenie na GitHubie z już wypełnioną wersją i systemem — albo napisz do nas e-mailem"
+    },
+    "sectionReading": {
+      "message": "Widok czytania"
+    },
+    "settingReadingStyle": {
+      "message": "Styl tłumaczenia"
+    },
+    "settingReadingStyleDesc": {
+      "message": "Sposób wyświetlania tłumaczenia pod każdym akapitem w widoku czytania."
+    },
+    "readingStyleAccent": {
+      "message": "Linia akcentu"
+    },
+    "readingStyleQuote": {
+      "message": "Blok cytatu"
+    },
+    "readingStyleMuted": {
+      "message": "Wyciszony"
+    },
+    "readingStyleUnderline": {
+      "message": "Kropkowane podkreślenie"
+    },
+    "settingReadingButton": {
+      "message": "Pływający przycisk"
+    },
+    "settingReadingButtonDesc": {
+      "message": "Pokaż przycisk tłumaczenia w prawym dolnym rogu widoku czytania (przydatne na urządzeniach mobilnych)."
+    },
+    "cmdReadingTranslate": {
+      "message": "Przetłumacz tę notatkę (widok czytania)"
+    },
+    "cmdReadingRestore": {
+      "message": "Przywróć oryginał (widok czytania)"
+    },
+    "readingFabLabel": {
+      "message": "DualTran: przetłumacz tę notatkę"
+    },
+    "loadingReading": {
+      "message": "DualTran: tłumaczenie notatki…"
+    },
+    "noticeReadingMode": {
+      "message": "DualTran: najpierw przełącz na widok czytania."
+    },
+    "noticeReadingDone": {
+      "message": "DualTran: przetłumaczono $COUNT$ akapitów."
+    },
+    "noticeReadingRestored": {
+      "message": "DualTran: przywrócono widok czytania."
     }
   },
   "pt_BR": {
@@ -7099,6 +8251,54 @@ export const LOCALES: Record<string, LocaleCatalogue> = {
     },
     "feedbackIntro": {
       "message": "Encontrou um bug? Abra uma issue no GitHub com sua versão e sistema já preenchidos — ou envie um e-mail para nós"
+    },
+    "sectionReading": {
+      "message": "Modo de leitura"
+    },
+    "settingReadingStyle": {
+      "message": "Estilo de tradução"
+    },
+    "settingReadingStyleDesc": {
+      "message": "Como a tradução é exibida sob cada parágrafo no modo de leitura."
+    },
+    "readingStyleAccent": {
+      "message": "Linha de destaque"
+    },
+    "readingStyleQuote": {
+      "message": "Bloco de citação"
+    },
+    "readingStyleMuted": {
+      "message": "Suave"
+    },
+    "readingStyleUnderline": {
+      "message": "Sublinhado pontilhado"
+    },
+    "settingReadingButton": {
+      "message": "Botão flutuante"
+    },
+    "settingReadingButtonDesc": {
+      "message": "Mostrar um botão de tradução no canto inferior direito do modo de leitura (útil no celular)."
+    },
+    "cmdReadingTranslate": {
+      "message": "Traduzir esta nota (modo de leitura)"
+    },
+    "cmdReadingRestore": {
+      "message": "Restaurar original (modo de leitura)"
+    },
+    "readingFabLabel": {
+      "message": "DualTran: traduzir esta nota"
+    },
+    "loadingReading": {
+      "message": "DualTran: traduzindo nota…"
+    },
+    "noticeReadingMode": {
+      "message": "DualTran: mude para o modo de leitura primeiro."
+    },
+    "noticeReadingDone": {
+      "message": "DualTran: $COUNT$ parágrafos traduzidos."
+    },
+    "noticeReadingRestored": {
+      "message": "DualTran: modo de leitura restaurado."
     }
   },
   "pt_PT": {
@@ -7383,6 +8583,54 @@ export const LOCALES: Record<string, LocaleCatalogue> = {
     },
     "feedbackIntro": {
       "message": "Encontrou um erro? Abra um problema no GitHub com a sua versão e sistema já preenchidos — ou envie-nos um email"
+    },
+    "sectionReading": {
+      "message": "Vista de leitura"
+    },
+    "settingReadingStyle": {
+      "message": "Estilo de tradução"
+    },
+    "settingReadingStyleDesc": {
+      "message": "Como a tradução é apresentada sob cada parágrafo na vista de leitura."
+    },
+    "readingStyleAccent": {
+      "message": "Linha de destaque"
+    },
+    "readingStyleQuote": {
+      "message": "Bloco citado"
+    },
+    "readingStyleMuted": {
+      "message": "Atenuado"
+    },
+    "readingStyleUnderline": {
+      "message": "Sublinhado pontilhado"
+    },
+    "settingReadingButton": {
+      "message": "Botão flutuante"
+    },
+    "settingReadingButtonDesc": {
+      "message": "Mostrar um botão de tradução no canto inferior direito da vista de leitura (útil em dispositivos móveis)."
+    },
+    "cmdReadingTranslate": {
+      "message": "Traduzir esta nota (vista de leitura)"
+    },
+    "cmdReadingRestore": {
+      "message": "Restaurar original (vista de leitura)"
+    },
+    "readingFabLabel": {
+      "message": "DualTran: traduzir esta nota"
+    },
+    "loadingReading": {
+      "message": "DualTran: a traduzir a nota…"
+    },
+    "noticeReadingMode": {
+      "message": "DualTran: mude primeiro para a vista de leitura."
+    },
+    "noticeReadingDone": {
+      "message": "DualTran: $COUNT$ parágrafos traduzidos."
+    },
+    "noticeReadingRestored": {
+      "message": "DualTran: vista de leitura restaurada."
     }
   },
   "ro": {
@@ -7667,6 +8915,54 @@ export const LOCALES: Record<string, LocaleCatalogue> = {
     },
     "feedbackIntro": {
       "message": "Ai găsit o eroare? Deschide un tichet pe GitHub cu versiunea și sistemul deja completate — sau trimite-ne un e-mail"
+    },
+    "sectionReading": {
+      "message": "Vizualizare lectură"
+    },
+    "settingReadingStyle": {
+      "message": "Stil traducere"
+    },
+    "settingReadingStyleDesc": {
+      "message": "Cum este afișată traducerea sub fiecare paragraf în vizualizarea lectură."
+    },
+    "readingStyleAccent": {
+      "message": "Linie de accent"
+    },
+    "readingStyleQuote": {
+      "message": "Bloc citat"
+    },
+    "readingStyleMuted": {
+      "message": "Atenuat"
+    },
+    "readingStyleUnderline": {
+      "message": "Subliniere punctată"
+    },
+    "settingReadingButton": {
+      "message": "Buton flotant"
+    },
+    "settingReadingButtonDesc": {
+      "message": "Afișează un buton de traducere în colțul din dreapta jos al vizualizării lectură (util pe mobil)."
+    },
+    "cmdReadingTranslate": {
+      "message": "Tradu această notă (vizualizare lectură)"
+    },
+    "cmdReadingRestore": {
+      "message": "Restabilește originalul (vizualizare lectură)"
+    },
+    "readingFabLabel": {
+      "message": "DualTran: tradu această notă"
+    },
+    "loadingReading": {
+      "message": "DualTran: se traduce nota…"
+    },
+    "noticeReadingMode": {
+      "message": "DualTran: comută mai întâi la vizualizarea lectură."
+    },
+    "noticeReadingDone": {
+      "message": "DualTran: $COUNT$ paragrafe traduse."
+    },
+    "noticeReadingRestored": {
+      "message": "DualTran: vizualizarea lectură a fost restabilită."
     }
   },
   "ru": {
@@ -7951,6 +9247,54 @@ export const LOCALES: Record<string, LocaleCatalogue> = {
     },
     "feedbackIntro": {
       "message": "Нашли ошибку? Создайте issue на GitHub — версия и система уже заполнены — или напишите нам на почту"
+    },
+    "sectionReading": {
+      "message": "Режим чтения"
+    },
+    "settingReadingStyle": {
+      "message": "Стиль перевода"
+    },
+    "settingReadingStyleDesc": {
+      "message": "Как перевод отображается под каждым абзацем в режиме чтения."
+    },
+    "readingStyleAccent": {
+      "message": "Акцентная линия"
+    },
+    "readingStyleQuote": {
+      "message": "Цитатный блок"
+    },
+    "readingStyleMuted": {
+      "message": "Приглушённый"
+    },
+    "readingStyleUnderline": {
+      "message": "Пунктирное подчёркивание"
+    },
+    "settingReadingButton": {
+      "message": "Плавающая кнопка"
+    },
+    "settingReadingButtonDesc": {
+      "message": "Показывать кнопку перевода в правом нижнем углу режима чтения (полезно на мобильных)."
+    },
+    "cmdReadingTranslate": {
+      "message": "Перевести эту заметку (режим чтения)"
+    },
+    "cmdReadingRestore": {
+      "message": "Восстановить оригинал (режим чтения)"
+    },
+    "readingFabLabel": {
+      "message": "DualTran: перевести эту заметку"
+    },
+    "loadingReading": {
+      "message": "DualTran: перевод заметки…"
+    },
+    "noticeReadingMode": {
+      "message": "DualTran: сначала переключитесь в режим чтения."
+    },
+    "noticeReadingDone": {
+      "message": "DualTran: переведено абзацев: $COUNT$."
+    },
+    "noticeReadingRestored": {
+      "message": "DualTran: режим чтения восстановлен."
     }
   },
   "sl": {
@@ -8235,6 +9579,54 @@ export const LOCALES: Record<string, LocaleCatalogue> = {
     },
     "feedbackIntro": {
       "message": "Našli ste hrošča? Odprite težavo na GitHubu z že izpolnjeno različico in sistemom – ali pa nam raje pišite po e-pošti."
+    },
+    "sectionReading": {
+      "message": "Bralni pogled"
+    },
+    "settingReadingStyle": {
+      "message": "Slog prevoda"
+    },
+    "settingReadingStyleDesc": {
+      "message": "Kako je prevod prikazan pod vsakim odstavkom v bralnem pogledu."
+    },
+    "readingStyleAccent": {
+      "message": "Poudarjena črta"
+    },
+    "readingStyleQuote": {
+      "message": "Citirani blok"
+    },
+    "readingStyleMuted": {
+      "message": "Zatemnjeno"
+    },
+    "readingStyleUnderline": {
+      "message": "Pikčast podčrtaj"
+    },
+    "settingReadingButton": {
+      "message": "Plavajoči gumb"
+    },
+    "settingReadingButtonDesc": {
+      "message": "Prikaži gumb za prevajanje v spodnjem desnem kotu bralnega pogleda (uporabno na mobilnih napravah)."
+    },
+    "cmdReadingTranslate": {
+      "message": "Prevedi to beležko (bralni pogled)"
+    },
+    "cmdReadingRestore": {
+      "message": "Obnovi izvirnik (bralni pogled)"
+    },
+    "readingFabLabel": {
+      "message": "DualTran: prevedi to beležko"
+    },
+    "loadingReading": {
+      "message": "DualTran: prevajanje beležke…"
+    },
+    "noticeReadingMode": {
+      "message": "DualTran: najprej preklopite v bralni pogled."
+    },
+    "noticeReadingDone": {
+      "message": "DualTran: prevedenih odstavkov: $COUNT$."
+    },
+    "noticeReadingRestored": {
+      "message": "DualTran: bralni pogled obnovljen."
     }
   },
   "sr": {
@@ -8519,6 +9911,54 @@ export const LOCALES: Record<string, LocaleCatalogue> = {
     },
     "feedbackIntro": {
       "message": "Pronašli ste grešku? Otvorite GitHub issue sa već popunjenom verzijom i sistemom — ili nam pišite imejlom"
+    },
+    "sectionReading": {
+      "message": "Prikaz za čitanje"
+    },
+    "settingReadingStyle": {
+      "message": "Stil prevoda"
+    },
+    "settingReadingStyleDesc": {
+      "message": "Kako se prevod prikazuje ispod svakog pasusa u prikazu za čitanje."
+    },
+    "readingStyleAccent": {
+      "message": "Akcentna linija"
+    },
+    "readingStyleQuote": {
+      "message": "Citirani blok"
+    },
+    "readingStyleMuted": {
+      "message": "Prigušeno"
+    },
+    "readingStyleUnderline": {
+      "message": "Tačkasto podvlačenje"
+    },
+    "settingReadingButton": {
+      "message": "Plutajuće dugme"
+    },
+    "settingReadingButtonDesc": {
+      "message": "Prikaži dugme za prevođenje u donjem desnom uglu prikaza za čitanje (korisno na mobilnom)."
+    },
+    "cmdReadingTranslate": {
+      "message": "Prevedi ovu belešku (prikaz za čitanje)"
+    },
+    "cmdReadingRestore": {
+      "message": "Vrati original (prikaz za čitanje)"
+    },
+    "readingFabLabel": {
+      "message": "DualTran: prevedi ovu belešku"
+    },
+    "loadingReading": {
+      "message": "DualTran: prevođenje beleške…"
+    },
+    "noticeReadingMode": {
+      "message": "DualTran: prvo pređite na prikaz za čitanje."
+    },
+    "noticeReadingDone": {
+      "message": "DualTran: prevedeno $COUNT$ pasusa."
+    },
+    "noticeReadingRestored": {
+      "message": "DualTran: prikaz za čitanje je vraćen."
     }
   },
   "sv": {
@@ -8803,6 +10243,54 @@ export const LOCALES: Record<string, LocaleCatalogue> = {
     },
     "feedbackIntro": {
       "message": "Hittat en bugg? Öppna en GitHub-issue med din version och ditt system redan ifyllt — eller mejla oss i stället"
+    },
+    "sectionReading": {
+      "message": "Läsvy"
+    },
+    "settingReadingStyle": {
+      "message": "Översättningsstil"
+    },
+    "settingReadingStyleDesc": {
+      "message": "Hur översättningen ritas under varje stycke i läsvyn."
+    },
+    "readingStyleAccent": {
+      "message": "Accentlinje"
+    },
+    "readingStyleQuote": {
+      "message": "Citatblock"
+    },
+    "readingStyleMuted": {
+      "message": "Dämpad"
+    },
+    "readingStyleUnderline": {
+      "message": "Prickad understrykning"
+    },
+    "settingReadingButton": {
+      "message": "Flytande knapp"
+    },
+    "settingReadingButtonDesc": {
+      "message": "Visa en översättningsknapp i nedre högra hörnet av läsvyn (användbart på mobil)."
+    },
+    "cmdReadingTranslate": {
+      "message": "Översätt denna anteckning (läsvy)"
+    },
+    "cmdReadingRestore": {
+      "message": "Återställ original (läsvy)"
+    },
+    "readingFabLabel": {
+      "message": "DualTran: översätt denna anteckning"
+    },
+    "loadingReading": {
+      "message": "DualTran: översätter anteckning…"
+    },
+    "noticeReadingMode": {
+      "message": "DualTran: byt till läsvy först."
+    },
+    "noticeReadingDone": {
+      "message": "DualTran: översatte $COUNT$ stycken."
+    },
+    "noticeReadingRestored": {
+      "message": "DualTran: läsvyn återställd."
     }
   },
   "th": {
@@ -9087,6 +10575,54 @@ export const LOCALES: Record<string, LocaleCatalogue> = {
     },
     "feedbackIntro": {
       "message": "พบข้อบกพร่องใช่ไหม เปิด issue บน GitHub พร้อมเวอร์ชันและระบบที่กรอกไว้แล้ว หรือส่งอีเมลถึงเราแทน"
+    },
+    "sectionReading": {
+      "message": "มุมมองการอ่าน"
+    },
+    "settingReadingStyle": {
+      "message": "สไตล์การแปล"
+    },
+    "settingReadingStyleDesc": {
+      "message": "วิธีการแสดงคำแปลใต้แต่ละย่อหน้าในมุมมองการอ่าน"
+    },
+    "readingStyleAccent": {
+      "message": "เส้นเน้น"
+    },
+    "readingStyleQuote": {
+      "message": "บล็อกอ้างอิง"
+    },
+    "readingStyleMuted": {
+      "message": "จางลง"
+    },
+    "readingStyleUnderline": {
+      "message": "ขีดเส้นใต้แบบจุด"
+    },
+    "settingReadingButton": {
+      "message": "ปุ่มลอย"
+    },
+    "settingReadingButtonDesc": {
+      "message": "แสดงปุ่มแปลที่มุมขวาล่างของมุมมองการอ่าน (มีประโยชน์บนมือถือ)"
+    },
+    "cmdReadingTranslate": {
+      "message": "แปลโน้ตนี้ (มุมมองการอ่าน)"
+    },
+    "cmdReadingRestore": {
+      "message": "คืนค่าต้นฉบับ (มุมมองการอ่าน)"
+    },
+    "readingFabLabel": {
+      "message": "DualTran: แปลโน้ตนี้"
+    },
+    "loadingReading": {
+      "message": "DualTran: กำลังแปลโน้ต…"
+    },
+    "noticeReadingMode": {
+      "message": "DualTran: กรุณาสลับไปที่มุมมองการอ่านก่อน"
+    },
+    "noticeReadingDone": {
+      "message": "DualTran: แปลแล้ว $COUNT$ ย่อหน้า"
+    },
+    "noticeReadingRestored": {
+      "message": "DualTran: คืนค่ามุมมองการอ่านแล้ว"
     }
   },
   "tr": {
@@ -9371,6 +10907,54 @@ export const LOCALES: Record<string, LocaleCatalogue> = {
     },
     "feedbackIntro": {
       "message": "Bir hata mı buldunuz? Sürümünüz ve sisteminiz önceden doldurulmuş olarak GitHub'da bir sorun bildirin — veya bunun yerine bize e-posta gönderin"
+    },
+    "sectionReading": {
+      "message": "Okuma görünümü"
+    },
+    "settingReadingStyle": {
+      "message": "Çeviri stili"
+    },
+    "settingReadingStyleDesc": {
+      "message": "Okuma görünümünde çevirinin her paragrafın altında nasıl gösterileceği."
+    },
+    "readingStyleAccent": {
+      "message": "Vurgu çizgisi"
+    },
+    "readingStyleQuote": {
+      "message": "Alıntı bloğu"
+    },
+    "readingStyleMuted": {
+      "message": "Soluk"
+    },
+    "readingStyleUnderline": {
+      "message": "Noktalı alt çizgi"
+    },
+    "settingReadingButton": {
+      "message": "Yüzen düğme"
+    },
+    "settingReadingButtonDesc": {
+      "message": "Okuma görünümünün sağ alt köşesinde bir çeviri düğmesi göster (mobilde kullanışlıdır)."
+    },
+    "cmdReadingTranslate": {
+      "message": "Bu notu çevir (okuma görünümü)"
+    },
+    "cmdReadingRestore": {
+      "message": "Orijinali geri yükle (okuma görünümü)"
+    },
+    "readingFabLabel": {
+      "message": "DualTran: bu notu çevir"
+    },
+    "loadingReading": {
+      "message": "DualTran: not çevriliyor…"
+    },
+    "noticeReadingMode": {
+      "message": "DualTran: önce okuma görünümüne geçin."
+    },
+    "noticeReadingDone": {
+      "message": "DualTran: $COUNT$ paragraf çevrildi."
+    },
+    "noticeReadingRestored": {
+      "message": "DualTran: okuma görünümü geri yüklendi."
     }
   },
   "ug": {
@@ -9655,6 +11239,54 @@ export const LOCALES: Record<string, LocaleCatalogue> = {
     },
     "feedbackIntro": {
       "message": "خاتالىق بايقىدىڭىزمۇ؟ GitHub تە نەشرىڭىز ۋە سىستېمىڭىز تولدۇرۇلغان ھالدا مەسىلە ئېچىڭ — ياكى بىزگە ئېلخەت ئەۋەتسىڭىزمۇ بولىدۇ."
+    },
+    "sectionReading": {
+      "message": "ئوقۇش كۆرۈنۈشى"
+    },
+    "settingReadingStyle": {
+      "message": "تەرجىمە ئۇسلۇبى"
+    },
+    "settingReadingStyleDesc": {
+      "message": "ئوقۇش كۆرۈنۈشىدە ھەر بىر پاراگرافنىڭ ئاستىدا تەرجىمە قانداق كۆرسىتىلىدۇ."
+    },
+    "readingStyleAccent": {
+      "message": "ئۇرغۇتۇلغان سىزىق"
+    },
+    "readingStyleQuote": {
+      "message": "نەقىل بلوكى"
+    },
+    "readingStyleMuted": {
+      "message": "سۇسلاشتۇرۇلغان"
+    },
+    "readingStyleUnderline": {
+      "message": "نۇقتىلىق ئاستى سىزىق"
+    },
+    "settingReadingButton": {
+      "message": "لەيلىمە كۇنۇپكا"
+    },
+    "settingReadingButtonDesc": {
+      "message": "ئوقۇش كۆرۈنۈشىنىڭ ئاستى-ئوڭ بۇلۇڭىدا تەرجىمە كۇنۇپكىسىنى كۆرسىتىش (يانفوندا پايدىلىق)."
+    },
+    "cmdReadingTranslate": {
+      "message": "بۇ خاتىرىنى تەرجىمە قىلىش (ئوقۇش كۆرۈنۈشى)"
+    },
+    "cmdReadingRestore": {
+      "message": "ئەسلىنى ئەسلىگە كەلتۈرۈش (ئوقۇش كۆرۈنۈشى)"
+    },
+    "readingFabLabel": {
+      "message": "DualTran: بۇ خاتىرىنى تەرجىمە قىلىش"
+    },
+    "loadingReading": {
+      "message": "DualTran: خاتىرە تەرجىمە قىلىنىۋاتىدۇ…"
+    },
+    "noticeReadingMode": {
+      "message": "DualTran: ئالدى بىلەن ئوقۇش كۆرۈنۈشىگە ئالماشتۇرۇڭ."
+    },
+    "noticeReadingDone": {
+      "message": "DualTran: $COUNT$ پاراگراف تەرجىمە قىلىندى."
+    },
+    "noticeReadingRestored": {
+      "message": "DualTran: ئوقۇش كۆرۈنۈشى ئەسلىگە كەلتۈرۈلدى."
     }
   },
   "uk": {
@@ -9939,6 +11571,54 @@ export const LOCALES: Record<string, LocaleCatalogue> = {
     },
     "feedbackIntro": {
       "message": "Знайшли помилку? Відкрийте issue на GitHub із уже заповненими версією та системою — або напишіть нам на email"
+    },
+    "sectionReading": {
+      "message": "Режим читання"
+    },
+    "settingReadingStyle": {
+      "message": "Стиль перекладу"
+    },
+    "settingReadingStyleDesc": {
+      "message": "Як переклад відображається під кожним абзацом у режимі читання."
+    },
+    "readingStyleAccent": {
+      "message": "Акцентна лінія"
+    },
+    "readingStyleQuote": {
+      "message": "Цитатний блок"
+    },
+    "readingStyleMuted": {
+      "message": "Приглушений"
+    },
+    "readingStyleUnderline": {
+      "message": "Пунктирне підкреслення"
+    },
+    "settingReadingButton": {
+      "message": "Плаваюча кнопка"
+    },
+    "settingReadingButtonDesc": {
+      "message": "Показувати кнопку перекладу в правому нижньому куті режиму читання (корисно на мобільних пристроях)."
+    },
+    "cmdReadingTranslate": {
+      "message": "Перекласти цю нотатку (режим читання)"
+    },
+    "cmdReadingRestore": {
+      "message": "Відновити оригінал (режим читання)"
+    },
+    "readingFabLabel": {
+      "message": "DualTran: перекласти цю нотатку"
+    },
+    "loadingReading": {
+      "message": "DualTran: переклад нотатки…"
+    },
+    "noticeReadingMode": {
+      "message": "DualTran: спочатку перейдіть у режим читання."
+    },
+    "noticeReadingDone": {
+      "message": "DualTran: перекладено $COUNT$ абзаців."
+    },
+    "noticeReadingRestored": {
+      "message": "DualTran: режим читання відновлено."
     }
   },
   "vi": {
@@ -10223,6 +11903,54 @@ export const LOCALES: Record<string, LocaleCatalogue> = {
     },
     "feedbackIntro": {
       "message": "Gặp lỗi? Hãy mở một issue trên GitHub với phiên bản và hệ thống của bạn đã được điền sẵn — hoặc gửi email cho chúng tôi"
+    },
+    "sectionReading": {
+      "message": "Chế độ đọc"
+    },
+    "settingReadingStyle": {
+      "message": "Kiểu dịch"
+    },
+    "settingReadingStyleDesc": {
+      "message": "Cách bản dịch được hiển thị dưới mỗi đoạn trong chế độ đọc."
+    },
+    "readingStyleAccent": {
+      "message": "Đường nhấn"
+    },
+    "readingStyleQuote": {
+      "message": "Khối trích dẫn"
+    },
+    "readingStyleMuted": {
+      "message": "Mờ"
+    },
+    "readingStyleUnderline": {
+      "message": "Gạch chân chấm"
+    },
+    "settingReadingButton": {
+      "message": "Nút nổi"
+    },
+    "settingReadingButtonDesc": {
+      "message": "Hiển thị nút dịch ở góc dưới bên phải chế độ đọc (hữu ích trên di động)."
+    },
+    "cmdReadingTranslate": {
+      "message": "Dịch ghi chú này (chế độ đọc)"
+    },
+    "cmdReadingRestore": {
+      "message": "Khôi phục bản gốc (chế độ đọc)"
+    },
+    "readingFabLabel": {
+      "message": "DualTran: dịch ghi chú này"
+    },
+    "loadingReading": {
+      "message": "DualTran: đang dịch ghi chú…"
+    },
+    "noticeReadingMode": {
+      "message": "DualTran: hãy chuyển sang chế độ đọc trước."
+    },
+    "noticeReadingDone": {
+      "message": "DualTran: đã dịch $COUNT$ đoạn."
+    },
+    "noticeReadingRestored": {
+      "message": "DualTran: đã khôi phục chế độ đọc."
     }
   },
   "zh_CN": {
@@ -10507,6 +12235,54 @@ export const LOCALES: Record<string, LocaleCatalogue> = {
     },
     "feedbackIntro": {
       "message": "发现问题？打开已自动填入版本与系统信息的 GitHub issue，或直接发邮件给我们。"
+    },
+    "sectionReading": {
+      "message": "阅读模式"
+    },
+    "settingReadingStyle": {
+      "message": "译文样式"
+    },
+    "settingReadingStyleDesc": {
+      "message": "阅读视图里每段译文下方的显示样式。"
+    },
+    "readingStyleAccent": {
+      "message": "左侧强调线"
+    },
+    "readingStyleQuote": {
+      "message": "引用块"
+    },
+    "readingStyleMuted": {
+      "message": "弱化"
+    },
+    "readingStyleUnderline": {
+      "message": "虚线下划线"
+    },
+    "settingReadingButton": {
+      "message": "浮动按钮"
+    },
+    "settingReadingButtonDesc": {
+      "message": "在阅读视图右下角显示翻译按钮（移动端更方便）。"
+    },
+    "cmdReadingTranslate": {
+      "message": "阅读模式：翻译本篇"
+    },
+    "cmdReadingRestore": {
+      "message": "阅读模式：还原本篇"
+    },
+    "readingFabLabel": {
+      "message": "DualTran：翻译本篇"
+    },
+    "loadingReading": {
+      "message": "DualTran：正在翻译…"
+    },
+    "noticeReadingMode": {
+      "message": "DualTran：请先切换到阅读视图。"
+    },
+    "noticeReadingDone": {
+      "message": "DualTran：已翻译 $COUNT$ 段。"
+    },
+    "noticeReadingRestored": {
+      "message": "DualTran：阅读视图已还原。"
     }
   },
   "zh_TW": {
@@ -10791,6 +12567,54 @@ export const LOCALES: Record<string, LocaleCatalogue> = {
     },
     "feedbackIntro": {
       "message": "發現問題？開啟已自動填入版本與系統資訊的 GitHub issue，或直接寄信給我們。"
+    },
+    "sectionReading": {
+      "message": "閱讀模式"
+    },
+    "settingReadingStyle": {
+      "message": "譯文樣式"
+    },
+    "settingReadingStyleDesc": {
+      "message": "閱讀檢視中每段譯文下方的顯示樣式。"
+    },
+    "readingStyleAccent": {
+      "message": "左側強調線"
+    },
+    "readingStyleQuote": {
+      "message": "引用區塊"
+    },
+    "readingStyleMuted": {
+      "message": "淡化"
+    },
+    "readingStyleUnderline": {
+      "message": "虛線底線"
+    },
+    "settingReadingButton": {
+      "message": "浮動按鈕"
+    },
+    "settingReadingButtonDesc": {
+      "message": "在閱讀檢視右下角顯示翻譯按鈕（行動端更方便）。"
+    },
+    "cmdReadingTranslate": {
+      "message": "閱讀模式：翻譯本篇"
+    },
+    "cmdReadingRestore": {
+      "message": "閱讀模式：還原本篇"
+    },
+    "readingFabLabel": {
+      "message": "DualTran：翻譯本篇"
+    },
+    "loadingReading": {
+      "message": "DualTran：正在翻譯…"
+    },
+    "noticeReadingMode": {
+      "message": "DualTran：請先切換到閱讀檢視。"
+    },
+    "noticeReadingDone": {
+      "message": "DualTran：已翻譯 $COUNT$ 段。"
+    },
+    "noticeReadingRestored": {
+      "message": "DualTran：閱讀檢視已還原。"
     }
   }
 };

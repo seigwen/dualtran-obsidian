@@ -280,5 +280,53 @@
   },
   "feedbackIntro": {
     "message": "Einen Fehler gefunden? Öffne ein GitHub-Issue mit bereits eingetragener Version und System — oder schreib uns stattdessen eine E-Mail"
+  },
+  "sectionReading": {
+    "message": "Leseansicht"
+  },
+  "settingReadingStyle": {
+    "message": "Übersetzungsstil"
+  },
+  "settingReadingStyleDesc": {
+    "message": "Wie die Übersetzung in der Leseansicht unter jedem Absatz dargestellt wird."
+  },
+  "readingStyleAccent": {
+    "message": "Akzentlinie"
+  },
+  "readingStyleQuote": {
+    "message": "Zitatblock"
+  },
+  "readingStyleMuted": {
+    "message": "Gedämpft"
+  },
+  "readingStyleUnderline": {
+    "message": "Gepunktete Unterstreichung"
+  },
+  "settingReadingButton": {
+    "message": "Schwebende Schaltfläche"
+  },
+  "settingReadingButtonDesc": {
+    "message": "Zeigt eine Übersetzen-Schaltfläche in der unteren rechten Ecke der Leseansicht an (nützlich auf Mobilgeräten)."
+  },
+  "cmdReadingTranslate": {
+    "message": "Diese Notiz übersetzen (Leseansicht)"
+  },
+  "cmdReadingRestore": {
+    "message": "Original wiederherstellen (Leseansicht)"
+  },
+  "readingFabLabel": {
+    "message": "DualTran: diese Notiz übersetzen"
+  },
+  "loadingReading": {
+    "message": "DualTran: Notiz wird übersetzt…"
+  },
+  "noticeReadingMode": {
+    "message": "DualTran: Wechseln Sie zuerst in die Leseansicht."
+  },
+  "noticeReadingDone": {
+    "message": "DualTran: $COUNT$ Absätze übersetzt."
+  },
+  "noticeReadingRestored": {
+    "message": "DualTran: Leseansicht wiederhergestellt."
   }
 }

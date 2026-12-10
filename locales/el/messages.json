@@ -280,5 +280,53 @@
   },
   "feedbackIntro": {
     "message": "Βρήκατε κάποιο σφάλμα; Ανοίξτε ένα ζήτημα στο GitHub με την έκδοση και το σύστημά σας ήδη συμπληρωμένα — ή στείλτε μας email."
+  },
+  "sectionReading": {
+    "message": "Προβολή ανάγνωσης"
+  },
+  "settingReadingStyle": {
+    "message": "Στυλ μετάφρασης"
+  },
+  "settingReadingStyleDesc": {
+    "message": "Πώς εμφανίζεται η μετάφραση κάτω από κάθε παράγραφο στην προβολή ανάγνωσης."
+  },
+  "readingStyleAccent": {
+    "message": "Γραμμή τονισμού"
+  },
+  "readingStyleQuote": {
+    "message": "Πλαίσιο παράθεσης"
+  },
+  "readingStyleMuted": {
+    "message": "Απαλό"
+  },
+  "readingStyleUnderline": {
+    "message": "Διακεκομμένη υπογράμμιση"
+  },
+  "settingReadingButton": {
+    "message": "Αιωρούμενο κουμπί"
+  },
+  "settingReadingButtonDesc": {
+    "message": "Εμφάνιση κουμπιού μετάφρασης στην κάτω δεξιά γωνία της προβολής ανάγνωσης (χρήσιμο σε κινητά)."
+  },
+  "cmdReadingTranslate": {
+    "message": "Μετάφραση αυτής της σημείωσης (προβολή ανάγνωσης)"
+  },
+  "cmdReadingRestore": {
+    "message": "Επαναφορά πρωτοτύπου (προβολή ανάγνωσης)"
+  },
+  "readingFabLabel": {
+    "message": "DualTran: μετάφραση αυτής της σημείωσης"
+  },
+  "loadingReading": {
+    "message": "DualTran: μετάφραση σημείωσης…"
+  },
+  "noticeReadingMode": {
+    "message": "DualTran: μεταβείτε πρώτα στην προβολή ανάγνωσης."
+  },
+  "noticeReadingDone": {
+    "message": "DualTran: μεταφράστηκαν $COUNT$ παράγραφοι."
+  },
+  "noticeReadingRestored": {
+    "message": "DualTran: η προβολή ανάγνωσης επαναφέρθηκε."
   }
 }

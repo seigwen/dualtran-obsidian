@@ -280,5 +280,53 @@
   },
   "feedbackIntro": {
     "message": "बग मिला? अपना संस्करण और सिस्टम पहले से भरकर GitHub पर issue खोलें — या हमें ईमेल करें।"
+  },
+  "sectionReading": {
+    "message": "पठन दृश्य"
+  },
+  "settingReadingStyle": {
+    "message": "अनुवाद शैली"
+  },
+  "settingReadingStyleDesc": {
+    "message": "पठन दृश्य में प्रत्येक अनुच्छेद के नीचे अनुवाद कैसे दिखाया जाए।"
+  },
+  "readingStyleAccent": {
+    "message": "उच्चारण रेखा"
+  },
+  "readingStyleQuote": {
+    "message": "उद्धृत ब्लॉक"
+  },
+  "readingStyleMuted": {
+    "message": "मंद"
+  },
+  "readingStyleUnderline": {
+    "message": "बिंदुयुक्त रेखांकन"
+  },
+  "settingReadingButton": {
+    "message": "फ्लोटिंग बटन"
+  },
+  "settingReadingButtonDesc": {
+    "message": "पठन दृश्य के निचले-दाएँ कोने में अनुवाद बटन दिखाएँ (मोबाइल पर उपयोगी)।"
+  },
+  "cmdReadingTranslate": {
+    "message": "इस नोट का अनुवाद करें (पठन दृश्य)"
+  },
+  "cmdReadingRestore": {
+    "message": "मूल पुनर्स्थापित करें (पठन दृश्य)"
+  },
+  "readingFabLabel": {
+    "message": "DualTran: इस नोट का अनुवाद करें"
+  },
+  "loadingReading": {
+    "message": "DualTran: नोट का अनुवाद हो रहा है…"
+  },
+  "noticeReadingMode": {
+    "message": "DualTran: पहले पठन दृश्य पर स्विच करें।"
+  },
+  "noticeReadingDone": {
+    "message": "DualTran: $COUNT$ अनुच्छेदों का अनुवाद किया गया।"
+  },
+  "noticeReadingRestored": {
+    "message": "DualTran: पठन दृश्य पुनर्स्थापित किया गया।"
   }
 }

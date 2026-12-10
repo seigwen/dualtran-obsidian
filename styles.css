@@ -48,3 +48,77 @@
 .dualtran-first-run-later {
   margin-top: 12px;
 }
+
+/* ── v0.6 reading view: translation lives in a data attribute, never in the DOM ── */
+.markdown-preview-view [data-dualtran-tr]::after {
+  content: attr(data-dualtran-tr);
+  display: block;
+  margin: 0.4em 0 0.9em;
+  padding: 0.1em 0 0.1em 0.9em;
+  border-left: 3px solid var(--interactive-accent);
+  border-radius: 0 4px 4px 0;
+  background: var(--background-secondary);
+  color: var(--text-normal);
+  font-size: 0.95em;
+  line-height: 1.55;
+  white-space: pre-wrap;
+}
+
+.dualtran-reading-style-quote .markdown-preview-view [data-dualtran-tr]::after {
+  border-left: none;
+  border: 1px solid var(--background-modifier-border);
+  border-radius: 6px;
+  padding: 0.45em 0.75em;
+  background: var(--background-primary-alt);
+}
+
+.dualtran-reading-style-muted .markdown-preview-view [data-dualtran-tr]::after {
+  border-left: 2px solid var(--background-modifier-border);
+  background: transparent;
+  color: var(--text-muted);
+  font-size: 0.92em;
+}
+
+.dualtran-reading-style-underline .markdown-preview-view [data-dualtran-tr]::after {
+  border-left: none;
+  border-bottom: 1px dashed var(--background-modifier-border);
+  border-radius: 0;
+  padding-left: 0;
+  background: transparent;
+}
+
+.dualtran-reading-fab {
+  position: fixed;
+  right: 24px;
+  bottom: 88px;
+  z-index: var(--layer-popover);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: var(--interactive-accent);
+  color: var(--text-on-accent);
+  box-shadow: 0 2px 8px rgb(0 0 0 / 25%);
+  cursor: pointer;
+  opacity: 0.92;
+}
+
+.dualtran-reading-fab:hover,
+.dualtran-reading-fab.is-active {
+  opacity: 1;
+  background: var(--interactive-accent-hover);
+}
+
+.dualtran-reading-fab svg {
+  width: 20px;
+  height: 20px;
+}
+
+@media (max-width: 600px) {
+  .dualtran-reading-fab {
+    right: 16px;
+    bottom: 76px;
+  }
+}

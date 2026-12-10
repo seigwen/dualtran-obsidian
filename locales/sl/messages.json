@@ -280,5 +280,53 @@
   },
   "feedbackIntro": {
     "message": "Našli ste hrošča? Odprite težavo na GitHubu z že izpolnjeno različico in sistemom – ali pa nam raje pišite po e-pošti."
+  },
+  "sectionReading": {
+    "message": "Bralni pogled"
+  },
+  "settingReadingStyle": {
+    "message": "Slog prevoda"
+  },
+  "settingReadingStyleDesc": {
+    "message": "Kako je prevod prikazan pod vsakim odstavkom v bralnem pogledu."
+  },
+  "readingStyleAccent": {
+    "message": "Poudarjena črta"
+  },
+  "readingStyleQuote": {
+    "message": "Citirani blok"
+  },
+  "readingStyleMuted": {
+    "message": "Zatemnjeno"
+  },
+  "readingStyleUnderline": {
+    "message": "Pikčast podčrtaj"
+  },
+  "settingReadingButton": {
+    "message": "Plavajoči gumb"
+  },
+  "settingReadingButtonDesc": {
+    "message": "Prikaži gumb za prevajanje v spodnjem desnem kotu bralnega pogleda (uporabno na mobilnih napravah)."
+  },
+  "cmdReadingTranslate": {
+    "message": "Prevedi to beležko (bralni pogled)"
+  },
+  "cmdReadingRestore": {
+    "message": "Obnovi izvirnik (bralni pogled)"
+  },
+  "readingFabLabel": {
+    "message": "DualTran: prevedi to beležko"
+  },
+  "loadingReading": {
+    "message": "DualTran: prevajanje beležke…"
+  },
+  "noticeReadingMode": {
+    "message": "DualTran: najprej preklopite v bralni pogled."
+  },
+  "noticeReadingDone": {
+    "message": "DualTran: prevedenih odstavkov: $COUNT$."
+  },
+  "noticeReadingRestored": {
+    "message": "DualTran: bralni pogled obnovljen."
   }
 }

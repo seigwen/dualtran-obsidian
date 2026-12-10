@@ -280,5 +280,53 @@
   },
   "feedbackIntro": {
     "message": "Нашли ошибку? Создайте issue на GitHub — версия и система уже заполнены — или напишите нам на почту"
+  },
+  "sectionReading": {
+    "message": "Режим чтения"
+  },
+  "settingReadingStyle": {
+    "message": "Стиль перевода"
+  },
+  "settingReadingStyleDesc": {
+    "message": "Как перевод отображается под каждым абзацем в режиме чтения."
+  },
+  "readingStyleAccent": {
+    "message": "Акцентная линия"
+  },
+  "readingStyleQuote": {
+    "message": "Цитатный блок"
+  },
+  "readingStyleMuted": {
+    "message": "Приглушённый"
+  },
+  "readingStyleUnderline": {
+    "message": "Пунктирное подчёркивание"
+  },
+  "settingReadingButton": {
+    "message": "Плавающая кнопка"
+  },
+  "settingReadingButtonDesc": {
+    "message": "Показывать кнопку перевода в правом нижнем углу режима чтения (полезно на мобильных)."
+  },
+  "cmdReadingTranslate": {
+    "message": "Перевести эту заметку (режим чтения)"
+  },
+  "cmdReadingRestore": {
+    "message": "Восстановить оригинал (режим чтения)"
+  },
+  "readingFabLabel": {
+    "message": "DualTran: перевести эту заметку"
+  },
+  "loadingReading": {
+    "message": "DualTran: перевод заметки…"
+  },
+  "noticeReadingMode": {
+    "message": "DualTran: сначала переключитесь в режим чтения."
+  },
+  "noticeReadingDone": {
+    "message": "DualTran: переведено абзацев: $COUNT$."
+  },
+  "noticeReadingRestored": {
+    "message": "DualTran: режим чтения восстановлен."
   }
 }

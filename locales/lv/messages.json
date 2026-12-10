@@ -280,5 +280,53 @@
   },
   "feedbackIntro": {
     "message": "Atradāt kļūdu? Atveriet GitHub problēmu ar jau aizpildītu versiju un sistēmu — vai arī rakstiet mums pa e-pastu."
+  },
+  "sectionReading": {
+    "message": "Lasīšanas skats"
+  },
+  "settingReadingStyle": {
+    "message": "Tulkojuma stils"
+  },
+  "settingReadingStyleDesc": {
+    "message": "Kā tulkojums tiek attēlots zem katra rindkopas lasīšanas skatā."
+  },
+  "readingStyleAccent": {
+    "message": "Akcenta līnija"
+  },
+  "readingStyleQuote": {
+    "message": "Citēts bloks"
+  },
+  "readingStyleMuted": {
+    "message": "Klusināts"
+  },
+  "readingStyleUnderline": {
+    "message": "Punktēts pasvītrojums"
+  },
+  "settingReadingButton": {
+    "message": "Peldošā poga"
+  },
+  "settingReadingButtonDesc": {
+    "message": "Rādīt tulkošanas pogu lasīšanas skata apakšējā labajā stūrī (noderīgi mobilajā ierīcē)."
+  },
+  "cmdReadingTranslate": {
+    "message": "Tulkot šo piezīmi (lasīšanas skats)"
+  },
+  "cmdReadingRestore": {
+    "message": "Atjaunot oriģinālu (lasīšanas skats)"
+  },
+  "readingFabLabel": {
+    "message": "DualTran: tulkot šo piezīmi"
+  },
+  "loadingReading": {
+    "message": "DualTran: tulko piezīmi…"
+  },
+  "noticeReadingMode": {
+    "message": "DualTran: vispirms pārslēdzieties uz lasīšanas skatu."
+  },
+  "noticeReadingDone": {
+    "message": "DualTran: tulkotas $COUNT$ rindkopas."
+  },
+  "noticeReadingRestored": {
+    "message": "DualTran: lasīšanas skats atjaunots."
   }
 }

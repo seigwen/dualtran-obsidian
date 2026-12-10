@@ -35,8 +35,12 @@ npm run i18n:check   # 缺键 / 空值 / 丢失占位符 / 中文残留 → 失�
 | `Translate selection (replace)` | 选中文本 → 直接替换成译文 |
 | `Translate selection (view only)` | 选中文本 → 弹窗查看译文，不改文档 |
 | `Translate note to a copy…` | 整篇翻译为副本：上下对照 / 仅译文 / 并排分屏 |
+| `Translate this note (reading view)` | 阅读模式：整篇逐段译文显示在原文下方（不改文件） |
+| `Restore original (reading view)` | 阅读模式：移除所有译文，恢复原文显示 |
 
 整篇翻译会先解析 Markdown：frontmatter、代码块、公式、双链、嵌入、链接、标签、表格分隔行都不会被翻译或破坏；原文一个字都不改；同名文件自动编号，**永不覆盖**。中文界面首次启用会询问是否把目标语言改为简体中文。
+
+阅读模式（0.6）用 Obsidian 的 `data-*` 属性 + CSS `::after` 渲染，兼容阅读视图的虚拟滚动：点命令或右下角浮动按钮，整篇译文逐段出现在原文下方；滚动到新段落自动补上；`还原本篇` 一键清除。译文只存在于内存属性，不写入笔记，也不能被选中/复制——需要可复制的译文请用「整篇翻译为副本」。
 
 在 设置 → DualTran 里：
 
@@ -46,6 +50,7 @@ npm run i18n:check   # 缺键 / 空值 / 丢失占位符 / 中文残留 → 失�
 - **AI reasoning effort**：推理强度，默认 `Lowest`（模型允许的最低档，翻译更快）；
   选 `Provider default` 则不下发推理参数；只有模型声明了推理档位时才会出现更多选项。
 - **整篇翻译**：默认输出（上下对照 / 仅译文 / 并排分屏）、是否翻译文件名、是否添加原文回链。
+- **阅读模式**：译文样式（左侧强调线 / 引用块 / 弱化 / 虚线下划线）、是否显示右下角浮动翻译按钮。
 - **测试连接**：用当前设置发一次短请求，确认 Key/端点可用。
 - 翻译期间右上角会有带转圈和「取消」按钮的进行中提示，完成后自动消失。
 - **AI base URL** 留空即用该服务商的默认端点（输入框里的占位符就是实际会用的地址）。
@@ -75,6 +80,11 @@ extracted from the [DualTran browser extension](https://github.com/seigwen/DualT
   (original + translation), translation-only, or split view. The source note is
   never modified; frontmatter, code, math, wikilinks, embeds, links, tags and
   table separators are protected; existing files are never overwritten.
+- **Translate this note (reading view)** — translates the whole note in place,
+  paragraph by paragraph, under the original. It writes `data-*` attributes and
+  uses CSS `::after`, so it survives reading-view virtual scrolling; the source
+  file is never modified.
+- **Restore original (reading view)** — removes every translation attribute.
 
 The e2e run drives the real Obsidian app and finishes with a language switch
 (settings dropdown path → German settings labels, German command names).
@@ -97,6 +107,8 @@ npm run verify               # test + build + dist guards (manifest/versions/siz
   `core.translateGoogle`, AI via `core.streamChat`); fully dependency-injected.
 - `src/coreAdapter.ts` — the only module that imports the vendored core.
 - `src/editorOps.ts` — pure editor-insertion helpers (Obsidian `Editor`-shaped).
+- `src/readingCore.ts` — Obsidian-free reading-view cache + whole-note translator.
+- `src/readingMode.ts` — reading-view post-processor, map and restore.
 - `src/settings.ts` — settings shape, defaults and sanitization.
 - `src/main.ts` — plugin wiring: commands, settings tab, `requestUrl`-based
   fetch adapter (no CORS on desktop or mobile).

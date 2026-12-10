@@ -280,5 +280,53 @@
   },
   "feedbackIntro": {
     "message": "מצאתם באג? פתחו issue ב-GitHub כשהגרסה והמערכת שלכם כבר ממולאות — או שלחו לנו אימייל במקום"
+  },
+  "sectionReading": {
+    "message": "תצוגת קריאה"
+  },
+  "settingReadingStyle": {
+    "message": "סגנון תרגום"
+  },
+  "settingReadingStyleDesc": {
+    "message": "כיצד התרגום מוצג מתחת לכל פסקה בתצוגת קריאה."
+  },
+  "readingStyleAccent": {
+    "message": "קו הדגשה"
+  },
+  "readingStyleQuote": {
+    "message": "בלוק מצוטט"
+  },
+  "readingStyleMuted": {
+    "message": "מרוסן"
+  },
+  "readingStyleUnderline": {
+    "message": "קו תחתון מקווקו"
+  },
+  "settingReadingButton": {
+    "message": "כפתור צף"
+  },
+  "settingReadingButtonDesc": {
+    "message": "הצג כפתור תרגום בפינה הימנית התחתונה של תצוגת קריאה (שימושי בנייד)."
+  },
+  "cmdReadingTranslate": {
+    "message": "תרגם פתק זה (תצוגת קריאה)"
+  },
+  "cmdReadingRestore": {
+    "message": "שחזר מקור (תצוגת קריאה)"
+  },
+  "readingFabLabel": {
+    "message": "DualTran: תרגם פתק זה"
+  },
+  "loadingReading": {
+    "message": "DualTran: מתרגם פתק…"
+  },
+  "noticeReadingMode": {
+    "message": "DualTran: עבור תחילה לתצוגת קריאה."
+  },
+  "noticeReadingDone": {
+    "message": "DualTran: תורגמו $COUNT$ פסקאות."
+  },
+  "noticeReadingRestored": {
+    "message": "DualTran: תצוגת הקריאה שוחזרה."
   }
 }

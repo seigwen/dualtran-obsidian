@@ -280,5 +280,53 @@
   },
   "feedbackIntro": {
     "message": "Löysitkö virheen? Avaa GitHub-issue, johon versionsi ja järjestelmäsi on jo täytetty — tai lähetä meille sähköpostia."
+  },
+  "sectionReading": {
+    "message": "Lukunäkymä"
+  },
+  "settingReadingStyle": {
+    "message": "Käännöksen tyyli"
+  },
+  "settingReadingStyleDesc": {
+    "message": "Miten käännös piirretään kunkin kappaleen alle lukunäkymässä."
+  },
+  "readingStyleAccent": {
+    "message": "Korostusviiva"
+  },
+  "readingStyleQuote": {
+    "message": "Lainattu lohko"
+  },
+  "readingStyleMuted": {
+    "message": "Himmeä"
+  },
+  "readingStyleUnderline": {
+    "message": "Pisteviiva-alleviivaus"
+  },
+  "settingReadingButton": {
+    "message": "Kelluva painike"
+  },
+  "settingReadingButtonDesc": {
+    "message": "Näytä käännä-painike lukunäkymän oikeassa alakulmassa (hyödyllinen mobiilissa)."
+  },
+  "cmdReadingTranslate": {
+    "message": "Käännä tämä muistiinpano (lukunäkymä)"
+  },
+  "cmdReadingRestore": {
+    "message": "Palauta alkuperäinen (lukunäkymä)"
+  },
+  "readingFabLabel": {
+    "message": "DualTran: käännä tämä muistiinpano"
+  },
+  "loadingReading": {
+    "message": "DualTran: käännetään muistiinpanoa…"
+  },
+  "noticeReadingMode": {
+    "message": "DualTran: vaihda ensin lukunäkymään."
+  },
+  "noticeReadingDone": {
+    "message": "DualTran: käännettiin $COUNT$ kappaletta."
+  },
+  "noticeReadingRestored": {
+    "message": "DualTran: lukunäkymä palautettu."
   }
 }

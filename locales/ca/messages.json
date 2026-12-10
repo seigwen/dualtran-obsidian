@@ -280,5 +280,53 @@
   },
   "feedbackIntro": {
     "message": "Has trobat un error? Obre una incidència a GitHub amb la teva versió i sistema ja emplenats, o envia'ns un correu electrònic"
+  },
+  "sectionReading": {
+    "message": "Vista de lectura"
+  },
+  "settingReadingStyle": {
+    "message": "Estil de traducció"
+  },
+  "settingReadingStyleDesc": {
+    "message": "Com es dibuixa la traducció sota cada paràgraf a la vista de lectura."
+  },
+  "readingStyleAccent": {
+    "message": "Línia d'accent"
+  },
+  "readingStyleQuote": {
+    "message": "Bloc citat"
+  },
+  "readingStyleMuted": {
+    "message": "Atenuat"
+  },
+  "readingStyleUnderline": {
+    "message": "Subratllat puntejat"
+  },
+  "settingReadingButton": {
+    "message": "Botó flotant"
+  },
+  "settingReadingButtonDesc": {
+    "message": "Mostra un botó de traducció a la cantonada inferior dreta de la vista de lectura (útil al mòbil)."
+  },
+  "cmdReadingTranslate": {
+    "message": "Tradueix aquesta nota (vista de lectura)"
+  },
+  "cmdReadingRestore": {
+    "message": "Restaura l'original (vista de lectura)"
+  },
+  "readingFabLabel": {
+    "message": "DualTran: tradueix aquesta nota"
+  },
+  "loadingReading": {
+    "message": "DualTran: traduint la nota…"
+  },
+  "noticeReadingMode": {
+    "message": "DualTran: canvia primer a la vista de lectura."
+  },
+  "noticeReadingDone": {
+    "message": "DualTran: $COUNT$ paràgrafs traduïts."
+  },
+  "noticeReadingRestored": {
+    "message": "DualTran: vista de lectura restaurada."
   }
 }

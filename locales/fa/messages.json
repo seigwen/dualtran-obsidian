@@ -280,5 +280,53 @@
   },
   "feedbackIntro": {
     "message": "باگ پیدا کردید؟ یک ایشو در GitHub باز کنید که نسخه و سیستم شما از قبل در آن پر شده باشد — یا به‌جایش به ما ایمیل بزنید"
+  },
+  "sectionReading": {
+    "message": "نمای مطالعه"
+  },
+  "settingReadingStyle": {
+    "message": "سبک ترجمه"
+  },
+  "settingReadingStyleDesc": {
+    "message": "نحوه نمایش ترجمه زیر هر پاراگراف در نمای مطالعه."
+  },
+  "readingStyleAccent": {
+    "message": "خط تأکید"
+  },
+  "readingStyleQuote": {
+    "message": "بلوک نقل‌قول"
+  },
+  "readingStyleMuted": {
+    "message": "محو"
+  },
+  "readingStyleUnderline": {
+    "message": "زیرخط نقطه‌چین"
+  },
+  "settingReadingButton": {
+    "message": "دکمه شناور"
+  },
+  "settingReadingButtonDesc": {
+    "message": "نمایش دکمه ترجمه در گوشه پایین‌راست نمای مطالعه (مناسب برای موبایل)."
+  },
+  "cmdReadingTranslate": {
+    "message": "ترجمه این یادداشت (نمای مطالعه)"
+  },
+  "cmdReadingRestore": {
+    "message": "بازیابی نسخه اصلی (نمای مطالعه)"
+  },
+  "readingFabLabel": {
+    "message": "DualTran: ترجمه این یادداشت"
+  },
+  "loadingReading": {
+    "message": "DualTran: در حال ترجمه یادداشت…"
+  },
+  "noticeReadingMode": {
+    "message": "DualTran: ابتدا به نمای مطالعه بروید."
+  },
+  "noticeReadingDone": {
+    "message": "DualTran: $COUNT$ پاراگراف ترجمه شد."
+  },
+  "noticeReadingRestored": {
+    "message": "DualTran: نمای مطالعه بازیابی شد."
   }
 }

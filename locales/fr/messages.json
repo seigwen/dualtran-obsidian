@@ -280,5 +280,53 @@
   },
   "feedbackIntro": {
     "message": "Un bug trouvé ? Ouvrez un ticket GitHub avec votre version et votre système déjà renseignés — ou écrivez-nous plutôt par e-mail."
+  },
+  "sectionReading": {
+    "message": "Vue lecture"
+  },
+  "settingReadingStyle": {
+    "message": "Style de traduction"
+  },
+  "settingReadingStyleDesc": {
+    "message": "Comment la traduction est affichée sous chaque paragraphe en vue lecture."
+  },
+  "readingStyleAccent": {
+    "message": "Ligne d'accent"
+  },
+  "readingStyleQuote": {
+    "message": "Bloc citation"
+  },
+  "readingStyleMuted": {
+    "message": "Atténué"
+  },
+  "readingStyleUnderline": {
+    "message": "Soulignement pointillé"
+  },
+  "settingReadingButton": {
+    "message": "Bouton flottant"
+  },
+  "settingReadingButtonDesc": {
+    "message": "Afficher un bouton de traduction dans le coin inférieur droit de la vue lecture (utile sur mobile)."
+  },
+  "cmdReadingTranslate": {
+    "message": "Traduire cette note (vue lecture)"
+  },
+  "cmdReadingRestore": {
+    "message": "Restaurer l'original (vue lecture)"
+  },
+  "readingFabLabel": {
+    "message": "DualTran : traduire cette note"
+  },
+  "loadingReading": {
+    "message": "DualTran : traduction de la note…"
+  },
+  "noticeReadingMode": {
+    "message": "DualTran : passez d'abord en vue lecture."
+  },
+  "noticeReadingDone": {
+    "message": "DualTran : $COUNT$ paragraphes traduits."
+  },
+  "noticeReadingRestored": {
+    "message": "DualTran : vue lecture restaurée."
   }
 }

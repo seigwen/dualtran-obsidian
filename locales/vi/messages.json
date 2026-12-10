@@ -280,5 +280,53 @@
   },
   "feedbackIntro": {
     "message": "Gặp lỗi? Hãy mở một issue trên GitHub với phiên bản và hệ thống của bạn đã được điền sẵn — hoặc gửi email cho chúng tôi"
+  },
+  "sectionReading": {
+    "message": "Chế độ đọc"
+  },
+  "settingReadingStyle": {
+    "message": "Kiểu dịch"
+  },
+  "settingReadingStyleDesc": {
+    "message": "Cách bản dịch được hiển thị dưới mỗi đoạn trong chế độ đọc."
+  },
+  "readingStyleAccent": {
+    "message": "Đường nhấn"
+  },
+  "readingStyleQuote": {
+    "message": "Khối trích dẫn"
+  },
+  "readingStyleMuted": {
+    "message": "Mờ"
+  },
+  "readingStyleUnderline": {
+    "message": "Gạch chân chấm"
+  },
+  "settingReadingButton": {
+    "message": "Nút nổi"
+  },
+  "settingReadingButtonDesc": {
+    "message": "Hiển thị nút dịch ở góc dưới bên phải chế độ đọc (hữu ích trên di động)."
+  },
+  "cmdReadingTranslate": {
+    "message": "Dịch ghi chú này (chế độ đọc)"
+  },
+  "cmdReadingRestore": {
+    "message": "Khôi phục bản gốc (chế độ đọc)"
+  },
+  "readingFabLabel": {
+    "message": "DualTran: dịch ghi chú này"
+  },
+  "loadingReading": {
+    "message": "DualTran: đang dịch ghi chú…"
+  },
+  "noticeReadingMode": {
+    "message": "DualTran: hãy chuyển sang chế độ đọc trước."
+  },
+  "noticeReadingDone": {
+    "message": "DualTran: đã dịch $COUNT$ đoạn."
+  },
+  "noticeReadingRestored": {
+    "message": "DualTran: đã khôi phục chế độ đọc."
   }
 }

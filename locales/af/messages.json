@@ -280,5 +280,53 @@
   },
   "feedbackIntro": {
     "message": "Fout gevind? Open 'n GitHub-kwessie met jou weergawe en stelsel reeds ingevul — of stuur eerder vir ons 'n e-pos"
+  },
+  "sectionReading": {
+    "message": "Lees-aansig"
+  },
+  "settingReadingStyle": {
+    "message": "Vertalingstyl"
+  },
+  "settingReadingStyleDesc": {
+    "message": "Hoe die vertaling onder elke paragraaf in lees-aansig vertoon word."
+  },
+  "readingStyleAccent": {
+    "message": "Aksentlyn"
+  },
+  "readingStyleQuote": {
+    "message": "Aangehaalde blok"
+  },
+  "readingStyleMuted": {
+    "message": "Gedemp"
+  },
+  "readingStyleUnderline": {
+    "message": "Stippel-onderstreping"
+  },
+  "settingReadingButton": {
+    "message": "Drywende knoppie"
+  },
+  "settingReadingButtonDesc": {
+    "message": "Wys 'n vertaalknoppie in die regteronderhoek van lees-aansig (nuttig op selfoon)."
+  },
+  "cmdReadingTranslate": {
+    "message": "Vertaal hierdie nota (lees-aansig)"
+  },
+  "cmdReadingRestore": {
+    "message": "Herstel oorspronklike (lees-aansig)"
+  },
+  "readingFabLabel": {
+    "message": "DualTran: vertaal hierdie nota"
+  },
+  "loadingReading": {
+    "message": "DualTran: vertaal nota…"
+  },
+  "noticeReadingMode": {
+    "message": "DualTran: skakel eers na lees-aansig."
+  },
+  "noticeReadingDone": {
+    "message": "DualTran: $COUNT$ paragrawe vertaal."
+  },
+  "noticeReadingRestored": {
+    "message": "DualTran: lees-aansig herstel."
   }
 }

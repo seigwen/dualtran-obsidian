@@ -280,5 +280,53 @@
   },
   "feedbackIntro": {
     "message": "バグを見つけましたか？バージョンとシステムを入力済みの状態でGitHub issueを作成するか、メールでお知らせください"
+  },
+  "sectionReading": {
+    "message": "閲覧ビュー"
+  },
+  "settingReadingStyle": {
+    "message": "翻訳スタイル"
+  },
+  "settingReadingStyleDesc": {
+    "message": "閲覧ビューで各段落の下に翻訳を表示する方法"
+  },
+  "readingStyleAccent": {
+    "message": "アクセントライン"
+  },
+  "readingStyleQuote": {
+    "message": "引用ブロック"
+  },
+  "readingStyleMuted": {
+    "message": "控えめ"
+  },
+  "readingStyleUnderline": {
+    "message": "点線下線"
+  },
+  "settingReadingButton": {
+    "message": "フローティングボタン"
+  },
+  "settingReadingButtonDesc": {
+    "message": "閲覧ビューの右下に翻訳ボタンを表示します（モバイルで便利）"
+  },
+  "cmdReadingTranslate": {
+    "message": "このノートを翻訳（閲覧ビュー）"
+  },
+  "cmdReadingRestore": {
+    "message": "原文を復元（閲覧ビュー）"
+  },
+  "readingFabLabel": {
+    "message": "DualTran: このノートを翻訳"
+  },
+  "loadingReading": {
+    "message": "DualTran: ノートを翻訳中…"
+  },
+  "noticeReadingMode": {
+    "message": "DualTran: 先に閲覧ビューに切り替えてください"
+  },
+  "noticeReadingDone": {
+    "message": "DualTran: $COUNT$ 段落を翻訳しました"
+  },
+  "noticeReadingRestored": {
+    "message": "DualTran: 閲覧ビューを復元しました"
   }
 }

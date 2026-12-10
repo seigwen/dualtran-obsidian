@@ -280,5 +280,53 @@
   },
   "feedbackIntro": {
     "message": "Pronašli ste grešku? Otvorite GitHub issue sa već popunjenom verzijom i sistemom — ili nam pišite imejlom"
+  },
+  "sectionReading": {
+    "message": "Prikaz za čitanje"
+  },
+  "settingReadingStyle": {
+    "message": "Stil prevoda"
+  },
+  "settingReadingStyleDesc": {
+    "message": "Kako se prevod prikazuje ispod svakog pasusa u prikazu za čitanje."
+  },
+  "readingStyleAccent": {
+    "message": "Akcentna linija"
+  },
+  "readingStyleQuote": {
+    "message": "Citirani blok"
+  },
+  "readingStyleMuted": {
+    "message": "Prigušeno"
+  },
+  "readingStyleUnderline": {
+    "message": "Tačkasto podvlačenje"
+  },
+  "settingReadingButton": {
+    "message": "Plutajuće dugme"
+  },
+  "settingReadingButtonDesc": {
+    "message": "Prikaži dugme za prevođenje u donjem desnom uglu prikaza za čitanje (korisno na mobilnom)."
+  },
+  "cmdReadingTranslate": {
+    "message": "Prevedi ovu belešku (prikaz za čitanje)"
+  },
+  "cmdReadingRestore": {
+    "message": "Vrati original (prikaz za čitanje)"
+  },
+  "readingFabLabel": {
+    "message": "DualTran: prevedi ovu belešku"
+  },
+  "loadingReading": {
+    "message": "DualTran: prevođenje beleške…"
+  },
+  "noticeReadingMode": {
+    "message": "DualTran: prvo pređite na prikaz za čitanje."
+  },
+  "noticeReadingDone": {
+    "message": "DualTran: prevedeno $COUNT$ pasusa."
+  },
+  "noticeReadingRestored": {
+    "message": "DualTran: prikaz za čitanje je vraćen."
   }
 }
