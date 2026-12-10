@@ -445,5 +445,62 @@
   },
   "noticeNoBatch": {
     "message": "DualTran: no hay ningún lote sin terminar."
+  },
+  "settingReadingBubble": {
+    "message": "Burbuja de selección"
+  },
+  "settingReadingBubbleDesc": {
+    "message": "En la vista de lectura, muestra un pequeño botón de traducción después de seleccionar texto (solo escritorio; desactivado por defecto)."
+  },
+  "bubbleTranslate": {
+    "message": "Traducir selección"
+  },
+  "bubbleCopy": {
+    "message": "Copiar traducción"
+  },
+  "bubbleClose": {
+    "message": "Cerrar"
+  },
+  "bubbleLoading": {
+    "message": "Traduciendo…"
+  },
+  "bubbleError": {
+    "message": "Error de traducción: $ERROR$"
+  },
+  "settingOutputFolder": {
+    "message": "Carpeta de traducción"
+  },
+  "settingOutputFolderDesc": {
+    "message": "Coloca las copias traducidas en una subcarpeta junto a la nota de origen."
+  },
+  "outputFolderSame": {
+    "message": "Misma carpeta que el origen"
+  },
+  "outputFolderSub": {
+    "message": "Subcarpeta de traducción"
+  },
+  "cmdCheckStale": {
+    "message": "Comprobar traducciones obsoletas"
+  },
+  "noticeStale": {
+    "message": "DualTran: la traducción de esta nota está obsoleta — el origen cambió después de traducirse."
+  },
+  "noticeStaleNone": {
+    "message": "DualTran: todas las traducciones están actualizadas."
+  },
+  "noticeStaleEmpty": {
+    "message": "DualTran: aún no hay traducciones registradas."
+  },
+  "noticeStaleCount": {
+    "message": "DualTran: $COUNT$ traducción(es) obsoleta(s)."
+  },
+  "staleMissing": {
+    "message": "salida ausente"
+  },
+  "staleOutdated": {
+    "message": "obsoleta"
+  },
+  "staleUnreadable": {
+    "message": "origen ilegible"
   }
 }

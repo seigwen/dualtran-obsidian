@@ -445,5 +445,62 @@
   },
   "noticeNoBatch": {
     "message": "DualTran: ei keskeneräistä erää."
+  },
+  "settingReadingBubble": {
+    "message": "Valintakupla"
+  },
+  "settingReadingBubbleDesc": {
+    "message": "Näytä lukunäkymässä pieni käännöspainike, kun valitset tekstiä (vain työpöytäversiossa; oletuksena pois päältä)."
+  },
+  "bubbleTranslate": {
+    "message": "Käännä valinta"
+  },
+  "bubbleCopy": {
+    "message": "Kopioi käännös"
+  },
+  "bubbleClose": {
+    "message": "Sulje"
+  },
+  "bubbleLoading": {
+    "message": "Käännetään…"
+  },
+  "bubbleError": {
+    "message": "Käännös epäonnistui: $ERROR$"
+  },
+  "settingOutputFolder": {
+    "message": "Käännöskansio"
+  },
+  "settingOutputFolderDesc": {
+    "message": "Sijoita käännetyt kopiot lähdemuistiinpanon viereiseen alikansioon."
+  },
+  "outputFolderSame": {
+    "message": "Sama kansio kuin lähde"
+  },
+  "outputFolderSub": {
+    "message": "Käännöksen alikansio"
+  },
+  "cmdCheckStale": {
+    "message": "Tarkista vanhentuneet käännökset"
+  },
+  "noticeStale": {
+    "message": "DualTran: tämän muistiinpanon käännös on vanhentunut — lähde muuttui käännön jälkeen."
+  },
+  "noticeStaleNone": {
+    "message": "DualTran: kaikki käännökset ovat ajan tasalla."
+  },
+  "noticeStaleEmpty": {
+    "message": "DualTran: käännöksiä ei ole vielä tallennettu."
+  },
+  "noticeStaleCount": {
+    "message": "DualTran: $COUNT$ vanhentunutta käännöstä."
+  },
+  "staleMissing": {
+    "message": "tuloste puuttuu"
+  },
+  "staleOutdated": {
+    "message": "vanhentunut"
+  },
+  "staleUnreadable": {
+    "message": "lähde ei ole luettavissa"
   }
 }

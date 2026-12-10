@@ -445,5 +445,62 @@
   },
   "noticeNoBatch": {
     "message": "DualTran: nema nedovršene grupe."
+  },
+  "settingReadingBubble": {
+    "message": "Oblak za selekciju"
+  },
+  "settingReadingBubbleDesc": {
+    "message": "U prikazu za čitanje prikaži malo dugme za prevođenje nakon što izaberete tekst (samo za desktop; podrazumevano isključeno)."
+  },
+  "bubbleTranslate": {
+    "message": "Prevedi selekciju"
+  },
+  "bubbleCopy": {
+    "message": "Kopiraj prevod"
+  },
+  "bubbleClose": {
+    "message": "Zatvori"
+  },
+  "bubbleLoading": {
+    "message": "Prevođenje…"
+  },
+  "bubbleError": {
+    "message": "Prevođenje nije uspelo: $ERROR$"
+  },
+  "settingOutputFolder": {
+    "message": "Folder za prevode"
+  },
+  "settingOutputFolderDesc": {
+    "message": "Stavi prevedene kopije u podfolder pored izvorne beleške."
+  },
+  "outputFolderSame": {
+    "message": "Isti folder kao izvor"
+  },
+  "outputFolderSub": {
+    "message": "Podfolder za prevod"
+  },
+  "cmdCheckStale": {
+    "message": "Proveri zastarele prevode"
+  },
+  "noticeStale": {
+    "message": "DualTran: prevod ove beleške je zastareo — izvor je izmenjen nakon prevođenja."
+  },
+  "noticeStaleNone": {
+    "message": "DualTran: svi prevodi su ažurni."
+  },
+  "noticeStaleEmpty": {
+    "message": "DualTran: još nema evidentiranih prevoda."
+  },
+  "noticeStaleCount": {
+    "message": "DualTran: $COUNT$ zastarelih prevoda."
+  },
+  "staleMissing": {
+    "message": "nedostaje izlaz"
+  },
+  "staleOutdated": {
+    "message": "zastareo"
+  },
+  "staleUnreadable": {
+    "message": "izvor se ne može pročitati"
   }
 }

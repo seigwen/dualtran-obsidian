@@ -445,5 +445,62 @@
   },
   "noticeNoBatch": {
     "message": "DualTran: ไม่มีกลุ่มที่ยังไม่เสร็จสิ้น"
+  },
+  "settingReadingBubble": {
+    "message": "ปุ่มลอยเมื่อเลือกข้อความ"
+  },
+  "settingReadingBubbleDesc": {
+    "message": "ในมุมมองการอ่าน แสดงปุ่มแปลเล็กๆ หลังจากคุณเลือกข้อความ (เฉพาะเดสก์ท็อป; ปิดเป็นค่าเริ่มต้น)"
+  },
+  "bubbleTranslate": {
+    "message": "แปลข้อความที่เลือก"
+  },
+  "bubbleCopy": {
+    "message": "คัดลอกคำแปล"
+  },
+  "bubbleClose": {
+    "message": "ปิด"
+  },
+  "bubbleLoading": {
+    "message": "กำลังแปล…"
+  },
+  "bubbleError": {
+    "message": "การแปลล้มเหลว: $ERROR$"
+  },
+  "settingOutputFolder": {
+    "message": "โฟลเดอร์คำแปล"
+  },
+  "settingOutputFolderDesc": {
+    "message": "วางสำเนาที่แปลแล้วในโฟลเดอร์ย่อยถัดจากโน้ตต้นฉบับ"
+  },
+  "outputFolderSame": {
+    "message": "โฟลเดอร์เดียวกับต้นฉบับ"
+  },
+  "outputFolderSub": {
+    "message": "โฟลเดอร์ย่อยสำหรับคำแปล"
+  },
+  "cmdCheckStale": {
+    "message": "ตรวจสอบคำแปลที่ล้าสมัย"
+  },
+  "noticeStale": {
+    "message": "DualTran: คำแปลของโน้ตนี้ล้าสมัย — ต้นฉบับเปลี่ยนแปลงหลังจากแปลแล้ว"
+  },
+  "noticeStaleNone": {
+    "message": "DualTran: คำแปลทั้งหมดเป็นปัจจุบัน"
+  },
+  "noticeStaleEmpty": {
+    "message": "DualTran: ยังไม่มีบันทึกคำแปล"
+  },
+  "noticeStaleCount": {
+    "message": "DualTran: คำแปลที่ล้าสมัย $COUNT$ รายการ"
+  },
+  "staleMissing": {
+    "message": "ไม่พบไฟล์ผลลัพธ์"
+  },
+  "staleOutdated": {
+    "message": "ล้าสมัย"
+  },
+  "staleUnreadable": {
+    "message": "อ่านต้นฉบับไม่ได้"
   }
 }

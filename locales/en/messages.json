@@ -445,5 +445,62 @@
   },
   "noticeNoBatch": {
     "message": "DualTran: no unfinished batch."
+  },
+  "settingReadingBubble": {
+    "message": "Selection bubble"
+  },
+  "settingReadingBubbleDesc": {
+    "message": "In reading view, show a small translate button after you select text (desktop only; off by default)."
+  },
+  "bubbleTranslate": {
+    "message": "Translate selection"
+  },
+  "bubbleCopy": {
+    "message": "Copy translation"
+  },
+  "bubbleClose": {
+    "message": "Close"
+  },
+  "bubbleLoading": {
+    "message": "Translating…"
+  },
+  "bubbleError": {
+    "message": "Translation failed: $ERROR$"
+  },
+  "settingOutputFolder": {
+    "message": "Translation folder"
+  },
+  "settingOutputFolderDesc": {
+    "message": "Put translated copies in a subfolder next to the source note."
+  },
+  "outputFolderSame": {
+    "message": "Same folder as source"
+  },
+  "outputFolderSub": {
+    "message": "Translation subfolder"
+  },
+  "cmdCheckStale": {
+    "message": "Check stale translations"
+  },
+  "noticeStale": {
+    "message": "DualTran: this note's translation is stale — the source changed after it was translated."
+  },
+  "noticeStaleNone": {
+    "message": "DualTran: all translations are up to date."
+  },
+  "noticeStaleEmpty": {
+    "message": "DualTran: no translations recorded yet."
+  },
+  "noticeStaleCount": {
+    "message": "DualTran: $COUNT$ stale translation(s)."
+  },
+  "staleMissing": {
+    "message": "output missing"
+  },
+  "staleOutdated": {
+    "message": "outdated"
+  },
+  "staleUnreadable": {
+    "message": "unreadable source"
   }
 }

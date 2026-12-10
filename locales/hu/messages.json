@@ -445,5 +445,62 @@
   },
   "noticeNoBatch": {
     "message": "DualTran: nincs befejezetlen köteg."
+  },
+  "settingReadingBubble": {
+    "message": "Kijelölési buborék"
+  },
+  "settingReadingBubbleDesc": {
+    "message": "Olvasási nézetben kis fordítás gomb megjelenítése szöveg kijelölése után (csak asztali gépen; alapértelmezés szerint kikapcsolva)."
+  },
+  "bubbleTranslate": {
+    "message": "Kijelölés fordítása"
+  },
+  "bubbleCopy": {
+    "message": "Fordítás másolása"
+  },
+  "bubbleClose": {
+    "message": "Bezárás"
+  },
+  "bubbleLoading": {
+    "message": "Fordítás…"
+  },
+  "bubbleError": {
+    "message": "A fordítás sikertelen: $ERROR$"
+  },
+  "settingOutputFolder": {
+    "message": "Fordítási mappa"
+  },
+  "settingOutputFolderDesc": {
+    "message": "A lefordított másolatokat a forrásjegyzet melletti almappába helyezi."
+  },
+  "outputFolderSame": {
+    "message": "Ugyanaz a mappa, mint a forrás"
+  },
+  "outputFolderSub": {
+    "message": "Fordítási almappa"
+  },
+  "cmdCheckStale": {
+    "message": "Elavult fordítások ellenőrzése"
+  },
+  "noticeStale": {
+    "message": "DualTran: ennek a jegyzetnek a fordítása elavult — a forrás a fordítás után megváltozott."
+  },
+  "noticeStaleNone": {
+    "message": "DualTran: minden fordítás naprakész."
+  },
+  "noticeStaleEmpty": {
+    "message": "DualTran: még nincsenek rögzített fordítások."
+  },
+  "noticeStaleCount": {
+    "message": "DualTran: $COUNT$ elavult fordítás."
+  },
+  "staleMissing": {
+    "message": "hiányzó kimenet"
+  },
+  "staleOutdated": {
+    "message": "elavult"
+  },
+  "staleUnreadable": {
+    "message": "olvashatatlan forrás"
   }
 }

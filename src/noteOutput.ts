@@ -13,6 +13,8 @@ export interface OutputPathArgs {
   targetLanguage: string;
   translatedTitle?: string | null;
   translateFileName: boolean;
+  /** Vault-relative subfolder under the source directory ("" = same dir). */
+  outputDir?: string;
 }
 
 export interface BuildOutputArgs extends OutputPathArgs {
@@ -124,8 +126,10 @@ function languageSuffix(targetLanguage: string): string {
 
 /** Desired output path before collision handling. */
 export function outputPath(args: OutputPathArgs): string {
-  const { sourcePath, sourceName, mode, targetLanguage, translatedTitle, translateFileName } = args;
-  const dir = sourcePath.includes("/") ? sourcePath.slice(0, sourcePath.lastIndexOf("/") + 1) : "";
+  const { sourcePath, sourceName, mode, targetLanguage, translatedTitle, translateFileName, outputDir } = args;
+  const sourceDir = sourcePath.includes("/") ? sourcePath.slice(0, sourcePath.lastIndexOf("/") + 1) : "";
+  const sub = String(outputDir || "").replace(/^\/+|\/+$/g, "");
+  const dir = sub ? `${sourceDir}${sub}/` : sourceDir;
   const title = translateFileName && translatedTitle ? sanitizeFileName(translatedTitle) : "";
   const base = title || sourceName;
   const suffix = mode === "bilingual" ? ".bilingual" : `.${languageSuffix(targetLanguage)}`;

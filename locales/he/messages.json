@@ -445,5 +445,62 @@
   },
   "noticeNoBatch": {
     "message": "DualTran: אין אצווה לא גמורה."
+  },
+  "settingReadingBubble": {
+    "message": "בועת בחירה"
+  },
+  "settingReadingBubbleDesc": {
+    "message": "בתצוגת קריאה, הצג כפתור תרגום קטן לאחר בחירת טקסט (שולחני בלבד; כבוי כברירת מחדל)."
+  },
+  "bubbleTranslate": {
+    "message": "תרגם בחירה"
+  },
+  "bubbleCopy": {
+    "message": "העתק תרגום"
+  },
+  "bubbleClose": {
+    "message": "סגור"
+  },
+  "bubbleLoading": {
+    "message": "מתרגם…"
+  },
+  "bubbleError": {
+    "message": "התרגום נכשל: $ERROR$"
+  },
+  "settingOutputFolder": {
+    "message": "תיקיית תרגומים"
+  },
+  "settingOutputFolderDesc": {
+    "message": "שים עותקים מתורגמים בתיקיית משנה לצד הערה המקורית."
+  },
+  "outputFolderSame": {
+    "message": "אותה תיקייה כמו המקור"
+  },
+  "outputFolderSub": {
+    "message": "תיקיית משנה לתרגום"
+  },
+  "cmdCheckStale": {
+    "message": "בדוק תרגומים מיושנים"
+  },
+  "noticeStale": {
+    "message": "DualTran: התרגום של הערה זו מיושן — המקור השתנה לאחר שתורגם."
+  },
+  "noticeStaleNone": {
+    "message": "DualTran: כל התרגומים מעודכנים."
+  },
+  "noticeStaleEmpty": {
+    "message": "DualTran: אין תרגומים רשומים עדיין."
+  },
+  "noticeStaleCount": {
+    "message": "DualTran: $COUNT$ תרגומים מיושנים."
+  },
+  "staleMissing": {
+    "message": "פלט חסר"
+  },
+  "staleOutdated": {
+    "message": "מיושן"
+  },
+  "staleUnreadable": {
+    "message": "מקור לא קריא"
   }
 }

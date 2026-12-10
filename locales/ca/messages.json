@@ -445,5 +445,62 @@
   },
   "noticeNoBatch": {
     "message": "DualTran: no hi ha cap lot inacabat."
+  },
+  "settingReadingBubble": {
+    "message": "Bombolla de selecció"
+  },
+  "settingReadingBubbleDesc": {
+    "message": "A la vista de lectura, mostra un petit botó de traducció després de seleccionar text (només escriptori; desactivat per defecte)."
+  },
+  "bubbleTranslate": {
+    "message": "Tradueix la selecció"
+  },
+  "bubbleCopy": {
+    "message": "Copia la traducció"
+  },
+  "bubbleClose": {
+    "message": "Tanca"
+  },
+  "bubbleLoading": {
+    "message": "S'està traduint…"
+  },
+  "bubbleError": {
+    "message": "La traducció ha fallat: $ERROR$"
+  },
+  "settingOutputFolder": {
+    "message": "Carpeta de traducció"
+  },
+  "settingOutputFolderDesc": {
+    "message": "Col·loca les còpies traduïdes en una subcarpeta al costat de la nota d'origen."
+  },
+  "outputFolderSame": {
+    "message": "Mateixa carpeta que l'origen"
+  },
+  "outputFolderSub": {
+    "message": "Subcarpeta de traducció"
+  },
+  "cmdCheckStale": {
+    "message": "Comprova traduccions desactualitzades"
+  },
+  "noticeStale": {
+    "message": "DualTran: la traducció d'aquesta nota està desactualitzada — l'origen ha canviat després de traduir-se."
+  },
+  "noticeStaleNone": {
+    "message": "DualTran: totes les traduccions estan al dia."
+  },
+  "noticeStaleEmpty": {
+    "message": "DualTran: encara no hi ha traduccions registrades."
+  },
+  "noticeStaleCount": {
+    "message": "DualTran: $COUNT$ traducció(ns) desactualitzada(es)."
+  },
+  "staleMissing": {
+    "message": "sortida absent"
+  },
+  "staleOutdated": {
+    "message": "desactualitzada"
+  },
+  "staleUnreadable": {
+    "message": "origen il·legible"
   }
 }

@@ -68,6 +68,9 @@ import {
 import { parseGlossary, serializeGlossary } from "./glossary";
 import { scanConsistency } from "./consistency";
 import { BatchTranslateModal, type BatchPreview } from "./ui/batchModal";
+import { SelectionBubble } from "./ui/selectionBubble";
+import { TranslationIndex, staleStatus } from "./translationIndex";
+import { hashText } from "./readingCore";
 import { TranslateNoteModal, type NoteModalOptions } from "./ui/noteModal";
 import { FirstRunModal } from "./ui/firstRunModal";
 import { SelectionModal } from "./ui/selectionModal";
@@ -108,6 +111,10 @@ export default class DualTranPlugin extends Plugin {
   /** Persisted batch queue; null when no resumable job exists. */
   private batchState: BatchState | null = null;
   private batchRunning = false;
+  private translationIndex!: TranslationIndex;
+  private selectionBubble!: SelectionBubble;
+  private staleNotified = new Set<string>();
+  private hashCache = new Map<string, string>();
 
   async onload(): Promise<void> {
     this.settings = sanitizeSettings(await this.loadData());
@@ -173,12 +180,40 @@ export default class DualTranPlugin extends Plugin {
     this.applyReadingStyle();
     void this.loadBatchState();
 
+    this.translationIndex = new TranslationIndex(
+      {
+        read: (path) => this.app.vault.adapter.read(path),
+        write: (path, data) => this.app.vault.adapter.write(path, data),
+        exists: (path) => this.app.vault.adapter.exists(path),
+      },
+      "DualTran/index.json"
+    );
+    void this.translationIndex.load();
+    this.selectionBubble = new SelectionBubble({
+      app: this.app,
+      t: this.t,
+      enabled: () => this.settings.readingSelectionBubble,
+      translate: (text, signal) => this.translateSelectionText(text, signal),
+    });
+    this.selectionBubble.mount();
+
     this.addSettingTab(new DualTranSettingTab(this.app, this));
     this.registerCommands();
     this.addRibbonIcon("languages", this.t("ribbonTooltip"), (event: MouseEvent) => this.openRibbonMenu(event));
     this.registerEvent(this.app.workspace.on("layout-change", () => this.updateReadingFab()));
     this.registerEvent(this.app.workspace.on("active-leaf-change", () => this.updateReadingFab()));
     this.registerEvent(this.app.workspace.on("file-open", () => this.updateReadingFab()));
+    this.registerEvent(
+      this.app.workspace.on("file-open", (file) => {
+        if (file) void this.notifyStale(file);
+      })
+    );
+    this.registerEvent(
+      this.app.vault.on("modify", (file) => {
+        this.hashCache.delete(file.path);
+        this.staleNotified.delete(file.path);
+      })
+    );
     this.app.workspace.onLayoutReady(() => {
       this.updateReadingFab();
       void this.maybeShowFirstRun();
@@ -188,6 +223,7 @@ export default class DualTranPlugin extends Plugin {
   onunload(): void {
     this.readingFab?.remove();
     this.readingFab = null;
+    this.selectionBubble?.destroy();
   }
 
   /** Body class drives the four `::after` styles in styles.css. */
@@ -287,6 +323,11 @@ export default class DualTranPlugin extends Plugin {
         id: "check-glossary",
         name: this.t("cmdCheckGlossary"),
         callback: () => void this.checkGlossary(),
+      },
+      {
+        id: "check-stale-translations",
+        name: this.t("cmdCheckStale"),
+        callback: () => void this.checkStaleTranslations(),
       },
     ];
     for (const command of commands) {
@@ -601,12 +642,15 @@ export default class DualTranPlugin extends Plugin {
       translatedTitle,
       translateFileName: options.translateFileName,
       addBacklink: options.addBacklink,
+      outputDir: this.outputDirFor(),
     });
     const outPath = uniquePath(
       built.path,
       (candidate) => this.app.vault.getAbstractFileByPath(candidate) !== null
     );
+    await this.ensureOutputFolder(outPath);
     const outFile = await this.app.vault.create(outPath, built.content);
+    await this.recordTranslation(file, outPath, source, options);
     if (options.mode === "split" && run.openSplit !== false) {
       const leaf = this.app.workspace.getLeaf("split");
       await leaf.openFile(outFile);
@@ -704,6 +748,12 @@ export default class DualTranPlugin extends Plugin {
         .setIcon("list-checks")
         .onClick(() => executeCommand(this.app, "dualtran-translate:check-glossary"))
     );
+    menu.addItem((item) =>
+      item
+        .setTitle(this.t("cmdCheckStale"))
+        .setIcon("history")
+        .onClick(() => executeCommand(this.app, "dualtran-translate:check-stale-translations"))
+    );
     menu.addSeparator();
     menu.addItem((item) =>
       item
@@ -800,6 +850,118 @@ export default class DualTranPlugin extends Plugin {
     }
   }
 
+  // ── selection bubble / stale index / output folder ─────────────────
+
+  private async translateSelectionText(text: string, signal: AbortSignal): Promise<string> {
+    const [result] = await this.bridge.translateTexts([text], { signal, preservePlaceholders: false });
+    if (!result?.ok) throw new Error(result?.error || "Translation failed");
+    return result.text;
+  }
+
+  private outputDirFor(): string {
+    return this.settings.outputFolder.trim();
+  }
+
+  /** Create every missing segment under the source directory. */
+  private async ensureOutputFolder(outPath: string): Promise<void> {
+    const slash = outPath.lastIndexOf("/");
+    if (slash < 0) return;
+    const dir = outPath.slice(0, slash);
+    let current = "";
+    for (const segment of dir.split("/")) {
+      if (!segment) continue;
+      current = current ? `${current}/${segment}` : segment;
+      if (!this.app.vault.getAbstractFileByPath(current)) {
+        await this.app.vault.createFolder(current).catch(() => undefined);
+      }
+    }
+  }
+
+  private async hashForFile(file: TFile): Promise<string> {
+    const cached = this.hashCache.get(file.path);
+    if (cached) return cached;
+    const hash = hashText(await this.app.vault.read(file));
+    this.hashCache.set(file.path, hash);
+    while (this.hashCache.size > 5) {
+      const oldest = this.hashCache.keys().next().value;
+      if (oldest === undefined) break;
+      this.hashCache.delete(oldest);
+    }
+    return hash;
+  }
+
+  private async recordTranslation(
+    file: TFile,
+    outputPath: string,
+    source: string,
+    options: NoteModalOptions
+  ): Promise<void> {
+    if (!this.translationIndex) return;
+    this.translationIndex.set(file.path, {
+      outputPath,
+      sourceHash: hashText(source),
+      translatedAt: Date.now(),
+      targetLanguage: options.targetLanguage,
+      mode: options.mode,
+    });
+    this.hashCache.delete(file.path);
+    try {
+      await this.ensureDataFolder();
+      await this.translationIndex.flush();
+    } catch {
+      // A read-only vault must not make translation look like it failed.
+    }
+  }
+
+  private async notifyStale(file: TFile): Promise<void> {
+    if (file.extension !== "md" || file.path.startsWith("DualTran/")) return;
+    if (file.path.endsWith(".bilingual.md") || / \(\d+\)\.md$/.test(file.path)) return;
+    const entry = this.translationIndex?.get(file.path);
+    if (!entry || this.staleNotified.has(file.path)) return;
+    const output = this.app.vault.getAbstractFileByPath(entry.outputPath);
+    if (!output) return;
+    try {
+      const current = await this.hashForFile(file);
+      if (current !== entry.sourceHash) {
+        this.staleNotified.add(file.path);
+        new Notice(this.t("noticeStale"), 8000);
+      }
+    } catch {
+      // Unreadable source: leave the index alone.
+    }
+  }
+
+  async checkStaleTranslations(): Promise<void> {
+    const entries = this.translationIndex?.all() ?? [];
+    if (entries.length === 0) {
+      new Notice(this.t("noticeStaleEmpty"));
+      return;
+    }
+    const issues: string[] = [];
+    for (const [sourcePath, entry] of entries) {
+      const sourceFile = this.app.vault.getAbstractFileByPath(sourcePath);
+      const output = this.app.vault.getAbstractFileByPath(entry.outputPath);
+      if (!(sourceFile instanceof TFile) || !output) {
+        issues.push(`${sourcePath} → ${entry.outputPath} (${this.t("staleMissing")})`);
+        continue;
+      }
+      try {
+        const status = staleStatus(entry, hashText(await this.app.vault.read(sourceFile)), true);
+        if (status === "stale") {
+          issues.push(`${sourcePath} → ${entry.outputPath} (${this.t("staleOutdated")})`);
+        }
+      } catch {
+        issues.push(`${sourcePath} → ${entry.outputPath} (${this.t("staleUnreadable")})`);
+      }
+    }
+    if (issues.length === 0) {
+      new Notice(this.t("noticeStaleNone"));
+      return;
+    }
+    new Notice(this.t("noticeStaleCount", { COUNT: issues.length }));
+    new SelectionModal(this, issues.join("\n\n")).open();
+  }
+
   async checkGlossary(): Promise<void> {
     const entries = this.settings.glossary;
     if (entries.length === 0) {
@@ -820,6 +982,7 @@ export default class DualTranPlugin extends Plugin {
         targetLanguage: this.settings.targetLanguage,
         translatedTitle: null,
         translateFileName: false,
+        outputDir: this.outputDirFor(),
       });
       const found = this.app.vault.getAbstractFileByPath(candidate);
       if (!(found instanceof TFile)) {
@@ -957,6 +1120,7 @@ export default class DualTranPlugin extends Plugin {
             targetLanguage: state.options.targetLanguage,
             translatedTitle: null,
             translateFileName: false,
+            outputDir: this.outputDirFor(),
           });
           if (state.options.skipExisting && this.app.vault.getAbstractFileByPath(expected)) {
             markFile(state, fileState.path, "skipped", { output: expected });
@@ -1404,6 +1568,16 @@ class DualTranSettingTab extends PluginSettingTab {
         })
       );
 
+    new Setting(containerEl)
+      .setName(this.plugin.t("settingReadingBubble"))
+      .setDesc(this.plugin.t("settingReadingBubbleDesc"))
+      .addToggle((toggle) =>
+        toggle.setValue(settings.readingSelectionBubble).onChange(async (value) => {
+          settings.readingSelectionBubble = value;
+          await this.plugin.saveSettings();
+        })
+      );
+
     new Setting(containerEl).setName(this.plugin.t("sectionNote")).setHeading();
     new Setting(containerEl)
       .setName(this.plugin.t("settingOutputMode"))
@@ -1435,6 +1609,18 @@ class DualTranSettingTab extends PluginSettingTab {
           await this.plugin.saveSettings();
         })
       );
+
+    new Setting(containerEl)
+      .setName(this.plugin.t("settingOutputFolder"))
+      .setDesc(this.plugin.t("settingOutputFolderDesc"))
+      .addDropdown((dropdown) => {
+        dropdown.addOption("", this.plugin.t("outputFolderSame"));
+        dropdown.addOption("译文", this.plugin.t("outputFolderSub"));
+        dropdown.setValue(settings.outputFolder).onChange(async (value) => {
+          settings.outputFolder = value;
+          await this.plugin.saveSettings();
+        });
+      });
 
     new Setting(containerEl)
       .setName(this.plugin.t("settingTest"))

@@ -445,5 +445,62 @@
   },
   "noticeNoBatch": {
     "message": "DualTran: कोई अपूर्ण बैच नहीं।"
+  },
+  "settingReadingBubble": {
+    "message": "चयन बबल"
+  },
+  "settingReadingBubbleDesc": {
+    "message": "रीडिंग व्यू में, टेक्स्ट चुनने के बाद एक छोटा अनुवाद बटन दिखाएँ (केवल डेस्कटॉप; डिफ़ॉल्ट रूप से बंद)।"
+  },
+  "bubbleTranslate": {
+    "message": "चयन का अनुवाद करें"
+  },
+  "bubbleCopy": {
+    "message": "अनुवाद कॉपी करें"
+  },
+  "bubbleClose": {
+    "message": "बंद करें"
+  },
+  "bubbleLoading": {
+    "message": "अनुवाद हो रहा है…"
+  },
+  "bubbleError": {
+    "message": "अनुवाद विफल: $ERROR$"
+  },
+  "settingOutputFolder": {
+    "message": "अनुवाद फ़ोल्डर"
+  },
+  "settingOutputFolderDesc": {
+    "message": "अनुवादित प्रतियाँ स्रोत नोट के बगल में एक सबफ़ोल्डर में रखें।"
+  },
+  "outputFolderSame": {
+    "message": "स्रोत के समान फ़ोल्डर"
+  },
+  "outputFolderSub": {
+    "message": "अनुवाद उपफ़ोल्डर"
+  },
+  "cmdCheckStale": {
+    "message": "पुराने अनुवाद जाँचें"
+  },
+  "noticeStale": {
+    "message": "DualTran: इस नोट का अनुवाद पुराना है — अनुवाद के बाद स्रोत बदल गया है।"
+  },
+  "noticeStaleNone": {
+    "message": "DualTran: सभी अनुवाद अद्यतित हैं।"
+  },
+  "noticeStaleEmpty": {
+    "message": "DualTran: अभी तक कोई अनुवाद दर्ज नहीं है।"
+  },
+  "noticeStaleCount": {
+    "message": "DualTran: $COUNT$ पुराने अनुवाद।"
+  },
+  "staleMissing": {
+    "message": "आउटपुट अनुपलब्ध"
+  },
+  "staleOutdated": {
+    "message": "पुराना"
+  },
+  "staleUnreadable": {
+    "message": "स्रोत अपठनीय"
   }
 }

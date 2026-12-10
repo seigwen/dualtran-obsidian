@@ -445,5 +445,62 @@
   },
   "noticeNoBatch": {
     "message": "DualTran: هیچ دسته ناتمامی وجود ندارد."
+  },
+  "settingReadingBubble": {
+    "message": "حباب انتخاب"
+  },
+  "settingReadingBubbleDesc": {
+    "message": "در نمای خواندن، پس از انتخاب متن یک دکمه ترجمه کوچک نمایش داده شود (فقط دسکتاپ؛ به طور پیش‌فرض خاموش)."
+  },
+  "bubbleTranslate": {
+    "message": "ترجمه انتخاب"
+  },
+  "bubbleCopy": {
+    "message": "کپی ترجمه"
+  },
+  "bubbleClose": {
+    "message": "بستن"
+  },
+  "bubbleLoading": {
+    "message": "در حال ترجمه…"
+  },
+  "bubbleError": {
+    "message": "ترجمه ناموفق بود: $ERROR$"
+  },
+  "settingOutputFolder": {
+    "message": "پوشه ترجمه"
+  },
+  "settingOutputFolderDesc": {
+    "message": "نسخه‌های ترجمه‌شده را در زیرپوشه‌ای کنار یادداشت مبدأ قرار بده."
+  },
+  "outputFolderSame": {
+    "message": "همان پوشه مبدأ"
+  },
+  "outputFolderSub": {
+    "message": "زیرپوشه ترجمه"
+  },
+  "cmdCheckStale": {
+    "message": "بررسی ترجمه‌های قدیمی"
+  },
+  "noticeStale": {
+    "message": "DualTran: ترجمه این یادداشت قدیمی شده است — مبدأ پس از ترجمه تغییر کرده است."
+  },
+  "noticeStaleNone": {
+    "message": "DualTran: همه ترجمه‌ها به‌روز هستند."
+  },
+  "noticeStaleEmpty": {
+    "message": "DualTran: هنوز هیچ ترجمه‌ای ثبت نشده است."
+  },
+  "noticeStaleCount": {
+    "message": "DualTran: $COUNT$ ترجمه قدیمی."
+  },
+  "staleMissing": {
+    "message": "خروجی موجود نیست"
+  },
+  "staleOutdated": {
+    "message": "قدیمی"
+  },
+  "staleUnreadable": {
+    "message": "مبدأ ناخوانا"
   }
 }

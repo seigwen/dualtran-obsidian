@@ -48,6 +48,15 @@ describe("outputPath", () => {
       outputPath({ ...baseArgs, mode: "translation", translateFileName: true, translatedTitle: "///" })
     ).toBe("notes/hello.zh-CN.md");
   });
+
+  it("puts the output under the configured subfolder next to the source", () => {
+    expect(outputPath({ ...baseArgs, mode: "bilingual", outputDir: "译文" })).toBe(
+      "notes/译文/hello.bilingual.md"
+    );
+    expect(outputPath({ ...baseArgs, mode: "translation", outputDir: "/译文/" })).toBe(
+      "notes/译文/hello.zh-CN.md"
+    );
+  });
 });
 
 describe("uniquePath", () => {

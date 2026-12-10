@@ -445,5 +445,62 @@
   },
   "noticeNoBatch": {
     "message": "DualTran: không có lô chưa hoàn thành."
+  },
+  "settingReadingBubble": {
+    "message": "Bong bóng chọn văn bản"
+  },
+  "settingReadingBubbleDesc": {
+    "message": "Trong chế độ đọc, hiển thị nút dịch nhỏ sau khi bạn chọn văn bản (chỉ trên máy tính; mặc định tắt)."
+  },
+  "bubbleTranslate": {
+    "message": "Dịch văn bản đã chọn"
+  },
+  "bubbleCopy": {
+    "message": "Sao chép bản dịch"
+  },
+  "bubbleClose": {
+    "message": "Đóng"
+  },
+  "bubbleLoading": {
+    "message": "Đang dịch…"
+  },
+  "bubbleError": {
+    "message": "Dịch thất bại: $ERROR$"
+  },
+  "settingOutputFolder": {
+    "message": "Thư mục bản dịch"
+  },
+  "settingOutputFolderDesc": {
+    "message": "Đặt bản sao đã dịch vào thư mục con bên cạnh ghi chú nguồn."
+  },
+  "outputFolderSame": {
+    "message": "Cùng thư mục với nguồn"
+  },
+  "outputFolderSub": {
+    "message": "Thư mục con bản dịch"
+  },
+  "cmdCheckStale": {
+    "message": "Kiểm tra bản dịch cũ"
+  },
+  "noticeStale": {
+    "message": "DualTran: bản dịch của ghi chú này đã cũ — nguồn đã thay đổi sau khi được dịch."
+  },
+  "noticeStaleNone": {
+    "message": "DualTran: tất cả bản dịch đều đã cập nhật."
+  },
+  "noticeStaleEmpty": {
+    "message": "DualTran: chưa có bản dịch nào được ghi nhận."
+  },
+  "noticeStaleCount": {
+    "message": "DualTran: $COUNT$ bản dịch cũ."
+  },
+  "staleMissing": {
+    "message": "thiếu tệp đầu ra"
+  },
+  "staleOutdated": {
+    "message": "đã cũ"
+  },
+  "staleUnreadable": {
+    "message": "nguồn không đọc được"
   }
 }

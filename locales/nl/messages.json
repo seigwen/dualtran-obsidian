@@ -445,5 +445,62 @@
   },
   "noticeNoBatch": {
     "message": "DualTran: geen onvoltooide batch."
+  },
+  "settingReadingBubble": {
+    "message": "Selectiebubbel"
+  },
+  "settingReadingBubbleDesc": {
+    "message": "Toon in leesweergave een kleine vertaalknop nadat je tekst selecteert (alleen desktop; standaard uit)."
+  },
+  "bubbleTranslate": {
+    "message": "Selectie vertalen"
+  },
+  "bubbleCopy": {
+    "message": "Vertaling kopiëren"
+  },
+  "bubbleClose": {
+    "message": "Sluiten"
+  },
+  "bubbleLoading": {
+    "message": "Vertalen…"
+  },
+  "bubbleError": {
+    "message": "Vertaling mislukt: $ERROR$"
+  },
+  "settingOutputFolder": {
+    "message": "Vertaalmap"
+  },
+  "settingOutputFolderDesc": {
+    "message": "Plaats vertaalde kopieën in een submap naast de bronnotitie."
+  },
+  "outputFolderSame": {
+    "message": "Zelfde map als bron"
+  },
+  "outputFolderSub": {
+    "message": "Vertaalsubmap"
+  },
+  "cmdCheckStale": {
+    "message": "Verouderde vertalingen controleren"
+  },
+  "noticeStale": {
+    "message": "DualTran: de vertaling van deze notitie is verouderd — de bron is gewijzigd na het vertalen."
+  },
+  "noticeStaleNone": {
+    "message": "DualTran: alle vertalingen zijn up-to-date."
+  },
+  "noticeStaleEmpty": {
+    "message": "DualTran: nog geen vertalingen geregistreerd."
+  },
+  "noticeStaleCount": {
+    "message": "DualTran: $COUNT$ verouderde vertaling(en)."
+  },
+  "staleMissing": {
+    "message": "uitvoer ontbreekt"
+  },
+  "staleOutdated": {
+    "message": "verouderd"
+  },
+  "staleUnreadable": {
+    "message": "bron onleesbaar"
   }
 }

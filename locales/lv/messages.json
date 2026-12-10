@@ -445,5 +445,62 @@
   },
   "noticeNoBatch": {
     "message": "DualTran: nav nepabeigtas paketes."
+  },
+  "settingReadingBubble": {
+    "message": "Atlases burbulis"
+  },
+  "settingReadingBubbleDesc": {
+    "message": "Lasīšanas skatā pēc teksta atlases rāda nelielu tulkošanas pogu (tikai datoram; pēc noklusējuma izslēgta)."
+  },
+  "bubbleTranslate": {
+    "message": "Tulkot atlasi"
+  },
+  "bubbleCopy": {
+    "message": "Kopēt tulkojumu"
+  },
+  "bubbleClose": {
+    "message": "Aizvērt"
+  },
+  "bubbleLoading": {
+    "message": "Tulko…"
+  },
+  "bubbleError": {
+    "message": "Tulkošana neizdevās: $ERROR$"
+  },
+  "settingOutputFolder": {
+    "message": "Tulkojumu mape"
+  },
+  "settingOutputFolderDesc": {
+    "message": "Ievieto tulkotās kopijas apakšmapē blakus avota piezīmei."
+  },
+  "outputFolderSame": {
+    "message": "Tajā pašā mapē kā avots"
+  },
+  "outputFolderSub": {
+    "message": "Tulkojuma apakšmape"
+  },
+  "cmdCheckStale": {
+    "message": "Pārbaudīt novecojušus tulkojumus"
+  },
+  "noticeStale": {
+    "message": "DualTran: šīs piezīmes tulkojums ir novecojis — avots tika mainīts pēc tulkošanas."
+  },
+  "noticeStaleNone": {
+    "message": "DualTran: visi tulkojumi ir aktuāli."
+  },
+  "noticeStaleEmpty": {
+    "message": "DualTran: vēl nav reģistrēts neviens tulkojums."
+  },
+  "noticeStaleCount": {
+    "message": "DualTran: $COUNT$ novecojis(-uši) tulkojums(-i)."
+  },
+  "staleMissing": {
+    "message": "izvade nav atrasta"
+  },
+  "staleOutdated": {
+    "message": "novecojis"
+  },
+  "staleUnreadable": {
+    "message": "avots nav nolasāms"
   }
 }

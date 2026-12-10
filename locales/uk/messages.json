@@ -445,5 +445,62 @@
   },
   "noticeNoBatch": {
     "message": "DualTran: немає незавершеного пакета."
+  },
+  "settingReadingBubble": {
+    "message": "Бульбашка виділення"
+  },
+  "settingReadingBubbleDesc": {
+    "message": "У режимі читання показувати невелику кнопку перекладу після виділення тексту (лише для комп'ютера; вимкнено за замовчуванням)."
+  },
+  "bubbleTranslate": {
+    "message": "Перекласти виділене"
+  },
+  "bubbleCopy": {
+    "message": "Копіювати переклад"
+  },
+  "bubbleClose": {
+    "message": "Закрити"
+  },
+  "bubbleLoading": {
+    "message": "Переклад…"
+  },
+  "bubbleError": {
+    "message": "Не вдалося перекласти: $ERROR$"
+  },
+  "settingOutputFolder": {
+    "message": "Папка перекладів"
+  },
+  "settingOutputFolderDesc": {
+    "message": "Розміщувати перекладені копії в підпапці поруч із вихідною нотаткою."
+  },
+  "outputFolderSame": {
+    "message": "Та сама папка, що й джерело"
+  },
+  "outputFolderSub": {
+    "message": "Підпапка перекладу"
+  },
+  "cmdCheckStale": {
+    "message": "Перевірити застарілі переклади"
+  },
+  "noticeStale": {
+    "message": "DualTran: переклад цієї нотатки застарів — джерело змінилося після перекладу."
+  },
+  "noticeStaleNone": {
+    "message": "DualTran: усі переклади актуальні."
+  },
+  "noticeStaleEmpty": {
+    "message": "DualTran: перекладів ще не записано."
+  },
+  "noticeStaleCount": {
+    "message": "DualTran: застарілих перекладів: $COUNT$."
+  },
+  "staleMissing": {
+    "message": "відсутній результат"
+  },
+  "staleOutdated": {
+    "message": "застарілий"
+  },
+  "staleUnreadable": {
+    "message": "нечитабельне джерело"
   }
 }

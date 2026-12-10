@@ -445,5 +445,62 @@
   },
   "noticeNoBatch": {
     "message": "DualTran：没有未完成的批量任务。"
+  },
+  "settingReadingBubble": {
+    "message": "划词浮标"
+  },
+  "settingReadingBubbleDesc": {
+    "message": "阅读视图选中文字后显示小翻译按钮（仅桌面，默认关闭）。"
+  },
+  "bubbleTranslate": {
+    "message": "翻译选中"
+  },
+  "bubbleCopy": {
+    "message": "复制译文"
+  },
+  "bubbleClose": {
+    "message": "关闭"
+  },
+  "bubbleLoading": {
+    "message": "正在翻译…"
+  },
+  "bubbleError": {
+    "message": "翻译失败：$ERROR$"
+  },
+  "settingOutputFolder": {
+    "message": "译文目录"
+  },
+  "settingOutputFolderDesc": {
+    "message": "把译文副本放在原文旁边的子目录里。"
+  },
+  "outputFolderSame": {
+    "message": "与原文同目录"
+  },
+  "outputFolderSub": {
+    "message": "译文/ 子目录"
+  },
+  "cmdCheckStale": {
+    "message": "检查译文过期"
+  },
+  "noticeStale": {
+    "message": "DualTran：这篇笔记的译文已过期——源笔记在翻译后有修改。"
+  },
+  "noticeStaleNone": {
+    "message": "DualTran：所有译文都是最新的。"
+  },
+  "noticeStaleEmpty": {
+    "message": "DualTran：还没有记录任何译文。"
+  },
+  "noticeStaleCount": {
+    "message": "DualTran：发现 $COUNT$ 个过期译文。"
+  },
+  "staleMissing": {
+    "message": "输出缺失"
+  },
+  "staleOutdated": {
+    "message": "已过期"
+  },
+  "staleUnreadable": {
+    "message": "源文件不可读"
   }
 }

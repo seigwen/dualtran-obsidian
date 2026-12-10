@@ -445,5 +445,62 @@
   },
   "noticeNoBatch": {
     "message": "DualTran: niciun lot neterminat."
+  },
+  "settingReadingBubble": {
+    "message": "Bulină de selecție"
+  },
+  "settingReadingBubbleDesc": {
+    "message": "În vizualizarea de lectură, afișează un mic buton de traducere după ce selectezi textul (doar desktop; dezactivat implicit)."
+  },
+  "bubbleTranslate": {
+    "message": "Tradu selecția"
+  },
+  "bubbleCopy": {
+    "message": "Copiază traducerea"
+  },
+  "bubbleClose": {
+    "message": "Închide"
+  },
+  "bubbleLoading": {
+    "message": "Se traduce…"
+  },
+  "bubbleError": {
+    "message": "Traducerea a eșuat: $ERROR$"
+  },
+  "settingOutputFolder": {
+    "message": "Folder de traducere"
+  },
+  "settingOutputFolderDesc": {
+    "message": "Plasează copiile traduse într-un subfolder lângă nota sursă."
+  },
+  "outputFolderSame": {
+    "message": "Același folder ca sursa"
+  },
+  "outputFolderSub": {
+    "message": "Subfolder de traducere"
+  },
+  "cmdCheckStale": {
+    "message": "Verifică traducerile învechite"
+  },
+  "noticeStale": {
+    "message": "DualTran: traducerea acestei note este învechită — sursa s-a modificat după traducere."
+  },
+  "noticeStaleNone": {
+    "message": "DualTran: toate traducerile sunt actualizate."
+  },
+  "noticeStaleEmpty": {
+    "message": "DualTran: nicio traducere înregistrată încă."
+  },
+  "noticeStaleCount": {
+    "message": "DualTran: $COUNT$ traducere(i) învechită(e)."
+  },
+  "staleMissing": {
+    "message": "rezultat lipsă"
+  },
+  "staleOutdated": {
+    "message": "învechit"
+  },
+  "staleUnreadable": {
+    "message": "sursă ilizibilă"
   }
 }

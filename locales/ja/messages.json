@@ -445,5 +445,62 @@
   },
   "noticeNoBatch": {
     "message": "DualTran: 未完了のバッチはありません。"
+  },
+  "settingReadingBubble": {
+    "message": "選択バブル"
+  },
+  "settingReadingBubbleDesc": {
+    "message": "リーディングビューでテキストを選択すると小さな翻訳ボタンを表示します（デスクトップのみ、デフォルトはオフ）。"
+  },
+  "bubbleTranslate": {
+    "message": "選択範囲を翻訳"
+  },
+  "bubbleCopy": {
+    "message": "翻訳をコピー"
+  },
+  "bubbleClose": {
+    "message": "閉じる"
+  },
+  "bubbleLoading": {
+    "message": "翻訳中…"
+  },
+  "bubbleError": {
+    "message": "翻訳に失敗しました: $ERROR$"
+  },
+  "settingOutputFolder": {
+    "message": "翻訳フォルダー"
+  },
+  "settingOutputFolderDesc": {
+    "message": "翻訳済みコピーをソースノートと同じ場所のサブフォルダーに保存します。"
+  },
+  "outputFolderSame": {
+    "message": "ソースと同じフォルダー"
+  },
+  "outputFolderSub": {
+    "message": "翻訳サブフォルダー"
+  },
+  "cmdCheckStale": {
+    "message": "古い翻訳を確認"
+  },
+  "noticeStale": {
+    "message": "DualTran: このノートの翻訳は古くなっています — 翻訳後にソースが変更されました。"
+  },
+  "noticeStaleNone": {
+    "message": "DualTran: すべての翻訳は最新です。"
+  },
+  "noticeStaleEmpty": {
+    "message": "DualTran: 翻訳はまだ記録されていません。"
+  },
+  "noticeStaleCount": {
+    "message": "DualTran: $COUNT$ 件の古い翻訳があります。"
+  },
+  "staleMissing": {
+    "message": "出力が見つかりません"
+  },
+  "staleOutdated": {
+    "message": "古い"
+  },
+  "staleUnreadable": {
+    "message": "ソースを読み取れません"
   }
 }

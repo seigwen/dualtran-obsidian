@@ -445,5 +445,62 @@
   },
   "noticeNoBatch": {
     "message": "DualTran: engin ólokin runa."
+  },
+  "settingReadingBubble": {
+    "message": "Valtöflu"
+  },
+  "settingReadingBubbleDesc": {
+    "message": "Í lestrarsýn, sýndu litla þýðingarhnapp eftir að þú velur texta (aðeins á tölvu; slökkt sjálfgefið)."
+  },
+  "bubbleTranslate": {
+    "message": "Þýða val"
+  },
+  "bubbleCopy": {
+    "message": "Afrita þýðingu"
+  },
+  "bubbleClose": {
+    "message": "Loka"
+  },
+  "bubbleLoading": {
+    "message": "Þýði…"
+  },
+  "bubbleError": {
+    "message": "Þýðing mistókst: $ERROR$"
+  },
+  "settingOutputFolder": {
+    "message": "Þýðingarmappa"
+  },
+  "settingOutputFolderDesc": {
+    "message": "Setja þýdd eintök í undirmöppu við hlið upprunaskjalsins."
+  },
+  "outputFolderSame": {
+    "message": "Sama mappa og uppruni"
+  },
+  "outputFolderSub": {
+    "message": "Þýðingarundirmappa"
+  },
+  "cmdCheckStale": {
+    "message": "Athuga úreltar þýðingar"
+  },
+  "noticeStale": {
+    "message": "DualTran: þýðing þessa skjals er úrelt — uppruninn breyttist eftir þýðinguna."
+  },
+  "noticeStaleNone": {
+    "message": "DualTran: allar þýðingar eru uppfærðar."
+  },
+  "noticeStaleEmpty": {
+    "message": "DualTran: engar þýðingar skráðar ennþá."
+  },
+  "noticeStaleCount": {
+    "message": "DualTran: $COUNT$ úrelt(ar) þýðing(ar)."
+  },
+  "staleMissing": {
+    "message": "úttak vantar"
+  },
+  "staleOutdated": {
+    "message": "úrelt"
+  },
+  "staleUnreadable": {
+    "message": "ólesanlegur uppruni"
   }
 }
