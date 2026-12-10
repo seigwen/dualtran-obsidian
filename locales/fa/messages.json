@@ -161,6 +161,120 @@
   "noticeExample": {
     "message": "DualTran: $TEXT$"
   },
+  "cmdSelectionView": {
+    "message": "ترجمه انتخاب (فقط نمایش)"
+  },
+  "ribbonTooltip": {
+    "message": "DualTran: ترجمه"
+  },
+  "settingsMenu": {
+    "message": "تنظیمات"
+  },
+  "noticeNoActiveNote": {
+    "message": "DualTran: ابتدا یک یادداشت Markdown باز کنید."
+  },
+  "noticeCancelled": {
+    "message": "DualTran: لغو شد."
+  },
+  "noticePartial": {
+    "message": "DualTran: $FAILED$ پاراگراف متن اصلی را حفظ کردند."
+  },
+  "noticeTooManyFailures": {
+    "message": "DualTran: پاراگراف‌های ناموفق بیش از حد بود ($FAILED$/$TOTAL$) — فایلی نوشته نشد."
+  },
+  "noticeTestOk": {
+    "message": "اتصال برقرار است ($MODEL$، $MS$ میلی‌ثانیه)"
+  },
+  "loadingNoteProgress": {
+    "message": "DualTran: در حال ترجمه $DONE$/$TOTAL$"
+  },
+  "noteModalTitle": {
+    "message": "ترجمه یادداشت به یک کپی"
+  },
+  "noteOutputMode": {
+    "message": "خروجی"
+  },
+  "noteOutputBilingual": {
+    "message": "دوزبانه (متن اصلی + ترجمه)"
+  },
+  "noteOutputTranslation": {
+    "message": "فقط ترجمه"
+  },
+  "noteOutputSplit": {
+    "message": "نمای تقسیم‌شده"
+  },
+  "noteEstimate": {
+    "message": "$CHARS$ کاراکتر · $COST$"
+  },
+  "costFree": {
+    "message": "رایگان"
+  },
+  "costUnknown": {
+    "message": "هزینه نامشخص"
+  },
+  "costEstimate": {
+    "message": "≈ $COST$"
+  },
+  "btnTranslate": {
+    "message": "ترجمه"
+  },
+  "btnCancel": {
+    "message": "لغو"
+  },
+  "btnCopy": {
+    "message": "کپی (رونوشت)"
+  },
+  "btnCopied": {
+    "message": "کپی شد"
+  },
+  "btnCopyFailed": {
+    "message": "کپی ناموفق بود"
+  },
+  "btnClose": {
+    "message": "بستن"
+  },
+  "selectionModalTitle": {
+    "message": "ترجمه"
+  },
+  "sectionNote": {
+    "message": "ترجمه کل یادداشت"
+  },
+  "settingOutputMode": {
+    "message": "خروجی پیش‌فرض"
+  },
+  "settingOutputModeDesc": {
+    "message": "هنگام اجرای «ترجمه یادداشت به یک کپی…» استفاده می‌شود."
+  },
+  "settingTranslateTitle": {
+    "message": "ترجمه نام فایل"
+  },
+  "settingBacklink": {
+    "message": "افزودن پیوند بازگشتی منبع"
+  },
+  "settingTest": {
+    "message": "تست اتصال"
+  },
+  "settingTestDesc": {
+    "message": "یک درخواست کوتاه با تنظیمات فعلی ارسال می‌کند."
+  },
+  "settingTesting": {
+    "message": "در حال تست…"
+  },
+  "firstRunTitle": {
+    "message": "جهت ترجمه را انتخاب کنید"
+  },
+  "firstRunBody": {
+    "message": "رابط Obsidian شما چینی است. یادداشت‌های خارجی را به چینی ساده‌شده ترجمه کنید؟ بعداً می‌توانید این را در تنظیمات → DualTran تغییر دهید."
+  },
+  "firstRunYes": {
+    "message": "ترجمه به چینی ساده‌شده (توصیه‌شده)"
+  },
+  "firstRunNo": {
+    "message": "حفظ انگلیسی"
+  },
+  "firstRunLater": {
+    "message": "بعداً"
+  },
   "btnFeedback": {
     "message": "یک مشکل را گزارش کنید"
   },

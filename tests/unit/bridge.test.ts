@@ -406,3 +406,84 @@ describe("createBridge — reasoning effort", () => {
     expect((core.streamChat.mock.calls[0][0] as any).reasoningDepth).toBe("high");
   });
 });
+
+describe("createBridge — translateTexts (whole notes)", () => {
+  it("marks a missing Google batch entry as failed but keeps the others", async () => {
+    const core = makeCore({
+      translateGoogle: vi.fn(async ({ sourceArray }: any) => [sourceArray[0]].map((t: string) => `T:${t}`)),
+    });
+    const bridge = createBridge({ core, fetchImpl: null, getSettings: () => googleSettings as any });
+    const results = await bridge.translateTexts(["a", "b"]);
+    expect(results[0]).toEqual({ ok: true, text: "T:a" });
+    expect(results[1].ok).toBe(false);
+    expect(results[1].error).toMatch(/fewer translations/);
+  });
+
+  it("keeps a successful paragraph when a later AI request fails", async () => {
+    let call = 0;
+    const core = makeCore({
+      streamChat: vi.fn(async ({ onChunk }: any) => {
+        call += 1;
+        if (call === 2) return { totalChunks: 0, streamError: { statusCode: 500 } };
+        onChunk("ok");
+        return { totalChunks: 1, streamError: null };
+      }),
+      formatAiError: vi.fn(() => ({ message: "provider failed" })),
+    });
+    const aiSettings = {
+      ...googleSettings,
+      engine: "ai",
+      aiProvider: "openai",
+      aiApiKey: "k",
+      aiModel: "gpt-test",
+    };
+    const bridge = createBridge({ core, fetchImpl: null, getSettings: () => aiSettings as any });
+    const results = await bridge.translateTexts(["one", "two", "three"]);
+    expect(results.map((result) => result.ok)).toEqual([true, false, true]);
+    expect(results[1].error).toBe("provider failed");
+  });
+
+  it("asks the model to preserve placeholder tokens", async () => {
+    const core = makeCore({
+      streamChat: vi.fn(async ({ onChunk }: any) => {
+        onChunk("译文");
+        return { totalChunks: 1, streamError: null };
+      }),
+    });
+    const aiSettings = {
+      ...googleSettings,
+      engine: "ai",
+      aiProvider: "openai",
+      aiApiKey: "k",
+      aiModel: "gpt-test",
+    };
+    const bridge = createBridge({ core, fetchImpl: null, getSettings: () => aiSettings as any });
+    await bridge.translateTexts(["Hello ⟦DT:0⟧"], { preservePlaceholders: true });
+    const messages = (core.streamChat.mock.calls[0][0] as any).messages;
+    expect(messages[0].content).toContain("⟦DT:n⟧");
+    expect(messages[0].content).not.toBe("SYS");
+  });
+
+  it("reports progress after each AI text", async () => {
+    const core = makeCore({
+      streamChat: vi.fn(async ({ onChunk }: any) => {
+        onChunk("ok");
+        return { totalChunks: 1, streamError: null };
+      }),
+    });
+    const aiSettings = {
+      ...googleSettings,
+      engine: "ai",
+      aiProvider: "openai",
+      aiApiKey: "k",
+      aiModel: "gpt-test",
+    };
+    const bridge = createBridge({ core, fetchImpl: null, getSettings: () => aiSettings as any });
+    const progress: Array<[number, number]> = [];
+    await bridge.translateTexts(["a", "b"], { onProgress: (done, total) => progress.push([done, total]) });
+    expect(progress).toEqual([
+      [1, 2],
+      [2, 2],
+    ]);
+  });
+});

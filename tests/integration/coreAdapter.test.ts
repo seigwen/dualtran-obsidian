@@ -30,6 +30,11 @@ describe("coreAdapter — the real @dualtran/core through the bridge", () => {
         aiBaseUrl: "",
         aiEndpointStale: false,
         uiLang: "",
+        noteOutputMode: "bilingual",
+        translateFileName: true,
+        addBacklink: true,
+        firstRunDone: false,
+        firstRunSkips: 0,
       }),
     });
     const out = await bridge.translateBlocks(["Hello world"]);

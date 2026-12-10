@@ -161,6 +161,120 @@
   "noticeExample": {
     "message": "DualTran: $TEXT$"
   },
+  "cmdSelectionView": {
+    "message": "選択範囲を翻訳（表示のみ）"
+  },
+  "ribbonTooltip": {
+    "message": "DualTran: 翻訳"
+  },
+  "settingsMenu": {
+    "message": "設定"
+  },
+  "noticeNoActiveNote": {
+    "message": "DualTran: 先にMarkdownノートを開いてください"
+  },
+  "noticeCancelled": {
+    "message": "DualTran: キャンセルしました"
+  },
+  "noticePartial": {
+    "message": "DualTran: $FAILED$個の段落は原文のままです"
+  },
+  "noticeTooManyFailures": {
+    "message": "DualTran: 失敗した段落が多すぎます（$FAILED$/$TOTAL$）— ファイルは書き込まれませんでした"
+  },
+  "noticeTestOk": {
+    "message": "接続OK（$MODEL$、$MS$ ms）"
+  },
+  "loadingNoteProgress": {
+    "message": "DualTran: 翻訳中 $DONE$/$TOTAL$"
+  },
+  "noteModalTitle": {
+    "message": "ノートをコピーに翻訳"
+  },
+  "noteOutputMode": {
+    "message": "出力"
+  },
+  "noteOutputBilingual": {
+    "message": "バイリンガル（原文＋翻訳）"
+  },
+  "noteOutputTranslation": {
+    "message": "翻訳のみ"
+  },
+  "noteOutputSplit": {
+    "message": "分割ビュー"
+  },
+  "noteEstimate": {
+    "message": "$CHARS$文字 · $COST$"
+  },
+  "costFree": {
+    "message": "無料"
+  },
+  "costUnknown": {
+    "message": "コスト不明"
+  },
+  "costEstimate": {
+    "message": "≈ $COST$"
+  },
+  "btnTranslate": {
+    "message": "翻訳"
+  },
+  "btnCancel": {
+    "message": "キャンセル"
+  },
+  "btnCopy": {
+    "message": "コピー"
+  },
+  "btnCopied": {
+    "message": "コピーしました"
+  },
+  "btnCopyFailed": {
+    "message": "コピー失敗"
+  },
+  "btnClose": {
+    "message": "閉じる"
+  },
+  "selectionModalTitle": {
+    "message": "翻訳"
+  },
+  "sectionNote": {
+    "message": "ノート全体の翻訳"
+  },
+  "settingOutputMode": {
+    "message": "デフォルト出力"
+  },
+  "settingOutputModeDesc": {
+    "message": "「ノートをコピーに翻訳…」を実行したときに使用されます。"
+  },
+  "settingTranslateTitle": {
+    "message": "ファイル名を翻訳"
+  },
+  "settingBacklink": {
+    "message": "ソースのバックリンクを追加"
+  },
+  "settingTest": {
+    "message": "接続をテスト"
+  },
+  "settingTestDesc": {
+    "message": "現在の設定で短いリクエストを1回送信します"
+  },
+  "settingTesting": {
+    "message": "テスト中…"
+  },
+  "firstRunTitle": {
+    "message": "翻訳方向を選択"
+  },
+  "firstRunBody": {
+    "message": "Obsidianのインターフェースは中国語です。外国語のノートを簡体字中国語に翻訳しますか？この設定は後で設定 → DualTranから変更できます"
+  },
+  "firstRunYes": {
+    "message": "簡体字中国語に翻訳（推奨）"
+  },
+  "firstRunNo": {
+    "message": "英語のままにする"
+  },
+  "firstRunLater": {
+    "message": "後で"
+  },
   "btnFeedback": {
     "message": "問題の報告"
   },

@@ -66,6 +66,20 @@ export function normalizeBlocks(blocks: string[]): string[] {
   return blocks.map((block) => block.trim()).filter((block) => block.length > 0);
 }
 
+/** Per-text outcome so one failed paragraph never discards the whole note. */
+export interface TextTranslation {
+  ok: boolean;
+  text: string;
+  error?: string;
+}
+
+export interface TranslateOptions {
+  /** Note path: ask the model to keep ⟦DT:n⟧ tokens intact. */
+  preservePlaceholders?: boolean;
+  onProgress?: (done: number, total: number) => void;
+  signal?: AbortSignal;
+}
+
 /**
  * Adapt Obsidian's requestUrl() (no CORS on desktop or mobile) to the fetch
  * surface @dualtran/core expects: (url, init) → { ok, status, statusText, text() }.
@@ -146,54 +160,107 @@ export function createBridge({
    */
   providerRequiredError?: () => string;
 }) {
-  /** AI path: one streaming chat request per block, chunks joined in order. */
-  async function translateBlocksAi(blocks: string[], settings: DualTranSettings): Promise<string[]> {
+  /** AI path: one streaming chat request per block, per-block failures reported. */
+  async function translateTextsAi(
+    blocks: string[],
+    settings: DualTranSettings,
+    options: TranslateOptions
+  ): Promise<TextTranslation[]> {
     // SPEC 2.1: no provider means no request. Never substitute a default
     // provider here — the user has to choose one in settings first.
     const provider = (settings.aiProvider || "").trim();
     if (!provider) {
       throw new Error(providerRequiredError ? providerRequiredError() : PROVIDER_REQUIRED_ERROR);
     }
-    const results: string[] = [];
-    for (const content of blocks) {
-      const targetLanguageName =
-        core.codeToLanguageNameInEnglish?.(settings.targetLanguage) || settings.targetLanguage;
-      const prompt = core.buildTranslationMessages({ content, targetLanguageName });
-      // Message shape mirrors the extension's fetchSSE assembly (system prompt +
-      // acknowledgment + content) so translation quality matches the product.
-      const messages = [
-        { role: "system", content: prompt.system },
-        { role: "user", content: "I understand. Please give me the text." },
-        { role: "user", content },
-      ];
-      let text = "";
-      const reasoningDepth = resolveReasoningDepth
-        ? resolveReasoningDepth(settings)
-        : settings.aiReasoningDepth === LOWEST_REASONING
-          ? ""
-          : settings.aiReasoningDepth || "";
-      const { totalChunks, streamError } = await core.streamChat({
-        provider,
-        apiKey: settings.aiApiKey,
-        model: settings.aiModel,
-        messages,
-        extra: settings.aiBaseUrl ? { baseURL: settings.aiBaseUrl } : {},
-        store: getStore ? getStore() ?? null : null,
-        fetch: aiFetch,
-        reasoningDepth,
-        onChunk: (chunk) => {
-          text += chunk;
-        },
-      });
-      if (streamError) {
-        throw new Error(core.formatAiError(streamError).message);
+    const results: TextTranslation[] = [];
+    for (let index = 0; index < blocks.length; index += 1) {
+      const content = blocks[index];
+      if (options.signal?.aborted) {
+        results.push({ ok: false, text: content, error: "Cancelled" });
+        continue;
       }
-      if (totalChunks === 0) {
-        throw new Error("No response from AI provider");
+      try {
+        const targetLanguageName =
+          core.codeToLanguageNameInEnglish?.(settings.targetLanguage) || settings.targetLanguage;
+        const prompt = core.buildTranslationMessages({ content, targetLanguageName });
+        const system = options.preservePlaceholders
+          ? `${prompt.system}\n\nKeep every ⟦DT:n⟧ token exactly as written. Do not translate, remove, duplicate, or reorder these tokens.`
+          : prompt.system;
+        // Message shape mirrors the extension's fetchSSE assembly (system prompt +
+        // acknowledgment + content) so translation quality matches the product.
+        const messages = [
+          { role: "system", content: system },
+          { role: "user", content: "I understand. Please give me the text." },
+          { role: "user", content },
+        ];
+        let text = "";
+        const reasoningDepth = resolveReasoningDepth
+          ? resolveReasoningDepth(settings)
+          : settings.aiReasoningDepth === LOWEST_REASONING
+            ? ""
+            : settings.aiReasoningDepth || "";
+        const { totalChunks, streamError } = await core.streamChat({
+          provider,
+          apiKey: settings.aiApiKey,
+          model: settings.aiModel,
+          messages,
+          extra: settings.aiBaseUrl ? { baseURL: settings.aiBaseUrl } : {},
+          store: getStore ? getStore() ?? null : null,
+          fetch: aiFetch,
+          reasoningDepth,
+          onChunk: (chunk) => {
+            text += chunk;
+          },
+        });
+        if (streamError) {
+          throw new Error(core.formatAiError(streamError).message);
+        }
+        if (totalChunks === 0) {
+          throw new Error("No response from AI provider");
+        }
+        results.push({ ok: true, text });
+      } catch (error) {
+        results.push({
+          ok: false,
+          text: content,
+          error: error instanceof Error ? error.message : String(error),
+        });
       }
-      results.push(text);
+      options.onProgress?.(index + 1, blocks.length);
     }
     return results;
+  }
+
+  /** Google path: one batched request; a batch failure marks every text failed. */
+  async function translateTextsGoogle(blocks: string[], settings: DualTranSettings): Promise<TextTranslation[]> {
+    try {
+      const translated = await core.translateGoogle({
+        sourceArray: blocks,
+        sourceLanguage: settings.sourceLanguage,
+        targetLanguage: settings.targetLanguage,
+        cache: null,
+        fetchImpl,
+      });
+      return blocks.map((text, index) => {
+        const result = translated[index];
+        return result
+          ? { ok: true, text: result }
+          : { ok: false, text, error: "Google returned fewer translations than requested" };
+      });
+    } catch (error) {
+      const message = error instanceof Error ? error.message : String(error);
+      return blocks.map((text) => ({ ok: false, text, error: message }));
+    }
+  }
+
+  /** Dispatch to the configured engine; empty input never touches the network. */
+  async function translateTexts(blocks: string[], options: TranslateOptions = {}): Promise<TextTranslation[]> {
+    if (blocks.length === 0) return [];
+    const settings = getSettings();
+    if (settings.engine === "ai") {
+      return translateTextsAi(blocks, settings, options);
+    }
+    return translateTextsGoogle(blocks, settings);
   }
 
   return {
@@ -207,17 +274,17 @@ export function createBridge({
       if (normalized.length === 0) {
         return [];
       }
-      const settings = getSettings();
-      if (settings.engine === "ai") {
-        return translateBlocksAi(normalized, settings);
+      const results = await translateTexts(normalized, {});
+      const failed = results.find((result) => !result.ok);
+      if (failed) {
+        throw new Error(failed.error || "Translation failed");
       }
-      return core.translateGoogle({
-        sourceArray: normalized,
-        sourceLanguage: settings.sourceLanguage,
-        targetLanguage: settings.targetLanguage,
-        cache: null,
-        fetchImpl,
-      });
+      return results.map((result) => result.text);
+    },
+
+    /** Per-text translation for whole notes: one failure keeps the others. */
+    async translateTexts(blocks: string[], options: TranslateOptions = {}): Promise<TextTranslation[]> {
+      return translateTexts(blocks, options);
     },
   };
 }

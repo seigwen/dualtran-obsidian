@@ -1,58 +1,284 @@
 {
-  "cmdTranslateReplace": { "message": "Translate selection (replace)" },
-  "cmdTranslateInsert": { "message": "Translate selection (insert below)" },
-  "cmdTranslateNote": { "message": "Translate note to a new file" },
-  "noticeNothingSelected": { "message": "DualTran: nothing selected." },
-  "noticeNoteEmpty": { "message": "DualTran: the note is empty." },
-  "noticeWrote": { "message": "DualTran: wrote $PATH$" },
-  "noticeError": { "message": "DualTran: $ERROR$" },
-  "loadingSelection": { "message": "DualTran: translating…" },
-  "loadingNote": { "message": "DualTran: translating note…" },
-  "settingEngine": { "message": "Engine" },
-  "settingEngineDesc": { "message": "Google is free and needs no account. AI uses your own provider key (BYOK)." },
-  "engineGoogle": { "message": "Google" },
-  "engineAi": { "message": "AI (BYOK)" },
-  "settingSource": { "message": "Source language" },
-  "settingSourceDesc": { "message": "Language code the text is written in — \"auto\" detects it." },
-  "settingTarget": { "message": "Target language" },
-  "settingTargetDesc": { "message": "Language the translated text is written in." },
-  "settingProvider": { "message": "AI provider" },
-  "settingProviderDesc": { "message": "Pick the provider you want to use. The list merges built-in providers with models.dev." },
-  "providerPlaceholder": { "message": "Select a provider" },
-  "providerRequiredForModel": { "message": "Select a provider first" },
-  "providerRequiredError": { "message": "Choose an AI provider in settings before translating." },
-  "customProviderOption": { "message": "Custom provider" },
-  "providerSeparator": { "message": "──── more ────" },
-  "settingApiKey": { "message": "AI API key" },
-  "settingApiKeyDesc": { "message": "Stored locally on this device only." },
-  "settingModel": { "message": "AI model" },
-  "settingModelDescListed": { "message": "Models models.dev lists for this provider." },
-  "settingModelDescMissing": { "message": "No catalogue entry for this provider — enter a model id below." },
-  "customModelOption": { "message": "Custom…" },
-  "settingCustomModel": { "message": "Custom model id" },
-  "settingCustomModelDesc": { "message": "Passed to the provider as-is." },
-  "placeholderModelId": { "message": "model-id" },
-  "settingReasoning": { "message": "AI reasoning effort" },
-  "settingReasoningDesc": { "message": "How much the model may think before answering. Lowest keeps translations fast." },
-  "settingReasoningDescNone": { "message": "This model declares no reasoning levels, so the setting has no effect for it." },
-  "reasoningLowest": { "message": "Lowest (default)" },
-  "reasoningProviderDefault": { "message": "Provider default" },
-  "settingBaseUrl": { "message": "AI base URL (optional)" },
-  "settingBaseUrlDesc": { "message": "Leave empty to use the provider endpoint shown in the field." },
-  "settingCatalog": { "message": "Provider & model list" },
-  "catalogLoading": { "message": "Loading provider list…" },
-  "catalogOffline": { "message": "models.dev unavailable — built-in providers only." },
-  "catalogSummary": { "message": "$PROVIDERS$ providers · $MODELS$ models from models.dev." },
-  "btnRefresh": { "message": "Refresh" },
-  "btnRefreshing": { "message": "Refreshing…" },
-  "settingLanguage": { "message": "Interface language" },
-  "settingLanguageDesc": { "message": "Follows the Obsidian language unless you pick one here." },
-  "languageAuto": { "message": "Follow Obsidian" },
-  "settingTranslateNow": { "message": "Test translation" },
-  "settingTranslateNowDesc": { "message": "Translates one sample sentence with the settings above." },
-  "btnTranslateNow": { "message": "Translate now" },
-  "translateExampleText": { "message": "Hello, world!" },
-  "noticeExample": { "message": "DualTran: $TEXT$" },
-  "btnFeedback": { "message": "Report a problem" },
-  "feedbackIntro": { "message": "Found a bug? Open a GitHub issue with your version and system already filled in — or email us instead." }
+  "cmdTranslateReplace": {
+    "message": "Translate selection (replace)"
+  },
+  "cmdTranslateInsert": {
+    "message": "Translate selection (insert below)"
+  },
+  "cmdTranslateNote": {
+    "message": "Translate note to a copy…"
+  },
+  "noticeNothingSelected": {
+    "message": "DualTran: nothing selected."
+  },
+  "noticeNoteEmpty": {
+    "message": "DualTran: the note is empty."
+  },
+  "noticeWrote": {
+    "message": "DualTran: wrote $PATH$"
+  },
+  "noticeError": {
+    "message": "DualTran: $ERROR$"
+  },
+  "loadingSelection": {
+    "message": "DualTran: translating…"
+  },
+  "loadingNote": {
+    "message": "DualTran: translating note…"
+  },
+  "settingEngine": {
+    "message": "Engine"
+  },
+  "settingEngineDesc": {
+    "message": "Google is free and needs no account. AI uses your own provider key (BYOK)."
+  },
+  "engineGoogle": {
+    "message": "Google"
+  },
+  "engineAi": {
+    "message": "AI (BYOK)"
+  },
+  "settingSource": {
+    "message": "Source language"
+  },
+  "settingSourceDesc": {
+    "message": "Language code the text is written in — \"auto\" detects it."
+  },
+  "settingTarget": {
+    "message": "Target language"
+  },
+  "settingTargetDesc": {
+    "message": "Language the translated text is written in."
+  },
+  "settingProvider": {
+    "message": "AI provider"
+  },
+  "settingProviderDesc": {
+    "message": "Pick the provider you want to use. The list merges built-in providers with models.dev."
+  },
+  "providerPlaceholder": {
+    "message": "Select a provider"
+  },
+  "providerRequiredForModel": {
+    "message": "Select a provider first"
+  },
+  "providerRequiredError": {
+    "message": "Choose an AI provider in settings before translating."
+  },
+  "customProviderOption": {
+    "message": "Custom provider"
+  },
+  "providerSeparator": {
+    "message": "──── more ────"
+  },
+  "settingApiKey": {
+    "message": "AI API key"
+  },
+  "settingApiKeyDesc": {
+    "message": "Stored locally on this device only."
+  },
+  "settingModel": {
+    "message": "AI model"
+  },
+  "settingModelDescListed": {
+    "message": "Models models.dev lists for this provider."
+  },
+  "settingModelDescMissing": {
+    "message": "No catalogue entry for this provider — enter a model id below."
+  },
+  "customModelOption": {
+    "message": "Custom…"
+  },
+  "settingCustomModel": {
+    "message": "Custom model id"
+  },
+  "settingCustomModelDesc": {
+    "message": "Passed to the provider as-is."
+  },
+  "placeholderModelId": {
+    "message": "model-id"
+  },
+  "settingReasoning": {
+    "message": "AI reasoning effort"
+  },
+  "settingReasoningDesc": {
+    "message": "How much the model may think before answering. Lowest keeps translations fast."
+  },
+  "settingReasoningDescNone": {
+    "message": "This model declares no reasoning levels, so the setting has no effect for it."
+  },
+  "reasoningLowest": {
+    "message": "Lowest (default)"
+  },
+  "reasoningProviderDefault": {
+    "message": "Provider default"
+  },
+  "settingBaseUrl": {
+    "message": "AI base URL (optional)"
+  },
+  "settingBaseUrlDesc": {
+    "message": "Leave empty to use the provider endpoint shown in the field."
+  },
+  "settingCatalog": {
+    "message": "Provider & model list"
+  },
+  "catalogLoading": {
+    "message": "Loading provider list…"
+  },
+  "catalogOffline": {
+    "message": "models.dev unavailable — built-in providers only."
+  },
+  "catalogSummary": {
+    "message": "$PROVIDERS$ providers · $MODELS$ models from models.dev."
+  },
+  "btnRefresh": {
+    "message": "Refresh"
+  },
+  "btnRefreshing": {
+    "message": "Refreshing…"
+  },
+  "settingLanguage": {
+    "message": "Interface language"
+  },
+  "settingLanguageDesc": {
+    "message": "Follows the Obsidian language unless you pick one here."
+  },
+  "languageAuto": {
+    "message": "Follow Obsidian"
+  },
+  "settingTranslateNow": {
+    "message": "Test translation"
+  },
+  "settingTranslateNowDesc": {
+    "message": "Translates one sample sentence with the settings above."
+  },
+  "btnTranslateNow": {
+    "message": "Translate now"
+  },
+  "translateExampleText": {
+    "message": "Hello, world!"
+  },
+  "noticeExample": {
+    "message": "DualTran: $TEXT$"
+  },
+  "cmdSelectionView": {
+    "message": "Translate selection (view only)"
+  },
+  "ribbonTooltip": {
+    "message": "DualTran: translate"
+  },
+  "settingsMenu": {
+    "message": "Settings"
+  },
+  "noticeNoActiveNote": {
+    "message": "DualTran: open a Markdown note first."
+  },
+  "noticeCancelled": {
+    "message": "DualTran: cancelled."
+  },
+  "noticePartial": {
+    "message": "DualTran: $FAILED$ paragraphs kept the original text."
+  },
+  "noticeTooManyFailures": {
+    "message": "DualTran: too many paragraphs failed ($FAILED$/$TOTAL$) — no file was written."
+  },
+  "noticeTestOk": {
+    "message": "Connection OK ($MODEL$, $MS$ ms)"
+  },
+  "loadingNoteProgress": {
+    "message": "DualTran: translating $DONE$/$TOTAL$"
+  },
+  "noteModalTitle": {
+    "message": "Translate note to a copy"
+  },
+  "noteOutputMode": {
+    "message": "Output"
+  },
+  "noteOutputBilingual": {
+    "message": "Bilingual (original + translation)"
+  },
+  "noteOutputTranslation": {
+    "message": "Translation only"
+  },
+  "noteOutputSplit": {
+    "message": "Split view"
+  },
+  "noteEstimate": {
+    "message": "$CHARS$ characters · $COST$"
+  },
+  "costFree": {
+    "message": "free"
+  },
+  "costUnknown": {
+    "message": "cost unknown"
+  },
+  "costEstimate": {
+    "message": "≈ $COST$"
+  },
+  "btnTranslate": {
+    "message": "Translate"
+  },
+  "btnCancel": {
+    "message": "Cancel"
+  },
+  "btnCopy": {
+    "message": "Copy"
+  },
+  "btnCopied": {
+    "message": "Copied"
+  },
+  "btnCopyFailed": {
+    "message": "Copy failed"
+  },
+  "btnClose": {
+    "message": "Close"
+  },
+  "selectionModalTitle": {
+    "message": "Translation"
+  },
+  "sectionNote": {
+    "message": "Whole-note translation"
+  },
+  "settingOutputMode": {
+    "message": "Default output"
+  },
+  "settingOutputModeDesc": {
+    "message": "Used when you run \"Translate note to a copy…\"."
+  },
+  "settingTranslateTitle": {
+    "message": "Translate file name"
+  },
+  "settingBacklink": {
+    "message": "Add source backlink"
+  },
+  "settingTest": {
+    "message": "Test connection"
+  },
+  "settingTestDesc": {
+    "message": "Sends one short request with the current settings."
+  },
+  "settingTesting": {
+    "message": "Testing…"
+  },
+  "firstRunTitle": {
+    "message": "Choose a translation direction"
+  },
+  "firstRunBody": {
+    "message": "Your Obsidian interface is Chinese. Translate foreign notes into Simplified Chinese? You can change this later in Settings → DualTran."
+  },
+  "firstRunYes": {
+    "message": "Translate into Simplified Chinese (recommended)"
+  },
+  "firstRunNo": {
+    "message": "Keep English"
+  },
+  "firstRunLater": {
+    "message": "Later"
+  },
+  "btnFeedback": {
+    "message": "Report a problem"
+  },
+  "feedbackIntro": {
+    "message": "Found a bug? Open a GitHub issue with your version and system already filled in — or email us instead."
+  }
 }

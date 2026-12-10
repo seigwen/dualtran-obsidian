@@ -161,6 +161,120 @@
   "noticeExample": {
     "message": "DualTran: $TEXT$"
   },
+  "cmdSelectionView": {
+    "message": "Þýða val (aðeins skoðun)"
+  },
+  "ribbonTooltip": {
+    "message": "DualTran: þýða"
+  },
+  "settingsMenu": {
+    "message": "Stillingar"
+  },
+  "noticeNoActiveNote": {
+    "message": "DualTran: opnaðu Markdown skýrslu fyrst."
+  },
+  "noticeCancelled": {
+    "message": "DualTran: hætt við."
+  },
+  "noticePartial": {
+    "message": "DualTran: $FAILED$ málsgreinar héldu upprunalega textanum."
+  },
+  "noticeTooManyFailures": {
+    "message": "DualTran: of margar málsgreinar mistókust ($FAILED$/$TOTAL$) — engin skrá var skrifuð."
+  },
+  "noticeTestOk": {
+    "message": "Tenging í lagi ($MODEL$, $MS$ ms)"
+  },
+  "loadingNoteProgress": {
+    "message": "DualTran: þýði $DONE$/$TOTAL$"
+  },
+  "noteModalTitle": {
+    "message": "Þýða skýrslu í afrit"
+  },
+  "noteOutputMode": {
+    "message": "Úttak"
+  },
+  "noteOutputBilingual": {
+    "message": "Tvítyngt (upprunalegt + þýðing)"
+  },
+  "noteOutputTranslation": {
+    "message": "Aðeins þýðing"
+  },
+  "noteOutputSplit": {
+    "message": "Skipt skjá"
+  },
+  "noteEstimate": {
+    "message": "$CHARS$ stafir · $COST$"
+  },
+  "costFree": {
+    "message": "ókeypis"
+  },
+  "costUnknown": {
+    "message": "kostnaður óþekktur"
+  },
+  "costEstimate": {
+    "message": "≈ $COST$"
+  },
+  "btnTranslate": {
+    "message": "Þýða"
+  },
+  "btnCancel": {
+    "message": "Hætta við"
+  },
+  "btnCopy": {
+    "message": "Afrita"
+  },
+  "btnCopied": {
+    "message": "Afritað"
+  },
+  "btnCopyFailed": {
+    "message": "Afritun mistókst"
+  },
+  "btnClose": {
+    "message": "Loka"
+  },
+  "selectionModalTitle": {
+    "message": "Þýðing"
+  },
+  "sectionNote": {
+    "message": "Þýðing á öllu skjali"
+  },
+  "settingOutputMode": {
+    "message": "Sjálfgefin úttak"
+  },
+  "settingOutputModeDesc": {
+    "message": "Notað þegar þú keyrir \"Þýða skjal í afrit…\"."
+  },
+  "settingTranslateTitle": {
+    "message": "Þýða skráarnafn"
+  },
+  "settingBacklink": {
+    "message": "Bæta við upprunatengli"
+  },
+  "settingTest": {
+    "message": "Prófa tengingu"
+  },
+  "settingTestDesc": {
+    "message": "Sendir eina stutta beiðni með núverandi stillingum."
+  },
+  "settingTesting": {
+    "message": "Prófar…"
+  },
+  "firstRunTitle": {
+    "message": "Veldu þýðingarstefnu"
+  },
+  "firstRunBody": {
+    "message": "Obsidian viðmótið þitt er á kínversku. Þýða erlendar glósur yfir á einfaldaða kínversku? Þú getur breytt þessu síðar í Stillingar → DualTran."
+  },
+  "firstRunYes": {
+    "message": "Þýða yfir á einfaldaða kínversku (mælt með)"
+  },
+  "firstRunNo": {
+    "message": "Halda ensku"
+  },
+  "firstRunLater": {
+    "message": "Síðar"
+  },
   "btnFeedback": {
     "message": "Tilkynna vandamál"
   },

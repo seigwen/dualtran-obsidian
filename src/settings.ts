@@ -4,6 +4,14 @@
  */
 export type Engine = "google" | "ai";
 
+/** How a whole-note translation is written next to the source note. */
+export type NoteOutputMode = "translation" | "bilingual" | "split";
+
+export const NOTE_OUTPUT_MODES: NoteOutputMode[] = ["translation", "bilingual", "split"];
+
+/** Default is the interleaved copy (D4): information-preserving and easy to check. */
+export const DEFAULT_NOTE_OUTPUT_MODE: NoteOutputMode = "bilingual";
+
 /**
  * Persisted value meaning "use the lowest reasoning level the current model
  * accepts". Resolved at request time (model-dependent), never sent to the core.
@@ -32,6 +40,16 @@ export interface DualTranSettings {
   aiEndpointStale: boolean;
   /** Interface language override ("" = follow Obsidian). */
   uiLang: string;
+  /** Whole-note output: translation-only, interleaved, or split view. */
+  noteOutputMode: NoteOutputMode;
+  /** Translate the note title and use it as the output file name. */
+  translateFileName: boolean;
+  /** Prepend a `[[source]]` backlink to translated copies. */
+  addBacklink: boolean;
+  /** First-run target-language prompt has been answered. */
+  firstRunDone: boolean;
+  /** How many times the user chose "later" on the first-run prompt. */
+  firstRunSkips: number;
 }
 
 /**
@@ -50,6 +68,11 @@ export const DEFAULT_SETTINGS: DualTranSettings = {
   aiBaseUrl: "",
   aiEndpointStale: false,
   uiLang: "",
+  noteOutputMode: DEFAULT_NOTE_OUTPUT_MODE,
+  translateFileName: true,
+  addBacklink: true,
+  firstRunDone: false,
+  firstRunSkips: 0,
 };
 
 /**
@@ -88,6 +111,15 @@ export function sanitizeSettings(raw: unknown): DualTranSettings {
     // No flag persisted yet (older install or a hand-written config): a
     // non-empty box counts as user text and is never overwritten.
     settings.aiEndpointStale = false;
+  }
+  if (typeof source.noteOutputMode === "string" && NOTE_OUTPUT_MODES.includes(source.noteOutputMode as NoteOutputMode)) {
+    settings.noteOutputMode = source.noteOutputMode as NoteOutputMode;
+  }
+  for (const key of ["translateFileName", "addBacklink", "firstRunDone"] as const) {
+    if (typeof source[key] === "boolean") settings[key] = source[key];
+  }
+  if (typeof source.firstRunSkips === "number" && Number.isFinite(source.firstRunSkips) && source.firstRunSkips >= 0) {
+    settings.firstRunSkips = Math.floor(source.firstRunSkips);
   }
   return settings;
 }

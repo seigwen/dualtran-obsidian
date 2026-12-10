@@ -161,6 +161,120 @@
   "noticeExample": {
     "message": "DualTran: $TEXT$"
   },
+  "cmdSelectionView": {
+    "message": "Seçimi çevir (yalnızca görüntüle)"
+  },
+  "ribbonTooltip": {
+    "message": "DualTran: çevir"
+  },
+  "settingsMenu": {
+    "message": "Ayarlar"
+  },
+  "noticeNoActiveNote": {
+    "message": "DualTran: önce bir Markdown notu açın."
+  },
+  "noticeCancelled": {
+    "message": "DualTran: iptal edildi."
+  },
+  "noticePartial": {
+    "message": "DualTran: $FAILED$ paragraf orijinal metni korudu."
+  },
+  "noticeTooManyFailures": {
+    "message": "DualTran: çok fazla paragraf başarısız oldu ($FAILED$/$TOTAL$) — hiçbir dosya yazılmadı."
+  },
+  "noticeTestOk": {
+    "message": "Bağlantı tamam ($MODEL$, $MS$ ms)"
+  },
+  "loadingNoteProgress": {
+    "message": "DualTran: $DONE$/$TOTAL$ çevriliyor"
+  },
+  "noteModalTitle": {
+    "message": "Notu bir kopyaya çevir"
+  },
+  "noteOutputMode": {
+    "message": "Çıktı"
+  },
+  "noteOutputBilingual": {
+    "message": "İki dilli (orijinal + çeviri)"
+  },
+  "noteOutputTranslation": {
+    "message": "Yalnızca çeviri"
+  },
+  "noteOutputSplit": {
+    "message": "Bölünmüş görünüm"
+  },
+  "noteEstimate": {
+    "message": "$CHARS$ karakter · $COST$"
+  },
+  "costFree": {
+    "message": "ücretsiz"
+  },
+  "costUnknown": {
+    "message": "maliyet bilinmiyor"
+  },
+  "costEstimate": {
+    "message": "≈ $COST$"
+  },
+  "btnTranslate": {
+    "message": "Çevir"
+  },
+  "btnCancel": {
+    "message": "İptal"
+  },
+  "btnCopy": {
+    "message": "Kopyala"
+  },
+  "btnCopied": {
+    "message": "Kopyalandı"
+  },
+  "btnCopyFailed": {
+    "message": "Kopyalama başarısız"
+  },
+  "btnClose": {
+    "message": "Kapat"
+  },
+  "selectionModalTitle": {
+    "message": "Çeviri"
+  },
+  "sectionNote": {
+    "message": "Tüm not çevirisi"
+  },
+  "settingOutputMode": {
+    "message": "Varsayılan çıktı"
+  },
+  "settingOutputModeDesc": {
+    "message": "\"Notu bir kopyaya çevir…\" komutunu çalıştırdığınızda kullanılır."
+  },
+  "settingTranslateTitle": {
+    "message": "Dosya adını çevir"
+  },
+  "settingBacklink": {
+    "message": "Kaynak geri bağlantısı ekle"
+  },
+  "settingTest": {
+    "message": "Bağlantıyı test et"
+  },
+  "settingTestDesc": {
+    "message": "Mevcut ayarlarla kısa bir istek gönderir."
+  },
+  "settingTesting": {
+    "message": "Test ediliyor…"
+  },
+  "firstRunTitle": {
+    "message": "Bir çeviri yönü seçin"
+  },
+  "firstRunBody": {
+    "message": "Obsidian arayüzünüz Çince. Yabancı notları Basitleştirilmiş Çinceye çevirelim mi? Bunu daha sonra Ayarlar → DualTran bölümünden değiştirebilirsiniz."
+  },
+  "firstRunYes": {
+    "message": "Basitleştirilmiş Çinceye çevir (önerilir)"
+  },
+  "firstRunNo": {
+    "message": "İngilizce olarak bırak"
+  },
+  "firstRunLater": {
+    "message": "Daha sonra"
+  },
   "btnFeedback": {
     "message": "Bir sorun bildir"
   },

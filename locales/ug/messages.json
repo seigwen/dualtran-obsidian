@@ -161,6 +161,120 @@
   "noticeExample": {
     "message": "DualTran: $TEXT$"
   },
+  "cmdSelectionView": {
+    "message": "تاللانمىنى تەرجىمە قىلىش (پەقەت كۆرۈش)"
+  },
+  "ribbonTooltip": {
+    "message": "DualTran: تەرجىمە قىلىش"
+  },
+  "settingsMenu": {
+    "message": "تەڭشەك"
+  },
+  "noticeNoActiveNote": {
+    "message": "DualTran: ئاۋۋال بىر Markdown خاتىرىسىنى ئېچىڭ."
+  },
+  "noticeCancelled": {
+    "message": "DualTran: بىكار قىلىندى."
+  },
+  "noticePartial": {
+    "message": "DualTran: $FAILED$ پاراگراف ئەسلى تېكىستنى ساقلاپ قالدى."
+  },
+  "noticeTooManyFailures": {
+    "message": "DualTran: بەك كۆپ پاراگراف مەغلۇپ بولدى ($FAILED$/$TOTAL$) — ھېچقانداق ھۆججەت يېزىلمىدى."
+  },
+  "noticeTestOk": {
+    "message": "ئۇلىنىش نورمال ($MODEL$, $MS$ ms)"
+  },
+  "loadingNoteProgress": {
+    "message": "DualTran: تەرجىمە قىلىنىۋاتىدۇ $DONE$/$TOTAL$"
+  },
+  "noteModalTitle": {
+    "message": "خاتىرىنى كۆچۈرمىگە تەرجىمە قىلىش"
+  },
+  "noteOutputMode": {
+    "message": "چىقىرىش"
+  },
+  "noteOutputBilingual": {
+    "message": "ئىككى تىللىق (ئەسلى + تەرجىمە)"
+  },
+  "noteOutputTranslation": {
+    "message": "پەقەت تەرجىمە"
+  },
+  "noteOutputSplit": {
+    "message": "بۆلۈنگەن كۆرۈنۈش"
+  },
+  "noteEstimate": {
+    "message": "$CHARS$ ھەرپ · $COST$"
+  },
+  "costFree": {
+    "message": "ھەقسىز"
+  },
+  "costUnknown": {
+    "message": "چىقىم نامەلۇم"
+  },
+  "costEstimate": {
+    "message": "≈ $COST$"
+  },
+  "btnTranslate": {
+    "message": "تەرجىمە"
+  },
+  "btnCancel": {
+    "message": "بىكار قىلىش"
+  },
+  "btnCopy": {
+    "message": "كۆچۈرۈڭ"
+  },
+  "btnCopied": {
+    "message": "كۆچۈرۈلدى"
+  },
+  "btnCopyFailed": {
+    "message": "كۆچۈرۈش مەغلۇپ بولدى"
+  },
+  "btnClose": {
+    "message": "تاقاش"
+  },
+  "selectionModalTitle": {
+    "message": "تەرجىمە"
+  },
+  "sectionNote": {
+    "message": "پۈتۈن خاتىرىنى تەرجىمە قىلىش"
+  },
+  "settingOutputMode": {
+    "message": "كۆڭۈلدىكى چىقىرىش"
+  },
+  "settingOutputModeDesc": {
+    "message": "«خاتىرىنى كۆچۈرمىگە تەرجىمە قىلىش…» نى ئىجرا قىلغاندا ئىشلىتىلىدۇ."
+  },
+  "settingTranslateTitle": {
+    "message": "ھۆججەت نامىنى تەرجىمە قىلىش"
+  },
+  "settingBacklink": {
+    "message": "مەنبە ئۇلانمىسىنى قوشۇش"
+  },
+  "settingTest": {
+    "message": "ئۇلىنىشنى سىناش"
+  },
+  "settingTestDesc": {
+    "message": "نۆۋەتتىكى تەڭشەكلەر بىلەن بىر قىسقا تەلەپ ئەۋەتىدۇ."
+  },
+  "settingTesting": {
+    "message": "سىنىلىۋاتىدۇ…"
+  },
+  "firstRunTitle": {
+    "message": "تەرجىمە يۆنىلىشىنى تاللاڭ"
+  },
+  "firstRunBody": {
+    "message": "سىزنىڭ Obsidian كۆرۈنمە يۈزىڭىز خەنزۇچە. چەتئەل خاتىرىلىرىنى ئاددىيلاشتۇرۇلغان خەنزۇچىغا تەرجىمە قىلامسىز؟ بۇنى كېيىن تەڭشەكلەر → DualTran دىن ئۆزگەرتەلەيسىز."
+  },
+  "firstRunYes": {
+    "message": "ئاددىيلاشتۇرۇلغان خەنزۇچىغا تەرجىمە قىلىش (تەۋسىيە قىلىنىدۇ)"
+  },
+  "firstRunNo": {
+    "message": "ئىنگلىزچىنى ساقلاپ قېلىش"
+  },
+  "firstRunLater": {
+    "message": "كېيىن"
+  },
   "btnFeedback": {
     "message": "بىر مەسىلىنى دوكلات قىلىڭ"
   },

@@ -161,6 +161,120 @@
   "noticeExample": {
     "message": "DualTran: $TEXT$"
   },
+  "cmdSelectionView": {
+    "message": "ترجمة التحديد (عرض فقط)"
+  },
+  "ribbonTooltip": {
+    "message": "DualTran: ترجمة"
+  },
+  "settingsMenu": {
+    "message": "إعدادات"
+  },
+  "noticeNoActiveNote": {
+    "message": "DualTran: افتح ملاحظة Markdown أولاً."
+  },
+  "noticeCancelled": {
+    "message": "DualTran: تم الإلغاء."
+  },
+  "noticePartial": {
+    "message": "DualTran: $FAILED$ فقرة احتفظت بالنص الأصلي."
+  },
+  "noticeTooManyFailures": {
+    "message": "DualTran: فشل عدد كبير جداً من الفقرات ($FAILED$/$TOTAL$) — لم يتم كتابة أي ملف."
+  },
+  "noticeTestOk": {
+    "message": "الاتصال ناجح ($MODEL$، $MS$ مللي ثانية)"
+  },
+  "loadingNoteProgress": {
+    "message": "DualTran: جارٍ ترجمة $DONE$/$TOTAL$"
+  },
+  "noteModalTitle": {
+    "message": "ترجمة الملاحظة إلى نسخة"
+  },
+  "noteOutputMode": {
+    "message": "الإخراج"
+  },
+  "noteOutputBilingual": {
+    "message": "ثنائي اللغة (الأصل + الترجمة)"
+  },
+  "noteOutputTranslation": {
+    "message": "الترجمة فقط"
+  },
+  "noteOutputSplit": {
+    "message": "عرض مقسوم"
+  },
+  "noteEstimate": {
+    "message": "$CHARS$ حرف · $COST$"
+  },
+  "costFree": {
+    "message": "مجاني"
+  },
+  "costUnknown": {
+    "message": "التكلفة غير معروفة"
+  },
+  "costEstimate": {
+    "message": "≈ $COST$"
+  },
+  "btnTranslate": {
+    "message": "ترجم"
+  },
+  "btnCancel": {
+    "message": "إلغاء"
+  },
+  "btnCopy": {
+    "message": "نسخ"
+  },
+  "btnCopied": {
+    "message": "تم النسخ"
+  },
+  "btnCopyFailed": {
+    "message": "فشل النسخ"
+  },
+  "btnClose": {
+    "message": "إغلاق"
+  },
+  "selectionModalTitle": {
+    "message": "ترجمة"
+  },
+  "sectionNote": {
+    "message": "ترجمة الملاحظة كاملة"
+  },
+  "settingOutputMode": {
+    "message": "الإخراج الافتراضي"
+  },
+  "settingOutputModeDesc": {
+    "message": "يُستخدم عند تنفيذ \"ترجمة الملاحظة إلى نسخة…\"."
+  },
+  "settingTranslateTitle": {
+    "message": "ترجمة اسم الملف"
+  },
+  "settingBacklink": {
+    "message": "إضافة رابط المصدر"
+  },
+  "settingTest": {
+    "message": "اختبار الاتصال"
+  },
+  "settingTestDesc": {
+    "message": "يرسل طلبًا قصيرًا واحدًا باستخدام الإعدادات الحالية."
+  },
+  "settingTesting": {
+    "message": "جارٍ الاختبار…"
+  },
+  "firstRunTitle": {
+    "message": "اختر اتجاه الترجمة"
+  },
+  "firstRunBody": {
+    "message": "واجهة Obsidian لديك بالصينية. هل تريد ترجمة الملاحظات الأجنبية إلى الصينية المبسطة؟ يمكنك تغيير ذلك لاحقًا في الإعدادات → DualTran."
+  },
+  "firstRunYes": {
+    "message": "الترجمة إلى الصينية المبسطة (موصى به)"
+  },
+  "firstRunNo": {
+    "message": "الإبقاء على الإنجليزية"
+  },
+  "firstRunLater": {
+    "message": "لاحقًا"
+  },
   "btnFeedback": {
     "message": "الإبلاغ عن مشكلة"
   },

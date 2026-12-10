@@ -14,6 +14,8 @@ export interface ModelsDevModel {
   id?: string;
   name?: string;
   reasoning_options?: ReasoningOption[];
+  /** USD per 1M tokens, as published by models.dev. */
+  cost?: { input?: number; output?: number };
 }
 
 /** models.dev `reasoning_options` entry (`effort` values, `toggle`, `budget_tokens`). */

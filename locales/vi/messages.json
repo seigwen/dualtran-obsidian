@@ -161,6 +161,120 @@
   "noticeExample": {
     "message": "DualTran: $TEXT$"
   },
+  "cmdSelectionView": {
+    "message": "Dịch phần đã chọn (chỉ xem)"
+  },
+  "ribbonTooltip": {
+    "message": "DualTran: dịch"
+  },
+  "settingsMenu": {
+    "message": "Cài đặt"
+  },
+  "noticeNoActiveNote": {
+    "message": "DualTran: hãy mở một ghi chú Markdown trước."
+  },
+  "noticeCancelled": {
+    "message": "DualTran: đã hủy."
+  },
+  "noticePartial": {
+    "message": "DualTran: $FAILED$ đoạn vẫn giữ nguyên văn bản gốc."
+  },
+  "noticeTooManyFailures": {
+    "message": "DualTran: quá nhiều đoạn bị lỗi ($FAILED$/$TOTAL$) — không có tệp nào được ghi."
+  },
+  "noticeTestOk": {
+    "message": "Kết nối thành công ($MODEL$, $MS$ ms)"
+  },
+  "loadingNoteProgress": {
+    "message": "DualTran: đang dịch $DONE$/$TOTAL$"
+  },
+  "noteModalTitle": {
+    "message": "Dịch ghi chú thành bản sao"
+  },
+  "noteOutputMode": {
+    "message": "Đầu ra"
+  },
+  "noteOutputBilingual": {
+    "message": "Song ngữ (bản gốc + bản dịch)"
+  },
+  "noteOutputTranslation": {
+    "message": "Chỉ bản dịch"
+  },
+  "noteOutputSplit": {
+    "message": "Chế độ chia đôi"
+  },
+  "noteEstimate": {
+    "message": "$CHARS$ ký tự · $COST$"
+  },
+  "costFree": {
+    "message": "miễn phí"
+  },
+  "costUnknown": {
+    "message": "không rõ chi phí"
+  },
+  "costEstimate": {
+    "message": "≈ $COST$"
+  },
+  "btnTranslate": {
+    "message": "Dịch "
+  },
+  "btnCancel": {
+    "message": "Hủy"
+  },
+  "btnCopy": {
+    "message": "Sao Chép"
+  },
+  "btnCopied": {
+    "message": "Đã sao chép"
+  },
+  "btnCopyFailed": {
+    "message": "Sao chép thất bại"
+  },
+  "btnClose": {
+    "message": "Đóng"
+  },
+  "selectionModalTitle": {
+    "message": "Dịch"
+  },
+  "sectionNote": {
+    "message": "Dịch toàn bộ ghi chú"
+  },
+  "settingOutputMode": {
+    "message": "Đầu ra mặc định"
+  },
+  "settingOutputModeDesc": {
+    "message": "Được dùng khi bạn chạy \"Dịch ghi chú thành bản sao…\"."
+  },
+  "settingTranslateTitle": {
+    "message": "Dịch tên tệp"
+  },
+  "settingBacklink": {
+    "message": "Thêm liên kết nguồn"
+  },
+  "settingTest": {
+    "message": "Kiểm tra kết nối"
+  },
+  "settingTestDesc": {
+    "message": "Gửi một yêu cầu ngắn với cài đặt hiện tại."
+  },
+  "settingTesting": {
+    "message": "Đang kiểm tra…"
+  },
+  "firstRunTitle": {
+    "message": "Chọn hướng dịch"
+  },
+  "firstRunBody": {
+    "message": "Giao diện Obsidian của bạn là tiếng Trung. Dịch ghi chú nước ngoài sang tiếng Trung giản thể? Bạn có thể thay đổi sau trong Cài đặt → DualTran."
+  },
+  "firstRunYes": {
+    "message": "Dịch sang tiếng Trung giản thể (khuyến nghị)"
+  },
+  "firstRunNo": {
+    "message": "Giữ tiếng Anh"
+  },
+  "firstRunLater": {
+    "message": "Để sau"
+  },
   "btnFeedback": {
     "message": "Báo cáo sự cố"
   },

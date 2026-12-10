@@ -1,5 +1,6 @@
 import {
   App,
+  Menu,
   Notice,
   Platform,
   Plugin,
@@ -35,11 +36,23 @@ import {
   type ProviderDef,
 } from "./catalog";
 import { insertBelowSelection, replaceSelectionWith } from "./editorOps";
-import { DEFAULT_SETTINGS, DualTranSettings, LOWEST_REASONING, sanitizeSettings } from "./settings";
+import {
+  DEFAULT_SETTINGS,
+  DualTranSettings,
+  LOWEST_REASONING,
+  sanitizeSettings,
+  type NoteOutputMode,
+} from "./settings";
 import { feedbackEntries, openFeedback } from "./feedback";
-
 import { createObsidianStorage } from "./storage";
 import { LOCALE_CODES, LOCALE_NAMES, createTranslator, obsidianLocale, type Translator } from "./i18n";
+import { planNote, applyResults } from "./noteTranslation";
+import { translatableChars } from "./markdown";
+import { buildOutput, uniquePath } from "./noteOutput";
+import { estimateChars, findPricing } from "./estimate";
+import { TranslateNoteModal, type NoteModalOptions } from "./ui/noteModal";
+import { FirstRunModal } from "./ui/firstRunModal";
+import { SelectionModal } from "./ui/selectionModal";
 
 /** Cache key for the models.dev payload (device-local, see src/storage.ts). */
 const MODELSDEV_CACHE_KEY = "dualtran:modelsdev:v1";
@@ -50,6 +63,12 @@ const MODELSDEV_CACHE_KEY = "dualtran:modelsdev:v1";
  */
 function noticeError(text: string): void {
   new Notice(text, 0);
+}
+
+/** Obsidian exposes `app.commands` at runtime but not in the public typings. */
+function executeCommand(app: App, id: string): void {
+  const host = app as unknown as { commands?: { executeCommandById: (commandId: string) => unknown } };
+  host.commands?.executeCommandById(id);
 }
 
 export default class DualTranPlugin extends Plugin {
@@ -111,6 +130,10 @@ export default class DualTranPlugin extends Plugin {
 
     this.addSettingTab(new DualTranSettingTab(this.app, this));
     this.registerCommands();
+    this.addRibbonIcon("languages", this.t("ribbonTooltip"), (event: MouseEvent) => this.openRibbonMenu(event));
+    this.app.workspace.onLayoutReady(() => {
+      void this.maybeShowFirstRun();
+    });
   }
 
   /**
@@ -140,6 +163,11 @@ export default class DualTranPlugin extends Plugin {
         id: "translate-note",
         name: this.t("cmdTranslateNote"),
         editorCallback: (editor: Editor, ctx: { file: TFile | null }) => this.translateNote(editor, ctx.file),
+      },
+      {
+        id: "translate-selection-view",
+        name: this.t("cmdSelectionView"),
+        editorCallback: (editor: Editor) => this.translateSelectionView(editor),
       },
     ];
     for (const command of commands) {
@@ -224,21 +252,39 @@ export default class DualTranPlugin extends Plugin {
   // ── loading feedback ──────────────────────────────────────────────
 
   private loadingNotice: Notice | null = null;
+  private loadingLabel: HTMLElement | null = null;
 
-  private showLoading(message: string): void {
+  private showLoading(message: string, abort?: AbortController): void {
     this.hideLoading();
-    const notice = new Notice(message, 0);
+    const notice = new Notice("", 0);
     // CSS comes from styles.css (the directory forbids injecting <style>), so the
     // element only needs its class names here.
     notice.messageEl.classList.add("dualtran-loading");
     notice.messageEl.prepend(createSpan({ cls: "dualtran-spinner" }));
+    this.loadingLabel = notice.messageEl.createSpan({ cls: "dualtran-loading-text", text: message });
+    if (abort) {
+      const cancel = notice.messageEl.createEl("button", {
+        cls: "dualtran-notice-cancel",
+        text: this.t("btnCancel"),
+      });
+      cancel.addEventListener("click", (event) => {
+        event.preventDefault();
+        event.stopPropagation();
+        abort.abort();
+      });
+    }
     this.loadingNotice = notice;
+  }
+
+  private updateLoading(message: string): void {
+    if (this.loadingLabel) this.loadingLabel.textContent = message;
   }
 
   private hideLoading(): void {
     if (!this.loadingNotice) return;
     this.loadingNotice.hide();
     this.loadingNotice = null;
+    this.loadingLabel = null;
   }
 
   /** Load the catalogue once; failures leave the pane on the built-in list. */
@@ -300,31 +346,231 @@ export default class DualTranPlugin extends Plugin {
       new Notice(this.t("noticeNoteEmpty"));
       return;
     }
-    // Whole-note mode: split into blank-line separated blocks, translate each
-    // batch through the configured engine, re-join as the new note.
-    const blocks = source.split(/\n{2,}/);
-    this.showLoading(this.t("loadingNote"));
+    if (!file) {
+      new Notice(this.t("noticeNoActiveNote"));
+      return;
+    }
+    new TranslateNoteModal(
+      {
+        app: this.app,
+        t: this.t,
+        languageNames: () => this.languageNames(),
+        estimate: (text) => this.estimateForNote(text),
+        translate: (text, target, options) => this.translateNoteToCopy(text, target, options),
+      },
+      source,
+      file,
+      {
+        mode: this.settings.noteOutputMode,
+        targetLanguage: this.settings.targetLanguage,
+        translateFileName: this.settings.translateFileName,
+        addBacklink: this.settings.addBacklink,
+      }
+    ).open();
+  }
+
+  /** Interface-language name table for the target-language dropdown. */
+  languageNames(): Record<string, string> {
+    const tables = this.languageTables;
+    const fallback = tables.en || {};
+    const wanted = getLanguage().toLowerCase();
+    const exact = Object.keys(tables).find((code) => code.toLowerCase() === wanted);
+    if (exact) return tables[exact];
+    const prefix = wanted.split("-")[0];
+    const near = Object.keys(tables).find((code) => code.toLowerCase().split("-")[0] === prefix);
+    return (near && tables[near]) || fallback;
+  }
+
+  /** Character count + optional price estimate for the whole-note dialog. */
+  estimateForNote(source: string): { chars: number; usd: number | null; free: boolean } {
+    const plan = planNote(source);
+    const chars = translatableChars(plan.parsed);
+    const estimate = estimateChars({ chars, pricing: this.pricingForNote() });
+    return { chars, usd: estimate.usd, free: this.settings.engine === "google" };
+  }
+
+  private pricingForNote() {
+    return findPricing(
+      this.catalog,
+      this.resolveProviderId(this.settings.aiProvider),
+      this.settings.aiModel
+    );
+  }
+
+  /** Called by the modal: persist the chosen defaults, then run the translation. */
+  async translateNoteToCopy(source: string, file: TFile, options: NoteModalOptions): Promise<void> {
+    this.settings.noteOutputMode = options.mode;
+    this.settings.targetLanguage = options.targetLanguage;
+    this.settings.translateFileName = options.translateFileName;
+    this.settings.addBacklink = options.addBacklink;
+    await this.saveSettings();
+    await this.performNoteTranslation(source, file, options);
+  }
+
+  private async performNoteTranslation(source: string, file: TFile, options: NoteModalOptions): Promise<void> {
+    const plan = planNote(source);
+    if (plan.items.length === 0) {
+      new Notice(this.t("noticeNoteEmpty"));
+      return;
+    }
+    const abort = new AbortController();
+    this.showLoading(this.t("loadingNote"), abort);
     try {
-      const translatedBlocks = await this.translateBlocks(blocks);
-      const base = file?.path ?? "Untitled.md";
-      const dir = base.includes("/") ? base.slice(0, base.lastIndexOf("/") + 1) : "";
-      const name = base.slice(base.lastIndexOf("/") + 1).replace(/\.md$/, "");
-      const outPath = `${dir}${name} (${this.settings.targetLanguage}).md`;
-      const content = translatedBlocks.join("\n\n");
-      const existing = this.app.vault.getAbstractFileByPath(outPath);
-      if (existing instanceof TFile) {
-        await this.app.vault.modify(existing, content);
-      } else {
-        await this.app.vault.create(outPath, content);
+      const results = await this.bridge.translateTexts(
+        plan.items.map((item) => item.protectedText),
+        {
+          preservePlaceholders: true,
+          signal: abort.signal,
+          onProgress: (done, total) =>
+            this.updateLoading(this.t("loadingNoteProgress", { DONE: done, TOTAL: total })),
+        }
+      );
+      if (abort.signal.aborted) {
+        new Notice(this.t("noticeCancelled"));
+        return;
+      }
+      const applied = applyResults(plan, results);
+      const translatableSegments = plan.parsed.segments.filter((segment) => segment.texts.length > 0).length;
+      if (translatableSegments > 0 && applied.failedSegments / translatableSegments > 0.3) {
+        throw new Error(
+          this.t("noticeTooManyFailures", {
+            FAILED: applied.failedSegments,
+            TOTAL: translatableSegments,
+          })
+        );
+      }
+      const headingIndex = plan.parsed.segments.findIndex(
+        (segment) => segment.kind === "heading" && segment.texts.length > 0
+      );
+      const translatedTitle = headingIndex >= 0 ? applied.translations[headingIndex]?.[0] ?? null : null;
+      const built = buildOutput({
+        parsed: plan.parsed,
+        translations: applied.translations,
+        mode: options.mode,
+        sourcePath: file.path,
+        sourceName: file.basename,
+        targetLanguage: options.targetLanguage,
+        translatedTitle,
+        translateFileName: options.translateFileName,
+        addBacklink: options.addBacklink,
+      });
+      const outPath = uniquePath(
+        built.path,
+        (candidate) => this.app.vault.getAbstractFileByPath(candidate) !== null
+      );
+      const outFile = await this.app.vault.create(outPath, built.content);
+      if (options.mode === "split") {
+        const leaf = this.app.workspace.getLeaf("split");
+        await leaf.openFile(outFile);
       }
       this.hideLoading();
       new Notice(this.t("noticeWrote", { PATH: outPath }));
+      if (applied.failedSegments > 0) {
+        noticeError(this.t("noticePartial", { FAILED: applied.failedSegments }));
+      }
     } catch (error) {
       this.hideLoading();
       noticeError(this.t("noticeError", { ERROR: error instanceof Error ? error.message : String(error) }));
     } finally {
       this.hideLoading();
     }
+  }
+
+  /** Read-only translation of the current selection; never edits the note. */
+  private async translateSelectionView(editor: Editor): Promise<void> {
+    const selection = editor.getSelection().trim();
+    if (!selection) {
+      new Notice(this.t("noticeNothingSelected"));
+      return;
+    }
+    this.showLoading(this.t("loadingSelection"));
+    try {
+      const [translated] = await this.translateBlocks([selection]);
+      this.hideLoading();
+      new SelectionModal(this, translated ?? "").open();
+    } catch (error) {
+      this.hideLoading();
+      noticeError(this.t("noticeError", { ERROR: error instanceof Error ? error.message : String(error) }));
+    } finally {
+      this.hideLoading();
+    }
+  }
+
+  /** One short request with the configured engine; used by the settings pane. */
+  async testConnection(): Promise<string> {
+    const started = Date.now();
+    const results = await this.bridge.translateTexts([this.t("translateExampleText")]);
+    const failed = results.find((result) => !result.ok);
+    if (failed) throw new Error(failed.error || "Translation failed");
+    return this.t("noticeTestOk", {
+      MODEL: this.settings.engine === "google" ? "Google" : this.settings.aiModel,
+      MS: Date.now() - started,
+    });
+  }
+
+  /** First-run target-language prompt for Chinese users (plan 132 §8.6). */
+  private async maybeShowFirstRun(): Promise<void> {
+    if (this.settings.firstRunDone || this.settings.firstRunSkips >= 2) return;
+    if (this.settings.targetLanguage !== "en") return;
+    const language = String(getLanguage() || "").toLowerCase();
+    if (!language.startsWith("zh")) return;
+    new FirstRunModal({
+      app: this.app,
+      t: this.t,
+      choose: async (targetLanguage) => {
+        this.settings.targetLanguage = targetLanguage;
+        this.settings.firstRunDone = true;
+        await this.saveSettings();
+      },
+      later: async () => {
+        this.settings.firstRunSkips += 1;
+        await this.saveSettings();
+      },
+    }).open();
+  }
+
+  /** Ribbon entry point: a small menu instead of a hidden command-only plugin. */
+  private openRibbonMenu(event: MouseEvent): void {
+    const menu = new Menu();
+    menu.addItem((item) =>
+      item
+        .setTitle(this.t("cmdTranslateNote"))
+        .setIcon("file-output")
+        .onClick(() => this.openNoteModalForActive())
+    );
+    menu.addItem((item) =>
+      item
+        .setTitle(this.t("cmdSelectionView"))
+        .setIcon("languages")
+        .onClick(() => executeCommand(this.app, "dualtran-translate:translate-selection-view"))
+    );
+    menu.addItem((item) =>
+      item
+        .setTitle(this.t("cmdTranslateInsert"))
+        .setIcon("text-cursor-input")
+        .onClick(() => executeCommand(this.app, "dualtran-translate:translate-selection-insert"))
+    );
+    menu.addSeparator();
+    menu.addItem((item) =>
+      item
+        .setTitle(this.t("settingsMenu"))
+        .setIcon("settings")
+        .onClick(() => {
+          executeCommand(this.app, "app:open-settings");
+          const app = this.app as unknown as { setting?: { openTabById: (id: string) => void } };
+          window.setTimeout(() => app.setting?.openTabById(this.manifest.id), 50);
+        })
+    );
+    menu.showAtMouseEvent(event);
+  }
+
+  private openNoteModalForActive(): void {
+    const active = this.app.workspace.activeEditor;
+    if (!active?.editor || !active.file) {
+      new Notice(this.t("noticeNoActiveNote"));
+      return;
+    }
+    void this.translateNote(active.editor, active.file);
   }
 
   async saveSettings(): Promise<void> {
@@ -403,7 +649,7 @@ class DualTranSettingTab extends PluginSettingTab {
       .setName(this.plugin.t("settingTarget"))
       .setDesc(this.plugin.t("settingTargetDesc"))
       .addDropdown((dropdown) => {
-        for (const option of languageOptions({ names: this.languageNames(), current: settings.targetLanguage })) {
+        for (const option of languageOptions({ names: this.plugin.languageNames(), current: settings.targetLanguage })) {
           dropdown.addOption(option.value, option.text);
         }
         dropdown.setValue(settings.targetLanguage).onChange(async (value) => {
@@ -622,6 +868,55 @@ class DualTranSettingTab extends PluginSettingTab {
         }
       });
 
+    new Setting(containerEl).setName(this.plugin.t("sectionNote")).setHeading();
+    new Setting(containerEl)
+      .setName(this.plugin.t("settingOutputMode"))
+      .setDesc(this.plugin.t("settingOutputModeDesc"))
+      .addDropdown((dropdown) => {
+        dropdown.addOption("bilingual", this.plugin.t("noteOutputBilingual"));
+        dropdown.addOption("translation", this.plugin.t("noteOutputTranslation"));
+        dropdown.addOption("split", this.plugin.t("noteOutputSplit"));
+        dropdown.setValue(settings.noteOutputMode).onChange(async (value) => {
+          settings.noteOutputMode = value as NoteOutputMode;
+          await this.plugin.saveSettings();
+        });
+      });
+
+    new Setting(containerEl)
+      .setName(this.plugin.t("settingTranslateTitle"))
+      .addToggle((toggle) =>
+        toggle.setValue(settings.translateFileName).onChange(async (value) => {
+          settings.translateFileName = value;
+          await this.plugin.saveSettings();
+        })
+      );
+
+    new Setting(containerEl)
+      .setName(this.plugin.t("settingBacklink"))
+      .addToggle((toggle) =>
+        toggle.setValue(settings.addBacklink).onChange(async (value) => {
+          settings.addBacklink = value;
+          await this.plugin.saveSettings();
+        })
+      );
+
+    new Setting(containerEl)
+      .setName(this.plugin.t("settingTest"))
+      .setDesc(this.plugin.t("settingTestDesc"))
+      .addButton((button) =>
+        button.setButtonText(this.plugin.t("settingTest")).onClick(async () => {
+          button.setDisabled(true).setButtonText(this.plugin.t("settingTesting"));
+          try {
+            new Notice(await this.plugin.testConnection());
+          } catch (error) {
+            noticeError(
+              this.plugin.t("noticeError", { ERROR: error instanceof Error ? error.message : String(error) })
+            );
+          } finally {
+            button.setDisabled(false).setButtonText(this.plugin.t("settingTest"));
+          }
+        })
+      );
     // Feedback channel (FEEDBACK SPEC 1.0.0, F1–F4): one row, two destinations —
     // a pre-filled GitHub issue and the no-GitHub-account email fallback. The row
     // is rendered from `feedbackEntries()` so the gate asserts the same projection
@@ -711,17 +1006,5 @@ class DualTranSettingTab extends PluginSettingTab {
       this.containerEl.contains(active);
     if (typing) return;
     this.display();
-  }
-
-  /** Language names in Obsidian's own UI language when models.dev-aligned, else English. */
-  private languageNames(): Record<string, string> {
-    const tables = this.plugin.languageTables;
-    const fallback = tables.en || {};
-    const wanted = getLanguage().toLowerCase();
-    const exact = Object.keys(tables).find((code) => code.toLowerCase() === wanted);
-    if (exact) return tables[exact];
-    const prefix = wanted.split("-")[0];
-    const near = Object.keys(tables).find((code) => code.toLowerCase().split("-")[0] === prefix);
-    return (near && tables[near]) || fallback;
   }
 }

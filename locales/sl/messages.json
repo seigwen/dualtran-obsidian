@@ -161,6 +161,120 @@
   "noticeExample": {
     "message": "DualTran: $TEXT$"
   },
+  "cmdSelectionView": {
+    "message": "Prevedi izbor (samo pogled)"
+  },
+  "ribbonTooltip": {
+    "message": "DualTran: prevedi"
+  },
+  "settingsMenu": {
+    "message": "Nastavitve"
+  },
+  "noticeNoActiveNote": {
+    "message": "DualTran: najprej odprite opombo Markdown."
+  },
+  "noticeCancelled": {
+    "message": "DualTran: preklicano."
+  },
+  "noticePartial": {
+    "message": "DualTran: $FAILED$ odstavkov je obdržalo izvirno besedilo."
+  },
+  "noticeTooManyFailures": {
+    "message": "DualTran: preveč odstavkov ni uspelo ($FAILED$/$TOTAL$) — datoteka ni bila zapisana."
+  },
+  "noticeTestOk": {
+    "message": "Povezava OK ($MODEL$, $MS$ ms)"
+  },
+  "loadingNoteProgress": {
+    "message": "DualTran: prevajanje $DONE$/$TOTAL$"
+  },
+  "noteModalTitle": {
+    "message": "Prevedi opombo v kopijo"
+  },
+  "noteOutputMode": {
+    "message": "Izhod"
+  },
+  "noteOutputBilingual": {
+    "message": "Dvojezično (izvirnik + prevod)"
+  },
+  "noteOutputTranslation": {
+    "message": "Samo prevod"
+  },
+  "noteOutputSplit": {
+    "message": "Razdeljen pogled"
+  },
+  "noteEstimate": {
+    "message": "$CHARS$ znakov · $COST$"
+  },
+  "costFree": {
+    "message": "brezplačno"
+  },
+  "costUnknown": {
+    "message": "strošek neznan"
+  },
+  "costEstimate": {
+    "message": "≈ $COST$"
+  },
+  "btnTranslate": {
+    "message": "Prevedi"
+  },
+  "btnCancel": {
+    "message": "Prekliči"
+  },
+  "btnCopy": {
+    "message": "Kopirati"
+  },
+  "btnCopied": {
+    "message": "Kopirano"
+  },
+  "btnCopyFailed": {
+    "message": "Kopiranje ni uspelo"
+  },
+  "btnClose": {
+    "message": "Zapri"
+  },
+  "selectionModalTitle": {
+    "message": "Prevod"
+  },
+  "sectionNote": {
+    "message": "Prevod celotne beležke"
+  },
+  "settingOutputMode": {
+    "message": "Privzeti izhod"
+  },
+  "settingOutputModeDesc": {
+    "message": "Uporabljeno, ko zaženete »Prevedi beležko v kopijo …«."
+  },
+  "settingTranslateTitle": {
+    "message": "Prevedi ime datoteke"
+  },
+  "settingBacklink": {
+    "message": "Dodaj povratno povezavo na vir"
+  },
+  "settingTest": {
+    "message": "Preveri povezavo"
+  },
+  "settingTestDesc": {
+    "message": "Pošlje eno kratko zahtevo s trenutnimi nastavitvami."
+  },
+  "settingTesting": {
+    "message": "Preverjanje…"
+  },
+  "firstRunTitle": {
+    "message": "Izberite smer prevajanja"
+  },
+  "firstRunBody": {
+    "message": "Vaš vmesnik Obsidian je v kitajščini. Ali želite tuje zapiske prevesti v poenostavljeno kitajščino? To lahko pozneje spremenite v Nastavitve → DualTran."
+  },
+  "firstRunYes": {
+    "message": "Prevedi v poenostavljeno kitajščino (priporočeno)"
+  },
+  "firstRunNo": {
+    "message": "Ohrani angleščino"
+  },
+  "firstRunLater": {
+    "message": "Pozneje"
+  },
   "btnFeedback": {
     "message": "Prijavite težavo"
   },

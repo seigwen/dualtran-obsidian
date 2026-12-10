@@ -161,6 +161,120 @@
   "noticeExample": {
     "message": "DualTran: $TEXT$"
   },
+  "cmdSelectionView": {
+    "message": "Vertaal seleksie (slegs aansig)"
+  },
+  "ribbonTooltip": {
+    "message": "DualTran: vertaal"
+  },
+  "settingsMenu": {
+    "message": "Instellings"
+  },
+  "noticeNoActiveNote": {
+    "message": "DualTran: maak eers 'n Markdown-nota oop."
+  },
+  "noticeCancelled": {
+    "message": "DualTran: gekanselleer."
+  },
+  "noticePartial": {
+    "message": "DualTran: $FAILED$ paragrawe het die oorspronklike teks behou."
+  },
+  "noticeTooManyFailures": {
+    "message": "DualTran: te veel paragrawe het misluk ($FAILED$/$TOTAL$) — geen lêer is geskryf nie."
+  },
+  "noticeTestOk": {
+    "message": "Verbinding OK ($MODEL$, $MS$ ms)"
+  },
+  "loadingNoteProgress": {
+    "message": "DualTran: vertaal $DONE$/$TOTAL$"
+  },
+  "noteModalTitle": {
+    "message": "Vertaal nota na 'n kopie"
+  },
+  "noteOutputMode": {
+    "message": "Uitset"
+  },
+  "noteOutputBilingual": {
+    "message": "Tweetalig (oorspronklik + vertaling)"
+  },
+  "noteOutputTranslation": {
+    "message": "Slegs vertaling"
+  },
+  "noteOutputSplit": {
+    "message": "Gesplete aansig"
+  },
+  "noteEstimate": {
+    "message": "$CHARS$ karakters · $COST$"
+  },
+  "costFree": {
+    "message": "gratis"
+  },
+  "costUnknown": {
+    "message": "koste onbekend"
+  },
+  "costEstimate": {
+    "message": "≈ $COST$"
+  },
+  "btnTranslate": {
+    "message": "Vertaal"
+  },
+  "btnCancel": {
+    "message": "Kanselleer"
+  },
+  "btnCopy": {
+    "message": "Kopieer"
+  },
+  "btnCopied": {
+    "message": "Gekopieer"
+  },
+  "btnCopyFailed": {
+    "message": "Kopiëring het misluk"
+  },
+  "btnClose": {
+    "message": "Sluit"
+  },
+  "selectionModalTitle": {
+    "message": "Vertaling"
+  },
+  "sectionNote": {
+    "message": "Volledige nota vertaling"
+  },
+  "settingOutputMode": {
+    "message": "Verstek uitvoer"
+  },
+  "settingOutputModeDesc": {
+    "message": "Word gebruik wanneer jy \"Vertaal nota na 'n kopie…\" uitvoer."
+  },
+  "settingTranslateTitle": {
+    "message": "Vertaal lêernaam"
+  },
+  "settingBacklink": {
+    "message": "Voeg bron-skakel by"
+  },
+  "settingTest": {
+    "message": "Toets verbinding"
+  },
+  "settingTestDesc": {
+    "message": "Stuur een kort versoek met die huidige instellings."
+  },
+  "settingTesting": {
+    "message": "Toets tans…"
+  },
+  "firstRunTitle": {
+    "message": "Kies 'n vertaalrigting"
+  },
+  "firstRunBody": {
+    "message": "Jou Obsidian-koppelvlak is Chinees. Vertaal vreemde notas na Vereenvoudigde Chinees? Jy kan dit later verander in Instellings → DualTran."
+  },
+  "firstRunYes": {
+    "message": "Vertaal na Vereenvoudigde Chinees (aanbeveel)"
+  },
+  "firstRunNo": {
+    "message": "Hou Engels"
+  },
+  "firstRunLater": {
+    "message": "Later"
+  },
   "btnFeedback": {
     "message": "Rapporteer 'n probleem"
   },

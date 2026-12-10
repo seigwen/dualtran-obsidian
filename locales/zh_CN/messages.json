@@ -6,7 +6,7 @@
     "message": "翻译选区（插入到下方）"
   },
   "cmdTranslateNote": {
-    "message": "整篇笔记翻译到新文件"
+    "message": "整篇翻译为副本…"
   },
   "noticeNothingSelected": {
     "message": "DualTran：没有选中内容。"
@@ -160,6 +160,120 @@
   },
   "noticeExample": {
     "message": "DualTran：$TEXT$"
+  },
+  "cmdSelectionView": {
+    "message": "翻译选中并查看"
+  },
+  "ribbonTooltip": {
+    "message": "DualTran：翻译"
+  },
+  "settingsMenu": {
+    "message": "设置"
+  },
+  "noticeNoActiveNote": {
+    "message": "DualTran：请先打开一篇 Markdown 笔记。"
+  },
+  "noticeCancelled": {
+    "message": "DualTran：已取消。"
+  },
+  "noticePartial": {
+    "message": "DualTran：$FAILED$ 段保留原文。"
+  },
+  "noticeTooManyFailures": {
+    "message": "DualTran：失败段落过多（$FAILED$/$TOTAL$），未生成文件。"
+  },
+  "noticeTestOk": {
+    "message": "连接正常（$MODEL$，$MS$ ms）"
+  },
+  "loadingNoteProgress": {
+    "message": "DualTran：正在翻译 $DONE$/$TOTAL$"
+  },
+  "noteModalTitle": {
+    "message": "整篇翻译为副本"
+  },
+  "noteOutputMode": {
+    "message": "输出"
+  },
+  "noteOutputBilingual": {
+    "message": "上下对照（原文+译文，推荐）"
+  },
+  "noteOutputTranslation": {
+    "message": "仅译文副本"
+  },
+  "noteOutputSplit": {
+    "message": "并排分屏"
+  },
+  "noteEstimate": {
+    "message": "$CHARS$ 字符 · $COST$"
+  },
+  "costFree": {
+    "message": "免费"
+  },
+  "costUnknown": {
+    "message": "费用未知"
+  },
+  "costEstimate": {
+    "message": "≈ $COST$"
+  },
+  "btnTranslate": {
+    "message": "开始翻译"
+  },
+  "btnCancel": {
+    "message": "取消"
+  },
+  "btnCopy": {
+    "message": "复制"
+  },
+  "btnCopied": {
+    "message": "已复制"
+  },
+  "btnCopyFailed": {
+    "message": "复制失败"
+  },
+  "btnClose": {
+    "message": "关闭"
+  },
+  "selectionModalTitle": {
+    "message": "译文"
+  },
+  "sectionNote": {
+    "message": "整篇翻译"
+  },
+  "settingOutputMode": {
+    "message": "默认输出"
+  },
+  "settingOutputModeDesc": {
+    "message": "运行「整篇翻译为副本…」时的默认输出方式。"
+  },
+  "settingTranslateTitle": {
+    "message": "翻译文件名"
+  },
+  "settingBacklink": {
+    "message": "添加原文回链"
+  },
+  "settingTest": {
+    "message": "测试连接"
+  },
+  "settingTestDesc": {
+    "message": "用当前设置发送一次短请求。"
+  },
+  "settingTesting": {
+    "message": "测试中…"
+  },
+  "firstRunTitle": {
+    "message": "先选一下翻译方向"
+  },
+  "firstRunBody": {
+    "message": "你的 Obsidian 界面是中文。要把外文笔记翻译成简体中文吗？之后可以在「设置 → DualTran」里修改。"
+  },
+  "firstRunYes": {
+    "message": "翻译成简体中文（推荐）"
+  },
+  "firstRunNo": {
+    "message": "保持英文"
+  },
+  "firstRunLater": {
+    "message": "稍后再说"
   },
   "btnFeedback": {
     "message": "反馈问题"
