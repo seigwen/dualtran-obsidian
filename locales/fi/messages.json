@@ -328,5 +328,122 @@
   },
   "noticeReadingRestored": {
     "message": "DualTran: lukunäkymä palautettu."
+  },
+  "sectionGlossary": {
+    "message": "Sanasto"
+  },
+  "settingGlossary": {
+    "message": "Sanasto"
+  },
+  "settingGlossaryDesc": {
+    "message": "Yksi `source=target` per rivi. $COUNT$ termiä. Käytetään AI-kehotteissa ja tarkassa termien suojauksessa."
+  },
+  "glossaryImport": {
+    "message": "Tuo…"
+  },
+  "glossaryExport": {
+    "message": "Vie"
+  },
+  "noticeGlossaryImported": {
+    "message": "DualTran: tuotu $COUNT$ sanastotermiä."
+  },
+  "noticeGlossaryExported": {
+    "message": "DualTran: sanasto viety tiedostoon $PATH$."
+  },
+  "noticeGlossaryEmpty": {
+    "message": "DualTran: lisää ensin vähintään yksi sanastotermi."
+  },
+  "noticeGlossaryNeedsCopy": {
+    "message": "DualTran: avaa .bilingual.md-kopio (tai käännä tämä muistiinpano kaksikieliseksi kopioksi) termien tarkistamiseksi."
+  },
+  "noticeGlossaryConsistent": {
+    "message": "DualTran: kaikki sanastotermit ovat yhdenmukaisia."
+  },
+  "noticeGlossaryIssues": {
+    "message": "DualTran: $COUNT$ sanasto-ongelmaa."
+  },
+  "sectionBatch": {
+    "message": "Eräkäännös"
+  },
+  "settingBatchLimit": {
+    "message": "Muistiinpanoja erässä"
+  },
+  "settingBatchLimitDesc": {
+    "message": "Enintään 20 muistiinpanoa ajossa; jaa suuremmat kansiot eriin."
+  },
+  "settingBatchConcurrency": {
+    "message": "Rinnakkaiset muistiinpanot"
+  },
+  "settingBatchSkip": {
+    "message": "Ohita olemassa olevat käännökset"
+  },
+  "settingBatchSkipDesc": {
+    "message": "Älä luo toista kopiota, jos tulostiedosto on jo olemassa."
+  },
+  "cmdBatchFolder": {
+    "message": "Käännä kansio…"
+  },
+  "cmdBatchResume": {
+    "message": "Jatka viimeistä erää"
+  },
+  "cmdCheckGlossary": {
+    "message": "Tarkista sanaston yhdenmukaisuus"
+  },
+  "batchModalTitle": {
+    "message": "Käännä kansio"
+  },
+  "batchFolder": {
+    "message": "Kansio"
+  },
+  "batchRootFolder": {
+    "message": "Holvin juuri"
+  },
+  "batchRecursive": {
+    "message": "Sisällytä alikansiot"
+  },
+  "batchSkipExisting": {
+    "message": "Ohita olemassa olevat käännökset"
+  },
+  "batchSkipExistingDesc": {
+    "message": "Ohita muistiinpanot, joiden tulostiedosto on jo olemassa; älä koskaan korvaa."
+  },
+  "batchCalculating": {
+    "message": "Lasketaan…"
+  },
+  "batchStart": {
+    "message": "Aloita käännös"
+  },
+  "batchEstimate": {
+    "message": "$COUNT$ muistiinpanoa · $CHARS$ merkkiä · $COST$"
+  },
+  "batchOverLimit": {
+    "message": "$COUNT$ muistiinpanoa löytyi; tämä ajo sallii $LIMIT$. Jaa kansio pienempiin eriin."
+  },
+  "batchLoading": {
+    "message": "DualTran: käännetään kansiota…"
+  },
+  "batchProgress": {
+    "message": "DualTran: $DONE$/$TOTAL$ muistiinpanoa"
+  },
+  "noticeBatchRunning": {
+    "message": "DualTran: erä on jo käynnissä."
+  },
+  "noticeBatchEmpty": {
+    "message": "DualTran: tässä kansiossa ei ole markdown-muistiinpanoja."
+  },
+  "noticeBatchOverLimit": {
+    "message": "DualTran: tässä kansiossa on yli $LIMIT$ muistiinpanoa; jaa se eriin."
+  },
+  "noticeBatchDone": {
+    "message": "DualTran: erä valmis — $DONE$ käännetty, $SKIPPED$ ohitettu, $FAILED$ epäonnistui."
+  },
+  "noticeBatchPaused": {
+    "message": "DualTran: erä keskeytetty — $PENDING$ muistiinpanoa jäljellä; käytä Jatka viimeistä erää."
+  },
+  "noticeBatchCancelled": {
+    "message": "DualTran: erä peruttu; valmiit muistiinpanot on tallennettu."
+  },
+  "noticeNoBatch": {
+    "message": "DualTran: ei keskeneräistä erää."
   }
 }

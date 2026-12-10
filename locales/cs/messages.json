@@ -328,5 +328,122 @@
   },
   "noticeReadingRestored": {
     "message": "DualTran: zobrazení čtení obnoveno."
+  },
+  "sectionGlossary": {
+    "message": "Glosář"
+  },
+  "settingGlossary": {
+    "message": "Glosář"
+  },
+  "settingGlossaryDesc": {
+    "message": "Jeden `source=target` na řádek. $COUNT$ termínů. Používá se pro AI prompty a přesnou ochranu termínů."
+  },
+  "glossaryImport": {
+    "message": "Importovat…"
+  },
+  "glossaryExport": {
+    "message": "Exportovat"
+  },
+  "noticeGlossaryImported": {
+    "message": "DualTran: importováno $COUNT$ termínů glosáře."
+  },
+  "noticeGlossaryExported": {
+    "message": "DualTran: glosář exportován do $PATH$."
+  },
+  "noticeGlossaryEmpty": {
+    "message": "DualTran: nejprve přidejte alespoň jeden termín glosáře."
+  },
+  "noticeGlossaryNeedsCopy": {
+    "message": "DualTran: otevřete kopii .bilingual.md (nebo přeložte tuto poznámku do dvojjazyčné kopie) pro kontrolu termínů."
+  },
+  "noticeGlossaryConsistent": {
+    "message": "DualTran: všechny termíny glosáře jsou konzistentní."
+  },
+  "noticeGlossaryIssues": {
+    "message": "DualTran: $COUNT$ problémů s glosářem."
+  },
+  "sectionBatch": {
+    "message": "Dávkový překlad"
+  },
+  "settingBatchLimit": {
+    "message": "Poznámky v dávce"
+  },
+  "settingBatchLimitDesc": {
+    "message": "Maximálně 20 poznámek na spuštění; větší složky rozdělte do dávek."
+  },
+  "settingBatchConcurrency": {
+    "message": "Paralelní poznámky"
+  },
+  "settingBatchSkip": {
+    "message": "Přeskočit existující překlady"
+  },
+  "settingBatchSkipDesc": {
+    "message": "Nevytvářet druhou kopii, pokud výstupní soubor již existuje."
+  },
+  "cmdBatchFolder": {
+    "message": "Přeložit složku…"
+  },
+  "cmdBatchResume": {
+    "message": "Pokračovat v poslední dávce"
+  },
+  "cmdCheckGlossary": {
+    "message": "Zkontrolovat konzistenci glosáře"
+  },
+  "batchModalTitle": {
+    "message": "Přeložit složku"
+  },
+  "batchFolder": {
+    "message": "Složka"
+  },
+  "batchRootFolder": {
+    "message": "Kořen trezoru"
+  },
+  "batchRecursive": {
+    "message": "Zahrnout podsložky"
+  },
+  "batchSkipExisting": {
+    "message": "Přeskočit existující překlady"
+  },
+  "batchSkipExistingDesc": {
+    "message": "Přeskočit poznámky, jejichž výstupní soubor již existuje; nikdy nepřepisovat."
+  },
+  "batchCalculating": {
+    "message": "Počítání…"
+  },
+  "batchStart": {
+    "message": "Spustit překlad"
+  },
+  "batchEstimate": {
+    "message": "$COUNT$ poznámek · $CHARS$ znaků · $COST$"
+  },
+  "batchOverLimit": {
+    "message": "Nalezeno $COUNT$ poznámek; toto spuštění povoluje $LIMIT$. Rozdělte složku do menších dávek."
+  },
+  "batchLoading": {
+    "message": "DualTran: překládání složky…"
+  },
+  "batchProgress": {
+    "message": "DualTran: $DONE$/$TOTAL$ poznámek"
+  },
+  "noticeBatchRunning": {
+    "message": "DualTran: dávka již běží."
+  },
+  "noticeBatchEmpty": {
+    "message": "DualTran: v této složce nejsou žádné markdown poznámky."
+  },
+  "noticeBatchOverLimit": {
+    "message": "DualTran: tato složka má více než $LIMIT$ poznámek; rozdělte ji do dávek."
+  },
+  "noticeBatchDone": {
+    "message": "DualTran: dávka dokončena — $DONE$ přeloženo, $SKIPPED$ přeskočeno, $FAILED$ selhalo."
+  },
+  "noticeBatchPaused": {
+    "message": "DualTran: dávka pozastavena — zbývá $PENDING$ poznámek; použijte Pokračovat v poslední dávce."
+  },
+  "noticeBatchCancelled": {
+    "message": "DualTran: dávka zrušena; dokončené poznámky jsou uloženy."
+  },
+  "noticeNoBatch": {
+    "message": "DualTran: žádná nedokončená dávka."
   }
 }

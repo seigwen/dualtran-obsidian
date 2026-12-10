@@ -328,5 +328,122 @@
   },
   "noticeReadingRestored": {
     "message": "DualTran: przywrócono widok czytania."
+  },
+  "sectionGlossary": {
+    "message": "Słownik"
+  },
+  "settingGlossary": {
+    "message": "Słownik"
+  },
+  "settingGlossaryDesc": {
+    "message": "Jedna pozycja `source=target` na linię. $COUNT$ terminów. Używane w promptach AI i do ochrony dokładnych terminów."
+  },
+  "glossaryImport": {
+    "message": "Importuj…"
+  },
+  "glossaryExport": {
+    "message": "Eksportuj"
+  },
+  "noticeGlossaryImported": {
+    "message": "DualTran: zaimportowano $COUNT$ terminów słownika."
+  },
+  "noticeGlossaryExported": {
+    "message": "DualTran: wyeksportowano słownik do $PATH$."
+  },
+  "noticeGlossaryEmpty": {
+    "message": "DualTran: najpierw dodaj co najmniej jeden termin słownika."
+  },
+  "noticeGlossaryNeedsCopy": {
+    "message": "DualTran: otwórz kopię .bilingual.md (lub przetłumacz tę notatkę na kopię dwujęzyczną), aby sprawdzić terminy."
+  },
+  "noticeGlossaryConsistent": {
+    "message": "DualTran: wszystkie terminy słownika są spójne."
+  },
+  "noticeGlossaryIssues": {
+    "message": "DualTran: problemy ze słownikiem: $COUNT$."
+  },
+  "sectionBatch": {
+    "message": "Tłumaczenie wsadowe"
+  },
+  "settingBatchLimit": {
+    "message": "Notatki na partię"
+  },
+  "settingBatchLimitDesc": {
+    "message": "Maksymalnie 20 notatek na uruchomienie; większe foldery podziel na partie."
+  },
+  "settingBatchConcurrency": {
+    "message": "Równoległe notatki"
+  },
+  "settingBatchSkip": {
+    "message": "Pomiń istniejące tłumaczenia"
+  },
+  "settingBatchSkipDesc": {
+    "message": "Nie twórz drugiej kopii, jeśli plik wyjściowy już istnieje."
+  },
+  "cmdBatchFolder": {
+    "message": "Przetłumacz folder…"
+  },
+  "cmdBatchResume": {
+    "message": "Wznów ostatnią partię"
+  },
+  "cmdCheckGlossary": {
+    "message": "Sprawdź spójność słownika"
+  },
+  "batchModalTitle": {
+    "message": "Przetłumacz folder"
+  },
+  "batchFolder": {
+    "message": "Folder"
+  },
+  "batchRootFolder": {
+    "message": "Katalog główny sejfu"
+  },
+  "batchRecursive": {
+    "message": "Uwzględnij podfoldery"
+  },
+  "batchSkipExisting": {
+    "message": "Pomiń istniejące tłumaczenia"
+  },
+  "batchSkipExistingDesc": {
+    "message": "Pomiń notatki, których plik wyjściowy już istnieje; nigdy nie nadpisuj."
+  },
+  "batchCalculating": {
+    "message": "Obliczanie…"
+  },
+  "batchStart": {
+    "message": "Rozpocznij tłumaczenie"
+  },
+  "batchEstimate": {
+    "message": "$COUNT$ notatek · $CHARS$ znaków · $COST$"
+  },
+  "batchOverLimit": {
+    "message": "Znaleziono $COUNT$ notatek; to uruchomienie pozwala na $LIMIT$. Podziel folder na mniejsze partie."
+  },
+  "batchLoading": {
+    "message": "DualTran: tłumaczenie folderu…"
+  },
+  "batchProgress": {
+    "message": "DualTran: $DONE$/$TOTAL$ notatek"
+  },
+  "noticeBatchRunning": {
+    "message": "DualTran: partia jest już uruchomiona."
+  },
+  "noticeBatchEmpty": {
+    "message": "DualTran: brak notatek markdown w tym folderze."
+  },
+  "noticeBatchOverLimit": {
+    "message": "DualTran: ten folder ma więcej niż $LIMIT$ notatek; podziel go na partie."
+  },
+  "noticeBatchDone": {
+    "message": "DualTran: partia zakończona — przetłumaczono $DONE$, pominięto $SKIPPED$, niepowodzenia $FAILED$."
+  },
+  "noticeBatchPaused": {
+    "message": "DualTran: partia wstrzymana — pozostało $PENDING$ notatek; użyj Wznów ostatnią partię."
+  },
+  "noticeBatchCancelled": {
+    "message": "DualTran: partia anulowana; ukończone notatki zostały zapisane."
+  },
+  "noticeNoBatch": {
+    "message": "DualTran: brak nieukończonej partii."
   }
 }

@@ -37,6 +37,9 @@ npm run i18n:check   # 缺键 / 空值 / 丢失占位符 / 中文残留 → 失�
 | `Translate note to a copy…` | 整篇翻译为副本：上下对照 / 仅译文 / 并排分屏 |
 | `Translate this note (reading view)` | 阅读模式：整篇逐段译文显示在原文下方（不改文件） |
 | `Restore original (reading view)` | 阅读模式：移除所有译文，恢复原文显示 |
+| `Translate folder…` | 批量翻译文件夹：最多 20 篇，可预估费用、跳过已有译文、断点续跑 |
+| `Resume last batch` | 继续上次未完成的批量 |
+| `Check glossary consistency` | 检查当前双语副本里的术语是否按术语表翻译 |
 
 整篇翻译会先解析 Markdown：frontmatter、代码块、公式、双链、嵌入、链接、标签、表格分隔行都不会被翻译或破坏；原文一个字都不改；同名文件自动编号，**永不覆盖**。中文界面首次启用会询问是否把目标语言改为简体中文。
 
@@ -51,6 +54,8 @@ npm run i18n:check   # 缺键 / 空值 / 丢失占位符 / 中文残留 → 失�
   选 `Provider default` 则不下发推理参数；只有模型声明了推理档位时才会出现更多选项。
 - **整篇翻译**：默认输出（上下对照 / 仅译文 / 并排分屏）、是否翻译文件名、是否添加原文回链。
 - **阅读模式**：译文样式（左侧强调线 / 引用块 / 弱化 / 虚线下划线）、是否显示右下角浮动翻译按钮。
+- **术语表**：每行 `原文=译文`，导入/导出 `.txt`；AI 与 Google 都会强制使用指定译法。
+- **批量翻译**：每批篇数（最多 20）、并行篇数（1–3）、是否跳过已有译文。
 - **测试连接**：用当前设置发一次短请求，确认 Key/端点可用。
 - 翻译期间右上角会有带转圈和「取消」按钮的进行中提示，完成后自动消失。
 - **AI base URL** 留空即用该服务商的默认端点（输入框里的占位符就是实际会用的地址）。
@@ -85,6 +90,15 @@ extracted from the [DualTran browser extension](https://github.com/seigwen/DualT
   uses CSS `::after`, so it survives reading-view virtual scrolling; the source
   file is never modified.
 - **Restore original (reading view)** — removes every translation attribute.
+- **Translate folder…** — batch translates up to 20 notes, with a cost preflight,
+  skip-existing, failure isolation, and a resumable queue.
+- **Resume last batch** — continues `DualTran/batch-state.json` after a restart.
+- **Check glossary consistency** — scans the current `.bilingual.md` copy and
+  lists paragraphs where a glossary term is missing.
+
+The glossary is stored in `data.json` as `source=target` lines; AI and Google
+both protect terms with `⟦GT:n⟧` tokens, so the target term is exact and never
+translated away by the engine.
 
 The e2e run drives the real Obsidian app and finishes with a language switch
 (settings dropdown path → German settings labels, German command names).
@@ -109,6 +123,8 @@ npm run verify               # test + build + dist guards (manifest/versions/siz
 - `src/editorOps.ts` — pure editor-insertion helpers (Obsidian `Editor`-shaped).
 - `src/readingCore.ts` — Obsidian-free reading-view cache + whole-note translator.
 - `src/readingMode.ts` — reading-view post-processor, map and restore.
+- `src/glossary.ts` — `source=target` parsing, term protection and prompt.
+- `src/batch.ts` — batch selection/state; `src/ui/batchModal.ts` owns the dialog.
 - `src/settings.ts` — settings shape, defaults and sanitization.
 - `src/main.ts` — plugin wiring: commands, settings tab, `requestUrl`-based
   fetch adapter (no CORS on desktop or mobile).

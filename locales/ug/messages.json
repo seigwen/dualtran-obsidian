@@ -328,5 +328,122 @@
   },
   "noticeReadingRestored": {
     "message": "DualTran: ئوقۇش كۆرۈنۈشى ئەسلىگە كەلتۈرۈلدى."
+  },
+  "sectionGlossary": {
+    "message": "ئاتالغۇلار"
+  },
+  "settingGlossary": {
+    "message": "ئاتالغۇلار"
+  },
+  "settingGlossaryDesc": {
+    "message": "ھەر قۇردا بىر `source=target`. $COUNT$ ئاتالغۇ. سۈنئىي ئىدراك تەلەپلىرى ۋە ئاتالغۇلارنى دەل قوغداش ئۈچۈن ئىشلىتىلىدۇ."
+  },
+  "glossaryImport": {
+    "message": "ئەكىرىش…"
+  },
+  "glossaryExport": {
+    "message": "چىقىرىش"
+  },
+  "noticeGlossaryImported": {
+    "message": "DualTran: $COUNT$ ئاتالغۇ ئەكىرىلدى."
+  },
+  "noticeGlossaryExported": {
+    "message": "DualTran: ئاتالغۇلار $PATH$ غا چىقىرىلدى."
+  },
+  "noticeGlossaryEmpty": {
+    "message": "DualTran: ئالدى بىلەن كەم دېگەندە بىر ئاتالغۇ قوشۇڭ."
+  },
+  "noticeGlossaryNeedsCopy": {
+    "message": "DualTran: ئاتالغۇلارنى تەكشۈرۈش ئۈچۈن .bilingual.md كۆچۈرمىسىنى ئېچىڭ (ياكى بۇ خاتىرىنى ئىككى تىللىق كۆچۈرمىگە تەرجىمە قىلىڭ)."
+  },
+  "noticeGlossaryConsistent": {
+    "message": "DualTran: بارلىق ئاتالغۇلار ماس كېلىدۇ."
+  },
+  "noticeGlossaryIssues": {
+    "message": "DualTran: $COUNT$ ئاتالغۇ مەسىلىسى."
+  },
+  "sectionBatch": {
+    "message": "توپ تەرجىمە"
+  },
+  "settingBatchLimit": {
+    "message": "ھەر توپتىكى خاتىرە سانى"
+  },
+  "settingBatchLimitDesc": {
+    "message": "ھەر قېتىملىق ئىجرادا ئەڭ كۆپ 20 خاتىرە؛ چوڭ قىسقۇچلارنى توپلارغا بۆلۈڭ."
+  },
+  "settingBatchConcurrency": {
+    "message": "پاراللېل خاتىرىلەر"
+  },
+  "settingBatchSkip": {
+    "message": "مەۋجۇت تەرجىمىلەرنى ئاتلاش"
+  },
+  "settingBatchSkipDesc": {
+    "message": "چىقىرىش ھۆججىتى مەۋجۇت بولسا ئىككىنچى كۆچۈرمە قۇرماڭ."
+  },
+  "cmdBatchFolder": {
+    "message": "قىسقۇچنى تەرجىمە قىلىش…"
+  },
+  "cmdBatchResume": {
+    "message": "ئاخىرقى توپنى داۋاملاشتۇرۇش"
+  },
+  "cmdCheckGlossary": {
+    "message": "ئاتالغۇلارنىڭ ماسلىقىنى تەكشۈرۈش"
+  },
+  "batchModalTitle": {
+    "message": "قىسقۇچنى تەرجىمە قىلىش"
+  },
+  "batchFolder": {
+    "message": "قىسقۇچ"
+  },
+  "batchRootFolder": {
+    "message": "ئامبار يىلتىزى"
+  },
+  "batchRecursive": {
+    "message": "تارماق قىسقۇچلارنى قوشۇش"
+  },
+  "batchSkipExisting": {
+    "message": "مەۋجۇت تەرجىمىلەرنى ئاتلاش"
+  },
+  "batchSkipExistingDesc": {
+    "message": "چىقىرىش ھۆججىتى مەۋجۇت بولغان خاتىرىلەرنى ئاتلاڭ؛ ھەرگىز قايتا يازماڭ."
+  },
+  "batchCalculating": {
+    "message": "ھېسابلىنىۋاتىدۇ…"
+  },
+  "batchStart": {
+    "message": "تەرجىمىنى باشلاش"
+  },
+  "batchEstimate": {
+    "message": "$COUNT$ خاتىرە · $CHARS$ ھەرپ · $COST$"
+  },
+  "batchOverLimit": {
+    "message": "$COUNT$ خاتىرە تېپىلدى؛ بۇ قېتىملىق ئىجرادا $LIMIT$ خاتىرىگە رۇخسەت قىلىنىدۇ. قىسقۇچنى كىچىكرەك توپلارغا بۆلۈڭ."
+  },
+  "batchLoading": {
+    "message": "DualTran: قىسقۇچ تەرجىمە قىلىنىۋاتىدۇ…"
+  },
+  "batchProgress": {
+    "message": "DualTran: $DONE$/$TOTAL$ خاتىرە"
+  },
+  "noticeBatchRunning": {
+    "message": "DualTran: بىر توپ ئاللىبۇرۇن ئىجرا بولۇۋاتىدۇ."
+  },
+  "noticeBatchEmpty": {
+    "message": "DualTran: بۇ قىسقۇچتا markdown خاتىرىسى يوق."
+  },
+  "noticeBatchOverLimit": {
+    "message": "DualTran: بۇ قىسقۇچتا $LIMIT$ دىن كۆپ خاتىرە بار؛ ئۇنى توپلارغا بۆلۈڭ."
+  },
+  "noticeBatchDone": {
+    "message": "DualTran: توپ تاماملاندى — $DONE$ تەرجىمە قىلىندى، $SKIPPED$ ئاتلاندى، $FAILED$ مەغلۇپ بولدى."
+  },
+  "noticeBatchPaused": {
+    "message": "DualTran: توپ توختىتىلدى — $PENDING$ خاتىرە قالدى؛ ئاخىرقى توپنى داۋاملاشتۇرۇشنى ئىشلىتىڭ."
+  },
+  "noticeBatchCancelled": {
+    "message": "DualTran: توپ بىكار قىلىندى؛ تاماملانغان خاتىرىلەر ساقلاندى."
+  },
+  "noticeNoBatch": {
+    "message": "DualTran: تاماملانمىغان توپ يوق."
   }
 }

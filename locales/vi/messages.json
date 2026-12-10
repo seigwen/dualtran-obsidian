@@ -328,5 +328,122 @@
   },
   "noticeReadingRestored": {
     "message": "DualTran: đã khôi phục chế độ đọc."
+  },
+  "sectionGlossary": {
+    "message": "Bảng thuật ngữ"
+  },
+  "settingGlossary": {
+    "message": "Bảng thuật ngữ"
+  },
+  "settingGlossaryDesc": {
+    "message": "Mỗi dòng một mục `nguồn=đích`. $COUNT$ thuật ngữ. Dùng cho gợi ý AI và bảo vệ thuật ngữ chính xác."
+  },
+  "glossaryImport": {
+    "message": "Nhập…"
+  },
+  "glossaryExport": {
+    "message": "Xuất"
+  },
+  "noticeGlossaryImported": {
+    "message": "DualTran: đã nhập $COUNT$ thuật ngữ bảng thuật ngữ."
+  },
+  "noticeGlossaryExported": {
+    "message": "DualTran: đã xuất bảng thuật ngữ ra $PATH$."
+  },
+  "noticeGlossaryEmpty": {
+    "message": "DualTran: hãy thêm ít nhất một thuật ngữ vào bảng thuật ngữ trước."
+  },
+  "noticeGlossaryNeedsCopy": {
+    "message": "DualTran: mở bản sao .bilingual.md (hoặc dịch ghi chú này thành bản sao song ngữ) để kiểm tra thuật ngữ."
+  },
+  "noticeGlossaryConsistent": {
+    "message": "DualTran: tất cả thuật ngữ trong bảng thuật ngữ đều nhất quán."
+  },
+  "noticeGlossaryIssues": {
+    "message": "DualTran: $COUNT$ vấn đề về bảng thuật ngữ."
+  },
+  "sectionBatch": {
+    "message": "Dịch hàng loạt"
+  },
+  "settingBatchLimit": {
+    "message": "Số ghi chú mỗi lô"
+  },
+  "settingBatchLimitDesc": {
+    "message": "Tối đa 20 ghi chú mỗi lần chạy; chia thư mục lớn thành nhiều lô."
+  },
+  "settingBatchConcurrency": {
+    "message": "Ghi chú song song"
+  },
+  "settingBatchSkip": {
+    "message": "Bỏ qua bản dịch đã có"
+  },
+  "settingBatchSkipDesc": {
+    "message": "Không tạo bản sao thứ hai khi tệp đầu ra đã tồn tại."
+  },
+  "cmdBatchFolder": {
+    "message": "Dịch thư mục…"
+  },
+  "cmdBatchResume": {
+    "message": "Tiếp tục lô trước"
+  },
+  "cmdCheckGlossary": {
+    "message": "Kiểm tra tính nhất quán bảng thuật ngữ"
+  },
+  "batchModalTitle": {
+    "message": "Dịch thư mục"
+  },
+  "batchFolder": {
+    "message": "Thư mục"
+  },
+  "batchRootFolder": {
+    "message": "Thư mục gốc vault"
+  },
+  "batchRecursive": {
+    "message": "Bao gồm thư mục con"
+  },
+  "batchSkipExisting": {
+    "message": "Bỏ qua bản dịch đã có"
+  },
+  "batchSkipExistingDesc": {
+    "message": "Bỏ qua ghi chú có tệp đầu ra đã tồn tại; không bao giờ ghi đè."
+  },
+  "batchCalculating": {
+    "message": "Đang tính…"
+  },
+  "batchStart": {
+    "message": "Bắt đầu dịch"
+  },
+  "batchEstimate": {
+    "message": "$COUNT$ ghi chú · $CHARS$ ký tự · $COST$"
+  },
+  "batchOverLimit": {
+    "message": "Tìm thấy $COUNT$ ghi chú; lần chạy này cho phép $LIMIT$. Hãy chia thư mục thành các lô nhỏ hơn."
+  },
+  "batchLoading": {
+    "message": "DualTran: đang dịch thư mục…"
+  },
+  "batchProgress": {
+    "message": "DualTran: $DONE$/$TOTAL$ ghi chú"
+  },
+  "noticeBatchRunning": {
+    "message": "DualTran: một lô đang chạy."
+  },
+  "noticeBatchEmpty": {
+    "message": "DualTran: không có ghi chú markdown trong thư mục này."
+  },
+  "noticeBatchOverLimit": {
+    "message": "DualTran: thư mục này có hơn $LIMIT$ ghi chú; hãy chia thành các lô."
+  },
+  "noticeBatchDone": {
+    "message": "DualTran: lô hoàn tất — $DONE$ đã dịch, $SKIPPED$ bỏ qua, $FAILED$ thất bại."
+  },
+  "noticeBatchPaused": {
+    "message": "DualTran: lô tạm dừng — còn $PENDING$ ghi chú; dùng Tiếp tục lô trước."
+  },
+  "noticeBatchCancelled": {
+    "message": "DualTran: lô đã hủy; các ghi chú đã hoàn thành được lưu."
+  },
+  "noticeNoBatch": {
+    "message": "DualTran: không có lô chưa hoàn thành."
   }
 }

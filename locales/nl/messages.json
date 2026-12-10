@@ -328,5 +328,122 @@
   },
   "noticeReadingRestored": {
     "message": "DualTran: leesweergave hersteld."
+  },
+  "sectionGlossary": {
+    "message": "Woordenlijst"
+  },
+  "settingGlossary": {
+    "message": "Woordenlijst"
+  },
+  "settingGlossaryDesc": {
+    "message": "Eén `source=target` per regel. $COUNT$ termen. Gebruikt voor AI-prompts en exacte termbeveiliging."
+  },
+  "glossaryImport": {
+    "message": "Importeren…"
+  },
+  "glossaryExport": {
+    "message": "Exporteren"
+  },
+  "noticeGlossaryImported": {
+    "message": "DualTran: $COUNT$ woordenlijsttermen geïmporteerd."
+  },
+  "noticeGlossaryExported": {
+    "message": "DualTran: woordenlijst geëxporteerd naar $PATH$."
+  },
+  "noticeGlossaryEmpty": {
+    "message": "DualTran: voeg eerst minstens één woordenlijstterm toe."
+  },
+  "noticeGlossaryNeedsCopy": {
+    "message": "DualTran: open een .bilingual.md-kopie (of vertaal deze notitie naar een tweetalige kopie) om termen te controleren."
+  },
+  "noticeGlossaryConsistent": {
+    "message": "DualTran: alle woordenlijsttermen zijn consistent."
+  },
+  "noticeGlossaryIssues": {
+    "message": "DualTran: $COUNT$ woordenlijstprobleem/problemen."
+  },
+  "sectionBatch": {
+    "message": "Batchvertaling"
+  },
+  "settingBatchLimit": {
+    "message": "Notities per batch"
+  },
+  "settingBatchLimitDesc": {
+    "message": "Maximaal 20 notities per run; splits grotere mappen in batches."
+  },
+  "settingBatchConcurrency": {
+    "message": "Parallelle notities"
+  },
+  "settingBatchSkip": {
+    "message": "Bestaande vertalingen overslaan"
+  },
+  "settingBatchSkipDesc": {
+    "message": "Maak geen tweede kopie als het uitvoerbestand al bestaat."
+  },
+  "cmdBatchFolder": {
+    "message": "Map vertalen…"
+  },
+  "cmdBatchResume": {
+    "message": "Laatste batch hervatten"
+  },
+  "cmdCheckGlossary": {
+    "message": "Woordenlijstconsistentie controleren"
+  },
+  "batchModalTitle": {
+    "message": "Map vertalen"
+  },
+  "batchFolder": {
+    "message": "Map"
+  },
+  "batchRootFolder": {
+    "message": "Vault-hoofdmap"
+  },
+  "batchRecursive": {
+    "message": "Submappen meenemen"
+  },
+  "batchSkipExisting": {
+    "message": "Bestaande vertalingen overslaan"
+  },
+  "batchSkipExistingDesc": {
+    "message": "Sla notities over waarvan het uitvoerbestand al bestaat; nooit overschrijven."
+  },
+  "batchCalculating": {
+    "message": "Berekenen…"
+  },
+  "batchStart": {
+    "message": "Vertaling starten"
+  },
+  "batchEstimate": {
+    "message": "$COUNT$ notities · $CHARS$ tekens · $COST$"
+  },
+  "batchOverLimit": {
+    "message": "$COUNT$ notities gevonden; deze run staat $LIMIT$ toe. Splits de map in kleinere batches."
+  },
+  "batchLoading": {
+    "message": "DualTran: map vertalen…"
+  },
+  "batchProgress": {
+    "message": "DualTran: $DONE$/$TOTAL$ notities"
+  },
+  "noticeBatchRunning": {
+    "message": "DualTran: er loopt al een batch."
+  },
+  "noticeBatchEmpty": {
+    "message": "DualTran: geen markdown-notities in deze map."
+  },
+  "noticeBatchOverLimit": {
+    "message": "DualTran: deze map bevat meer dan $LIMIT$ notities; splits deze in batches."
+  },
+  "noticeBatchDone": {
+    "message": "DualTran: batch voltooid — $DONE$ vertaald, $SKIPPED$ overgeslagen, $FAILED$ mislukt."
+  },
+  "noticeBatchPaused": {
+    "message": "DualTran: batch gepauzeerd — $PENDING$ notities over; gebruik Laatste batch hervatten."
+  },
+  "noticeBatchCancelled": {
+    "message": "DualTran: batch geannuleerd; voltooide notities zijn opgeslagen."
+  },
+  "noticeNoBatch": {
+    "message": "DualTran: geen onvoltooide batch."
   }
 }

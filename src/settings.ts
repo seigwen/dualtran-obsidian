@@ -2,6 +2,8 @@
  * Settings shape for DualTran for Obsidian. Pure module — no obsidian import,
  * so it stays unit-testable.
  */
+import { sanitizeGlossary, type GlossaryEntry } from "./glossary";
+
 export type Engine = "google" | "ai";
 
 /** Reading-view translation style; all values map to CSS classes. */
@@ -59,6 +61,14 @@ export interface DualTranSettings {
   readingStyle: ReadingStyle;
   /** Show the floating translate button in reading view. */
   readingButton: boolean;
+  /** Library-wide `source=target` terms. */
+  glossary: GlossaryEntry[];
+  /** Maximum notes in one batch (1–20). */
+  batchLimit: number;
+  /** Parallel notes in a batch (1–3). */
+  batchConcurrency: number;
+  /** Skip notes whose canonical output already exists. */
+  batchSkipExisting: boolean;
 }
 
 /**
@@ -84,6 +94,10 @@ export const DEFAULT_SETTINGS: DualTranSettings = {
   firstRunSkips: 0,
   readingStyle: "accent",
   readingButton: true,
+  glossary: [],
+  batchLimit: 20,
+  batchConcurrency: 2,
+  batchSkipExisting: true,
 };
 
 /**
@@ -136,5 +150,13 @@ export function sanitizeSettings(raw: unknown): DualTranSettings {
     settings.readingStyle = source.readingStyle as ReadingStyle;
   }
   if (typeof source.readingButton === "boolean") settings.readingButton = source.readingButton;
+  settings.glossary = sanitizeGlossary(source.glossary);
+  if (typeof source.batchLimit === "number" && Number.isFinite(source.batchLimit)) {
+    settings.batchLimit = Math.min(20, Math.max(1, Math.floor(source.batchLimit)));
+  }
+  if (typeof source.batchConcurrency === "number" && Number.isFinite(source.batchConcurrency)) {
+    settings.batchConcurrency = Math.min(3, Math.max(1, Math.floor(source.batchConcurrency)));
+  }
+  if (typeof source.batchSkipExisting === "boolean") settings.batchSkipExisting = source.batchSkipExisting;
   return settings;
 }

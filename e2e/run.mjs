@@ -83,7 +83,7 @@ async function startMock() {
         const lastUser = Array.isArray(body?.messages)
           ? String(body.messages[body.messages.length - 1]?.content || "")
           : "";
-        const tokens = (lastUser.match(/⟦DT:\d+⟧/g) || []).join(" ");
+        const tokens = (lastUser.match(/⟦(?:DT|GT):\d+⟧/g) || []).join(" ");
         const content = ai.echoTokens && tokens ? `译文 ${tokens}` : ai.content;
         res.writeHead(200, {
           "content-type": "text/event-stream",
@@ -241,7 +241,7 @@ async function main() {
     // 1) commands registered
     const commands = await page.evaluate(() => Object.keys(window.app.commands.commands));
     const pluginCommands = commands.filter((id) => id.startsWith("dualtran-translate:"));
-    assert(pluginCommands.length === 6, `expected 6 plugin commands, got ${pluginCommands.join(", ")}`);
+    assert(pluginCommands.length === 9, `expected 9 plugin commands, got ${pluginCommands.join(", ")}`);
     fs.writeFileSync(path.join(ARTIFACTS, "commands.json"), JSON.stringify(pluginCommands, null, 2));
 
     // 1b) the whole-note command opens the v0.5 dialog (wiring smoke)
@@ -674,6 +674,89 @@ async function main() {
     assert(restored.translations === 0, `restore left ${restored.translations} translation attribute(s)`);
     fs.writeFileSync(path.join(ARTIFACTS, "reading-view.json"), JSON.stringify({ reading, scrolled, second, restored }, null, 2));
     await page.screenshot({ path: path.join(ARTIFACTS, "reading-view-restored.png") });
+
+    // 8) glossary protection reaches the real bridge (AI mock echoes the token)
+    mock.setAi({ status: 200, echoTokens: true, delayMs: 0 });
+    const glossary = await page.evaluate(async (origin) => {
+      const plugin = window.app.plugins.plugins["dualtran-translate"];
+      Object.assign(plugin.settings, {
+        engine: "ai",
+        targetLanguage: "zh-CN",
+        aiProvider: "openai",
+        aiApiKey: "test-key",
+        aiModel: "gpt-5",
+        aiBaseUrl: origin + "/v1",
+        aiReasoningDepth: "high",
+        glossary: [{ source: "neural network", target: "神经网络" }],
+      });
+      await plugin.saveSettings();
+      const [result] = await plugin.bridge.translateTexts(["A neural network."]);
+      return { result, sent: result && result.text };
+    }, mock.origin);
+    assert(glossary.result?.ok, `glossary bridge translation failed: ${JSON.stringify(glossary)}`);
+    assert(glossary.result.text.includes("神经网络"), `glossary target missing: ${JSON.stringify(glossary)}`);
+    assert(!glossary.result.text.includes("⟦GT:"), `glossary token leaked: ${JSON.stringify(glossary)}`);
+
+    // 9) folder batch: two notes, skip-existing on the second run, source untouched
+    const batch = await page.evaluate(async (origin) => {
+      const plugin = window.app.plugins.plugins["dualtran-translate"];
+      Object.assign(plugin.settings, {
+        engine: "ai",
+        targetLanguage: "zh-CN",
+        aiProvider: "openai",
+        aiApiKey: "test-key",
+        aiModel: "gpt-5",
+        aiBaseUrl: origin + "/v1",
+        aiReasoningDepth: "high",
+        glossary: [{ source: "world", target: "世界" }],
+        batchConcurrency: 2,
+      });
+      await plugin.saveSettings();
+      if (!window.app.vault.getAbstractFileByPath("batch")) await window.app.vault.createFolder("batch");
+      const sources = {
+        "batch/a.md": "Hello world from A.\n",
+        "batch/b.md": "Hello world from B.\n",
+      };
+      for (const [path, text] of Object.entries(sources)) {
+        const existing = window.app.vault.getAbstractFileByPath(path);
+        if (existing) await window.app.vault.modify(existing, text);
+        else await window.app.vault.create(path, text);
+      }
+      const beforeA = await window.app.vault.read(window.app.vault.getAbstractFileByPath("batch/a.md"));
+      const beforeB = await window.app.vault.read(window.app.vault.getAbstractFileByPath("batch/b.md"));
+      const options = {
+        folder: "batch",
+        recursive: false,
+        mode: "bilingual",
+        targetLanguage: "zh-CN",
+        skipExisting: true,
+        limit: 20,
+      };
+      await plugin.startBatch(options);
+      const outA = window.app.vault.getAbstractFileByPath("batch/a.bilingual.md");
+      const outB = window.app.vault.getAbstractFileByPath("batch/b.bilingual.md");
+      const firstA = outA ? await window.app.vault.read(outA) : "";
+      const firstB = outB ? await window.app.vault.read(outB) : "";
+      const afterA = await window.app.vault.read(window.app.vault.getAbstractFileByPath("batch/a.md"));
+      const afterB = await window.app.vault.read(window.app.vault.getAbstractFileByPath("batch/b.md"));
+      await plugin.startBatch(options);
+      return {
+        beforeA,
+        beforeB,
+        afterA,
+        afterB,
+        firstA,
+        firstB,
+        secondAExists: !!window.app.vault.getAbstractFileByPath("batch/a.bilingual (2).md"),
+        secondBExists: !!window.app.vault.getAbstractFileByPath("batch/b.bilingual (2).md"),
+        stateCleared: !plugin.batchState,
+        running: plugin.batchRunning,
+      };
+    }, mock.origin);
+    assert(batch.beforeA === batch.afterA && batch.beforeB === batch.afterB, "batch modified a source note");
+    assert(batch.firstA.includes("世界") && batch.firstB.includes("世界"), `batch outputs missing glossary target: ${JSON.stringify(batch)}`);
+    assert(!batch.secondAExists && !batch.secondBExists, "batch overwrote or duplicated an existing output");
+    assert(batch.stateCleared && !batch.running, `batch state was not cleared: ${JSON.stringify(batch)}`);
 
     fs.writeFileSync(path.join(ARTIFACTS, "ok.txt"), "obsidian e2e passed\n");
     console.log("\nObsidian E2E: all checks passed");

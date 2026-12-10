@@ -328,5 +328,122 @@
   },
   "noticeReadingRestored": {
     "message": "DualTran: режим чтения восстановлен."
+  },
+  "sectionGlossary": {
+    "message": "Глоссарий"
+  },
+  "settingGlossary": {
+    "message": "Глоссарий"
+  },
+  "settingGlossaryDesc": {
+    "message": "Одна пара `source=target` на строку. Терминов: $COUNT$. Используется для AI-запросов и точной защиты терминов."
+  },
+  "glossaryImport": {
+    "message": "Импорт…"
+  },
+  "glossaryExport": {
+    "message": "Экспорт"
+  },
+  "noticeGlossaryImported": {
+    "message": "DualTran: импортировано терминов глоссария: $COUNT$."
+  },
+  "noticeGlossaryExported": {
+    "message": "DualTran: глоссарий экспортирован в $PATH$."
+  },
+  "noticeGlossaryEmpty": {
+    "message": "DualTran: сначала добавьте хотя бы один термин глоссария."
+  },
+  "noticeGlossaryNeedsCopy": {
+    "message": "DualTran: откройте копию .bilingual.md (или переведите эту заметку в двуязычную копию), чтобы проверить термины."
+  },
+  "noticeGlossaryConsistent": {
+    "message": "DualTran: все термины глоссария согласованы."
+  },
+  "noticeGlossaryIssues": {
+    "message": "DualTran: проблем с глоссарием: $COUNT$."
+  },
+  "sectionBatch": {
+    "message": "Пакетный перевод"
+  },
+  "settingBatchLimit": {
+    "message": "Заметок в пакете"
+  },
+  "settingBatchLimitDesc": {
+    "message": "Не более 20 заметок за запуск; большие папки разбивайте на пакеты."
+  },
+  "settingBatchConcurrency": {
+    "message": "Параллельных заметок"
+  },
+  "settingBatchSkip": {
+    "message": "Пропускать существующие переводы"
+  },
+  "settingBatchSkipDesc": {
+    "message": "Не создавать вторую копию, если выходной файл уже существует."
+  },
+  "cmdBatchFolder": {
+    "message": "Перевести папку…"
+  },
+  "cmdBatchResume": {
+    "message": "Продолжить последний пакет"
+  },
+  "cmdCheckGlossary": {
+    "message": "Проверить согласованность глоссария"
+  },
+  "batchModalTitle": {
+    "message": "Перевести папку"
+  },
+  "batchFolder": {
+    "message": "Папка"
+  },
+  "batchRootFolder": {
+    "message": "Корень хранилища"
+  },
+  "batchRecursive": {
+    "message": "Включая подпапки"
+  },
+  "batchSkipExisting": {
+    "message": "Пропускать существующие переводы"
+  },
+  "batchSkipExistingDesc": {
+    "message": "Пропускать заметки, для которых выходной файл уже существует; никогда не перезаписывать."
+  },
+  "batchCalculating": {
+    "message": "Вычисление…"
+  },
+  "batchStart": {
+    "message": "Начать перевод"
+  },
+  "batchEstimate": {
+    "message": "Заметок: $COUNT$ · символов: $CHARS$ · $COST$"
+  },
+  "batchOverLimit": {
+    "message": "Найдено заметок: $COUNT$; этот запуск допускает $LIMIT$. Разбейте папку на меньшие пакеты."
+  },
+  "batchLoading": {
+    "message": "DualTran: перевод папки…"
+  },
+  "batchProgress": {
+    "message": "DualTran: $DONE$/$TOTAL$ заметок"
+  },
+  "noticeBatchRunning": {
+    "message": "DualTran: пакет уже выполняется."
+  },
+  "noticeBatchEmpty": {
+    "message": "DualTran: в этой папке нет markdown-заметок."
+  },
+  "noticeBatchOverLimit": {
+    "message": "DualTran: в этой папке больше $LIMIT$ заметок; разбейте её на пакеты."
+  },
+  "noticeBatchDone": {
+    "message": "DualTran: пакет завершён — переведено: $DONE$, пропущено: $SKIPPED$, с ошибкой: $FAILED$."
+  },
+  "noticeBatchPaused": {
+    "message": "DualTran: пакет приостановлен — осталось заметок: $PENDING$; используйте «Продолжить последний пакет»."
+  },
+  "noticeBatchCancelled": {
+    "message": "DualTran: пакет отменён; завершённые заметки сохранены."
+  },
+  "noticeNoBatch": {
+    "message": "DualTran: нет незавершённого пакета."
   }
 }

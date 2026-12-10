@@ -328,5 +328,122 @@
   },
   "noticeReadingRestored": {
     "message": "DualTran: режим читання відновлено."
+  },
+  "sectionGlossary": {
+    "message": "Глосарій"
+  },
+  "settingGlossary": {
+    "message": "Глосарій"
+  },
+  "settingGlossaryDesc": {
+    "message": "Один `source=target` на рядок. Термінів: $COUNT$. Використовується для запитів AI та точного захисту термінів."
+  },
+  "glossaryImport": {
+    "message": "Імпорт…"
+  },
+  "glossaryExport": {
+    "message": "Експорт"
+  },
+  "noticeGlossaryImported": {
+    "message": "DualTran: імпортовано термінів глосарію: $COUNT$."
+  },
+  "noticeGlossaryExported": {
+    "message": "DualTran: глосарій експортовано до $PATH$."
+  },
+  "noticeGlossaryEmpty": {
+    "message": "DualTran: спочатку додайте хоча б один термін глосарію."
+  },
+  "noticeGlossaryNeedsCopy": {
+    "message": "DualTran: відкрийте копію .bilingual.md (або перекладіть цю нотатку в двомовну копію), щоб перевірити терміни."
+  },
+  "noticeGlossaryConsistent": {
+    "message": "DualTran: усі терміни глосарію узгоджені."
+  },
+  "noticeGlossaryIssues": {
+    "message": "DualTran: проблем із глосарієм: $COUNT$."
+  },
+  "sectionBatch": {
+    "message": "Пакетний переклад"
+  },
+  "settingBatchLimit": {
+    "message": "Нотаток у пакеті"
+  },
+  "settingBatchLimitDesc": {
+    "message": "Не більше 20 нотаток за запуск; розділяйте більші папки на пакети."
+  },
+  "settingBatchConcurrency": {
+    "message": "Паралельних нотаток"
+  },
+  "settingBatchSkip": {
+    "message": "Пропускати наявні переклади"
+  },
+  "settingBatchSkipDesc": {
+    "message": "Не створювати другу копію, якщо вихідний файл уже існує."
+  },
+  "cmdBatchFolder": {
+    "message": "Перекласти папку…"
+  },
+  "cmdBatchResume": {
+    "message": "Продовжити останній пакет"
+  },
+  "cmdCheckGlossary": {
+    "message": "Перевірити узгодженість глосарію"
+  },
+  "batchModalTitle": {
+    "message": "Перекласти папку"
+  },
+  "batchFolder": {
+    "message": "Папка"
+  },
+  "batchRootFolder": {
+    "message": "Корінь сховища"
+  },
+  "batchRecursive": {
+    "message": "Включно з підпапками"
+  },
+  "batchSkipExisting": {
+    "message": "Пропускати наявні переклади"
+  },
+  "batchSkipExistingDesc": {
+    "message": "Пропускати нотатки, чий вихідний файл уже існує; ніколи не перезаписувати."
+  },
+  "batchCalculating": {
+    "message": "Обчислення…"
+  },
+  "batchStart": {
+    "message": "Почати переклад"
+  },
+  "batchEstimate": {
+    "message": "$COUNT$ нотаток · $CHARS$ символів · $COST$"
+  },
+  "batchOverLimit": {
+    "message": "Знайдено нотаток: $COUNT$; цей запуск дозволяє $LIMIT$. Розділіть папку на менші пакети."
+  },
+  "batchLoading": {
+    "message": "DualTran: переклад папки…"
+  },
+  "batchProgress": {
+    "message": "DualTran: $DONE$/$TOTAL$ нотаток"
+  },
+  "noticeBatchRunning": {
+    "message": "DualTran: пакет уже виконується."
+  },
+  "noticeBatchEmpty": {
+    "message": "DualTran: у цій папці немає нотаток markdown."
+  },
+  "noticeBatchOverLimit": {
+    "message": "DualTran: у цій папці більше ніж $LIMIT$ нотаток; розділіть її на пакети."
+  },
+  "noticeBatchDone": {
+    "message": "DualTran: пакет завершено — перекладено: $DONE$, пропущено: $SKIPPED$, з помилками: $FAILED$."
+  },
+  "noticeBatchPaused": {
+    "message": "DualTran: пакет призупинено — залишилося нотаток: $PENDING$; скористайтеся «Продовжити останній пакет»."
+  },
+  "noticeBatchCancelled": {
+    "message": "DualTran: пакет скасовано; завершені нотатки збережено."
+  },
+  "noticeNoBatch": {
+    "message": "DualTran: немає незавершеного пакета."
   }
 }

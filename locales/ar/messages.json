@@ -328,5 +328,122 @@
   },
   "noticeReadingRestored": {
     "message": "DualTran: تمت استعادة عرض القراءة."
+  },
+  "sectionGlossary": {
+    "message": "المصطلحات"
+  },
+  "settingGlossary": {
+    "message": "المصطلحات"
+  },
+  "settingGlossaryDesc": {
+    "message": "سطر واحد `source=target` لكل مصطلح. $COUNT$ مصطلح. تُستخدم في مطالبات الذكاء الاصطناعي ولحماية المصطلحات الدقيقة."
+  },
+  "glossaryImport": {
+    "message": "استيراد…"
+  },
+  "glossaryExport": {
+    "message": "تصدير"
+  },
+  "noticeGlossaryImported": {
+    "message": "DualTran: تم استيراد $COUNT$ مصطلح من المصطلحات."
+  },
+  "noticeGlossaryExported": {
+    "message": "DualTran: تم تصدير المصطلحات إلى $PATH$."
+  },
+  "noticeGlossaryEmpty": {
+    "message": "DualTran: أضف مصطلحًا واحدًا على الأقل أولًا."
+  },
+  "noticeGlossaryNeedsCopy": {
+    "message": "DualTran: افتح نسخة .bilingual.md (أو ترجم هذه الملاحظة إلى نسخة ثنائية اللغة) لفحص المصطلحات."
+  },
+  "noticeGlossaryConsistent": {
+    "message": "DualTran: جميع المصطلحات متسقة."
+  },
+  "noticeGlossaryIssues": {
+    "message": "DualTran: $COUNT$ مشكلة في المصطلحات."
+  },
+  "sectionBatch": {
+    "message": "الترجمة الدفعية"
+  },
+  "settingBatchLimit": {
+    "message": "الملاحظات لكل دفعة"
+  },
+  "settingBatchLimitDesc": {
+    "message": "بحد أقصى 20 ملاحظة لكل تشغيل؛ قسّم المجلدات الأكبر إلى دفعات."
+  },
+  "settingBatchConcurrency": {
+    "message": "الملاحظات المتوازية"
+  },
+  "settingBatchSkip": {
+    "message": "تخطي الترجمات الموجودة"
+  },
+  "settingBatchSkipDesc": {
+    "message": "لا تنشئ نسخة ثانية عندما يكون ملف الإخراج موجودًا بالفعل."
+  },
+  "cmdBatchFolder": {
+    "message": "ترجمة مجلد…"
+  },
+  "cmdBatchResume": {
+    "message": "استئناف آخر دفعة"
+  },
+  "cmdCheckGlossary": {
+    "message": "فحص اتساق المصطلحات"
+  },
+  "batchModalTitle": {
+    "message": "ترجمة مجلد"
+  },
+  "batchFolder": {
+    "message": "المجلد"
+  },
+  "batchRootFolder": {
+    "message": "جذر الخزنة"
+  },
+  "batchRecursive": {
+    "message": "تضمين المجلدات الفرعية"
+  },
+  "batchSkipExisting": {
+    "message": "تخطي الترجمات الموجودة"
+  },
+  "batchSkipExistingDesc": {
+    "message": "تخطَّ الملاحظات التي يكون ملف إخراجها موجودًا بالفعل؛ لا تستبدل أبدًا."
+  },
+  "batchCalculating": {
+    "message": "جارٍ الحساب…"
+  },
+  "batchStart": {
+    "message": "بدء الترجمة"
+  },
+  "batchEstimate": {
+    "message": "$COUNT$ ملاحظة · $CHARS$ حرف · $COST$"
+  },
+  "batchOverLimit": {
+    "message": "تم العثور على $COUNT$ ملاحظة؛ يسمح هذا التشغيل بـ $LIMIT$. قسّم المجلد إلى دفعات أصغر."
+  },
+  "batchLoading": {
+    "message": "DualTran: جارٍ ترجمة المجلد…"
+  },
+  "batchProgress": {
+    "message": "DualTran: $DONE$/$TOTAL$ ملاحظة"
+  },
+  "noticeBatchRunning": {
+    "message": "DualTran: هناك دفعة قيد التشغيل بالفعل."
+  },
+  "noticeBatchEmpty": {
+    "message": "DualTran: لا توجد ملاحظات markdown في هذا المجلد."
+  },
+  "noticeBatchOverLimit": {
+    "message": "DualTran: يحتوي هذا المجلد على أكثر من $LIMIT$ ملاحظة؛ قسّمه إلى دفعات."
+  },
+  "noticeBatchDone": {
+    "message": "DualTran: اكتملت الدفعة — $DONE$ مترجمة، $SKIPPED$ متخطاة، $FAILED$ فاشلة."
+  },
+  "noticeBatchPaused": {
+    "message": "DualTran: تم إيقاف الدفعة مؤقتًا — تبقى $PENDING$ ملاحظة؛ استخدم استئناف آخر دفعة."
+  },
+  "noticeBatchCancelled": {
+    "message": "DualTran: تم إلغاء الدفعة؛ الملاحظات المكتملة محفوظة."
+  },
+  "noticeNoBatch": {
+    "message": "DualTran: لا توجد دفعة غير مكتملة."
   }
 }

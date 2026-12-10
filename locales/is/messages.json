@@ -328,5 +328,122 @@
   },
   "noticeReadingRestored": {
     "message": "DualTran: lestrarviðmót endurheimt."
+  },
+  "sectionGlossary": {
+    "message": "Hugtakasafn"
+  },
+  "settingGlossary": {
+    "message": "Hugtakasafn"
+  },
+  "settingGlossaryDesc": {
+    "message": "Eitt `source=target` á hverri línu. $COUNT$ hugtök. Notað fyrir AI-leiðbeiningar og nákvæma hugtakavernd."
+  },
+  "glossaryImport": {
+    "message": "Flytja inn…"
+  },
+  "glossaryExport": {
+    "message": "Flytja út"
+  },
+  "noticeGlossaryImported": {
+    "message": "DualTran: flutti inn $COUNT$ hugtök í hugtakasafn."
+  },
+  "noticeGlossaryExported": {
+    "message": "DualTran: hugtakasafn flutt út í $PATH$."
+  },
+  "noticeGlossaryEmpty": {
+    "message": "DualTran: bættu fyrst við að minnsta kosti einu hugtaki í hugtakasafnið."
+  },
+  "noticeGlossaryNeedsCopy": {
+    "message": "DualTran: opnaðu .bilingual.md afrit (eða þýddu þessa athugasemd í tvítyngt afrit) til að athuga hugtök."
+  },
+  "noticeGlossaryConsistent": {
+    "message": "DualTran: öll hugtök í hugtakasafninu eru samkvæm."
+  },
+  "noticeGlossaryIssues": {
+    "message": "DualTran: $COUNT$ vandamál í hugtakasafni."
+  },
+  "sectionBatch": {
+    "message": "Runuþýðing"
+  },
+  "settingBatchLimit": {
+    "message": "Athugasemdir í runu"
+  },
+  "settingBatchLimitDesc": {
+    "message": "Hámark 20 athugasemdir í hverri keyrslu; skiptu stærri möppum í runur."
+  },
+  "settingBatchConcurrency": {
+    "message": "Samhliða athugasemdir"
+  },
+  "settingBatchSkip": {
+    "message": "Sleppa fyrirliggjandi þýðingum"
+  },
+  "settingBatchSkipDesc": {
+    "message": "Búðu ekki til annað afrit ef úttaksskráin er þegar til."
+  },
+  "cmdBatchFolder": {
+    "message": "Þýða möppu…"
+  },
+  "cmdBatchResume": {
+    "message": "Halda áfram síðustu runu"
+  },
+  "cmdCheckGlossary": {
+    "message": "Athuga samkvæmni hugtakasafns"
+  },
+  "batchModalTitle": {
+    "message": "Þýða möppu"
+  },
+  "batchFolder": {
+    "message": "Mappa"
+  },
+  "batchRootFolder": {
+    "message": "Rót hvelfingar"
+  },
+  "batchRecursive": {
+    "message": "Hafa með undirmöppur"
+  },
+  "batchSkipExisting": {
+    "message": "Sleppa fyrirliggjandi þýðingum"
+  },
+  "batchSkipExistingDesc": {
+    "message": "Sleppa athugasemdum þar sem úttaksskráin er þegar til; skrifa aldrei yfir."
+  },
+  "batchCalculating": {
+    "message": "Reikna…"
+  },
+  "batchStart": {
+    "message": "Hefja þýðingu"
+  },
+  "batchEstimate": {
+    "message": "$COUNT$ athugasemdir · $CHARS$ stafir · $COST$"
+  },
+  "batchOverLimit": {
+    "message": "$COUNT$ athugasemdir fundust; þessi keyrsla leyfir $LIMIT$. Skiptu möppunni í minni runur."
+  },
+  "batchLoading": {
+    "message": "DualTran: þýði möppu…"
+  },
+  "batchProgress": {
+    "message": "DualTran: $DONE$/$TOTAL$ athugasemdir"
+  },
+  "noticeBatchRunning": {
+    "message": "DualTran: runa er þegar í gangi."
+  },
+  "noticeBatchEmpty": {
+    "message": "DualTran: engar markdown-athugasemdir í þessari möppu."
+  },
+  "noticeBatchOverLimit": {
+    "message": "DualTran: þessi mappa hefur fleiri en $LIMIT$ athugasemdir; skiptu henni í runur."
+  },
+  "noticeBatchDone": {
+    "message": "DualTran: runu lokið — $DONE$ þýddar, $SKIPPED$ sleppt, $FAILED$ mistókust."
+  },
+  "noticeBatchPaused": {
+    "message": "DualTran: runu hlé — $PENDING$ athugasemdir eftir; notaðu Halda áfram síðustu runu."
+  },
+  "noticeBatchCancelled": {
+    "message": "DualTran: runu hætt við; loknar athugasemdir eru vistaðar."
+  },
+  "noticeNoBatch": {
+    "message": "DualTran: engin ólokin runa."
   }
 }

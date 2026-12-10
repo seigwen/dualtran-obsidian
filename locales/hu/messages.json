@@ -328,5 +328,122 @@
   },
   "noticeReadingRestored": {
     "message": "DualTran: olvasási nézet visszaállítva."
+  },
+  "sectionGlossary": {
+    "message": "Szójegyzék"
+  },
+  "settingGlossary": {
+    "message": "Szójegyzék"
+  },
+  "settingGlossaryDesc": {
+    "message": "Soronként egy `forrás=cél`. $COUNT$ kifejezés. AI utasításokhoz és pontos kifejezésvédelemhez használatos."
+  },
+  "glossaryImport": {
+    "message": "Importálás…"
+  },
+  "glossaryExport": {
+    "message": "Exportálás"
+  },
+  "noticeGlossaryImported": {
+    "message": "DualTran: $COUNT$ szójegyzék-kifejezés importálva."
+  },
+  "noticeGlossaryExported": {
+    "message": "DualTran: szójegyzék exportálva ide: $PATH$."
+  },
+  "noticeGlossaryEmpty": {
+    "message": "DualTran: először adj hozzá legalább egy szójegyzék-kifejezést."
+  },
+  "noticeGlossaryNeedsCopy": {
+    "message": "DualTran: nyiss meg egy .bilingual.md másolatot (vagy fordítsd le ezt a jegyzetet kétnyelvű másolattá) a kifejezések ellenőrzéséhez."
+  },
+  "noticeGlossaryConsistent": {
+    "message": "DualTran: minden szójegyzék-kifejezés konzisztens."
+  },
+  "noticeGlossaryIssues": {
+    "message": "DualTran: $COUNT$ szójegyzék-probléma."
+  },
+  "sectionBatch": {
+    "message": "Kötegelt fordítás"
+  },
+  "settingBatchLimit": {
+    "message": "Jegyzetek kötegenként"
+  },
+  "settingBatchLimitDesc": {
+    "message": "Futásonként legfeljebb 20 jegyzet; a nagyobb mappákat oszd kötegekre."
+  },
+  "settingBatchConcurrency": {
+    "message": "Párhuzamos jegyzetek"
+  },
+  "settingBatchSkip": {
+    "message": "Meglévő fordítások kihagyása"
+  },
+  "settingBatchSkipDesc": {
+    "message": "Ne hozz létre második másolatot, ha a kimeneti fájl már létezik."
+  },
+  "cmdBatchFolder": {
+    "message": "Mappa fordítása…"
+  },
+  "cmdBatchResume": {
+    "message": "Utolsó köteg folytatása"
+  },
+  "cmdCheckGlossary": {
+    "message": "Szójegyzék konzisztenciájának ellenőrzése"
+  },
+  "batchModalTitle": {
+    "message": "Mappa fordítása"
+  },
+  "batchFolder": {
+    "message": "Mappa"
+  },
+  "batchRootFolder": {
+    "message": "Tárhely gyökere"
+  },
+  "batchRecursive": {
+    "message": "Almappák belefoglalása"
+  },
+  "batchSkipExisting": {
+    "message": "Meglévő fordítások kihagyása"
+  },
+  "batchSkipExistingDesc": {
+    "message": "Hagyd ki azokat a jegyzeteket, amelyek kimeneti fájlja már létezik; soha ne írd felül."
+  },
+  "batchCalculating": {
+    "message": "Számítás…"
+  },
+  "batchStart": {
+    "message": "Fordítás indítása"
+  },
+  "batchEstimate": {
+    "message": "$COUNT$ jegyzet · $CHARS$ karakter · $COST$"
+  },
+  "batchOverLimit": {
+    "message": "$COUNT$ jegyzet található; ez a futás $LIMIT$ jegyzetet engedélyez. Oszd a mappát kisebb kötegekre."
+  },
+  "batchLoading": {
+    "message": "DualTran: mappa fordítása…"
+  },
+  "batchProgress": {
+    "message": "DualTran: $DONE$/$TOTAL$ jegyzet"
+  },
+  "noticeBatchRunning": {
+    "message": "DualTran: már fut egy köteg."
+  },
+  "noticeBatchEmpty": {
+    "message": "DualTran: nincs markdown jegyzet ebben a mappában."
+  },
+  "noticeBatchOverLimit": {
+    "message": "DualTran: ebben a mappában több mint $LIMIT$ jegyzet van; oszd kötegekre."
+  },
+  "noticeBatchDone": {
+    "message": "DualTran: köteg kész — $DONE$ lefordítva, $SKIPPED$ kihagyva, $FAILED$ sikertelen."
+  },
+  "noticeBatchPaused": {
+    "message": "DualTran: köteg szüneteltetve — $PENDING$ jegyzet maradt; használd az Utolsó köteg folytatása parancsot."
+  },
+  "noticeBatchCancelled": {
+    "message": "DualTran: köteg megszakítva; a befejezett jegyzetek mentve."
+  },
+  "noticeNoBatch": {
+    "message": "DualTran: nincs befejezetlen köteg."
   }
 }

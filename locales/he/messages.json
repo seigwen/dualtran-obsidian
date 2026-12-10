@@ -328,5 +328,122 @@
   },
   "noticeReadingRestored": {
     "message": "DualTran: תצוגת הקריאה שוחזרה."
+  },
+  "sectionGlossary": {
+    "message": "מילון מונחים"
+  },
+  "settingGlossary": {
+    "message": "מילון מונחים"
+  },
+  "settingGlossaryDesc": {
+    "message": "שורה אחת של `source=target` לכל מונח. $COUNT$ מונחים. משמש להנחיות AI ולהגנה על מונחים מדויקים."
+  },
+  "glossaryImport": {
+    "message": "ייבוא…"
+  },
+  "glossaryExport": {
+    "message": "ייצוא"
+  },
+  "noticeGlossaryImported": {
+    "message": "DualTran: יובאו $COUNT$ מונחי מילון."
+  },
+  "noticeGlossaryExported": {
+    "message": "DualTran: מילון המונחים יוצא אל $PATH$."
+  },
+  "noticeGlossaryEmpty": {
+    "message": "DualTran: הוסף תחילה לפחות מונח מילון אחד."
+  },
+  "noticeGlossaryNeedsCopy": {
+    "message": "DualTran: פתח עותק .bilingual.md (או תרגם פתק זה לעותק דו-לשוני) כדי לבדוק מונחים."
+  },
+  "noticeGlossaryConsistent": {
+    "message": "DualTran: כל מונחי המילון עקביים."
+  },
+  "noticeGlossaryIssues": {
+    "message": "DualTran: $COUNT$ בעיות מילון."
+  },
+  "sectionBatch": {
+    "message": "תרגום באצווה"
+  },
+  "settingBatchLimit": {
+    "message": "פתקים לכל אצווה"
+  },
+  "settingBatchLimitDesc": {
+    "message": "מקסימום 20 פתקים בכל ריצה; פצל תיקיות גדולות יותר לאצוות."
+  },
+  "settingBatchConcurrency": {
+    "message": "פתקים במקביל"
+  },
+  "settingBatchSkip": {
+    "message": "דלג על תרגומים קיימים"
+  },
+  "settingBatchSkipDesc": {
+    "message": "אל תיצור עותק שני כאשר קובץ הפלט כבר קיים."
+  },
+  "cmdBatchFolder": {
+    "message": "תרגם תיקייה…"
+  },
+  "cmdBatchResume": {
+    "message": "המשך אצווה אחרונה"
+  },
+  "cmdCheckGlossary": {
+    "message": "בדוק עקביות מילון מונחים"
+  },
+  "batchModalTitle": {
+    "message": "תרגם תיקייה"
+  },
+  "batchFolder": {
+    "message": "תיקייה"
+  },
+  "batchRootFolder": {
+    "message": "שורש הכספת"
+  },
+  "batchRecursive": {
+    "message": "כלול תת-תיקיות"
+  },
+  "batchSkipExisting": {
+    "message": "דלג על תרגומים קיימים"
+  },
+  "batchSkipExistingDesc": {
+    "message": "דלג על פתקים שקובץ הפלט שלהם כבר קיים; לעולם אל תדרוס."
+  },
+  "batchCalculating": {
+    "message": "מחשב…"
+  },
+  "batchStart": {
+    "message": "התחל תרגום"
+  },
+  "batchEstimate": {
+    "message": "$COUNT$ פתקים · $CHARS$ תווים · $COST$"
+  },
+  "batchOverLimit": {
+    "message": "נמצאו $COUNT$ פתקים; ריצה זו מאפשרת $LIMIT$. פצל את התיקייה לאצוות קטנות יותר."
+  },
+  "batchLoading": {
+    "message": "DualTran: מתרגם תיקייה…"
+  },
+  "batchProgress": {
+    "message": "DualTran: $DONE$/$TOTAL$ פתקים"
+  },
+  "noticeBatchRunning": {
+    "message": "DualTran: אצווה כבר פועלת."
+  },
+  "noticeBatchEmpty": {
+    "message": "DualTran: אין פתקי Markdown בתיקייה זו."
+  },
+  "noticeBatchOverLimit": {
+    "message": "DualTran: בתיקייה זו יש יותר מ-$LIMIT$ פתקים; פצל אותה לאצוות."
+  },
+  "noticeBatchDone": {
+    "message": "DualTran: האצווה הושלמה — $DONE$ תורגמו, $SKIPPED$ דולגו, $FAILED$ נכשלו."
+  },
+  "noticeBatchPaused": {
+    "message": "DualTran: האצווה הושהתה — נותרו $PENDING$ פתקים; השתמש בהמשך אצווה אחרונה."
+  },
+  "noticeBatchCancelled": {
+    "message": "DualTran: האצווה בוטלה; פתקים שהושלמו נשמרו."
+  },
+  "noticeNoBatch": {
+    "message": "DualTran: אין אצווה לא גמורה."
   }
 }

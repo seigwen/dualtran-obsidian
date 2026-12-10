@@ -328,5 +328,122 @@
   },
   "noticeReadingRestored": {
     "message": "DualTran: læsevisning gendannet."
+  },
+  "sectionGlossary": {
+    "message": "Ordliste"
+  },
+  "settingGlossary": {
+    "message": "Ordliste"
+  },
+  "settingGlossaryDesc": {
+    "message": "Én `source=target` per linje. $COUNT$ termer. Bruges til AI-prompts og præcis termbeskyttelse."
+  },
+  "glossaryImport": {
+    "message": "Importér…"
+  },
+  "glossaryExport": {
+    "message": "Eksportér"
+  },
+  "noticeGlossaryImported": {
+    "message": "DualTran: importerede $COUNT$ ordlistetermer."
+  },
+  "noticeGlossaryExported": {
+    "message": "DualTran: ordliste eksporteret til $PATH$."
+  },
+  "noticeGlossaryEmpty": {
+    "message": "DualTran: tilføj mindst én ordlisteterm først."
+  },
+  "noticeGlossaryNeedsCopy": {
+    "message": "DualTran: åbn en .bilingual.md-kopi (eller oversæt dette notat til en tosproget kopi) for at kontrollere termer."
+  },
+  "noticeGlossaryConsistent": {
+    "message": "DualTran: alle ordlistetermer er konsistente."
+  },
+  "noticeGlossaryIssues": {
+    "message": "DualTran: $COUNT$ ordlisteproblem(er)."
+  },
+  "sectionBatch": {
+    "message": "Batchoversættelse"
+  },
+  "settingBatchLimit": {
+    "message": "Notater pr. batch"
+  },
+  "settingBatchLimitDesc": {
+    "message": "Maksimalt 20 notater pr. kørsel; opdel større mapper i batches."
+  },
+  "settingBatchConcurrency": {
+    "message": "Parallelle notater"
+  },
+  "settingBatchSkip": {
+    "message": "Spring eksisterende oversættelser over"
+  },
+  "settingBatchSkipDesc": {
+    "message": "Opret ikke en ekstra kopi, når outputfilen allerede findes."
+  },
+  "cmdBatchFolder": {
+    "message": "Oversæt mappe…"
+  },
+  "cmdBatchResume": {
+    "message": "Genoptag seneste batch"
+  },
+  "cmdCheckGlossary": {
+    "message": "Kontrollér ordlistekonsistens"
+  },
+  "batchModalTitle": {
+    "message": "Oversæt mappe"
+  },
+  "batchFolder": {
+    "message": "Mappe"
+  },
+  "batchRootFolder": {
+    "message": "Vault-rod"
+  },
+  "batchRecursive": {
+    "message": "Medtag undermapper"
+  },
+  "batchSkipExisting": {
+    "message": "Spring eksisterende oversættelser over"
+  },
+  "batchSkipExistingDesc": {
+    "message": "Spring notater over, hvis outputfilen allerede findes; overskriv aldrig."
+  },
+  "batchCalculating": {
+    "message": "Beregner…"
+  },
+  "batchStart": {
+    "message": "Start oversættelse"
+  },
+  "batchEstimate": {
+    "message": "$COUNT$ notater · $CHARS$ tegn · $COST$"
+  },
+  "batchOverLimit": {
+    "message": "$COUNT$ notater fundet; denne kørsel tillader $LIMIT$. Opdel mappen i mindre batches."
+  },
+  "batchLoading": {
+    "message": "DualTran: oversætter mappe…"
+  },
+  "batchProgress": {
+    "message": "DualTran: $DONE$/$TOTAL$ notater"
+  },
+  "noticeBatchRunning": {
+    "message": "DualTran: en batch kører allerede."
+  },
+  "noticeBatchEmpty": {
+    "message": "DualTran: ingen markdown-notater i denne mappe."
+  },
+  "noticeBatchOverLimit": {
+    "message": "DualTran: denne mappe har mere end $LIMIT$ notater; opdel den i batches."
+  },
+  "noticeBatchDone": {
+    "message": "DualTran: batch færdig — $DONE$ oversat, $SKIPPED$ sprunget over, $FAILED$ mislykket."
+  },
+  "noticeBatchPaused": {
+    "message": "DualTran: batch sat på pause — $PENDING$ notater tilbage; brug Genoptag seneste batch."
+  },
+  "noticeBatchCancelled": {
+    "message": "DualTran: batch annulleret; fuldførte notater er gemt."
+  },
+  "noticeNoBatch": {
+    "message": "DualTran: ingen uafsluttet batch."
   }
 }

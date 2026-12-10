@@ -328,5 +328,122 @@
   },
   "noticeReadingRestored": {
     "message": "DualTran: prikaz za čitanje je vraćen."
+  },
+  "sectionGlossary": {
+    "message": "Pojmovnik"
+  },
+  "settingGlossary": {
+    "message": "Pojmovnik"
+  },
+  "settingGlossaryDesc": {
+    "message": "Jedan `source=target` po liniji. $COUNT$ termina. Koristi se za AI upite i zaštitu tačnih termina."
+  },
+  "glossaryImport": {
+    "message": "Uvezi…"
+  },
+  "glossaryExport": {
+    "message": "Izvezi"
+  },
+  "noticeGlossaryImported": {
+    "message": "DualTran: uvezeno $COUNT$ termina pojmovnika."
+  },
+  "noticeGlossaryExported": {
+    "message": "DualTran: pojmovnik izvezen u $PATH$."
+  },
+  "noticeGlossaryEmpty": {
+    "message": "DualTran: prvo dodajte barem jedan termin pojmovnika."
+  },
+  "noticeGlossaryNeedsCopy": {
+    "message": "DualTran: otvorite .bilingual.md kopiju (ili prevedite ovu belešku u dvojezičnu kopiju) da biste proverili termine."
+  },
+  "noticeGlossaryConsistent": {
+    "message": "DualTran: svi termini pojmovnika su usklađeni."
+  },
+  "noticeGlossaryIssues": {
+    "message": "DualTran: $COUNT$ problem(a) sa pojmovnikom."
+  },
+  "sectionBatch": {
+    "message": "Grupno prevođenje"
+  },
+  "settingBatchLimit": {
+    "message": "Beleške po grupi"
+  },
+  "settingBatchLimitDesc": {
+    "message": "Najviše 20 beleški po pokretanju; podelite veće fascikle u grupe."
+  },
+  "settingBatchConcurrency": {
+    "message": "Paralelne beleške"
+  },
+  "settingBatchSkip": {
+    "message": "Preskoči postojeće prevode"
+  },
+  "settingBatchSkipDesc": {
+    "message": "Ne pravi drugu kopiju ako izlazni fajl već postoji."
+  },
+  "cmdBatchFolder": {
+    "message": "Prevedi fasciklu…"
+  },
+  "cmdBatchResume": {
+    "message": "Nastavi poslednju grupu"
+  },
+  "cmdCheckGlossary": {
+    "message": "Proveri usklađenost pojmovnika"
+  },
+  "batchModalTitle": {
+    "message": "Prevedi fasciklu"
+  },
+  "batchFolder": {
+    "message": "Fascikla"
+  },
+  "batchRootFolder": {
+    "message": "Koren trezora"
+  },
+  "batchRecursive": {
+    "message": "Uključi podfascikle"
+  },
+  "batchSkipExisting": {
+    "message": "Preskoči postojeće prevode"
+  },
+  "batchSkipExistingDesc": {
+    "message": "Preskoči beleške čiji izlazni fajl već postoji; nikada ne prepisuj."
+  },
+  "batchCalculating": {
+    "message": "Izračunavanje…"
+  },
+  "batchStart": {
+    "message": "Započni prevođenje"
+  },
+  "batchEstimate": {
+    "message": "$COUNT$ beleški · $CHARS$ znakova · $COST$"
+  },
+  "batchOverLimit": {
+    "message": "Pronađeno $COUNT$ beleški; ovo pokretanje dozvoljava $LIMIT$. Podelite fasciklu u manje grupe."
+  },
+  "batchLoading": {
+    "message": "DualTran: prevodim fasciklu…"
+  },
+  "batchProgress": {
+    "message": "DualTran: $DONE$/$TOTAL$ beleški"
+  },
+  "noticeBatchRunning": {
+    "message": "DualTran: grupa je već u toku."
+  },
+  "noticeBatchEmpty": {
+    "message": "DualTran: nema markdown beleški u ovoj fascikli."
+  },
+  "noticeBatchOverLimit": {
+    "message": "DualTran: ova fascikla ima više od $LIMIT$ beleški; podelite je u grupe."
+  },
+  "noticeBatchDone": {
+    "message": "DualTran: grupa završena — $DONE$ prevedeno, $SKIPPED$ preskočeno, $FAILED$ neuspešno."
+  },
+  "noticeBatchPaused": {
+    "message": "DualTran: grupa pauzirana — preostalo $PENDING$ beleški; koristite Nastavi poslednju grupu."
+  },
+  "noticeBatchCancelled": {
+    "message": "DualTran: grupa otkazana; završene beleške su sačuvane."
+  },
+  "noticeNoBatch": {
+    "message": "DualTran: nema nedovršene grupe."
   }
 }

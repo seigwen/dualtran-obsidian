@@ -328,5 +328,122 @@
   },
   "noticeReadingRestored": {
     "message": "DualTran: lees-aansig herstel."
+  },
+  "sectionGlossary": {
+    "message": "Woordelys"
+  },
+  "settingGlossary": {
+    "message": "Woordelys"
+  },
+  "settingGlossaryDesc": {
+    "message": "Een `source=target` per reël. $COUNT$ terme. Word gebruik vir KI-opdragte en presiese termbeskerming."
+  },
+  "glossaryImport": {
+    "message": "Voer in…"
+  },
+  "glossaryExport": {
+    "message": "Voer uit"
+  },
+  "noticeGlossaryImported": {
+    "message": "DualTran: $COUNT$ woordelysterme ingevoer."
+  },
+  "noticeGlossaryExported": {
+    "message": "DualTran: woordelys uitgevoer na $PATH$."
+  },
+  "noticeGlossaryEmpty": {
+    "message": "DualTran: voeg eers ten minste een woordelysterm by."
+  },
+  "noticeGlossaryNeedsCopy": {
+    "message": "DualTran: maak 'n .bilingual.md-kopie oop (of vertaal hierdie nota na 'n tweetalige kopie) om terme na te gaan."
+  },
+  "noticeGlossaryConsistent": {
+    "message": "DualTran: alle woordelysterme is konsekwent."
+  },
+  "noticeGlossaryIssues": {
+    "message": "DualTran: $COUNT$ woordelysprobleem(e)."
+  },
+  "sectionBatch": {
+    "message": "Batchvertaling"
+  },
+  "settingBatchLimit": {
+    "message": "Notas per batch"
+  },
+  "settingBatchLimitDesc": {
+    "message": "Maksimum 20 notas per lopie; verdeel groter gidse in bondels."
+  },
+  "settingBatchConcurrency": {
+    "message": "Parallelle notas"
+  },
+  "settingBatchSkip": {
+    "message": "Slaan bestaande vertalings oor"
+  },
+  "settingBatchSkipDesc": {
+    "message": "Moenie 'n tweede kopie skep wanneer die uitsetlêer reeds bestaan nie."
+  },
+  "cmdBatchFolder": {
+    "message": "Vertaal gids…"
+  },
+  "cmdBatchResume": {
+    "message": "Hervat laaste bondel"
+  },
+  "cmdCheckGlossary": {
+    "message": "Kontroleer woordelyskonsekwentheid"
+  },
+  "batchModalTitle": {
+    "message": "Vertaal gids"
+  },
+  "batchFolder": {
+    "message": "Gids"
+  },
+  "batchRootFolder": {
+    "message": "Kluiswortel"
+  },
+  "batchRecursive": {
+    "message": "Sluit subgidse in"
+  },
+  "batchSkipExisting": {
+    "message": "Slaan bestaande vertalings oor"
+  },
+  "batchSkipExistingDesc": {
+    "message": "Slaan notas oor waarvan die uitsetlêer reeds bestaan; moenie oorskryf nie."
+  },
+  "batchCalculating": {
+    "message": "Bereken…"
+  },
+  "batchStart": {
+    "message": "Begin vertaling"
+  },
+  "batchEstimate": {
+    "message": "$COUNT$ notas · $CHARS$ karakters · $COST$"
+  },
+  "batchOverLimit": {
+    "message": "$COUNT$ notas gevind; hierdie lopie laat $LIMIT$ toe. Verdeel die gids in kleiner bondels."
+  },
+  "batchLoading": {
+    "message": "DualTran: vertaal gids…"
+  },
+  "batchProgress": {
+    "message": "DualTran: $DONE$/$TOTAL$ notas"
+  },
+  "noticeBatchRunning": {
+    "message": "DualTran: 'n bondel is reeds aan die gang."
+  },
+  "noticeBatchEmpty": {
+    "message": "DualTran: geen markdown-notas in hierdie gids nie."
+  },
+  "noticeBatchOverLimit": {
+    "message": "DualTran: hierdie gids het meer as $LIMIT$ notas; verdeel dit in bondels."
+  },
+  "noticeBatchDone": {
+    "message": "DualTran: bondel voltooi — $DONE$ vertaal, $SKIPPED$ oorgeslaan, $FAILED$ misluk."
+  },
+  "noticeBatchPaused": {
+    "message": "DualTran: bondel onderbreek — $PENDING$ notas oor; gebruik Hervat laaste bondel."
+  },
+  "noticeBatchCancelled": {
+    "message": "DualTran: bondel gekanselleer; voltooide notas is gestoor."
+  },
+  "noticeNoBatch": {
+    "message": "DualTran: geen onvoltooide bondel nie."
   }
 }

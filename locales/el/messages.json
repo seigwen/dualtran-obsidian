@@ -328,5 +328,122 @@
   },
   "noticeReadingRestored": {
     "message": "DualTran: η προβολή ανάγνωσης επαναφέρθηκε."
+  },
+  "sectionGlossary": {
+    "message": "Γλωσσάρι"
+  },
+  "settingGlossary": {
+    "message": "Γλωσσάρι"
+  },
+  "settingGlossaryDesc": {
+    "message": "Ένα `source=target` ανά γραμμή. $COUNT$ όροι. Χρησιμοποιείται για προτροπές AI και ακριβή προστασία όρων."
+  },
+  "glossaryImport": {
+    "message": "Εισαγωγή…"
+  },
+  "glossaryExport": {
+    "message": "Εξαγωγή"
+  },
+  "noticeGlossaryImported": {
+    "message": "DualTran: εισήχθησαν $COUNT$ όροι γλωσσαρίου."
+  },
+  "noticeGlossaryExported": {
+    "message": "DualTran: το γλωσσάρι εξήχθη στο $PATH$."
+  },
+  "noticeGlossaryEmpty": {
+    "message": "DualTran: προσθέστε πρώτα τουλάχιστον έναν όρο γλωσσαρίου."
+  },
+  "noticeGlossaryNeedsCopy": {
+    "message": "DualTran: ανοίξτε ένα αντίγραφο .bilingual.md (ή μεταφράστε αυτή τη σημείωση σε δίγλωσσο αντίγραφο) για έλεγχο όρων."
+  },
+  "noticeGlossaryConsistent": {
+    "message": "DualTran: όλοι οι όροι του γλωσσαρίου είναι συνεπείς."
+  },
+  "noticeGlossaryIssues": {
+    "message": "DualTran: $COUNT$ ζήτημα(τα) γλωσσαρίου."
+  },
+  "sectionBatch": {
+    "message": "Μαζική μετάφραση"
+  },
+  "settingBatchLimit": {
+    "message": "Σημειώσεις ανά παρτίδα"
+  },
+  "settingBatchLimitDesc": {
+    "message": "Μέγιστο 20 σημειώσεις ανά εκτέλεση· χωρίστε τους μεγαλύτερους φακέλους σε παρτίδες."
+  },
+  "settingBatchConcurrency": {
+    "message": "Παράλληλες σημειώσεις"
+  },
+  "settingBatchSkip": {
+    "message": "Παράλειψη υπαρχουσών μεταφράσεων"
+  },
+  "settingBatchSkipDesc": {
+    "message": "Να μην δημιουργείται δεύτερο αντίγραφο όταν το αρχείο εξόδου υπάρχει ήδη."
+  },
+  "cmdBatchFolder": {
+    "message": "Μετάφραση φακέλου…"
+  },
+  "cmdBatchResume": {
+    "message": "Συνέχιση τελευταίας παρτίδας"
+  },
+  "cmdCheckGlossary": {
+    "message": "Έλεγχος συνέπειας γλωσσαρίου"
+  },
+  "batchModalTitle": {
+    "message": "Μετάφραση φακέλου"
+  },
+  "batchFolder": {
+    "message": "Φάκελος"
+  },
+  "batchRootFolder": {
+    "message": "Ρίζα θησαυροφυλακίου"
+  },
+  "batchRecursive": {
+    "message": "Συμπερίληψη υποφακέλων"
+  },
+  "batchSkipExisting": {
+    "message": "Παράλειψη υπαρχουσών μεταφράσεων"
+  },
+  "batchSkipExistingDesc": {
+    "message": "Παράλειψη σημειώσεων των οποίων το αρχείο εξόδου υπάρχει ήδη· ποτέ αντικατάσταση."
+  },
+  "batchCalculating": {
+    "message": "Υπολογισμός…"
+  },
+  "batchStart": {
+    "message": "Έναρξη μετάφρασης"
+  },
+  "batchEstimate": {
+    "message": "$COUNT$ σημειώσεις · $CHARS$ χαρακτήρες · $COST$"
+  },
+  "batchOverLimit": {
+    "message": "Βρέθηκαν $COUNT$ σημειώσεις· αυτή η εκτέλεση επιτρέπει $LIMIT$. Χωρίστε τον φάκελο σε μικρότερες παρτίδες."
+  },
+  "batchLoading": {
+    "message": "DualTran: μετάφραση φακέλου…"
+  },
+  "batchProgress": {
+    "message": "DualTran: $DONE$/$TOTAL$ σημειώσεις"
+  },
+  "noticeBatchRunning": {
+    "message": "DualTran: εκτελείται ήδη μια παρτίδα."
+  },
+  "noticeBatchEmpty": {
+    "message": "DualTran: δεν υπάρχουν σημειώσεις markdown σε αυτόν τον φάκελο."
+  },
+  "noticeBatchOverLimit": {
+    "message": "DualTran: αυτός ο φάκελος έχει περισσότερες από $LIMIT$ σημειώσεις· χωρίστε τον σε παρτίδες."
+  },
+  "noticeBatchDone": {
+    "message": "DualTran: η παρτίδα ολοκληρώθηκε — $DONE$ μεταφράστηκαν, $SKIPPED$ παραλείφθηκαν, $FAILED$ απέτυχαν."
+  },
+  "noticeBatchPaused": {
+    "message": "DualTran: η παρτίδα σε παύση — απομένουν $PENDING$ σημειώσεις· χρησιμοποιήστε Συνέχιση τελευταίας παρτίδας."
+  },
+  "noticeBatchCancelled": {
+    "message": "DualTran: η παρτίδα ακυρώθηκε· οι ολοκληρωμένες σημειώσεις αποθηκεύτηκαν."
+  },
+  "noticeNoBatch": {
+    "message": "DualTran: δεν υπάρχει ημιτελής παρτίδα."
   }
 }

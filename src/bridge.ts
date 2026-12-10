@@ -6,6 +6,13 @@
  * The only real import of the vendored core lives in src/coreAdapter.ts.
  */
 import { LOWEST_REASONING, type DualTranSettings } from "./settings";
+import {
+  glossaryPrompt,
+  protectGlossary,
+  restoreGlossary,
+  selectGlossaryForText,
+  type GlossaryEntry,
+} from "./glossary";
 
 /** English source string for the unconfigured-provider error (overridable). */
 export const PROVIDER_REQUIRED_ERROR = "Choose an AI provider in settings before translating.";
@@ -78,6 +85,8 @@ export interface TranslateOptions {
   preservePlaceholders?: boolean;
   onProgress?: (done: number, total: number) => void;
   signal?: AbortSignal;
+  /** Library glossary; defaults to the settings value at dispatch time. */
+  glossary?: GlossaryEntry[];
 }
 
 /**
@@ -182,16 +191,22 @@ export function createBridge({
       try {
         const targetLanguageName =
           core.codeToLanguageNameInEnglish?.(settings.targetLanguage) || settings.targetLanguage;
-        const prompt = core.buildTranslationMessages({ content, targetLanguageName });
-        const system = options.preservePlaceholders
-          ? `${prompt.system}\n\nKeep every ⟦DT:n⟧ token exactly as written. Do not translate, remove, duplicate, or reorder these tokens.`
-          : prompt.system;
+        const glossaryEntries = selectGlossaryForText(content, options.glossary ?? []);
+        const protectedBlock = protectGlossary(content, glossaryEntries);
+        const prompt = core.buildTranslationMessages({ content: protectedBlock.text, targetLanguageName });
+        let system = prompt.system;
+        const promptGlossary = glossaryPrompt(glossaryEntries);
+        if (promptGlossary) system += `\n\n${promptGlossary}`;
+        if (options.preservePlaceholders) {
+          system +=
+            "\n\nKeep every ⟦DT:n⟧ and ⟦GT:n⟧ token exactly as written. Do not translate, remove, duplicate, or reorder these tokens.";
+        }
         // Message shape mirrors the extension's fetchSSE assembly (system prompt +
         // acknowledgment + content) so translation quality matches the product.
         const messages = [
           { role: "system", content: system },
           { role: "user", content: "I understand. Please give me the text." },
-          { role: "user", content },
+          { role: "user", content: protectedBlock.text },
         ];
         let text = "";
         const reasoningDepth = resolveReasoningDepth
@@ -218,7 +233,11 @@ export function createBridge({
         if (totalChunks === 0) {
           throw new Error("No response from AI provider");
         }
-        results.push({ ok: true, text });
+        const restored = restoreGlossary(text, protectedBlock.placeholders);
+        if (!restored.ok) {
+          throw new Error("The AI provider dropped a glossary token");
+        }
+        results.push({ ok: true, text: restored.text });
       } catch (error) {
         results.push({
           ok: false,
@@ -232,10 +251,17 @@ export function createBridge({
   }
 
   /** Google path: one batched request; a batch failure marks every text failed. */
-  async function translateTextsGoogle(blocks: string[], settings: DualTranSettings): Promise<TextTranslation[]> {
+  async function translateTextsGoogle(
+    blocks: string[],
+    settings: DualTranSettings,
+    options: TranslateOptions
+  ): Promise<TextTranslation[]> {
+    const protectedBlocks = blocks.map((text) =>
+      protectGlossary(text, selectGlossaryForText(text, options.glossary ?? []))
+    );
     try {
       const translated = await core.translateGoogle({
-        sourceArray: blocks,
+        sourceArray: protectedBlocks.map((entry) => entry.text),
         sourceLanguage: settings.sourceLanguage,
         targetLanguage: settings.targetLanguage,
         cache: null,
@@ -243,9 +269,14 @@ export function createBridge({
       });
       return blocks.map((text, index) => {
         const result = translated[index];
-        return result
-          ? { ok: true, text: result }
-          : { ok: false, text, error: "Google returned fewer translations than requested" };
+        if (!result) {
+          return { ok: false, text, error: "Google returned fewer translations than requested" };
+        }
+        const restored = restoreGlossary(result, protectedBlocks[index].placeholders);
+        if (!restored.ok) {
+          return { ok: false, text, error: "Google dropped a glossary token" };
+        }
+        return { ok: true, text: restored.text };
       });
     } catch (error) {
       const message = error instanceof Error ? error.message : String(error);
@@ -257,10 +288,14 @@ export function createBridge({
   async function translateTexts(blocks: string[], options: TranslateOptions = {}): Promise<TextTranslation[]> {
     if (blocks.length === 0) return [];
     const settings = getSettings();
+    const effective: TranslateOptions = {
+      ...options,
+      glossary: options.glossary ?? settings.glossary ?? [],
+    };
     if (settings.engine === "ai") {
-      return translateTextsAi(blocks, settings, options);
+      return translateTextsAi(blocks, settings, effective);
     }
-    return translateTextsGoogle(blocks, settings);
+    return translateTextsGoogle(blocks, settings, effective);
   }
 
   return {
@@ -269,12 +304,12 @@ export function createBridge({
      * (the core builds it); AI streams one request per block. Empty input
      * short-circuits without touching the engine.
      */
-    async translateBlocks(blocks: string[]): Promise<string[]> {
+    async translateBlocks(blocks: string[], options: TranslateOptions = {}): Promise<string[]> {
       const normalized = normalizeBlocks(blocks);
       if (normalized.length === 0) {
         return [];
       }
-      const results = await translateTexts(normalized, {});
+      const results = await translateTexts(normalized, options);
       const failed = results.find((result) => !result.ok);
       if (failed) {
         throw new Error(failed.error || "Translation failed");

@@ -328,5 +328,122 @@
   },
   "noticeReadingRestored": {
     "message": "DualTran: Leseansicht wiederhergestellt."
+  },
+  "sectionGlossary": {
+    "message": "Glossar"
+  },
+  "settingGlossary": {
+    "message": "Glossar"
+  },
+  "settingGlossaryDesc": {
+    "message": "Ein `source=target` pro Zeile. $COUNT$ Begriffe. Wird für KI-Prompts und exakten Begriffsschutz verwendet."
+  },
+  "glossaryImport": {
+    "message": "Importieren…"
+  },
+  "glossaryExport": {
+    "message": "Exportieren"
+  },
+  "noticeGlossaryImported": {
+    "message": "DualTran: $COUNT$ Glossarbegriffe importiert."
+  },
+  "noticeGlossaryExported": {
+    "message": "DualTran: Glossar nach $PATH$ exportiert."
+  },
+  "noticeGlossaryEmpty": {
+    "message": "DualTran: Fügen Sie zuerst mindestens einen Glossarbegriff hinzu."
+  },
+  "noticeGlossaryNeedsCopy": {
+    "message": "DualTran: Öffnen Sie eine .bilingual.md-Kopie (oder übersetzen Sie diese Notiz in eine zweisprachige Kopie), um Begriffe zu prüfen."
+  },
+  "noticeGlossaryConsistent": {
+    "message": "DualTran: Alle Glossarbegriffe sind konsistent."
+  },
+  "noticeGlossaryIssues": {
+    "message": "DualTran: $COUNT$ Glossarproblem(e)."
+  },
+  "sectionBatch": {
+    "message": "Stapelübersetzung"
+  },
+  "settingBatchLimit": {
+    "message": "Notizen pro Stapel"
+  },
+  "settingBatchLimitDesc": {
+    "message": "Maximal 20 Notizen pro Durchlauf; größere Ordner in Stapel aufteilen."
+  },
+  "settingBatchConcurrency": {
+    "message": "Parallele Notizen"
+  },
+  "settingBatchSkip": {
+    "message": "Vorhandene Übersetzungen überspringen"
+  },
+  "settingBatchSkipDesc": {
+    "message": "Keine zweite Kopie erstellen, wenn die Ausgabedatei bereits existiert."
+  },
+  "cmdBatchFolder": {
+    "message": "Ordner übersetzen…"
+  },
+  "cmdBatchResume": {
+    "message": "Letzten Stapel fortsetzen"
+  },
+  "cmdCheckGlossary": {
+    "message": "Glossarkonsistenz prüfen"
+  },
+  "batchModalTitle": {
+    "message": "Ordner übersetzen"
+  },
+  "batchFolder": {
+    "message": "Ordner"
+  },
+  "batchRootFolder": {
+    "message": "Vault-Stammverzeichnis"
+  },
+  "batchRecursive": {
+    "message": "Unterordner einbeziehen"
+  },
+  "batchSkipExisting": {
+    "message": "Vorhandene Übersetzungen überspringen"
+  },
+  "batchSkipExistingDesc": {
+    "message": "Notizen überspringen, deren Ausgabedatei bereits existiert; niemals überschreiben."
+  },
+  "batchCalculating": {
+    "message": "Berechnung…"
+  },
+  "batchStart": {
+    "message": "Übersetzung starten"
+  },
+  "batchEstimate": {
+    "message": "$COUNT$ Notizen · $CHARS$ Zeichen · $COST$"
+  },
+  "batchOverLimit": {
+    "message": "$COUNT$ Notizen gefunden; dieser Durchlauf erlaubt $LIMIT$. Teilen Sie den Ordner in kleinere Stapel auf."
+  },
+  "batchLoading": {
+    "message": "DualTran: Ordner wird übersetzt…"
+  },
+  "batchProgress": {
+    "message": "DualTran: $DONE$/$TOTAL$ Notizen"
+  },
+  "noticeBatchRunning": {
+    "message": "DualTran: Ein Stapel läuft bereits."
+  },
+  "noticeBatchEmpty": {
+    "message": "DualTran: Keine Markdown-Notizen in diesem Ordner."
+  },
+  "noticeBatchOverLimit": {
+    "message": "DualTran: Dieser Ordner enthält mehr als $LIMIT$ Notizen; teilen Sie ihn in Stapel auf."
+  },
+  "noticeBatchDone": {
+    "message": "DualTran: Stapel abgeschlossen — $DONE$ übersetzt, $SKIPPED$ übersprungen, $FAILED$ fehlgeschlagen."
+  },
+  "noticeBatchPaused": {
+    "message": "DualTran: Stapel pausiert — $PENDING$ Notizen verbleiben; verwenden Sie „Letzten Stapel fortsetzen“."
+  },
+  "noticeBatchCancelled": {
+    "message": "DualTran: Stapel abgebrochen; abgeschlossene Notizen sind gespeichert."
+  },
+  "noticeNoBatch": {
+    "message": "DualTran: Kein unvollständiger Stapel."
   }
 }

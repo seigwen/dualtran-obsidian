@@ -328,5 +328,122 @@
   },
   "noticeReadingRestored": {
     "message": "DualTran：閱讀檢視已還原。"
+  },
+  "sectionGlossary": {
+    "message": "術語表"
+  },
+  "settingGlossary": {
+    "message": "術語表"
+  },
+  "settingGlossaryDesc": {
+    "message": "每行一條 `原文=譯文`，共 $COUNT$ 條。AI 會按此翻譯，機翻會做精確術語保護。"
+  },
+  "glossaryImport": {
+    "message": "匯入…"
+  },
+  "glossaryExport": {
+    "message": "匯出"
+  },
+  "noticeGlossaryImported": {
+    "message": "DualTran：已匯入 $COUNT$ 條術語。"
+  },
+  "noticeGlossaryExported": {
+    "message": "DualTran：術語表已匯出到 $PATH$。"
+  },
+  "noticeGlossaryEmpty": {
+    "message": "DualTran：請先新增至少一條術語。"
+  },
+  "noticeGlossaryNeedsCopy": {
+    "message": "DualTran：請開啟 `.bilingual.md` 雙語副本（或先產生本篇的雙語副本）再檢查術語。"
+  },
+  "noticeGlossaryConsistent": {
+    "message": "DualTran：所有術語都一致。"
+  },
+  "noticeGlossaryIssues": {
+    "message": "DualTran：發現 $COUNT$ 處術語不一致。"
+  },
+  "sectionBatch": {
+    "message": "批次翻譯"
+  },
+  "settingBatchLimit": {
+    "message": "每批篇數"
+  },
+  "settingBatchLimitDesc": {
+    "message": "單次最多 20 篇，超過請分批。"
+  },
+  "settingBatchConcurrency": {
+    "message": "平行篇數"
+  },
+  "settingBatchSkip": {
+    "message": "跳過已有譯文"
+  },
+  "settingBatchSkipDesc": {
+    "message": "目標檔案已存在時不再產生副本。"
+  },
+  "cmdBatchFolder": {
+    "message": "批次翻譯資料夾…"
+  },
+  "cmdBatchResume": {
+    "message": "繼續上次批次"
+  },
+  "cmdCheckGlossary": {
+    "message": "檢查術語一致性"
+  },
+  "batchModalTitle": {
+    "message": "批次翻譯"
+  },
+  "batchFolder": {
+    "message": "資料夾"
+  },
+  "batchRootFolder": {
+    "message": "庫根目錄"
+  },
+  "batchRecursive": {
+    "message": "包含子資料夾"
+  },
+  "batchSkipExisting": {
+    "message": "跳過已有譯文"
+  },
+  "batchSkipExistingDesc": {
+    "message": "目標檔案已存在時跳過，永不覆蓋。"
+  },
+  "batchCalculating": {
+    "message": "計算中…"
+  },
+  "batchStart": {
+    "message": "開始翻譯"
+  },
+  "batchEstimate": {
+    "message": "共 $COUNT$ 篇 · $CHARS$ 字元 · $COST$"
+  },
+  "batchOverLimit": {
+    "message": "找到 $COUNT$ 篇，本次上限 $LIMIT$ 篇；請分批。"
+  },
+  "batchLoading": {
+    "message": "DualTran：正在翻譯資料夾…"
+  },
+  "batchProgress": {
+    "message": "DualTran：已完成 $DONE$/$TOTAL$ 篇"
+  },
+  "noticeBatchRunning": {
+    "message": "DualTran：已有批次任務在執行。"
+  },
+  "noticeBatchEmpty": {
+    "message": "DualTran：這個資料夾裡沒有 Markdown 筆記。"
+  },
+  "noticeBatchOverLimit": {
+    "message": "DualTran：這個資料夾超過 $LIMIT$ 篇，請分批。"
+  },
+  "noticeBatchDone": {
+    "message": "DualTran：批次完成：$DONE$ 成功，$SKIPPED$ 跳過，$FAILED$ 失敗。"
+  },
+  "noticeBatchPaused": {
+    "message": "DualTran：批次已暫停：剩餘 $PENDING$ 篇，可用「繼續上次批次」。"
+  },
+  "noticeBatchCancelled": {
+    "message": "DualTran：批次已取消，已完成的筆記已儲存。"
+  },
+  "noticeNoBatch": {
+    "message": "DualTran：沒有未完成的批次任務。"
   }
 }
