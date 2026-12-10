@@ -52,5 +52,7 @@
   "settingTranslateNowDesc": { "message": "Translates one sample sentence with the settings above." },
   "btnTranslateNow": { "message": "Translate now" },
   "translateExampleText": { "message": "Hello, world!" },
-  "noticeExample": { "message": "DualTran: $TEXT$" }
+  "noticeExample": { "message": "DualTran: $TEXT$" },
+  "btnFeedback": { "message": "Report a problem" },
+  "feedbackIntro": { "message": "Found a bug? Open a GitHub issue with your version and system already filled in — or email us instead." }
 }
