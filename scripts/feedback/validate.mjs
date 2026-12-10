@@ -26,7 +26,6 @@ const REPO_RE = /^[A-Za-z0-9_.-]+\/[A-Za-z0-9_.-]+$/;
 const HOST_RE = /^(DualTran-extension|dualtran-[a-z0-9-]+)$/;
 const EMAIL_RE = /^[^\s@<>"]+@[^\s@<>"]+\.[^\s@<>"]+$/;
 const ENTRY_KINDS = new Set(["settings", "command", "popup", "panel", "error-icon"]);
-const REQUIRED_KEYS = ["btnFeedback", "feedbackIntro"];
 const FORBIDDEN = [
   /sk-[A-Za-z0-9_-]{8,}/,
   /api[_-]?key/i,
@@ -103,15 +102,34 @@ function collect(payload, errors) {
       if (parsed) {
         if (parsed.hostname !== "github.com") fail("destinations.issue host is not github.com");
         if (parsed.pathname !== `/${repo}/issues/new`) fail(`destinations.issue path is ${parsed.pathname}`);
+        const formShape = payload.issueShape === "form";
         const title = parsed.searchParams.get("title") || "";
         const body = parsed.searchParams.get("body") || "";
-        if (!title.trim()) fail("destinations.issue has no title prefill");
-        if (!body.trim()) fail("destinations.issue has no body prefill");
-        if (displayName && !body.includes(displayName)) fail("issue body does not name the host");
-        if (version && !body.includes(version)) fail("issue body does not carry the DualTran version");
-        if (!/platform/i.test(body)) fail("issue body has no platform line");
+        if (formShape) {
+          // GitHub issue forms take their prefill field-by-field: template + ids.
+          if (!(parsed.searchParams.get("template") || "").trim()) {
+            fail("form-shaped issue URL has no template= parameter");
+          }
+          if (version && ![...parsed.searchParams.values()].includes(version)) {
+            fail("form-shaped issue URL does not carry the DualTran version in a field");
+          }
+          if (![...parsed.searchParams.keys()].some((key) => /os|platform|browser/i.test(key))) {
+            fail("form-shaped issue URL has no platform/browser field");
+          }
+        } else {
+          if (!title.trim()) fail("destinations.issue has no title prefill");
+          if (!body.trim()) fail("destinations.issue has no body prefill");
+          if (displayName && !body.includes(displayName)) fail("issue body does not name the host");
+          if (version && !body.includes(version)) fail("issue body does not carry the DualTran version");
+          if (!/platform/i.test(body)) fail("issue body has no platform line");
+        }
         for (const pattern of FORBIDDEN) {
           if (pattern.test(title) || pattern.test(body)) fail(`issue prefill matches a forbidden pattern ${pattern}`);
+          if (formShape) {
+            for (const value of parsed.searchParams.values()) {
+              if (pattern.test(value)) fail(`issue form field matches a forbidden pattern ${pattern}`);
+            }
+          }
         }
       }
     }
@@ -156,8 +174,15 @@ function collect(payload, errors) {
     if (!Array.isArray(keys) || keys.length === 0) {
       fail("i18n.keys is empty (F3)");
     } else {
-      for (const key of REQUIRED_KEYS) {
+      const labelKey = typeof i18n.labelKey === "string" && i18n.labelKey ? i18n.labelKey : "btnFeedback";
+      const introKey = typeof i18n.introKey === "string" && i18n.introKey ? i18n.introKey : "feedbackIntro";
+      for (const key of [labelKey, introKey]) {
         if (!keys.includes(key)) fail(`i18n.keys is missing ${key} (F3)`);
+      }
+      for (const [index, entry] of (Array.isArray(entries) ? entries : []).entries()) {
+        if (entry && typeof entry.labelKey === "string" && entry.labelKey && !keys.includes(entry.labelKey)) {
+          fail(`entries[${index}].labelKey ${entry.labelKey} is not in i18n.keys (F3)`);
+        }
       }
     }
     if (!Array.isArray(i18n.missing) || i18n.missing.length !== 0) {
