@@ -274,5 +274,11 @@
   },
   "firstRunLater": {
     "message": "Mais tarde"
+  },
+  "btnFeedback": {
+    "message": "Reportar um problema"
+  },
+  "feedbackIntro": {
+    "message": "Encontrou um erro? Abra um problema no GitHub com a sua versão e sistema já preenchidos — ou envie-nos um email"
   }
 }

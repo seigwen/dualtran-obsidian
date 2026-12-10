@@ -277,6 +277,12 @@ export const LOCALES: Record<string, LocaleCatalogue> = {
     },
     "firstRunLater": {
       "message": "Later"
+    },
+    "btnFeedback": {
+      "message": "Rapporteer 'n probleem"
+    },
+    "feedbackIntro": {
+      "message": "Fout gevind? Open 'n GitHub-kwessie met jou weergawe en stelsel reeds ingevul — of stuur eerder vir ons 'n e-pos"
     }
   },
   "ar": {
@@ -555,6 +561,12 @@ export const LOCALES: Record<string, LocaleCatalogue> = {
     },
     "firstRunLater": {
       "message": "لاحقًا"
+    },
+    "btnFeedback": {
+      "message": "الإبلاغ عن مشكلة"
+    },
+    "feedbackIntro": {
+      "message": "هل وجدت خطأ؟ افتح مشكلة على GitHub مع تعبئة إصدارك ونظامك مسبقًا — أو راسلنا عبر البريد الإلكتروني بدلًا من ذلك."
     }
   },
   "ca": {
@@ -833,6 +845,12 @@ export const LOCALES: Record<string, LocaleCatalogue> = {
     },
     "firstRunLater": {
       "message": "Més tard"
+    },
+    "btnFeedback": {
+      "message": "Informa d'un problema"
+    },
+    "feedbackIntro": {
+      "message": "Has trobat un error? Obre una incidència a GitHub amb la teva versió i sistema ja emplenats, o envia'ns un correu electrònic"
     }
   },
   "cs": {
@@ -1111,6 +1129,12 @@ export const LOCALES: Record<string, LocaleCatalogue> = {
     },
     "firstRunLater": {
       "message": "Později"
+    },
+    "btnFeedback": {
+      "message": "Nahlásit problém"
+    },
+    "feedbackIntro": {
+      "message": "Našli jste chybu? Otevřete issue na GitHubu s již vyplněnou verzí a systémem — nebo nám napište e-mailem."
     }
   },
   "da": {
@@ -1389,6 +1413,12 @@ export const LOCALES: Record<string, LocaleCatalogue> = {
     },
     "firstRunLater": {
       "message": "Senere"
+    },
+    "btnFeedback": {
+      "message": "Rapporter et problem"
+    },
+    "feedbackIntro": {
+      "message": "Fundet en fejl? Opret et GitHub-issue med din version og dit system allerede udfyldt — eller send os en e-mail i stedet."
     }
   },
   "de": {
@@ -1667,6 +1697,12 @@ export const LOCALES: Record<string, LocaleCatalogue> = {
     },
     "firstRunLater": {
       "message": "Später"
+    },
+    "btnFeedback": {
+      "message": "Ein Problem melden"
+    },
+    "feedbackIntro": {
+      "message": "Einen Fehler gefunden? Öffne ein GitHub-Issue mit bereits eingetragener Version und System — oder schreib uns stattdessen eine E-Mail"
     }
   },
   "el": {
@@ -1945,6 +1981,12 @@ export const LOCALES: Record<string, LocaleCatalogue> = {
     },
     "firstRunLater": {
       "message": "Αργότερα"
+    },
+    "btnFeedback": {
+      "message": "Αναφορά προβλήματος"
+    },
+    "feedbackIntro": {
+      "message": "Βρήκατε κάποιο σφάλμα; Ανοίξτε ένα ζήτημα στο GitHub με την έκδοση και το σύστημά σας ήδη συμπληρωμένα — ή στείλτε μας email."
     }
   },
   "en": {
@@ -2223,6 +2265,12 @@ export const LOCALES: Record<string, LocaleCatalogue> = {
     },
     "firstRunLater": {
       "message": "Later"
+    },
+    "btnFeedback": {
+      "message": "Report a problem"
+    },
+    "feedbackIntro": {
+      "message": "Found a bug? Open a GitHub issue with your version and system already filled in — or email us instead."
     }
   },
   "es": {
@@ -2501,6 +2549,12 @@ export const LOCALES: Record<string, LocaleCatalogue> = {
     },
     "firstRunLater": {
       "message": "Más tarde"
+    },
+    "btnFeedback": {
+      "message": "Informar de un problema"
+    },
+    "feedbackIntro": {
+      "message": "¿Encontraste un error? Abre un issue en GitHub con tu versión y sistema ya completados, o escríbenos por correo"
     }
   },
   "fa": {
@@ -2779,6 +2833,12 @@ export const LOCALES: Record<string, LocaleCatalogue> = {
     },
     "firstRunLater": {
       "message": "بعداً"
+    },
+    "btnFeedback": {
+      "message": "یک مشکل را گزارش کنید"
+    },
+    "feedbackIntro": {
+      "message": "باگ پیدا کردید؟ یک ایشو در GitHub باز کنید که نسخه و سیستم شما از قبل در آن پر شده باشد — یا به‌جایش به ما ایمیل بزنید"
     }
   },
   "fi": {
@@ -3057,6 +3117,12 @@ export const LOCALES: Record<string, LocaleCatalogue> = {
     },
     "firstRunLater": {
       "message": "Myöhemmin"
+    },
+    "btnFeedback": {
+      "message": "Ilmoita ongelmasta"
+    },
+    "feedbackIntro": {
+      "message": "Löysitkö virheen? Avaa GitHub-issue, johon versionsi ja järjestelmäsi on jo täytetty — tai lähetä meille sähköpostia."
     }
   },
   "fr": {
@@ -3335,6 +3401,12 @@ export const LOCALES: Record<string, LocaleCatalogue> = {
     },
     "firstRunLater": {
       "message": "Plus tard"
+    },
+    "btnFeedback": {
+      "message": "Signaler un problème"
+    },
+    "feedbackIntro": {
+      "message": "Un bug trouvé ? Ouvrez un ticket GitHub avec votre version et votre système déjà renseignés — ou écrivez-nous plutôt par e-mail."
     }
   },
   "he": {
@@ -3613,6 +3685,12 @@ export const LOCALES: Record<string, LocaleCatalogue> = {
     },
     "firstRunLater": {
       "message": "מאוחר יותר"
+    },
+    "btnFeedback": {
+      "message": "לדווח על בעיה"
+    },
+    "feedbackIntro": {
+      "message": "מצאתם באג? פתחו issue ב-GitHub כשהגרסה והמערכת שלכם כבר ממולאות — או שלחו לנו אימייל במקום"
     }
   },
   "hi": {
@@ -3891,6 +3969,12 @@ export const LOCALES: Record<string, LocaleCatalogue> = {
     },
     "firstRunLater": {
       "message": "बाद में"
+    },
+    "btnFeedback": {
+      "message": "समस्या के बारे में बताएं"
+    },
+    "feedbackIntro": {
+      "message": "बग मिला? अपना संस्करण और सिस्टम पहले से भरकर GitHub पर issue खोलें — या हमें ईमेल करें।"
     }
   },
   "hr": {
@@ -4169,6 +4253,12 @@ export const LOCALES: Record<string, LocaleCatalogue> = {
     },
     "firstRunLater": {
       "message": "Kasnije"
+    },
+    "btnFeedback": {
+      "message": "Prijavi problem"
+    },
+    "feedbackIntro": {
+      "message": "Pronašli ste grešku? Otvorite GitHub issue s već ispunjenom verzijom i sustavom — ili nam radije pošaljite e-mail"
     }
   },
   "hu": {
@@ -4447,6 +4537,12 @@ export const LOCALES: Record<string, LocaleCatalogue> = {
     },
     "firstRunLater": {
       "message": "Később"
+    },
+    "btnFeedback": {
+      "message": "Probléma bejelentése"
+    },
+    "feedbackIntro": {
+      "message": "Hibát talált? Nyisson GitHub-issue-t az verzió és rendszer már kitöltve — vagy írjon nekünk e-mailt helyette."
     }
   },
   "is": {
@@ -4725,6 +4821,12 @@ export const LOCALES: Record<string, LocaleCatalogue> = {
     },
     "firstRunLater": {
       "message": "Síðar"
+    },
+    "btnFeedback": {
+      "message": "Tilkynna vandamál"
+    },
+    "feedbackIntro": {
+      "message": "Fannstu villu? Opnaðu GitHub-issue með útgáfunni þinni og kerfinu þegar fyllt út — eða sendu okkur tölvupóst í staðinn."
     }
   },
   "it": {
@@ -5003,6 +5105,12 @@ export const LOCALES: Record<string, LocaleCatalogue> = {
     },
     "firstRunLater": {
       "message": "Più tardi"
+    },
+    "btnFeedback": {
+      "message": "Segnala un problema"
+    },
+    "feedbackIntro": {
+      "message": "Hai trovato un bug? Apri una segnalazione su GitHub con versione e sistema già compilati — oppure scrivici via email"
     }
   },
   "ja": {
@@ -5281,6 +5389,12 @@ export const LOCALES: Record<string, LocaleCatalogue> = {
     },
     "firstRunLater": {
       "message": "後で"
+    },
+    "btnFeedback": {
+      "message": "問題の報告"
+    },
+    "feedbackIntro": {
+      "message": "バグを見つけましたか？バージョンとシステムを入力済みの状態でGitHub issueを作成するか、メールでお知らせください"
     }
   },
   "ko": {
@@ -5559,6 +5673,12 @@ export const LOCALES: Record<string, LocaleCatalogue> = {
     },
     "firstRunLater": {
       "message": "나중에"
+    },
+    "btnFeedback": {
+      "message": "문제 보고하기"
+    },
+    "feedbackIntro": {
+      "message": "버그를 발견하셨나요? 버전과 시스템이 미리 입력된 상태로 GitHub 이슈를 열거나 이메일로 문의해 주세요"
     }
   },
   "lv": {
@@ -5837,6 +5957,12 @@ export const LOCALES: Record<string, LocaleCatalogue> = {
     },
     "firstRunLater": {
       "message": "Vēlāk"
+    },
+    "btnFeedback": {
+      "message": "Ziņot par problēmu"
+    },
+    "feedbackIntro": {
+      "message": "Atradāt kļūdu? Atveriet GitHub problēmu ar jau aizpildītu versiju un sistēmu — vai arī rakstiet mums pa e-pastu."
     }
   },
   "nl": {
@@ -6115,6 +6241,12 @@ export const LOCALES: Record<string, LocaleCatalogue> = {
     },
     "firstRunLater": {
       "message": "Later"
+    },
+    "btnFeedback": {
+      "message": "Meld een probleem"
+    },
+    "feedbackIntro": {
+      "message": "Een bug gevonden? Open een GitHub-issue met je versie en systeem al ingevuld — of stuur ons een e-mail"
     }
   },
   "no": {
@@ -6393,6 +6525,12 @@ export const LOCALES: Record<string, LocaleCatalogue> = {
     },
     "firstRunLater": {
       "message": "Senere"
+    },
+    "btnFeedback": {
+      "message": "Rapporter et problem"
+    },
+    "feedbackIntro": {
+      "message": "Funnet en feil? Åpne en GitHub-sak med versjonen og systemet ditt allerede fylt ut – eller send oss en e-post i stedet."
     }
   },
   "pl": {
@@ -6671,6 +6809,12 @@ export const LOCALES: Record<string, LocaleCatalogue> = {
     },
     "firstRunLater": {
       "message": "Później"
+    },
+    "btnFeedback": {
+      "message": "Zgłoś problem"
+    },
+    "feedbackIntro": {
+      "message": "Znalazłeś błąd? Otwórz zgłoszenie na GitHubie z już wypełnioną wersją i systemem — albo napisz do nas e-mailem"
     }
   },
   "pt_BR": {
@@ -6949,6 +7093,12 @@ export const LOCALES: Record<string, LocaleCatalogue> = {
     },
     "firstRunLater": {
       "message": "Depois"
+    },
+    "btnFeedback": {
+      "message": "Reportar um problema"
+    },
+    "feedbackIntro": {
+      "message": "Encontrou um bug? Abra uma issue no GitHub com sua versão e sistema já preenchidos — ou envie um e-mail para nós"
     }
   },
   "pt_PT": {
@@ -7227,6 +7377,12 @@ export const LOCALES: Record<string, LocaleCatalogue> = {
     },
     "firstRunLater": {
       "message": "Mais tarde"
+    },
+    "btnFeedback": {
+      "message": "Reportar um problema"
+    },
+    "feedbackIntro": {
+      "message": "Encontrou um erro? Abra um problema no GitHub com a sua versão e sistema já preenchidos — ou envie-nos um email"
     }
   },
   "ro": {
@@ -7505,6 +7661,12 @@ export const LOCALES: Record<string, LocaleCatalogue> = {
     },
     "firstRunLater": {
       "message": "Mai târziu"
+    },
+    "btnFeedback": {
+      "message": "Raportează o problemă"
+    },
+    "feedbackIntro": {
+      "message": "Ai găsit o eroare? Deschide un tichet pe GitHub cu versiunea și sistemul deja completate — sau trimite-ne un e-mail"
     }
   },
   "ru": {
@@ -7783,6 +7945,12 @@ export const LOCALES: Record<string, LocaleCatalogue> = {
     },
     "firstRunLater": {
       "message": "Позже"
+    },
+    "btnFeedback": {
+      "message": "Сообщить о проблеме"
+    },
+    "feedbackIntro": {
+      "message": "Нашли ошибку? Создайте issue на GitHub — версия и система уже заполнены — или напишите нам на почту"
     }
   },
   "sl": {
@@ -8061,6 +8229,12 @@ export const LOCALES: Record<string, LocaleCatalogue> = {
     },
     "firstRunLater": {
       "message": "Pozneje"
+    },
+    "btnFeedback": {
+      "message": "Prijavite težavo"
+    },
+    "feedbackIntro": {
+      "message": "Našli ste hrošča? Odprite težavo na GitHubu z že izpolnjeno različico in sistemom – ali pa nam raje pišite po e-pošti."
     }
   },
   "sr": {
@@ -8339,6 +8513,12 @@ export const LOCALES: Record<string, LocaleCatalogue> = {
     },
     "firstRunLater": {
       "message": "Kasnije"
+    },
+    "btnFeedback": {
+      "message": "Пријавите проблем"
+    },
+    "feedbackIntro": {
+      "message": "Pronašli ste grešku? Otvorite GitHub issue sa već popunjenom verzijom i sistemom — ili nam pišite imejlom"
     }
   },
   "sv": {
@@ -8617,6 +8797,12 @@ export const LOCALES: Record<string, LocaleCatalogue> = {
     },
     "firstRunLater": {
       "message": "Senare"
+    },
+    "btnFeedback": {
+      "message": "Rapportera ett problem"
+    },
+    "feedbackIntro": {
+      "message": "Hittat en bugg? Öppna en GitHub-issue med din version och ditt system redan ifyllt — eller mejla oss i stället"
     }
   },
   "th": {
@@ -8895,6 +9081,12 @@ export const LOCALES: Record<string, LocaleCatalogue> = {
     },
     "firstRunLater": {
       "message": "ภายหลัง"
+    },
+    "btnFeedback": {
+      "message": "รายงานปัญหา"
+    },
+    "feedbackIntro": {
+      "message": "พบข้อบกพร่องใช่ไหม เปิด issue บน GitHub พร้อมเวอร์ชันและระบบที่กรอกไว้แล้ว หรือส่งอีเมลถึงเราแทน"
     }
   },
   "tr": {
@@ -9173,6 +9365,12 @@ export const LOCALES: Record<string, LocaleCatalogue> = {
     },
     "firstRunLater": {
       "message": "Daha sonra"
+    },
+    "btnFeedback": {
+      "message": "Bir sorun bildir"
+    },
+    "feedbackIntro": {
+      "message": "Bir hata mı buldunuz? Sürümünüz ve sisteminiz önceden doldurulmuş olarak GitHub'da bir sorun bildirin — veya bunun yerine bize e-posta gönderin"
     }
   },
   "ug": {
@@ -9451,6 +9649,12 @@ export const LOCALES: Record<string, LocaleCatalogue> = {
     },
     "firstRunLater": {
       "message": "كېيىن"
+    },
+    "btnFeedback": {
+      "message": "بىر مەسىلىنى دوكلات قىلىڭ"
+    },
+    "feedbackIntro": {
+      "message": "خاتالىق بايقىدىڭىزمۇ؟ GitHub تە نەشرىڭىز ۋە سىستېمىڭىز تولدۇرۇلغان ھالدا مەسىلە ئېچىڭ — ياكى بىزگە ئېلخەت ئەۋەتسىڭىزمۇ بولىدۇ."
     }
   },
   "uk": {
@@ -9729,6 +9933,12 @@ export const LOCALES: Record<string, LocaleCatalogue> = {
     },
     "firstRunLater": {
       "message": "Пізніше"
+    },
+    "btnFeedback": {
+      "message": "Повідомити про проблему"
+    },
+    "feedbackIntro": {
+      "message": "Знайшли помилку? Відкрийте issue на GitHub із уже заповненими версією та системою — або напишіть нам на email"
     }
   },
   "vi": {
@@ -10007,6 +10217,12 @@ export const LOCALES: Record<string, LocaleCatalogue> = {
     },
     "firstRunLater": {
       "message": "Để sau"
+    },
+    "btnFeedback": {
+      "message": "Báo cáo sự cố"
+    },
+    "feedbackIntro": {
+      "message": "Gặp lỗi? Hãy mở một issue trên GitHub với phiên bản và hệ thống của bạn đã được điền sẵn — hoặc gửi email cho chúng tôi"
     }
   },
   "zh_CN": {
@@ -10285,6 +10501,12 @@ export const LOCALES: Record<string, LocaleCatalogue> = {
     },
     "firstRunLater": {
       "message": "稍后再说"
+    },
+    "btnFeedback": {
+      "message": "反馈问题"
+    },
+    "feedbackIntro": {
+      "message": "发现问题？打开已自动填入版本与系统信息的 GitHub issue，或直接发邮件给我们。"
     }
   },
   "zh_TW": {
@@ -10563,6 +10785,12 @@ export const LOCALES: Record<string, LocaleCatalogue> = {
     },
     "firstRunLater": {
       "message": "稍後再說"
+    },
+    "btnFeedback": {
+      "message": "回報問題"
+    },
+    "feedbackIntro": {
+      "message": "發現問題？開啟已自動填入版本與系統資訊的 GitHub issue，或直接寄信給我們。"
     }
   }
 };

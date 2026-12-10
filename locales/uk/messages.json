@@ -274,5 +274,11 @@
   },
   "firstRunLater": {
     "message": "Пізніше"
+  },
+  "btnFeedback": {
+    "message": "Повідомити про проблему"
+  },
+  "feedbackIntro": {
+    "message": "Знайшли помилку? Відкрийте issue на GitHub із уже заповненими версією та системою — або напишіть нам на email"
   }
 }

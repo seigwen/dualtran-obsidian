@@ -274,5 +274,11 @@
   },
   "firstRunLater": {
     "message": "나중에"
+  },
+  "btnFeedback": {
+    "message": "문제 보고하기"
+  },
+  "feedbackIntro": {
+    "message": "버그를 발견하셨나요? 버전과 시스템이 미리 입력된 상태로 GitHub 이슈를 열거나 이메일로 문의해 주세요"
   }
 }

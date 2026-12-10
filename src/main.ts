@@ -2,6 +2,7 @@ import {
   App,
   Menu,
   Notice,
+  Platform,
   Plugin,
   PluginSettingTab,
   Setting,
@@ -42,6 +43,7 @@ import {
   sanitizeSettings,
   type NoteOutputMode,
 } from "./settings";
+import { feedbackEntries, openFeedback } from "./feedback";
 import { createObsidianStorage } from "./storage";
 import { LOCALE_CODES, LOCALE_NAMES, createTranslator, obsidianLocale, type Translator } from "./i18n";
 import { planNote, applyResults } from "./noteTranslation";
@@ -576,6 +578,16 @@ export default class DualTranPlugin extends Plugin {
   }
 }
 
+/** Host platform label for the feedback diagnostics (Obsidian's own API). */
+function feedbackPlatform(): string {
+  if (Platform.isMacOS) return "macOS";
+  if (Platform.isWin) return "Windows";
+  if (Platform.isLinux) return "Linux";
+  if (Platform.isAndroidApp) return "Android";
+  if (Platform.isIosApp) return "iOS";
+  return "unknown";
+}
+
 class DualTranSettingTab extends PluginSettingTab {
   plugin: DualTranPlugin;
   private redrawQueued = false;
@@ -905,6 +917,24 @@ class DualTranSettingTab extends PluginSettingTab {
           }
         })
       );
+    // Feedback channel (FEEDBACK SPEC 1.0.0, F1–F4): one row, two destinations —
+    // a pre-filled GitHub issue and the no-GitHub-account email fallback. The row
+    // is rendered from `feedbackEntries()` so the gate asserts the same projection
+    // the user sees.
+    for (const entry of feedbackEntries((key) => this.plugin.t(key), {
+      version: this.plugin.manifest.version,
+      platform: feedbackPlatform(),
+    })) {
+      new Setting(containerEl)
+        .setName(entry.name)
+        .setDesc(entry.desc)
+        .addButton((button) =>
+          button.setButtonText(entry.buttons[0].text).onClick(() => openFeedback(entry.buttons[0].url))
+        )
+        .addButton((button) =>
+          button.setButtonText(entry.buttons[1].text).onClick(() => openFeedback(entry.buttons[1].url))
+        );
+    }
 
     if (!this.plugin.catalogLoaded) {
       void this.plugin.ensureCatalog().then(() => this.redrawAfterLoad());

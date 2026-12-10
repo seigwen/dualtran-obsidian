@@ -274,5 +274,11 @@
   },
   "firstRunLater": {
     "message": "Plus tard"
+  },
+  "btnFeedback": {
+    "message": "Signaler un problème"
+  },
+  "feedbackIntro": {
+    "message": "Un bug trouvé ? Ouvrez un ticket GitHub avec votre version et votre système déjà renseignés — ou écrivez-nous plutôt par e-mail."
   }
 }

@@ -1,0 +1,9 @@
+{
+  "spec": "1.0.0",
+  "host": "dualtran-obsidian",
+  "displayName": "Obsidian",
+  "repo": "seigwen/dualtran-obsidian",
+  "email": "seigwen@gmail.com",
+  "i18nKeys": ["btnFeedback", "feedbackIntro"],
+  "platformLimits": []
+}

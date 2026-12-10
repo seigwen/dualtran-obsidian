@@ -274,5 +274,11 @@
   },
   "firstRunLater": {
     "message": "बाद में"
+  },
+  "btnFeedback": {
+    "message": "समस्या के बारे में बताएं"
+  },
+  "feedbackIntro": {
+    "message": "बग मिला? अपना संस्करण और सिस्टम पहले से भरकर GitHub पर issue खोलें — या हमें ईमेल करें।"
   }
 }

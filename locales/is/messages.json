@@ -274,5 +274,11 @@
   },
   "firstRunLater": {
     "message": "Síðar"
+  },
+  "btnFeedback": {
+    "message": "Tilkynna vandamál"
+  },
+  "feedbackIntro": {
+    "message": "Fannstu villu? Opnaðu GitHub-issue með útgáfunni þinni og kerfinu þegar fyllt út — eða sendu okkur tölvupóst í staðinn."
   }
 }

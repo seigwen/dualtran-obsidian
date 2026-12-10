@@ -274,5 +274,11 @@
   },
   "firstRunLater": {
     "message": "Kasnije"
+  },
+  "btnFeedback": {
+    "message": "Пријавите проблем"
+  },
+  "feedbackIntro": {
+    "message": "Pronašli ste grešku? Otvorite GitHub issue sa već popunjenom verzijom i sistemom — ili nam pišite imejlom"
   }
 }

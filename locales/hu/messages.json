@@ -274,5 +274,11 @@
   },
   "firstRunLater": {
     "message": "Később"
+  },
+  "btnFeedback": {
+    "message": "Probléma bejelentése"
+  },
+  "feedbackIntro": {
+    "message": "Hibát talált? Nyisson GitHub-issue-t az verzió és rendszer már kitöltve — vagy írjon nekünk e-mailt helyette."
   }
 }

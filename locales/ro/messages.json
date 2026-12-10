@@ -274,5 +274,11 @@
   },
   "firstRunLater": {
     "message": "Mai târziu"
+  },
+  "btnFeedback": {
+    "message": "Raportează o problemă"
+  },
+  "feedbackIntro": {
+    "message": "Ai găsit o eroare? Deschide un tichet pe GitHub cu versiunea și sistemul deja completate — sau trimite-ne un e-mail"
   }
 }

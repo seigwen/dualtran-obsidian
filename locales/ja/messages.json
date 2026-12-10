@@ -274,5 +274,11 @@
   },
   "firstRunLater": {
     "message": "後で"
+  },
+  "btnFeedback": {
+    "message": "問題の報告"
+  },
+  "feedbackIntro": {
+    "message": "バグを見つけましたか？バージョンとシステムを入力済みの状態でGitHub issueを作成するか、メールでお知らせください"
   }
 }
