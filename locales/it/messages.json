@@ -328,5 +328,122 @@
   },
   "noticeReadingRestored": {
     "message": "DualTran: vista di lettura ripristinata."
+  },
+  "sectionGlossary": {
+    "message": "Glossario"
+  },
+  "settingGlossary": {
+    "message": "Glossario"
+  },
+  "settingGlossaryDesc": {
+    "message": "Un `source=target` per riga. $COUNT$ termini. Usato per i prompt AI e la protezione esatta dei termini."
+  },
+  "glossaryImport": {
+    "message": "Importa…"
+  },
+  "glossaryExport": {
+    "message": "Esporta"
+  },
+  "noticeGlossaryImported": {
+    "message": "DualTran: importati $COUNT$ termini del glossario."
+  },
+  "noticeGlossaryExported": {
+    "message": "DualTran: glossario esportato in $PATH$."
+  },
+  "noticeGlossaryEmpty": {
+    "message": "DualTran: aggiungi prima almeno un termine al glossario."
+  },
+  "noticeGlossaryNeedsCopy": {
+    "message": "DualTran: apri una copia .bilingual.md (o traduci questa nota in una copia bilingue) per verificare i termini."
+  },
+  "noticeGlossaryConsistent": {
+    "message": "DualTran: tutti i termini del glossario sono coerenti."
+  },
+  "noticeGlossaryIssues": {
+    "message": "DualTran: $COUNT$ problemi nel glossario."
+  },
+  "sectionBatch": {
+    "message": "Traduzione in batch"
+  },
+  "settingBatchLimit": {
+    "message": "Note per batch"
+  },
+  "settingBatchLimitDesc": {
+    "message": "Massimo 20 note per esecuzione; suddividi le cartelle più grandi in batch."
+  },
+  "settingBatchConcurrency": {
+    "message": "Note in parallelo"
+  },
+  "settingBatchSkip": {
+    "message": "Salta traduzioni esistenti"
+  },
+  "settingBatchSkipDesc": {
+    "message": "Non creare una seconda copia se il file di output esiste già."
+  },
+  "cmdBatchFolder": {
+    "message": "Traduci cartella…"
+  },
+  "cmdBatchResume": {
+    "message": "Riprendi ultimo batch"
+  },
+  "cmdCheckGlossary": {
+    "message": "Verifica coerenza glossario"
+  },
+  "batchModalTitle": {
+    "message": "Traduci cartella"
+  },
+  "batchFolder": {
+    "message": "Cartella"
+  },
+  "batchRootFolder": {
+    "message": "Radice del vault"
+  },
+  "batchRecursive": {
+    "message": "Includi sottocartelle"
+  },
+  "batchSkipExisting": {
+    "message": "Salta traduzioni esistenti"
+  },
+  "batchSkipExistingDesc": {
+    "message": "Salta le note il cui file di output esiste già; non sovrascrivere mai."
+  },
+  "batchCalculating": {
+    "message": "Calcolo…"
+  },
+  "batchStart": {
+    "message": "Avvia traduzione"
+  },
+  "batchEstimate": {
+    "message": "$COUNT$ note · $CHARS$ caratteri · $COST$"
+  },
+  "batchOverLimit": {
+    "message": "Trovate $COUNT$ note; questa esecuzione consente $LIMIT$. Suddividi la cartella in batch più piccoli."
+  },
+  "batchLoading": {
+    "message": "DualTran: traduzione cartella…"
+  },
+  "batchProgress": {
+    "message": "DualTran: $DONE$/$TOTAL$ note"
+  },
+  "noticeBatchRunning": {
+    "message": "DualTran: un batch è già in esecuzione."
+  },
+  "noticeBatchEmpty": {
+    "message": "DualTran: nessuna nota markdown in questa cartella."
+  },
+  "noticeBatchOverLimit": {
+    "message": "DualTran: questa cartella ha più di $LIMIT$ note; suddividila in batch."
+  },
+  "noticeBatchDone": {
+    "message": "DualTran: batch completato — $DONE$ tradotte, $SKIPPED$ saltate, $FAILED$ non riuscite."
+  },
+  "noticeBatchPaused": {
+    "message": "DualTran: batch in pausa — $PENDING$ note rimaste; usa Riprendi ultimo batch."
+  },
+  "noticeBatchCancelled": {
+    "message": "DualTran: batch annullato; le note completate sono salvate."
+  },
+  "noticeNoBatch": {
+    "message": "DualTran: nessun batch incompleto."
   }
 }

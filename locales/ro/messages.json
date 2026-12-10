@@ -328,5 +328,122 @@
   },
   "noticeReadingRestored": {
     "message": "DualTran: vizualizarea lectură a fost restabilită."
+  },
+  "sectionGlossary": {
+    "message": "Glosar"
+  },
+  "settingGlossary": {
+    "message": "Glosar"
+  },
+  "settingGlossaryDesc": {
+    "message": "Un `source=target` pe linie. $COUNT$ termeni. Folosit pentru prompturile AI și protecția exactă a termenilor."
+  },
+  "glossaryImport": {
+    "message": "Importă…"
+  },
+  "glossaryExport": {
+    "message": "Exportă"
+  },
+  "noticeGlossaryImported": {
+    "message": "DualTran: $COUNT$ termeni de glosar importați."
+  },
+  "noticeGlossaryExported": {
+    "message": "DualTran: glosar exportat în $PATH$."
+  },
+  "noticeGlossaryEmpty": {
+    "message": "DualTran: adaugă mai întâi cel puțin un termen de glosar."
+  },
+  "noticeGlossaryNeedsCopy": {
+    "message": "DualTran: deschide o copie .bilingual.md (sau traduce această notă într-o copie bilingvă) pentru a verifica termenii."
+  },
+  "noticeGlossaryConsistent": {
+    "message": "DualTran: toți termenii de glosar sunt consecvenți."
+  },
+  "noticeGlossaryIssues": {
+    "message": "DualTran: $COUNT$ problemă(e) de glosar."
+  },
+  "sectionBatch": {
+    "message": "Traducere în lot"
+  },
+  "settingBatchLimit": {
+    "message": "Note per lot"
+  },
+  "settingBatchLimitDesc": {
+    "message": "Maximum 20 de note per rulare; împarte folderele mai mari în loturi."
+  },
+  "settingBatchConcurrency": {
+    "message": "Note paralele"
+  },
+  "settingBatchSkip": {
+    "message": "Omite traducerile existente"
+  },
+  "settingBatchSkipDesc": {
+    "message": "Nu crea o a doua copie când fișierul de ieșire există deja."
+  },
+  "cmdBatchFolder": {
+    "message": "Traduce folderul…"
+  },
+  "cmdBatchResume": {
+    "message": "Reia ultimul lot"
+  },
+  "cmdCheckGlossary": {
+    "message": "Verifică consecvența glosarului"
+  },
+  "batchModalTitle": {
+    "message": "Traduce folderul"
+  },
+  "batchFolder": {
+    "message": "Folder"
+  },
+  "batchRootFolder": {
+    "message": "Rădăcina vault-ului"
+  },
+  "batchRecursive": {
+    "message": "Include subfoldere"
+  },
+  "batchSkipExisting": {
+    "message": "Omite traducerile existente"
+  },
+  "batchSkipExistingDesc": {
+    "message": "Omite notele al căror fișier de ieșire există deja; nu suprascrie niciodată."
+  },
+  "batchCalculating": {
+    "message": "Se calculează…"
+  },
+  "batchStart": {
+    "message": "Începe traducerea"
+  },
+  "batchEstimate": {
+    "message": "$COUNT$ note · $CHARS$ caractere · $COST$"
+  },
+  "batchOverLimit": {
+    "message": "$COUNT$ note găsite; această rulare permite $LIMIT$. Împarte folderul în loturi mai mici."
+  },
+  "batchLoading": {
+    "message": "DualTran: se traduce folderul…"
+  },
+  "batchProgress": {
+    "message": "DualTran: $DONE$/$TOTAL$ note"
+  },
+  "noticeBatchRunning": {
+    "message": "DualTran: un lot este deja în curs."
+  },
+  "noticeBatchEmpty": {
+    "message": "DualTran: nicio notă markdown în acest folder."
+  },
+  "noticeBatchOverLimit": {
+    "message": "DualTran: acest folder are mai mult de $LIMIT$ note; împarte-l în loturi."
+  },
+  "noticeBatchDone": {
+    "message": "DualTran: lot finalizat — $DONE$ traduse, $SKIPPED$ omise, $FAILED$ eșuate."
+  },
+  "noticeBatchPaused": {
+    "message": "DualTran: lot întrerupt — $PENDING$ note rămase; folosește Reia ultimul lot."
+  },
+  "noticeBatchCancelled": {
+    "message": "DualTran: lot anulat; notele finalizate sunt salvate."
+  },
+  "noticeNoBatch": {
+    "message": "DualTran: niciun lot neterminat."
   }
 }

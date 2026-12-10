@@ -487,3 +487,44 @@ describe("createBridge — translateTexts (whole notes)", () => {
     ]);
   });
 });
+
+describe("createBridge — glossary protection", () => {
+  const glossary = [{ source: "neural network", target: "神经网络" }];
+
+  it("protects a Google term and restores the exact target", async () => {
+    const core = makeCore({
+      translateGoogle: vi.fn(async ({ sourceArray }: any) => sourceArray.map((text: string) => `T:${text}`)),
+    });
+    const bridge = createBridge({
+      core,
+      fetchImpl: null,
+      getSettings: () => ({ ...googleSettings, glossary }) as any,
+    });
+    expect(await bridge.translateBlocks(["A neural network."])).toEqual(["T:A 神经网络."]);
+    const sent = (core.translateGoogle.mock.calls[0][0] as any).sourceArray[0];
+    expect(sent).toContain("⟦GT:0⟧");
+    expect(sent).not.toContain("neural network");
+  });
+
+  it("injects the glossary into the AI system prompt and restores tokens", async () => {
+    const core = makeCore({
+      streamChat: vi.fn(async ({ messages, onChunk }: any) => {
+        expect(messages[2].content).toContain("⟦GT:0⟧");
+        onChunk(`译:${messages[2].content}`);
+        return { totalChunks: 1, streamError: null };
+      }),
+    });
+    const aiSettings = {
+      ...googleSettings,
+      engine: "ai",
+      aiProvider: "openai",
+      aiApiKey: "k",
+      aiModel: "gpt-test",
+      glossary,
+    };
+    const bridge = createBridge({ core, fetchImpl: null, getSettings: () => aiSettings as any });
+    expect(await bridge.translateBlocks(["A neural network."])).toEqual(["译:A 神经网络."]);
+    const system = (core.streamChat.mock.calls[0][0] as any).messages[0].content;
+    expect(system).toContain("neural network => 神经网络");
+  });
+});

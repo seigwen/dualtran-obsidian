@@ -331,6 +331,123 @@ export const LOCALES: Record<string, LocaleCatalogue> = {
     },
     "noticeReadingRestored": {
       "message": "DualTran: lees-aansig herstel."
+    },
+    "sectionGlossary": {
+      "message": "Woordelys"
+    },
+    "settingGlossary": {
+      "message": "Woordelys"
+    },
+    "settingGlossaryDesc": {
+      "message": "Een `source=target` per reël. $COUNT$ terme. Word gebruik vir KI-opdragte en presiese termbeskerming."
+    },
+    "glossaryImport": {
+      "message": "Voer in…"
+    },
+    "glossaryExport": {
+      "message": "Voer uit"
+    },
+    "noticeGlossaryImported": {
+      "message": "DualTran: $COUNT$ woordelysterme ingevoer."
+    },
+    "noticeGlossaryExported": {
+      "message": "DualTran: woordelys uitgevoer na $PATH$."
+    },
+    "noticeGlossaryEmpty": {
+      "message": "DualTran: voeg eers ten minste een woordelysterm by."
+    },
+    "noticeGlossaryNeedsCopy": {
+      "message": "DualTran: maak 'n .bilingual.md-kopie oop (of vertaal hierdie nota na 'n tweetalige kopie) om terme na te gaan."
+    },
+    "noticeGlossaryConsistent": {
+      "message": "DualTran: alle woordelysterme is konsekwent."
+    },
+    "noticeGlossaryIssues": {
+      "message": "DualTran: $COUNT$ woordelysprobleem(e)."
+    },
+    "sectionBatch": {
+      "message": "Batchvertaling"
+    },
+    "settingBatchLimit": {
+      "message": "Notas per batch"
+    },
+    "settingBatchLimitDesc": {
+      "message": "Maksimum 20 notas per lopie; verdeel groter gidse in bondels."
+    },
+    "settingBatchConcurrency": {
+      "message": "Parallelle notas"
+    },
+    "settingBatchSkip": {
+      "message": "Slaan bestaande vertalings oor"
+    },
+    "settingBatchSkipDesc": {
+      "message": "Moenie 'n tweede kopie skep wanneer die uitsetlêer reeds bestaan nie."
+    },
+    "cmdBatchFolder": {
+      "message": "Vertaal gids…"
+    },
+    "cmdBatchResume": {
+      "message": "Hervat laaste bondel"
+    },
+    "cmdCheckGlossary": {
+      "message": "Kontroleer woordelyskonsekwentheid"
+    },
+    "batchModalTitle": {
+      "message": "Vertaal gids"
+    },
+    "batchFolder": {
+      "message": "Gids"
+    },
+    "batchRootFolder": {
+      "message": "Kluiswortel"
+    },
+    "batchRecursive": {
+      "message": "Sluit subgidse in"
+    },
+    "batchSkipExisting": {
+      "message": "Slaan bestaande vertalings oor"
+    },
+    "batchSkipExistingDesc": {
+      "message": "Slaan notas oor waarvan die uitsetlêer reeds bestaan; moenie oorskryf nie."
+    },
+    "batchCalculating": {
+      "message": "Bereken…"
+    },
+    "batchStart": {
+      "message": "Begin vertaling"
+    },
+    "batchEstimate": {
+      "message": "$COUNT$ notas · $CHARS$ karakters · $COST$"
+    },
+    "batchOverLimit": {
+      "message": "$COUNT$ notas gevind; hierdie lopie laat $LIMIT$ toe. Verdeel die gids in kleiner bondels."
+    },
+    "batchLoading": {
+      "message": "DualTran: vertaal gids…"
+    },
+    "batchProgress": {
+      "message": "DualTran: $DONE$/$TOTAL$ notas"
+    },
+    "noticeBatchRunning": {
+      "message": "DualTran: 'n bondel is reeds aan die gang."
+    },
+    "noticeBatchEmpty": {
+      "message": "DualTran: geen markdown-notas in hierdie gids nie."
+    },
+    "noticeBatchOverLimit": {
+      "message": "DualTran: hierdie gids het meer as $LIMIT$ notas; verdeel dit in bondels."
+    },
+    "noticeBatchDone": {
+      "message": "DualTran: bondel voltooi — $DONE$ vertaal, $SKIPPED$ oorgeslaan, $FAILED$ misluk."
+    },
+    "noticeBatchPaused": {
+      "message": "DualTran: bondel onderbreek — $PENDING$ notas oor; gebruik Hervat laaste bondel."
+    },
+    "noticeBatchCancelled": {
+      "message": "DualTran: bondel gekanselleer; voltooide notas is gestoor."
+    },
+    "noticeNoBatch": {
+      "message": "DualTran: geen onvoltooide bondel nie."
     }
   },
   "ar": {
@@ -663,6 +780,123 @@ export const LOCALES: Record<string, LocaleCatalogue> = {
     },
     "noticeReadingRestored": {
       "message": "DualTran: تمت استعادة عرض القراءة."
+    },
+    "sectionGlossary": {
+      "message": "المصطلحات"
+    },
+    "settingGlossary": {
+      "message": "المصطلحات"
+    },
+    "settingGlossaryDesc": {
+      "message": "سطر واحد `source=target` لكل مصطلح. $COUNT$ مصطلح. تُستخدم في مطالبات الذكاء الاصطناعي ولحماية المصطلحات الدقيقة."
+    },
+    "glossaryImport": {
+      "message": "استيراد…"
+    },
+    "glossaryExport": {
+      "message": "تصدير"
+    },
+    "noticeGlossaryImported": {
+      "message": "DualTran: تم استيراد $COUNT$ مصطلح من المصطلحات."
+    },
+    "noticeGlossaryExported": {
+      "message": "DualTran: تم تصدير المصطلحات إلى $PATH$."
+    },
+    "noticeGlossaryEmpty": {
+      "message": "DualTran: أضف مصطلحًا واحدًا على الأقل أولًا."
+    },
+    "noticeGlossaryNeedsCopy": {
+      "message": "DualTran: افتح نسخة .bilingual.md (أو ترجم هذه الملاحظة إلى نسخة ثنائية اللغة) لفحص المصطلحات."
+    },
+    "noticeGlossaryConsistent": {
+      "message": "DualTran: جميع المصطلحات متسقة."
+    },
+    "noticeGlossaryIssues": {
+      "message": "DualTran: $COUNT$ مشكلة في المصطلحات."
+    },
+    "sectionBatch": {
+      "message": "الترجمة الدفعية"
+    },
+    "settingBatchLimit": {
+      "message": "الملاحظات لكل دفعة"
+    },
+    "settingBatchLimitDesc": {
+      "message": "بحد أقصى 20 ملاحظة لكل تشغيل؛ قسّم المجلدات الأكبر إلى دفعات."
+    },
+    "settingBatchConcurrency": {
+      "message": "الملاحظات المتوازية"
+    },
+    "settingBatchSkip": {
+      "message": "تخطي الترجمات الموجودة"
+    },
+    "settingBatchSkipDesc": {
+      "message": "لا تنشئ نسخة ثانية عندما يكون ملف الإخراج موجودًا بالفعل."
+    },
+    "cmdBatchFolder": {
+      "message": "ترجمة مجلد…"
+    },
+    "cmdBatchResume": {
+      "message": "استئناف آخر دفعة"
+    },
+    "cmdCheckGlossary": {
+      "message": "فحص اتساق المصطلحات"
+    },
+    "batchModalTitle": {
+      "message": "ترجمة مجلد"
+    },
+    "batchFolder": {
+      "message": "المجلد"
+    },
+    "batchRootFolder": {
+      "message": "جذر الخزنة"
+    },
+    "batchRecursive": {
+      "message": "تضمين المجلدات الفرعية"
+    },
+    "batchSkipExisting": {
+      "message": "تخطي الترجمات الموجودة"
+    },
+    "batchSkipExistingDesc": {
+      "message": "تخطَّ الملاحظات التي يكون ملف إخراجها موجودًا بالفعل؛ لا تستبدل أبدًا."
+    },
+    "batchCalculating": {
+      "message": "جارٍ الحساب…"
+    },
+    "batchStart": {
+      "message": "بدء الترجمة"
+    },
+    "batchEstimate": {
+      "message": "$COUNT$ ملاحظة · $CHARS$ حرف · $COST$"
+    },
+    "batchOverLimit": {
+      "message": "تم العثور على $COUNT$ ملاحظة؛ يسمح هذا التشغيل بـ $LIMIT$. قسّم المجلد إلى دفعات أصغر."
+    },
+    "batchLoading": {
+      "message": "DualTran: جارٍ ترجمة المجلد…"
+    },
+    "batchProgress": {
+      "message": "DualTran: $DONE$/$TOTAL$ ملاحظة"
+    },
+    "noticeBatchRunning": {
+      "message": "DualTran: هناك دفعة قيد التشغيل بالفعل."
+    },
+    "noticeBatchEmpty": {
+      "message": "DualTran: لا توجد ملاحظات markdown في هذا المجلد."
+    },
+    "noticeBatchOverLimit": {
+      "message": "DualTran: يحتوي هذا المجلد على أكثر من $LIMIT$ ملاحظة؛ قسّمه إلى دفعات."
+    },
+    "noticeBatchDone": {
+      "message": "DualTran: اكتملت الدفعة — $DONE$ مترجمة، $SKIPPED$ متخطاة، $FAILED$ فاشلة."
+    },
+    "noticeBatchPaused": {
+      "message": "DualTran: تم إيقاف الدفعة مؤقتًا — تبقى $PENDING$ ملاحظة؛ استخدم استئناف آخر دفعة."
+    },
+    "noticeBatchCancelled": {
+      "message": "DualTran: تم إلغاء الدفعة؛ الملاحظات المكتملة محفوظة."
+    },
+    "noticeNoBatch": {
+      "message": "DualTran: لا توجد دفعة غير مكتملة."
     }
   },
   "ca": {
@@ -995,6 +1229,123 @@ export const LOCALES: Record<string, LocaleCatalogue> = {
     },
     "noticeReadingRestored": {
       "message": "DualTran: vista de lectura restaurada."
+    },
+    "sectionGlossary": {
+      "message": "Glossari"
+    },
+    "settingGlossary": {
+      "message": "Glossari"
+    },
+    "settingGlossaryDesc": {
+      "message": "Un `source=target` per línia. $COUNT$ termes. S'utilitza per als prompts d'IA i la protecció exacta de termes."
+    },
+    "glossaryImport": {
+      "message": "Importa…"
+    },
+    "glossaryExport": {
+      "message": "Exporta"
+    },
+    "noticeGlossaryImported": {
+      "message": "DualTran: s'han importat $COUNT$ termes del glossari."
+    },
+    "noticeGlossaryExported": {
+      "message": "DualTran: glossari exportat a $PATH$."
+    },
+    "noticeGlossaryEmpty": {
+      "message": "DualTran: afegeix almenys un terme al glossari primer."
+    },
+    "noticeGlossaryNeedsCopy": {
+      "message": "DualTran: obre una còpia .bilingual.md (o tradueix aquesta nota a una còpia bilingüe) per comprovar els termes."
+    },
+    "noticeGlossaryConsistent": {
+      "message": "DualTran: tots els termes del glossari són coherents."
+    },
+    "noticeGlossaryIssues": {
+      "message": "DualTran: $COUNT$ problema(s) al glossari."
+    },
+    "sectionBatch": {
+      "message": "Traducció per lots"
+    },
+    "settingBatchLimit": {
+      "message": "Notes per lot"
+    },
+    "settingBatchLimitDesc": {
+      "message": "Màxim 20 notes per execució; divideix les carpetes més grans en lots."
+    },
+    "settingBatchConcurrency": {
+      "message": "Notes en paral·lel"
+    },
+    "settingBatchSkip": {
+      "message": "Omet les traduccions existents"
+    },
+    "settingBatchSkipDesc": {
+      "message": "No creïs una segona còpia si el fitxer de sortida ja existeix."
+    },
+    "cmdBatchFolder": {
+      "message": "Tradueix la carpeta…"
+    },
+    "cmdBatchResume": {
+      "message": "Reprèn l'últim lot"
+    },
+    "cmdCheckGlossary": {
+      "message": "Comprova la coherència del glossari"
+    },
+    "batchModalTitle": {
+      "message": "Tradueix la carpeta"
+    },
+    "batchFolder": {
+      "message": "Carpeta"
+    },
+    "batchRootFolder": {
+      "message": "Arrel de la cambra"
+    },
+    "batchRecursive": {
+      "message": "Inclou les subcarpetes"
+    },
+    "batchSkipExisting": {
+      "message": "Omet les traduccions existents"
+    },
+    "batchSkipExistingDesc": {
+      "message": "Omet les notes el fitxer de sortida de les quals ja existeix; no sobreescriguis mai."
+    },
+    "batchCalculating": {
+      "message": "Calculant…"
+    },
+    "batchStart": {
+      "message": "Inicia la traducció"
+    },
+    "batchEstimate": {
+      "message": "$COUNT$ notes · $CHARS$ caràcters · $COST$"
+    },
+    "batchOverLimit": {
+      "message": "S'han trobat $COUNT$ notes; aquesta execució permet $LIMIT$. Divideix la carpeta en lots més petits."
+    },
+    "batchLoading": {
+      "message": "DualTran: traduint la carpeta…"
+    },
+    "batchProgress": {
+      "message": "DualTran: $DONE$/$TOTAL$ notes"
+    },
+    "noticeBatchRunning": {
+      "message": "DualTran: ja s'està executant un lot."
+    },
+    "noticeBatchEmpty": {
+      "message": "DualTran: no hi ha notes markdown en aquesta carpeta."
+    },
+    "noticeBatchOverLimit": {
+      "message": "DualTran: aquesta carpeta té més de $LIMIT$ notes; divideix-la en lots."
+    },
+    "noticeBatchDone": {
+      "message": "DualTran: lot completat — $DONE$ traduïdes, $SKIPPED$ omeses, $FAILED$ fallides."
+    },
+    "noticeBatchPaused": {
+      "message": "DualTran: lot en pausa — queden $PENDING$ notes; utilitza Reprèn l'últim lot."
+    },
+    "noticeBatchCancelled": {
+      "message": "DualTran: lot cancel·lat; les notes completades s'han desat."
+    },
+    "noticeNoBatch": {
+      "message": "DualTran: no hi ha cap lot inacabat."
     }
   },
   "cs": {
@@ -1327,6 +1678,123 @@ export const LOCALES: Record<string, LocaleCatalogue> = {
     },
     "noticeReadingRestored": {
       "message": "DualTran: zobrazení čtení obnoveno."
+    },
+    "sectionGlossary": {
+      "message": "Glosář"
+    },
+    "settingGlossary": {
+      "message": "Glosář"
+    },
+    "settingGlossaryDesc": {
+      "message": "Jeden `source=target` na řádek. $COUNT$ termínů. Používá se pro AI prompty a přesnou ochranu termínů."
+    },
+    "glossaryImport": {
+      "message": "Importovat…"
+    },
+    "glossaryExport": {
+      "message": "Exportovat"
+    },
+    "noticeGlossaryImported": {
+      "message": "DualTran: importováno $COUNT$ termínů glosáře."
+    },
+    "noticeGlossaryExported": {
+      "message": "DualTran: glosář exportován do $PATH$."
+    },
+    "noticeGlossaryEmpty": {
+      "message": "DualTran: nejprve přidejte alespoň jeden termín glosáře."
+    },
+    "noticeGlossaryNeedsCopy": {
+      "message": "DualTran: otevřete kopii .bilingual.md (nebo přeložte tuto poznámku do dvojjazyčné kopie) pro kontrolu termínů."
+    },
+    "noticeGlossaryConsistent": {
+      "message": "DualTran: všechny termíny glosáře jsou konzistentní."
+    },
+    "noticeGlossaryIssues": {
+      "message": "DualTran: $COUNT$ problémů s glosářem."
+    },
+    "sectionBatch": {
+      "message": "Dávkový překlad"
+    },
+    "settingBatchLimit": {
+      "message": "Poznámky v dávce"
+    },
+    "settingBatchLimitDesc": {
+      "message": "Maximálně 20 poznámek na spuštění; větší složky rozdělte do dávek."
+    },
+    "settingBatchConcurrency": {
+      "message": "Paralelní poznámky"
+    },
+    "settingBatchSkip": {
+      "message": "Přeskočit existující překlady"
+    },
+    "settingBatchSkipDesc": {
+      "message": "Nevytvářet druhou kopii, pokud výstupní soubor již existuje."
+    },
+    "cmdBatchFolder": {
+      "message": "Přeložit složku…"
+    },
+    "cmdBatchResume": {
+      "message": "Pokračovat v poslední dávce"
+    },
+    "cmdCheckGlossary": {
+      "message": "Zkontrolovat konzistenci glosáře"
+    },
+    "batchModalTitle": {
+      "message": "Přeložit složku"
+    },
+    "batchFolder": {
+      "message": "Složka"
+    },
+    "batchRootFolder": {
+      "message": "Kořen trezoru"
+    },
+    "batchRecursive": {
+      "message": "Zahrnout podsložky"
+    },
+    "batchSkipExisting": {
+      "message": "Přeskočit existující překlady"
+    },
+    "batchSkipExistingDesc": {
+      "message": "Přeskočit poznámky, jejichž výstupní soubor již existuje; nikdy nepřepisovat."
+    },
+    "batchCalculating": {
+      "message": "Počítání…"
+    },
+    "batchStart": {
+      "message": "Spustit překlad"
+    },
+    "batchEstimate": {
+      "message": "$COUNT$ poznámek · $CHARS$ znaků · $COST$"
+    },
+    "batchOverLimit": {
+      "message": "Nalezeno $COUNT$ poznámek; toto spuštění povoluje $LIMIT$. Rozdělte složku do menších dávek."
+    },
+    "batchLoading": {
+      "message": "DualTran: překládání složky…"
+    },
+    "batchProgress": {
+      "message": "DualTran: $DONE$/$TOTAL$ poznámek"
+    },
+    "noticeBatchRunning": {
+      "message": "DualTran: dávka již běží."
+    },
+    "noticeBatchEmpty": {
+      "message": "DualTran: v této složce nejsou žádné markdown poznámky."
+    },
+    "noticeBatchOverLimit": {
+      "message": "DualTran: tato složka má více než $LIMIT$ poznámek; rozdělte ji do dávek."
+    },
+    "noticeBatchDone": {
+      "message": "DualTran: dávka dokončena — $DONE$ přeloženo, $SKIPPED$ přeskočeno, $FAILED$ selhalo."
+    },
+    "noticeBatchPaused": {
+      "message": "DualTran: dávka pozastavena — zbývá $PENDING$ poznámek; použijte Pokračovat v poslední dávce."
+    },
+    "noticeBatchCancelled": {
+      "message": "DualTran: dávka zrušena; dokončené poznámky jsou uloženy."
+    },
+    "noticeNoBatch": {
+      "message": "DualTran: žádná nedokončená dávka."
     }
   },
   "da": {
@@ -1659,6 +2127,123 @@ export const LOCALES: Record<string, LocaleCatalogue> = {
     },
     "noticeReadingRestored": {
       "message": "DualTran: læsevisning gendannet."
+    },
+    "sectionGlossary": {
+      "message": "Ordliste"
+    },
+    "settingGlossary": {
+      "message": "Ordliste"
+    },
+    "settingGlossaryDesc": {
+      "message": "Én `source=target` per linje. $COUNT$ termer. Bruges til AI-prompts og præcis termbeskyttelse."
+    },
+    "glossaryImport": {
+      "message": "Importér…"
+    },
+    "glossaryExport": {
+      "message": "Eksportér"
+    },
+    "noticeGlossaryImported": {
+      "message": "DualTran: importerede $COUNT$ ordlistetermer."
+    },
+    "noticeGlossaryExported": {
+      "message": "DualTran: ordliste eksporteret til $PATH$."
+    },
+    "noticeGlossaryEmpty": {
+      "message": "DualTran: tilføj mindst én ordlisteterm først."
+    },
+    "noticeGlossaryNeedsCopy": {
+      "message": "DualTran: åbn en .bilingual.md-kopi (eller oversæt dette notat til en tosproget kopi) for at kontrollere termer."
+    },
+    "noticeGlossaryConsistent": {
+      "message": "DualTran: alle ordlistetermer er konsistente."
+    },
+    "noticeGlossaryIssues": {
+      "message": "DualTran: $COUNT$ ordlisteproblem(er)."
+    },
+    "sectionBatch": {
+      "message": "Batchoversættelse"
+    },
+    "settingBatchLimit": {
+      "message": "Notater pr. batch"
+    },
+    "settingBatchLimitDesc": {
+      "message": "Maksimalt 20 notater pr. kørsel; opdel større mapper i batches."
+    },
+    "settingBatchConcurrency": {
+      "message": "Parallelle notater"
+    },
+    "settingBatchSkip": {
+      "message": "Spring eksisterende oversættelser over"
+    },
+    "settingBatchSkipDesc": {
+      "message": "Opret ikke en ekstra kopi, når outputfilen allerede findes."
+    },
+    "cmdBatchFolder": {
+      "message": "Oversæt mappe…"
+    },
+    "cmdBatchResume": {
+      "message": "Genoptag seneste batch"
+    },
+    "cmdCheckGlossary": {
+      "message": "Kontrollér ordlistekonsistens"
+    },
+    "batchModalTitle": {
+      "message": "Oversæt mappe"
+    },
+    "batchFolder": {
+      "message": "Mappe"
+    },
+    "batchRootFolder": {
+      "message": "Vault-rod"
+    },
+    "batchRecursive": {
+      "message": "Medtag undermapper"
+    },
+    "batchSkipExisting": {
+      "message": "Spring eksisterende oversættelser over"
+    },
+    "batchSkipExistingDesc": {
+      "message": "Spring notater over, hvis outputfilen allerede findes; overskriv aldrig."
+    },
+    "batchCalculating": {
+      "message": "Beregner…"
+    },
+    "batchStart": {
+      "message": "Start oversættelse"
+    },
+    "batchEstimate": {
+      "message": "$COUNT$ notater · $CHARS$ tegn · $COST$"
+    },
+    "batchOverLimit": {
+      "message": "$COUNT$ notater fundet; denne kørsel tillader $LIMIT$. Opdel mappen i mindre batches."
+    },
+    "batchLoading": {
+      "message": "DualTran: oversætter mappe…"
+    },
+    "batchProgress": {
+      "message": "DualTran: $DONE$/$TOTAL$ notater"
+    },
+    "noticeBatchRunning": {
+      "message": "DualTran: en batch kører allerede."
+    },
+    "noticeBatchEmpty": {
+      "message": "DualTran: ingen markdown-notater i denne mappe."
+    },
+    "noticeBatchOverLimit": {
+      "message": "DualTran: denne mappe har mere end $LIMIT$ notater; opdel den i batches."
+    },
+    "noticeBatchDone": {
+      "message": "DualTran: batch færdig — $DONE$ oversat, $SKIPPED$ sprunget over, $FAILED$ mislykket."
+    },
+    "noticeBatchPaused": {
+      "message": "DualTran: batch sat på pause — $PENDING$ notater tilbage; brug Genoptag seneste batch."
+    },
+    "noticeBatchCancelled": {
+      "message": "DualTran: batch annulleret; fuldførte notater er gemt."
+    },
+    "noticeNoBatch": {
+      "message": "DualTran: ingen uafsluttet batch."
     }
   },
   "de": {
@@ -1991,6 +2576,123 @@ export const LOCALES: Record<string, LocaleCatalogue> = {
     },
     "noticeReadingRestored": {
       "message": "DualTran: Leseansicht wiederhergestellt."
+    },
+    "sectionGlossary": {
+      "message": "Glossar"
+    },
+    "settingGlossary": {
+      "message": "Glossar"
+    },
+    "settingGlossaryDesc": {
+      "message": "Ein `source=target` pro Zeile. $COUNT$ Begriffe. Wird für KI-Prompts und exakten Begriffsschutz verwendet."
+    },
+    "glossaryImport": {
+      "message": "Importieren…"
+    },
+    "glossaryExport": {
+      "message": "Exportieren"
+    },
+    "noticeGlossaryImported": {
+      "message": "DualTran: $COUNT$ Glossarbegriffe importiert."
+    },
+    "noticeGlossaryExported": {
+      "message": "DualTran: Glossar nach $PATH$ exportiert."
+    },
+    "noticeGlossaryEmpty": {
+      "message": "DualTran: Fügen Sie zuerst mindestens einen Glossarbegriff hinzu."
+    },
+    "noticeGlossaryNeedsCopy": {
+      "message": "DualTran: Öffnen Sie eine .bilingual.md-Kopie (oder übersetzen Sie diese Notiz in eine zweisprachige Kopie), um Begriffe zu prüfen."
+    },
+    "noticeGlossaryConsistent": {
+      "message": "DualTran: Alle Glossarbegriffe sind konsistent."
+    },
+    "noticeGlossaryIssues": {
+      "message": "DualTran: $COUNT$ Glossarproblem(e)."
+    },
+    "sectionBatch": {
+      "message": "Stapelübersetzung"
+    },
+    "settingBatchLimit": {
+      "message": "Notizen pro Stapel"
+    },
+    "settingBatchLimitDesc": {
+      "message": "Maximal 20 Notizen pro Durchlauf; größere Ordner in Stapel aufteilen."
+    },
+    "settingBatchConcurrency": {
+      "message": "Parallele Notizen"
+    },
+    "settingBatchSkip": {
+      "message": "Vorhandene Übersetzungen überspringen"
+    },
+    "settingBatchSkipDesc": {
+      "message": "Keine zweite Kopie erstellen, wenn die Ausgabedatei bereits existiert."
+    },
+    "cmdBatchFolder": {
+      "message": "Ordner übersetzen…"
+    },
+    "cmdBatchResume": {
+      "message": "Letzten Stapel fortsetzen"
+    },
+    "cmdCheckGlossary": {
+      "message": "Glossarkonsistenz prüfen"
+    },
+    "batchModalTitle": {
+      "message": "Ordner übersetzen"
+    },
+    "batchFolder": {
+      "message": "Ordner"
+    },
+    "batchRootFolder": {
+      "message": "Vault-Stammverzeichnis"
+    },
+    "batchRecursive": {
+      "message": "Unterordner einbeziehen"
+    },
+    "batchSkipExisting": {
+      "message": "Vorhandene Übersetzungen überspringen"
+    },
+    "batchSkipExistingDesc": {
+      "message": "Notizen überspringen, deren Ausgabedatei bereits existiert; niemals überschreiben."
+    },
+    "batchCalculating": {
+      "message": "Berechnung…"
+    },
+    "batchStart": {
+      "message": "Übersetzung starten"
+    },
+    "batchEstimate": {
+      "message": "$COUNT$ Notizen · $CHARS$ Zeichen · $COST$"
+    },
+    "batchOverLimit": {
+      "message": "$COUNT$ Notizen gefunden; dieser Durchlauf erlaubt $LIMIT$. Teilen Sie den Ordner in kleinere Stapel auf."
+    },
+    "batchLoading": {
+      "message": "DualTran: Ordner wird übersetzt…"
+    },
+    "batchProgress": {
+      "message": "DualTran: $DONE$/$TOTAL$ Notizen"
+    },
+    "noticeBatchRunning": {
+      "message": "DualTran: Ein Stapel läuft bereits."
+    },
+    "noticeBatchEmpty": {
+      "message": "DualTran: Keine Markdown-Notizen in diesem Ordner."
+    },
+    "noticeBatchOverLimit": {
+      "message": "DualTran: Dieser Ordner enthält mehr als $LIMIT$ Notizen; teilen Sie ihn in Stapel auf."
+    },
+    "noticeBatchDone": {
+      "message": "DualTran: Stapel abgeschlossen — $DONE$ übersetzt, $SKIPPED$ übersprungen, $FAILED$ fehlgeschlagen."
+    },
+    "noticeBatchPaused": {
+      "message": "DualTran: Stapel pausiert — $PENDING$ Notizen verbleiben; verwenden Sie „Letzten Stapel fortsetzen“."
+    },
+    "noticeBatchCancelled": {
+      "message": "DualTran: Stapel abgebrochen; abgeschlossene Notizen sind gespeichert."
+    },
+    "noticeNoBatch": {
+      "message": "DualTran: Kein unvollständiger Stapel."
     }
   },
   "el": {
@@ -2323,6 +3025,123 @@ export const LOCALES: Record<string, LocaleCatalogue> = {
     },
     "noticeReadingRestored": {
       "message": "DualTran: η προβολή ανάγνωσης επαναφέρθηκε."
+    },
+    "sectionGlossary": {
+      "message": "Γλωσσάρι"
+    },
+    "settingGlossary": {
+      "message": "Γλωσσάρι"
+    },
+    "settingGlossaryDesc": {
+      "message": "Ένα `source=target` ανά γραμμή. $COUNT$ όροι. Χρησιμοποιείται για προτροπές AI και ακριβή προστασία όρων."
+    },
+    "glossaryImport": {
+      "message": "Εισαγωγή…"
+    },
+    "glossaryExport": {
+      "message": "Εξαγωγή"
+    },
+    "noticeGlossaryImported": {
+      "message": "DualTran: εισήχθησαν $COUNT$ όροι γλωσσαρίου."
+    },
+    "noticeGlossaryExported": {
+      "message": "DualTran: το γλωσσάρι εξήχθη στο $PATH$."
+    },
+    "noticeGlossaryEmpty": {
+      "message": "DualTran: προσθέστε πρώτα τουλάχιστον έναν όρο γλωσσαρίου."
+    },
+    "noticeGlossaryNeedsCopy": {
+      "message": "DualTran: ανοίξτε ένα αντίγραφο .bilingual.md (ή μεταφράστε αυτή τη σημείωση σε δίγλωσσο αντίγραφο) για έλεγχο όρων."
+    },
+    "noticeGlossaryConsistent": {
+      "message": "DualTran: όλοι οι όροι του γλωσσαρίου είναι συνεπείς."
+    },
+    "noticeGlossaryIssues": {
+      "message": "DualTran: $COUNT$ ζήτημα(τα) γλωσσαρίου."
+    },
+    "sectionBatch": {
+      "message": "Μαζική μετάφραση"
+    },
+    "settingBatchLimit": {
+      "message": "Σημειώσεις ανά παρτίδα"
+    },
+    "settingBatchLimitDesc": {
+      "message": "Μέγιστο 20 σημειώσεις ανά εκτέλεση· χωρίστε τους μεγαλύτερους φακέλους σε παρτίδες."
+    },
+    "settingBatchConcurrency": {
+      "message": "Παράλληλες σημειώσεις"
+    },
+    "settingBatchSkip": {
+      "message": "Παράλειψη υπαρχουσών μεταφράσεων"
+    },
+    "settingBatchSkipDesc": {
+      "message": "Να μην δημιουργείται δεύτερο αντίγραφο όταν το αρχείο εξόδου υπάρχει ήδη."
+    },
+    "cmdBatchFolder": {
+      "message": "Μετάφραση φακέλου…"
+    },
+    "cmdBatchResume": {
+      "message": "Συνέχιση τελευταίας παρτίδας"
+    },
+    "cmdCheckGlossary": {
+      "message": "Έλεγχος συνέπειας γλωσσαρίου"
+    },
+    "batchModalTitle": {
+      "message": "Μετάφραση φακέλου"
+    },
+    "batchFolder": {
+      "message": "Φάκελος"
+    },
+    "batchRootFolder": {
+      "message": "Ρίζα θησαυροφυλακίου"
+    },
+    "batchRecursive": {
+      "message": "Συμπερίληψη υποφακέλων"
+    },
+    "batchSkipExisting": {
+      "message": "Παράλειψη υπαρχουσών μεταφράσεων"
+    },
+    "batchSkipExistingDesc": {
+      "message": "Παράλειψη σημειώσεων των οποίων το αρχείο εξόδου υπάρχει ήδη· ποτέ αντικατάσταση."
+    },
+    "batchCalculating": {
+      "message": "Υπολογισμός…"
+    },
+    "batchStart": {
+      "message": "Έναρξη μετάφρασης"
+    },
+    "batchEstimate": {
+      "message": "$COUNT$ σημειώσεις · $CHARS$ χαρακτήρες · $COST$"
+    },
+    "batchOverLimit": {
+      "message": "Βρέθηκαν $COUNT$ σημειώσεις· αυτή η εκτέλεση επιτρέπει $LIMIT$. Χωρίστε τον φάκελο σε μικρότερες παρτίδες."
+    },
+    "batchLoading": {
+      "message": "DualTran: μετάφραση φακέλου…"
+    },
+    "batchProgress": {
+      "message": "DualTran: $DONE$/$TOTAL$ σημειώσεις"
+    },
+    "noticeBatchRunning": {
+      "message": "DualTran: εκτελείται ήδη μια παρτίδα."
+    },
+    "noticeBatchEmpty": {
+      "message": "DualTran: δεν υπάρχουν σημειώσεις markdown σε αυτόν τον φάκελο."
+    },
+    "noticeBatchOverLimit": {
+      "message": "DualTran: αυτός ο φάκελος έχει περισσότερες από $LIMIT$ σημειώσεις· χωρίστε τον σε παρτίδες."
+    },
+    "noticeBatchDone": {
+      "message": "DualTran: η παρτίδα ολοκληρώθηκε — $DONE$ μεταφράστηκαν, $SKIPPED$ παραλείφθηκαν, $FAILED$ απέτυχαν."
+    },
+    "noticeBatchPaused": {
+      "message": "DualTran: η παρτίδα σε παύση — απομένουν $PENDING$ σημειώσεις· χρησιμοποιήστε Συνέχιση τελευταίας παρτίδας."
+    },
+    "noticeBatchCancelled": {
+      "message": "DualTran: η παρτίδα ακυρώθηκε· οι ολοκληρωμένες σημειώσεις αποθηκεύτηκαν."
+    },
+    "noticeNoBatch": {
+      "message": "DualTran: δεν υπάρχει ημιτελής παρτίδα."
     }
   },
   "en": {
@@ -2655,6 +3474,123 @@ export const LOCALES: Record<string, LocaleCatalogue> = {
     },
     "noticeReadingRestored": {
       "message": "DualTran: reading view restored."
+    },
+    "sectionGlossary": {
+      "message": "Glossary"
+    },
+    "settingGlossary": {
+      "message": "Glossary"
+    },
+    "settingGlossaryDesc": {
+      "message": "One `source=target` per line. $COUNT$ terms. Used for AI prompts and exact term protection."
+    },
+    "glossaryImport": {
+      "message": "Import…"
+    },
+    "glossaryExport": {
+      "message": "Export"
+    },
+    "noticeGlossaryImported": {
+      "message": "DualTran: imported $COUNT$ glossary terms."
+    },
+    "noticeGlossaryExported": {
+      "message": "DualTran: glossary exported to $PATH$."
+    },
+    "noticeGlossaryEmpty": {
+      "message": "DualTran: add at least one glossary term first."
+    },
+    "noticeGlossaryNeedsCopy": {
+      "message": "DualTran: open a .bilingual.md copy (or translate this note to a bilingual copy) to check terms."
+    },
+    "noticeGlossaryConsistent": {
+      "message": "DualTran: all glossary terms are consistent."
+    },
+    "noticeGlossaryIssues": {
+      "message": "DualTran: $COUNT$ glossary issue(s)."
+    },
+    "sectionBatch": {
+      "message": "Batch translation"
+    },
+    "settingBatchLimit": {
+      "message": "Notes per batch"
+    },
+    "settingBatchLimitDesc": {
+      "message": "Maximum 20 notes per run; split larger folders into batches."
+    },
+    "settingBatchConcurrency": {
+      "message": "Parallel notes"
+    },
+    "settingBatchSkip": {
+      "message": "Skip existing translations"
+    },
+    "settingBatchSkipDesc": {
+      "message": "Do not create a second copy when the output file already exists."
+    },
+    "cmdBatchFolder": {
+      "message": "Translate folder…"
+    },
+    "cmdBatchResume": {
+      "message": "Resume last batch"
+    },
+    "cmdCheckGlossary": {
+      "message": "Check glossary consistency"
+    },
+    "batchModalTitle": {
+      "message": "Translate folder"
+    },
+    "batchFolder": {
+      "message": "Folder"
+    },
+    "batchRootFolder": {
+      "message": "Vault root"
+    },
+    "batchRecursive": {
+      "message": "Include subfolders"
+    },
+    "batchSkipExisting": {
+      "message": "Skip existing translations"
+    },
+    "batchSkipExistingDesc": {
+      "message": "Skip notes whose output file already exists; never overwrite."
+    },
+    "batchCalculating": {
+      "message": "Calculating…"
+    },
+    "batchStart": {
+      "message": "Start translation"
+    },
+    "batchEstimate": {
+      "message": "$COUNT$ notes · $CHARS$ characters · $COST$"
+    },
+    "batchOverLimit": {
+      "message": "$COUNT$ notes found; this run allows $LIMIT$. Split the folder into smaller batches."
+    },
+    "batchLoading": {
+      "message": "DualTran: translating folder…"
+    },
+    "batchProgress": {
+      "message": "DualTran: $DONE$/$TOTAL$ notes"
+    },
+    "noticeBatchRunning": {
+      "message": "DualTran: a batch is already running."
+    },
+    "noticeBatchEmpty": {
+      "message": "DualTran: no markdown notes in this folder."
+    },
+    "noticeBatchOverLimit": {
+      "message": "DualTran: this folder has more than $LIMIT$ notes; split it into batches."
+    },
+    "noticeBatchDone": {
+      "message": "DualTran: batch done — $DONE$ translated, $SKIPPED$ skipped, $FAILED$ failed."
+    },
+    "noticeBatchPaused": {
+      "message": "DualTran: batch paused — $PENDING$ notes left; use Resume last batch."
+    },
+    "noticeBatchCancelled": {
+      "message": "DualTran: batch cancelled; completed notes are saved."
+    },
+    "noticeNoBatch": {
+      "message": "DualTran: no unfinished batch."
     }
   },
   "es": {
@@ -2987,6 +3923,123 @@ export const LOCALES: Record<string, LocaleCatalogue> = {
     },
     "noticeReadingRestored": {
       "message": "DualTran: vista de lectura restaurada."
+    },
+    "sectionGlossary": {
+      "message": "Glosario"
+    },
+    "settingGlossary": {
+      "message": "Glosario"
+    },
+    "settingGlossaryDesc": {
+      "message": "Un `source=target` por línea. $COUNT$ términos. Se usa para prompts de IA y protección exacta de términos."
+    },
+    "glossaryImport": {
+      "message": "Importar…"
+    },
+    "glossaryExport": {
+      "message": "Exportar"
+    },
+    "noticeGlossaryImported": {
+      "message": "DualTran: se importaron $COUNT$ términos del glosario."
+    },
+    "noticeGlossaryExported": {
+      "message": "DualTran: glosario exportado a $PATH$."
+    },
+    "noticeGlossaryEmpty": {
+      "message": "DualTran: añade al menos un término al glosario primero."
+    },
+    "noticeGlossaryNeedsCopy": {
+      "message": "DualTran: abre una copia .bilingual.md (o traduce esta nota a una copia bilingüe) para comprobar términos."
+    },
+    "noticeGlossaryConsistent": {
+      "message": "DualTran: todos los términos del glosario son consistentes."
+    },
+    "noticeGlossaryIssues": {
+      "message": "DualTran: $COUNT$ problema(s) en el glosario."
+    },
+    "sectionBatch": {
+      "message": "Traducción por lotes"
+    },
+    "settingBatchLimit": {
+      "message": "Notas por lote"
+    },
+    "settingBatchLimitDesc": {
+      "message": "Máximo 20 notas por ejecución; divide las carpetas más grandes en lotes."
+    },
+    "settingBatchConcurrency": {
+      "message": "Notas en paralelo"
+    },
+    "settingBatchSkip": {
+      "message": "Omitir traducciones existentes"
+    },
+    "settingBatchSkipDesc": {
+      "message": "No crear una segunda copia cuando el archivo de salida ya existe."
+    },
+    "cmdBatchFolder": {
+      "message": "Traducir carpeta…"
+    },
+    "cmdBatchResume": {
+      "message": "Reanudar último lote"
+    },
+    "cmdCheckGlossary": {
+      "message": "Comprobar consistencia del glosario"
+    },
+    "batchModalTitle": {
+      "message": "Traducir carpeta"
+    },
+    "batchFolder": {
+      "message": "Carpeta"
+    },
+    "batchRootFolder": {
+      "message": "Raíz del vault"
+    },
+    "batchRecursive": {
+      "message": "Incluir subcarpetas"
+    },
+    "batchSkipExisting": {
+      "message": "Omitir traducciones existentes"
+    },
+    "batchSkipExistingDesc": {
+      "message": "Omitir notas cuyo archivo de salida ya existe; nunca sobrescribir."
+    },
+    "batchCalculating": {
+      "message": "Calculando…"
+    },
+    "batchStart": {
+      "message": "Iniciar traducción"
+    },
+    "batchEstimate": {
+      "message": "$COUNT$ notas · $CHARS$ caracteres · $COST$"
+    },
+    "batchOverLimit": {
+      "message": "Se encontraron $COUNT$ notas; esta ejecución permite $LIMIT$. Divide la carpeta en lotes más pequeños."
+    },
+    "batchLoading": {
+      "message": "DualTran: traduciendo carpeta…"
+    },
+    "batchProgress": {
+      "message": "DualTran: $DONE$/$TOTAL$ notas"
+    },
+    "noticeBatchRunning": {
+      "message": "DualTran: ya hay un lote en ejecución."
+    },
+    "noticeBatchEmpty": {
+      "message": "DualTran: no hay notas markdown en esta carpeta."
+    },
+    "noticeBatchOverLimit": {
+      "message": "DualTran: esta carpeta tiene más de $LIMIT$ notas; divídela en lotes."
+    },
+    "noticeBatchDone": {
+      "message": "DualTran: lote completado — $DONE$ traducidas, $SKIPPED$ omitidas, $FAILED$ fallidas."
+    },
+    "noticeBatchPaused": {
+      "message": "DualTran: lote pausado — quedan $PENDING$ notas; usa Reanudar último lote."
+    },
+    "noticeBatchCancelled": {
+      "message": "DualTran: lote cancelado; las notas completadas se han guardado."
+    },
+    "noticeNoBatch": {
+      "message": "DualTran: no hay ningún lote sin terminar."
     }
   },
   "fa": {
@@ -3319,6 +4372,123 @@ export const LOCALES: Record<string, LocaleCatalogue> = {
     },
     "noticeReadingRestored": {
       "message": "DualTran: نمای مطالعه بازیابی شد."
+    },
+    "sectionGlossary": {
+      "message": "واژه‌نامه"
+    },
+    "settingGlossary": {
+      "message": "واژه‌نامه"
+    },
+    "settingGlossaryDesc": {
+      "message": "در هر خط یک `source=target`. $COUNT$ اصطلاح. برای درخواست‌های AI و محافظت دقیق از اصطلاحات استفاده می‌شود."
+    },
+    "glossaryImport": {
+      "message": "درون‌ریزی…"
+    },
+    "glossaryExport": {
+      "message": "برون‌ریزی"
+    },
+    "noticeGlossaryImported": {
+      "message": "DualTran: $COUNT$ اصطلاح واژه‌نامه درون‌ریزی شد."
+    },
+    "noticeGlossaryExported": {
+      "message": "DualTran: واژه‌نامه در $PATH$ برون‌ریزی شد."
+    },
+    "noticeGlossaryEmpty": {
+      "message": "DualTran: ابتدا حداقل یک اصطلاح به واژه‌نامه اضافه کنید."
+    },
+    "noticeGlossaryNeedsCopy": {
+      "message": "DualTran: برای بررسی اصطلاحات، یک نسخه .bilingual.md باز کنید (یا این یادداشت را به نسخه دوزبانه ترجمه کنید)."
+    },
+    "noticeGlossaryConsistent": {
+      "message": "DualTran: همه اصطلاحات واژه‌نامه سازگار هستند."
+    },
+    "noticeGlossaryIssues": {
+      "message": "DualTran: $COUNT$ مشکل در واژه‌نامه."
+    },
+    "sectionBatch": {
+      "message": "ترجمه دسته‌ای"
+    },
+    "settingBatchLimit": {
+      "message": "یادداشت در هر دسته"
+    },
+    "settingBatchLimitDesc": {
+      "message": "حداکثر ۲۰ یادداشت در هر اجرا؛ پوشه‌های بزرگ‌تر را به دسته‌های کوچک‌تر تقسیم کنید."
+    },
+    "settingBatchConcurrency": {
+      "message": "یادداشت‌های موازی"
+    },
+    "settingBatchSkip": {
+      "message": "رد کردن ترجمه‌های موجود"
+    },
+    "settingBatchSkipDesc": {
+      "message": "اگر فایل خروجی از قبل وجود دارد، نسخه دوم ایجاد نکن."
+    },
+    "cmdBatchFolder": {
+      "message": "ترجمه پوشه…"
+    },
+    "cmdBatchResume": {
+      "message": "ادامه آخرین دسته"
+    },
+    "cmdCheckGlossary": {
+      "message": "بررسی سازگاری واژه‌نامه"
+    },
+    "batchModalTitle": {
+      "message": "ترجمه پوشه"
+    },
+    "batchFolder": {
+      "message": "پوشه"
+    },
+    "batchRootFolder": {
+      "message": "ریشه مخزن"
+    },
+    "batchRecursive": {
+      "message": "شامل زیرپوشه‌ها"
+    },
+    "batchSkipExisting": {
+      "message": "رد کردن ترجمه‌های موجود"
+    },
+    "batchSkipExistingDesc": {
+      "message": "یادداشت‌هایی که فایل خروجی‌شان از قبل وجود دارد را رد کن؛ هرگز بازنویسی نکن."
+    },
+    "batchCalculating": {
+      "message": "در حال محاسبه…"
+    },
+    "batchStart": {
+      "message": "شروع ترجمه"
+    },
+    "batchEstimate": {
+      "message": "$COUNT$ یادداشت · $CHARS$ کاراکتر · $COST$"
+    },
+    "batchOverLimit": {
+      "message": "$COUNT$ یادداشت یافت شد؛ این اجرا $LIMIT$ را مجاز می‌داند. پوشه را به دسته‌های کوچک‌تر تقسیم کنید."
+    },
+    "batchLoading": {
+      "message": "DualTran: در حال ترجمه پوشه…"
+    },
+    "batchProgress": {
+      "message": "DualTran: $DONE$/$TOTAL$ یادداشت"
+    },
+    "noticeBatchRunning": {
+      "message": "DualTran: یک دسته در حال اجراست."
+    },
+    "noticeBatchEmpty": {
+      "message": "DualTran: هیچ یادداشت مارک‌داونی در این پوشه نیست."
+    },
+    "noticeBatchOverLimit": {
+      "message": "DualTran: این پوشه بیش از $LIMIT$ یادداشت دارد؛ آن را به دسته‌ها تقسیم کنید."
+    },
+    "noticeBatchDone": {
+      "message": "DualTran: دسته تمام شد — $DONE$ ترجمه شد، $SKIPPED$ رد شد، $FAILED$ ناموفق."
+    },
+    "noticeBatchPaused": {
+      "message": "DualTran: دسته متوقف شد — $PENDING$ یادداشت باقی مانده؛ از ادامه آخرین دسته استفاده کنید."
+    },
+    "noticeBatchCancelled": {
+      "message": "DualTran: دسته لغو شد؛ یادداشت‌های تکمیل‌شده ذخیره شده‌اند."
+    },
+    "noticeNoBatch": {
+      "message": "DualTran: هیچ دسته ناتمامی وجود ندارد."
     }
   },
   "fi": {
@@ -3651,6 +4821,123 @@ export const LOCALES: Record<string, LocaleCatalogue> = {
     },
     "noticeReadingRestored": {
       "message": "DualTran: lukunäkymä palautettu."
+    },
+    "sectionGlossary": {
+      "message": "Sanasto"
+    },
+    "settingGlossary": {
+      "message": "Sanasto"
+    },
+    "settingGlossaryDesc": {
+      "message": "Yksi `source=target` per rivi. $COUNT$ termiä. Käytetään AI-kehotteissa ja tarkassa termien suojauksessa."
+    },
+    "glossaryImport": {
+      "message": "Tuo…"
+    },
+    "glossaryExport": {
+      "message": "Vie"
+    },
+    "noticeGlossaryImported": {
+      "message": "DualTran: tuotu $COUNT$ sanastotermiä."
+    },
+    "noticeGlossaryExported": {
+      "message": "DualTran: sanasto viety tiedostoon $PATH$."
+    },
+    "noticeGlossaryEmpty": {
+      "message": "DualTran: lisää ensin vähintään yksi sanastotermi."
+    },
+    "noticeGlossaryNeedsCopy": {
+      "message": "DualTran: avaa .bilingual.md-kopio (tai käännä tämä muistiinpano kaksikieliseksi kopioksi) termien tarkistamiseksi."
+    },
+    "noticeGlossaryConsistent": {
+      "message": "DualTran: kaikki sanastotermit ovat yhdenmukaisia."
+    },
+    "noticeGlossaryIssues": {
+      "message": "DualTran: $COUNT$ sanasto-ongelmaa."
+    },
+    "sectionBatch": {
+      "message": "Eräkäännös"
+    },
+    "settingBatchLimit": {
+      "message": "Muistiinpanoja erässä"
+    },
+    "settingBatchLimitDesc": {
+      "message": "Enintään 20 muistiinpanoa ajossa; jaa suuremmat kansiot eriin."
+    },
+    "settingBatchConcurrency": {
+      "message": "Rinnakkaiset muistiinpanot"
+    },
+    "settingBatchSkip": {
+      "message": "Ohita olemassa olevat käännökset"
+    },
+    "settingBatchSkipDesc": {
+      "message": "Älä luo toista kopiota, jos tulostiedosto on jo olemassa."
+    },
+    "cmdBatchFolder": {
+      "message": "Käännä kansio…"
+    },
+    "cmdBatchResume": {
+      "message": "Jatka viimeistä erää"
+    },
+    "cmdCheckGlossary": {
+      "message": "Tarkista sanaston yhdenmukaisuus"
+    },
+    "batchModalTitle": {
+      "message": "Käännä kansio"
+    },
+    "batchFolder": {
+      "message": "Kansio"
+    },
+    "batchRootFolder": {
+      "message": "Holvin juuri"
+    },
+    "batchRecursive": {
+      "message": "Sisällytä alikansiot"
+    },
+    "batchSkipExisting": {
+      "message": "Ohita olemassa olevat käännökset"
+    },
+    "batchSkipExistingDesc": {
+      "message": "Ohita muistiinpanot, joiden tulostiedosto on jo olemassa; älä koskaan korvaa."
+    },
+    "batchCalculating": {
+      "message": "Lasketaan…"
+    },
+    "batchStart": {
+      "message": "Aloita käännös"
+    },
+    "batchEstimate": {
+      "message": "$COUNT$ muistiinpanoa · $CHARS$ merkkiä · $COST$"
+    },
+    "batchOverLimit": {
+      "message": "$COUNT$ muistiinpanoa löytyi; tämä ajo sallii $LIMIT$. Jaa kansio pienempiin eriin."
+    },
+    "batchLoading": {
+      "message": "DualTran: käännetään kansiota…"
+    },
+    "batchProgress": {
+      "message": "DualTran: $DONE$/$TOTAL$ muistiinpanoa"
+    },
+    "noticeBatchRunning": {
+      "message": "DualTran: erä on jo käynnissä."
+    },
+    "noticeBatchEmpty": {
+      "message": "DualTran: tässä kansiossa ei ole markdown-muistiinpanoja."
+    },
+    "noticeBatchOverLimit": {
+      "message": "DualTran: tässä kansiossa on yli $LIMIT$ muistiinpanoa; jaa se eriin."
+    },
+    "noticeBatchDone": {
+      "message": "DualTran: erä valmis — $DONE$ käännetty, $SKIPPED$ ohitettu, $FAILED$ epäonnistui."
+    },
+    "noticeBatchPaused": {
+      "message": "DualTran: erä keskeytetty — $PENDING$ muistiinpanoa jäljellä; käytä Jatka viimeistä erää."
+    },
+    "noticeBatchCancelled": {
+      "message": "DualTran: erä peruttu; valmiit muistiinpanot on tallennettu."
+    },
+    "noticeNoBatch": {
+      "message": "DualTran: ei keskeneräistä erää."
     }
   },
   "fr": {
@@ -3983,6 +5270,123 @@ export const LOCALES: Record<string, LocaleCatalogue> = {
     },
     "noticeReadingRestored": {
       "message": "DualTran : vue lecture restaurée."
+    },
+    "sectionGlossary": {
+      "message": "Glossaire"
+    },
+    "settingGlossary": {
+      "message": "Glossaire"
+    },
+    "settingGlossaryDesc": {
+      "message": "Un `source=cible` par ligne. $COUNT$ termes. Utilisé pour les prompts IA et la protection des termes exacts."
+    },
+    "glossaryImport": {
+      "message": "Importer…"
+    },
+    "glossaryExport": {
+      "message": "Exporter"
+    },
+    "noticeGlossaryImported": {
+      "message": "DualTran : $COUNT$ termes de glossaire importés."
+    },
+    "noticeGlossaryExported": {
+      "message": "DualTran : glossaire exporté vers $PATH$."
+    },
+    "noticeGlossaryEmpty": {
+      "message": "DualTran : ajoutez d'abord au moins un terme au glossaire."
+    },
+    "noticeGlossaryNeedsCopy": {
+      "message": "DualTran : ouvrez une copie .bilingual.md (ou traduisez cette note en copie bilingue) pour vérifier les termes."
+    },
+    "noticeGlossaryConsistent": {
+      "message": "DualTran : tous les termes du glossaire sont cohérents."
+    },
+    "noticeGlossaryIssues": {
+      "message": "DualTran : $COUNT$ problème(s) de glossaire."
+    },
+    "sectionBatch": {
+      "message": "Traduction par lots"
+    },
+    "settingBatchLimit": {
+      "message": "Notes par lot"
+    },
+    "settingBatchLimitDesc": {
+      "message": "Maximum 20 notes par exécution ; divisez les dossiers plus grands en lots."
+    },
+    "settingBatchConcurrency": {
+      "message": "Notes en parallèle"
+    },
+    "settingBatchSkip": {
+      "message": "Ignorer les traductions existantes"
+    },
+    "settingBatchSkipDesc": {
+      "message": "Ne pas créer de seconde copie si le fichier de sortie existe déjà."
+    },
+    "cmdBatchFolder": {
+      "message": "Traduire le dossier…"
+    },
+    "cmdBatchResume": {
+      "message": "Reprendre le dernier lot"
+    },
+    "cmdCheckGlossary": {
+      "message": "Vérifier la cohérence du glossaire"
+    },
+    "batchModalTitle": {
+      "message": "Traduire le dossier"
+    },
+    "batchFolder": {
+      "message": "Dossier"
+    },
+    "batchRootFolder": {
+      "message": "Racine du coffre"
+    },
+    "batchRecursive": {
+      "message": "Inclure les sous-dossiers"
+    },
+    "batchSkipExisting": {
+      "message": "Ignorer les traductions existantes"
+    },
+    "batchSkipExistingDesc": {
+      "message": "Ignorer les notes dont le fichier de sortie existe déjà ; ne jamais écraser."
+    },
+    "batchCalculating": {
+      "message": "Calcul…"
+    },
+    "batchStart": {
+      "message": "Lancer la traduction"
+    },
+    "batchEstimate": {
+      "message": "$COUNT$ notes · $CHARS$ caractères · $COST$"
+    },
+    "batchOverLimit": {
+      "message": "$COUNT$ notes trouvées ; cette exécution autorise $LIMIT$. Divisez le dossier en lots plus petits."
+    },
+    "batchLoading": {
+      "message": "DualTran : traduction du dossier…"
+    },
+    "batchProgress": {
+      "message": "DualTran : $DONE$/$TOTAL$ notes"
+    },
+    "noticeBatchRunning": {
+      "message": "DualTran : un lot est déjà en cours."
+    },
+    "noticeBatchEmpty": {
+      "message": "DualTran : aucune note markdown dans ce dossier."
+    },
+    "noticeBatchOverLimit": {
+      "message": "DualTran : ce dossier contient plus de $LIMIT$ notes ; divisez-le en lots."
+    },
+    "noticeBatchDone": {
+      "message": "DualTran : lot terminé — $DONE$ traduites, $SKIPPED$ ignorées, $FAILED$ échouées."
+    },
+    "noticeBatchPaused": {
+      "message": "DualTran : lot en pause — $PENDING$ notes restantes ; utilisez Reprendre le dernier lot."
+    },
+    "noticeBatchCancelled": {
+      "message": "DualTran : lot annulé ; les notes terminées sont enregistrées."
+    },
+    "noticeNoBatch": {
+      "message": "DualTran : aucun lot inachevé."
     }
   },
   "he": {
@@ -4315,6 +5719,123 @@ export const LOCALES: Record<string, LocaleCatalogue> = {
     },
     "noticeReadingRestored": {
       "message": "DualTran: תצוגת הקריאה שוחזרה."
+    },
+    "sectionGlossary": {
+      "message": "מילון מונחים"
+    },
+    "settingGlossary": {
+      "message": "מילון מונחים"
+    },
+    "settingGlossaryDesc": {
+      "message": "שורה אחת של `source=target` לכל מונח. $COUNT$ מונחים. משמש להנחיות AI ולהגנה על מונחים מדויקים."
+    },
+    "glossaryImport": {
+      "message": "ייבוא…"
+    },
+    "glossaryExport": {
+      "message": "ייצוא"
+    },
+    "noticeGlossaryImported": {
+      "message": "DualTran: יובאו $COUNT$ מונחי מילון."
+    },
+    "noticeGlossaryExported": {
+      "message": "DualTran: מילון המונחים יוצא אל $PATH$."
+    },
+    "noticeGlossaryEmpty": {
+      "message": "DualTran: הוסף תחילה לפחות מונח מילון אחד."
+    },
+    "noticeGlossaryNeedsCopy": {
+      "message": "DualTran: פתח עותק .bilingual.md (או תרגם פתק זה לעותק דו-לשוני) כדי לבדוק מונחים."
+    },
+    "noticeGlossaryConsistent": {
+      "message": "DualTran: כל מונחי המילון עקביים."
+    },
+    "noticeGlossaryIssues": {
+      "message": "DualTran: $COUNT$ בעיות מילון."
+    },
+    "sectionBatch": {
+      "message": "תרגום באצווה"
+    },
+    "settingBatchLimit": {
+      "message": "פתקים לכל אצווה"
+    },
+    "settingBatchLimitDesc": {
+      "message": "מקסימום 20 פתקים בכל ריצה; פצל תיקיות גדולות יותר לאצוות."
+    },
+    "settingBatchConcurrency": {
+      "message": "פתקים במקביל"
+    },
+    "settingBatchSkip": {
+      "message": "דלג על תרגומים קיימים"
+    },
+    "settingBatchSkipDesc": {
+      "message": "אל תיצור עותק שני כאשר קובץ הפלט כבר קיים."
+    },
+    "cmdBatchFolder": {
+      "message": "תרגם תיקייה…"
+    },
+    "cmdBatchResume": {
+      "message": "המשך אצווה אחרונה"
+    },
+    "cmdCheckGlossary": {
+      "message": "בדוק עקביות מילון מונחים"
+    },
+    "batchModalTitle": {
+      "message": "תרגם תיקייה"
+    },
+    "batchFolder": {
+      "message": "תיקייה"
+    },
+    "batchRootFolder": {
+      "message": "שורש הכספת"
+    },
+    "batchRecursive": {
+      "message": "כלול תת-תיקיות"
+    },
+    "batchSkipExisting": {
+      "message": "דלג על תרגומים קיימים"
+    },
+    "batchSkipExistingDesc": {
+      "message": "דלג על פתקים שקובץ הפלט שלהם כבר קיים; לעולם אל תדרוס."
+    },
+    "batchCalculating": {
+      "message": "מחשב…"
+    },
+    "batchStart": {
+      "message": "התחל תרגום"
+    },
+    "batchEstimate": {
+      "message": "$COUNT$ פתקים · $CHARS$ תווים · $COST$"
+    },
+    "batchOverLimit": {
+      "message": "נמצאו $COUNT$ פתקים; ריצה זו מאפשרת $LIMIT$. פצל את התיקייה לאצוות קטנות יותר."
+    },
+    "batchLoading": {
+      "message": "DualTran: מתרגם תיקייה…"
+    },
+    "batchProgress": {
+      "message": "DualTran: $DONE$/$TOTAL$ פתקים"
+    },
+    "noticeBatchRunning": {
+      "message": "DualTran: אצווה כבר פועלת."
+    },
+    "noticeBatchEmpty": {
+      "message": "DualTran: אין פתקי Markdown בתיקייה זו."
+    },
+    "noticeBatchOverLimit": {
+      "message": "DualTran: בתיקייה זו יש יותר מ-$LIMIT$ פתקים; פצל אותה לאצוות."
+    },
+    "noticeBatchDone": {
+      "message": "DualTran: האצווה הושלמה — $DONE$ תורגמו, $SKIPPED$ דולגו, $FAILED$ נכשלו."
+    },
+    "noticeBatchPaused": {
+      "message": "DualTran: האצווה הושהתה — נותרו $PENDING$ פתקים; השתמש בהמשך אצווה אחרונה."
+    },
+    "noticeBatchCancelled": {
+      "message": "DualTran: האצווה בוטלה; פתקים שהושלמו נשמרו."
+    },
+    "noticeNoBatch": {
+      "message": "DualTran: אין אצווה לא גמורה."
     }
   },
   "hi": {
@@ -4647,6 +6168,123 @@ export const LOCALES: Record<string, LocaleCatalogue> = {
     },
     "noticeReadingRestored": {
       "message": "DualTran: पठन दृश्य पुनर्स्थापित किया गया।"
+    },
+    "sectionGlossary": {
+      "message": "शब्दावली"
+    },
+    "settingGlossary": {
+      "message": "शब्दावली"
+    },
+    "settingGlossaryDesc": {
+      "message": "प्रति पंक्ति एक `source=target`। $COUNT$ शब्द। AI प्रॉम्प्ट और सटीक शब्द सुरक्षा के लिए उपयोग किया जाता है।"
+    },
+    "glossaryImport": {
+      "message": "आयात…"
+    },
+    "glossaryExport": {
+      "message": "निर्यात"
+    },
+    "noticeGlossaryImported": {
+      "message": "DualTran: $COUNT$ शब्दावली शब्द आयात किए गए।"
+    },
+    "noticeGlossaryExported": {
+      "message": "DualTran: शब्दावली $PATH$ में निर्यात की गई।"
+    },
+    "noticeGlossaryEmpty": {
+      "message": "DualTran: पहले कम से कम एक शब्दावली शब्द जोड़ें।"
+    },
+    "noticeGlossaryNeedsCopy": {
+      "message": "DualTran: शब्द जाँचने के लिए .bilingual.md प्रति खोलें (या इस नोट को द्विभाषी प्रति में अनुवाद करें)।"
+    },
+    "noticeGlossaryConsistent": {
+      "message": "DualTran: सभी शब्दावली शब्द सुसंगत हैं।"
+    },
+    "noticeGlossaryIssues": {
+      "message": "DualTran: $COUNT$ शब्दावली समस्या(एँ)।"
+    },
+    "sectionBatch": {
+      "message": "बैच अनुवाद"
+    },
+    "settingBatchLimit": {
+      "message": "प्रति बैच नोट्स"
+    },
+    "settingBatchLimitDesc": {
+      "message": "प्रति रन अधिकतम 20 नोट्स; बड़े फ़ोल्डर को बैचों में विभाजित करें।"
+    },
+    "settingBatchConcurrency": {
+      "message": "समानांतर नोट्स"
+    },
+    "settingBatchSkip": {
+      "message": "मौजूदा अनुवाद छोड़ें"
+    },
+    "settingBatchSkipDesc": {
+      "message": "जब आउटपुट फ़ाइल पहले से मौजूद हो तो दूसरी प्रति न बनाएँ।"
+    },
+    "cmdBatchFolder": {
+      "message": "फ़ोल्डर अनुवाद करें…"
+    },
+    "cmdBatchResume": {
+      "message": "पिछला बैच फिर शुरू करें"
+    },
+    "cmdCheckGlossary": {
+      "message": "शब्दावली सुसंगतता जाँचें"
+    },
+    "batchModalTitle": {
+      "message": "फ़ोल्डर अनुवाद करें"
+    },
+    "batchFolder": {
+      "message": "फ़ोल्डर"
+    },
+    "batchRootFolder": {
+      "message": "वॉल्ट रूट"
+    },
+    "batchRecursive": {
+      "message": "उपफ़ोल्डर शामिल करें"
+    },
+    "batchSkipExisting": {
+      "message": "मौजूदा अनुवाद छोड़ें"
+    },
+    "batchSkipExistingDesc": {
+      "message": "उन नोट्स को छोड़ें जिनकी आउटपुट फ़ाइल पहले से मौजूद है; कभी अधिलेखित न करें।"
+    },
+    "batchCalculating": {
+      "message": "गणना हो रही है…"
+    },
+    "batchStart": {
+      "message": "अनुवाद शुरू करें"
+    },
+    "batchEstimate": {
+      "message": "$COUNT$ नोट्स · $CHARS$ अक्षर · $COST$"
+    },
+    "batchOverLimit": {
+      "message": "$COUNT$ नोट्स मिले; यह रन $LIMIT$ की अनुमति देता है। फ़ोल्डर को छोटे बैचों में विभाजित करें।"
+    },
+    "batchLoading": {
+      "message": "DualTran: फ़ोल्डर का अनुवाद हो रहा है…"
+    },
+    "batchProgress": {
+      "message": "DualTran: $DONE$/$TOTAL$ नोट्स"
+    },
+    "noticeBatchRunning": {
+      "message": "DualTran: एक बैच पहले से चल रहा है।"
+    },
+    "noticeBatchEmpty": {
+      "message": "DualTran: इस फ़ोल्डर में कोई मार्कडाउन नोट नहीं है।"
+    },
+    "noticeBatchOverLimit": {
+      "message": "DualTran: इस फ़ोल्डर में $LIMIT$ से अधिक नोट्स हैं; इसे बैचों में विभाजित करें।"
+    },
+    "noticeBatchDone": {
+      "message": "DualTran: बैच पूरा — $DONE$ अनुवादित, $SKIPPED$ छोड़े गए, $FAILED$ विफल।"
+    },
+    "noticeBatchPaused": {
+      "message": "DualTran: बैच रुका — $PENDING$ नोट्स शेष; पिछला बैच फिर शुरू करें का उपयोग करें।"
+    },
+    "noticeBatchCancelled": {
+      "message": "DualTran: बैच रद्द; पूर्ण किए गए नोट्स सहेजे गए हैं।"
+    },
+    "noticeNoBatch": {
+      "message": "DualTran: कोई अपूर्ण बैच नहीं।"
     }
   },
   "hr": {
@@ -4979,6 +6617,123 @@ export const LOCALES: Record<string, LocaleCatalogue> = {
     },
     "noticeReadingRestored": {
       "message": "DualTran: prikaz za čitanje vraćen."
+    },
+    "sectionGlossary": {
+      "message": "Pojmovnik"
+    },
+    "settingGlossary": {
+      "message": "Pojmovnik"
+    },
+    "settingGlossaryDesc": {
+      "message": "Jedan `source=target` po retku. $COUNT$ termina. Koristi se za AI upite i zaštitu točnih termina."
+    },
+    "glossaryImport": {
+      "message": "Uvezi…"
+    },
+    "glossaryExport": {
+      "message": "Izvezi"
+    },
+    "noticeGlossaryImported": {
+      "message": "DualTran: uvezeno $COUNT$ termina pojmovnika."
+    },
+    "noticeGlossaryExported": {
+      "message": "DualTran: pojmovnik izvezen u $PATH$."
+    },
+    "noticeGlossaryEmpty": {
+      "message": "DualTran: prvo dodajte barem jedan termin pojmovnika."
+    },
+    "noticeGlossaryNeedsCopy": {
+      "message": "DualTran: otvorite kopiju .bilingual.md (ili prevedite ovu bilješku u dvojezičnu kopiju) za provjeru termina."
+    },
+    "noticeGlossaryConsistent": {
+      "message": "DualTran: svi termini pojmovnika su dosljedni."
+    },
+    "noticeGlossaryIssues": {
+      "message": "DualTran: $COUNT$ problem(a) s pojmovnikom."
+    },
+    "sectionBatch": {
+      "message": "Skupno prevođenje"
+    },
+    "settingBatchLimit": {
+      "message": "Bilješke po skupini"
+    },
+    "settingBatchLimitDesc": {
+      "message": "Najviše 20 bilješki po pokretanju; veće mape podijelite u skupine."
+    },
+    "settingBatchConcurrency": {
+      "message": "Paralelne bilješke"
+    },
+    "settingBatchSkip": {
+      "message": "Preskoči postojeće prijevode"
+    },
+    "settingBatchSkipDesc": {
+      "message": "Ne stvaraj drugu kopiju ako izlazna datoteka već postoji."
+    },
+    "cmdBatchFolder": {
+      "message": "Prevedi mapu…"
+    },
+    "cmdBatchResume": {
+      "message": "Nastavi zadnju skupinu"
+    },
+    "cmdCheckGlossary": {
+      "message": "Provjeri dosljednost pojmovnika"
+    },
+    "batchModalTitle": {
+      "message": "Prevedi mapu"
+    },
+    "batchFolder": {
+      "message": "Mapa"
+    },
+    "batchRootFolder": {
+      "message": "Korijen trezora"
+    },
+    "batchRecursive": {
+      "message": "Uključi podmape"
+    },
+    "batchSkipExisting": {
+      "message": "Preskoči postojeće prijevode"
+    },
+    "batchSkipExistingDesc": {
+      "message": "Preskoči bilješke čija izlazna datoteka već postoji; nikad ne prepisuj."
+    },
+    "batchCalculating": {
+      "message": "Izračunavanje…"
+    },
+    "batchStart": {
+      "message": "Započni prevođenje"
+    },
+    "batchEstimate": {
+      "message": "$COUNT$ bilješki · $CHARS$ znakova · $COST$"
+    },
+    "batchOverLimit": {
+      "message": "Nađeno $COUNT$ bilješki; ovo pokretanje dopušta $LIMIT$. Podijelite mapu u manje skupine."
+    },
+    "batchLoading": {
+      "message": "DualTran: prevođenje mape…"
+    },
+    "batchProgress": {
+      "message": "DualTran: $DONE$/$TOTAL$ bilješki"
+    },
+    "noticeBatchRunning": {
+      "message": "DualTran: skupina se već izvršava."
+    },
+    "noticeBatchEmpty": {
+      "message": "DualTran: nema markdown bilješki u ovoj mapi."
+    },
+    "noticeBatchOverLimit": {
+      "message": "DualTran: ova mapa ima više od $LIMIT$ bilješki; podijelite je u skupine."
+    },
+    "noticeBatchDone": {
+      "message": "DualTran: skupina dovršena — $DONE$ prevedeno, $SKIPPED$ preskočeno, $FAILED$ neuspjelo."
+    },
+    "noticeBatchPaused": {
+      "message": "DualTran: skupina pauzirana — preostalo $PENDING$ bilješki; upotrijebite Nastavi zadnju skupinu."
+    },
+    "noticeBatchCancelled": {
+      "message": "DualTran: skupina otkazana; dovršene bilješke su spremljene."
+    },
+    "noticeNoBatch": {
+      "message": "DualTran: nema nedovršene skupine."
     }
   },
   "hu": {
@@ -5311,6 +7066,123 @@ export const LOCALES: Record<string, LocaleCatalogue> = {
     },
     "noticeReadingRestored": {
       "message": "DualTran: olvasási nézet visszaállítva."
+    },
+    "sectionGlossary": {
+      "message": "Szójegyzék"
+    },
+    "settingGlossary": {
+      "message": "Szójegyzék"
+    },
+    "settingGlossaryDesc": {
+      "message": "Soronként egy `forrás=cél`. $COUNT$ kifejezés. AI utasításokhoz és pontos kifejezésvédelemhez használatos."
+    },
+    "glossaryImport": {
+      "message": "Importálás…"
+    },
+    "glossaryExport": {
+      "message": "Exportálás"
+    },
+    "noticeGlossaryImported": {
+      "message": "DualTran: $COUNT$ szójegyzék-kifejezés importálva."
+    },
+    "noticeGlossaryExported": {
+      "message": "DualTran: szójegyzék exportálva ide: $PATH$."
+    },
+    "noticeGlossaryEmpty": {
+      "message": "DualTran: először adj hozzá legalább egy szójegyzék-kifejezést."
+    },
+    "noticeGlossaryNeedsCopy": {
+      "message": "DualTran: nyiss meg egy .bilingual.md másolatot (vagy fordítsd le ezt a jegyzetet kétnyelvű másolattá) a kifejezések ellenőrzéséhez."
+    },
+    "noticeGlossaryConsistent": {
+      "message": "DualTran: minden szójegyzék-kifejezés konzisztens."
+    },
+    "noticeGlossaryIssues": {
+      "message": "DualTran: $COUNT$ szójegyzék-probléma."
+    },
+    "sectionBatch": {
+      "message": "Kötegelt fordítás"
+    },
+    "settingBatchLimit": {
+      "message": "Jegyzetek kötegenként"
+    },
+    "settingBatchLimitDesc": {
+      "message": "Futásonként legfeljebb 20 jegyzet; a nagyobb mappákat oszd kötegekre."
+    },
+    "settingBatchConcurrency": {
+      "message": "Párhuzamos jegyzetek"
+    },
+    "settingBatchSkip": {
+      "message": "Meglévő fordítások kihagyása"
+    },
+    "settingBatchSkipDesc": {
+      "message": "Ne hozz létre második másolatot, ha a kimeneti fájl már létezik."
+    },
+    "cmdBatchFolder": {
+      "message": "Mappa fordítása…"
+    },
+    "cmdBatchResume": {
+      "message": "Utolsó köteg folytatása"
+    },
+    "cmdCheckGlossary": {
+      "message": "Szójegyzék konzisztenciájának ellenőrzése"
+    },
+    "batchModalTitle": {
+      "message": "Mappa fordítása"
+    },
+    "batchFolder": {
+      "message": "Mappa"
+    },
+    "batchRootFolder": {
+      "message": "Tárhely gyökere"
+    },
+    "batchRecursive": {
+      "message": "Almappák belefoglalása"
+    },
+    "batchSkipExisting": {
+      "message": "Meglévő fordítások kihagyása"
+    },
+    "batchSkipExistingDesc": {
+      "message": "Hagyd ki azokat a jegyzeteket, amelyek kimeneti fájlja már létezik; soha ne írd felül."
+    },
+    "batchCalculating": {
+      "message": "Számítás…"
+    },
+    "batchStart": {
+      "message": "Fordítás indítása"
+    },
+    "batchEstimate": {
+      "message": "$COUNT$ jegyzet · $CHARS$ karakter · $COST$"
+    },
+    "batchOverLimit": {
+      "message": "$COUNT$ jegyzet található; ez a futás $LIMIT$ jegyzetet engedélyez. Oszd a mappát kisebb kötegekre."
+    },
+    "batchLoading": {
+      "message": "DualTran: mappa fordítása…"
+    },
+    "batchProgress": {
+      "message": "DualTran: $DONE$/$TOTAL$ jegyzet"
+    },
+    "noticeBatchRunning": {
+      "message": "DualTran: már fut egy köteg."
+    },
+    "noticeBatchEmpty": {
+      "message": "DualTran: nincs markdown jegyzet ebben a mappában."
+    },
+    "noticeBatchOverLimit": {
+      "message": "DualTran: ebben a mappában több mint $LIMIT$ jegyzet van; oszd kötegekre."
+    },
+    "noticeBatchDone": {
+      "message": "DualTran: köteg kész — $DONE$ lefordítva, $SKIPPED$ kihagyva, $FAILED$ sikertelen."
+    },
+    "noticeBatchPaused": {
+      "message": "DualTran: köteg szüneteltetve — $PENDING$ jegyzet maradt; használd az Utolsó köteg folytatása parancsot."
+    },
+    "noticeBatchCancelled": {
+      "message": "DualTran: köteg megszakítva; a befejezett jegyzetek mentve."
+    },
+    "noticeNoBatch": {
+      "message": "DualTran: nincs befejezetlen köteg."
     }
   },
   "is": {
@@ -5643,6 +7515,123 @@ export const LOCALES: Record<string, LocaleCatalogue> = {
     },
     "noticeReadingRestored": {
       "message": "DualTran: lestrarviðmót endurheimt."
+    },
+    "sectionGlossary": {
+      "message": "Hugtakasafn"
+    },
+    "settingGlossary": {
+      "message": "Hugtakasafn"
+    },
+    "settingGlossaryDesc": {
+      "message": "Eitt `source=target` á hverri línu. $COUNT$ hugtök. Notað fyrir AI-leiðbeiningar og nákvæma hugtakavernd."
+    },
+    "glossaryImport": {
+      "message": "Flytja inn…"
+    },
+    "glossaryExport": {
+      "message": "Flytja út"
+    },
+    "noticeGlossaryImported": {
+      "message": "DualTran: flutti inn $COUNT$ hugtök í hugtakasafn."
+    },
+    "noticeGlossaryExported": {
+      "message": "DualTran: hugtakasafn flutt út í $PATH$."
+    },
+    "noticeGlossaryEmpty": {
+      "message": "DualTran: bættu fyrst við að minnsta kosti einu hugtaki í hugtakasafnið."
+    },
+    "noticeGlossaryNeedsCopy": {
+      "message": "DualTran: opnaðu .bilingual.md afrit (eða þýddu þessa athugasemd í tvítyngt afrit) til að athuga hugtök."
+    },
+    "noticeGlossaryConsistent": {
+      "message": "DualTran: öll hugtök í hugtakasafninu eru samkvæm."
+    },
+    "noticeGlossaryIssues": {
+      "message": "DualTran: $COUNT$ vandamál í hugtakasafni."
+    },
+    "sectionBatch": {
+      "message": "Runuþýðing"
+    },
+    "settingBatchLimit": {
+      "message": "Athugasemdir í runu"
+    },
+    "settingBatchLimitDesc": {
+      "message": "Hámark 20 athugasemdir í hverri keyrslu; skiptu stærri möppum í runur."
+    },
+    "settingBatchConcurrency": {
+      "message": "Samhliða athugasemdir"
+    },
+    "settingBatchSkip": {
+      "message": "Sleppa fyrirliggjandi þýðingum"
+    },
+    "settingBatchSkipDesc": {
+      "message": "Búðu ekki til annað afrit ef úttaksskráin er þegar til."
+    },
+    "cmdBatchFolder": {
+      "message": "Þýða möppu…"
+    },
+    "cmdBatchResume": {
+      "message": "Halda áfram síðustu runu"
+    },
+    "cmdCheckGlossary": {
+      "message": "Athuga samkvæmni hugtakasafns"
+    },
+    "batchModalTitle": {
+      "message": "Þýða möppu"
+    },
+    "batchFolder": {
+      "message": "Mappa"
+    },
+    "batchRootFolder": {
+      "message": "Rót hvelfingar"
+    },
+    "batchRecursive": {
+      "message": "Hafa með undirmöppur"
+    },
+    "batchSkipExisting": {
+      "message": "Sleppa fyrirliggjandi þýðingum"
+    },
+    "batchSkipExistingDesc": {
+      "message": "Sleppa athugasemdum þar sem úttaksskráin er þegar til; skrifa aldrei yfir."
+    },
+    "batchCalculating": {
+      "message": "Reikna…"
+    },
+    "batchStart": {
+      "message": "Hefja þýðingu"
+    },
+    "batchEstimate": {
+      "message": "$COUNT$ athugasemdir · $CHARS$ stafir · $COST$"
+    },
+    "batchOverLimit": {
+      "message": "$COUNT$ athugasemdir fundust; þessi keyrsla leyfir $LIMIT$. Skiptu möppunni í minni runur."
+    },
+    "batchLoading": {
+      "message": "DualTran: þýði möppu…"
+    },
+    "batchProgress": {
+      "message": "DualTran: $DONE$/$TOTAL$ athugasemdir"
+    },
+    "noticeBatchRunning": {
+      "message": "DualTran: runa er þegar í gangi."
+    },
+    "noticeBatchEmpty": {
+      "message": "DualTran: engar markdown-athugasemdir í þessari möppu."
+    },
+    "noticeBatchOverLimit": {
+      "message": "DualTran: þessi mappa hefur fleiri en $LIMIT$ athugasemdir; skiptu henni í runur."
+    },
+    "noticeBatchDone": {
+      "message": "DualTran: runu lokið — $DONE$ þýddar, $SKIPPED$ sleppt, $FAILED$ mistókust."
+    },
+    "noticeBatchPaused": {
+      "message": "DualTran: runu hlé — $PENDING$ athugasemdir eftir; notaðu Halda áfram síðustu runu."
+    },
+    "noticeBatchCancelled": {
+      "message": "DualTran: runu hætt við; loknar athugasemdir eru vistaðar."
+    },
+    "noticeNoBatch": {
+      "message": "DualTran: engin ólokin runa."
     }
   },
   "it": {
@@ -5975,6 +7964,123 @@ export const LOCALES: Record<string, LocaleCatalogue> = {
     },
     "noticeReadingRestored": {
       "message": "DualTran: vista di lettura ripristinata."
+    },
+    "sectionGlossary": {
+      "message": "Glossario"
+    },
+    "settingGlossary": {
+      "message": "Glossario"
+    },
+    "settingGlossaryDesc": {
+      "message": "Un `source=target` per riga. $COUNT$ termini. Usato per i prompt AI e la protezione esatta dei termini."
+    },
+    "glossaryImport": {
+      "message": "Importa…"
+    },
+    "glossaryExport": {
+      "message": "Esporta"
+    },
+    "noticeGlossaryImported": {
+      "message": "DualTran: importati $COUNT$ termini del glossario."
+    },
+    "noticeGlossaryExported": {
+      "message": "DualTran: glossario esportato in $PATH$."
+    },
+    "noticeGlossaryEmpty": {
+      "message": "DualTran: aggiungi prima almeno un termine al glossario."
+    },
+    "noticeGlossaryNeedsCopy": {
+      "message": "DualTran: apri una copia .bilingual.md (o traduci questa nota in una copia bilingue) per verificare i termini."
+    },
+    "noticeGlossaryConsistent": {
+      "message": "DualTran: tutti i termini del glossario sono coerenti."
+    },
+    "noticeGlossaryIssues": {
+      "message": "DualTran: $COUNT$ problemi nel glossario."
+    },
+    "sectionBatch": {
+      "message": "Traduzione in batch"
+    },
+    "settingBatchLimit": {
+      "message": "Note per batch"
+    },
+    "settingBatchLimitDesc": {
+      "message": "Massimo 20 note per esecuzione; suddividi le cartelle più grandi in batch."
+    },
+    "settingBatchConcurrency": {
+      "message": "Note in parallelo"
+    },
+    "settingBatchSkip": {
+      "message": "Salta traduzioni esistenti"
+    },
+    "settingBatchSkipDesc": {
+      "message": "Non creare una seconda copia se il file di output esiste già."
+    },
+    "cmdBatchFolder": {
+      "message": "Traduci cartella…"
+    },
+    "cmdBatchResume": {
+      "message": "Riprendi ultimo batch"
+    },
+    "cmdCheckGlossary": {
+      "message": "Verifica coerenza glossario"
+    },
+    "batchModalTitle": {
+      "message": "Traduci cartella"
+    },
+    "batchFolder": {
+      "message": "Cartella"
+    },
+    "batchRootFolder": {
+      "message": "Radice del vault"
+    },
+    "batchRecursive": {
+      "message": "Includi sottocartelle"
+    },
+    "batchSkipExisting": {
+      "message": "Salta traduzioni esistenti"
+    },
+    "batchSkipExistingDesc": {
+      "message": "Salta le note il cui file di output esiste già; non sovrascrivere mai."
+    },
+    "batchCalculating": {
+      "message": "Calcolo…"
+    },
+    "batchStart": {
+      "message": "Avvia traduzione"
+    },
+    "batchEstimate": {
+      "message": "$COUNT$ note · $CHARS$ caratteri · $COST$"
+    },
+    "batchOverLimit": {
+      "message": "Trovate $COUNT$ note; questa esecuzione consente $LIMIT$. Suddividi la cartella in batch più piccoli."
+    },
+    "batchLoading": {
+      "message": "DualTran: traduzione cartella…"
+    },
+    "batchProgress": {
+      "message": "DualTran: $DONE$/$TOTAL$ note"
+    },
+    "noticeBatchRunning": {
+      "message": "DualTran: un batch è già in esecuzione."
+    },
+    "noticeBatchEmpty": {
+      "message": "DualTran: nessuna nota markdown in questa cartella."
+    },
+    "noticeBatchOverLimit": {
+      "message": "DualTran: questa cartella ha più di $LIMIT$ note; suddividila in batch."
+    },
+    "noticeBatchDone": {
+      "message": "DualTran: batch completato — $DONE$ tradotte, $SKIPPED$ saltate, $FAILED$ non riuscite."
+    },
+    "noticeBatchPaused": {
+      "message": "DualTran: batch in pausa — $PENDING$ note rimaste; usa Riprendi ultimo batch."
+    },
+    "noticeBatchCancelled": {
+      "message": "DualTran: batch annullato; le note completate sono salvate."
+    },
+    "noticeNoBatch": {
+      "message": "DualTran: nessun batch incompleto."
     }
   },
   "ja": {
@@ -6307,6 +8413,123 @@ export const LOCALES: Record<string, LocaleCatalogue> = {
     },
     "noticeReadingRestored": {
       "message": "DualTran: 閲覧ビューを復元しました"
+    },
+    "sectionGlossary": {
+      "message": "用語集"
+    },
+    "settingGlossary": {
+      "message": "用語集"
+    },
+    "settingGlossaryDesc": {
+      "message": "1行に1つ `source=target` を記述します。$COUNT$ 件の用語。AIプロンプトと用語の完全一致保護に使用されます。"
+    },
+    "glossaryImport": {
+      "message": "インポート…"
+    },
+    "glossaryExport": {
+      "message": "エクスポート"
+    },
+    "noticeGlossaryImported": {
+      "message": "DualTran: $COUNT$ 件の用語集をインポートしました。"
+    },
+    "noticeGlossaryExported": {
+      "message": "DualTran: 用語集を $PATH$ にエクスポートしました。"
+    },
+    "noticeGlossaryEmpty": {
+      "message": "DualTran: 先に用語集の用語を1件以上追加してください。"
+    },
+    "noticeGlossaryNeedsCopy": {
+      "message": "DualTran: 用語を確認するには .bilingual.md コピーを開くか、このノートをバイリンガルコピーに翻訳してください。"
+    },
+    "noticeGlossaryConsistent": {
+      "message": "DualTran: すべての用語集の用語が一致しています。"
+    },
+    "noticeGlossaryIssues": {
+      "message": "DualTran: 用語集の問題が $COUNT$ 件あります。"
+    },
+    "sectionBatch": {
+      "message": "バッチ翻訳"
+    },
+    "settingBatchLimit": {
+      "message": "バッチあたりのノート数"
+    },
+    "settingBatchLimitDesc": {
+      "message": "1回の実行で最大20ノート。大きなフォルダはバッチに分割してください。"
+    },
+    "settingBatchConcurrency": {
+      "message": "並列ノート数"
+    },
+    "settingBatchSkip": {
+      "message": "既存の翻訳をスキップ"
+    },
+    "settingBatchSkipDesc": {
+      "message": "出力ファイルが既に存在する場合は2つ目のコピーを作成しません。"
+    },
+    "cmdBatchFolder": {
+      "message": "フォルダを翻訳…"
+    },
+    "cmdBatchResume": {
+      "message": "前回のバッチを再開"
+    },
+    "cmdCheckGlossary": {
+      "message": "用語集の一貫性を確認"
+    },
+    "batchModalTitle": {
+      "message": "フォルダを翻訳"
+    },
+    "batchFolder": {
+      "message": "フォルダ"
+    },
+    "batchRootFolder": {
+      "message": "Vault ルート"
+    },
+    "batchRecursive": {
+      "message": "サブフォルダを含める"
+    },
+    "batchSkipExisting": {
+      "message": "既存の翻訳をスキップ"
+    },
+    "batchSkipExistingDesc": {
+      "message": "出力ファイルが既に存在するノートをスキップし、上書きは行いません。"
+    },
+    "batchCalculating": {
+      "message": "計算中…"
+    },
+    "batchStart": {
+      "message": "翻訳を開始"
+    },
+    "batchEstimate": {
+      "message": "$COUNT$ ノート · $CHARS$ 文字 · $COST$"
+    },
+    "batchOverLimit": {
+      "message": "$COUNT$ ノートが見つかりました。この実行では $LIMIT$ 件までです。フォルダを小さなバッチに分割してください。"
+    },
+    "batchLoading": {
+      "message": "DualTran: フォルダを翻訳中…"
+    },
+    "batchProgress": {
+      "message": "DualTran: $DONE$/$TOTAL$ ノート"
+    },
+    "noticeBatchRunning": {
+      "message": "DualTran: バッチは既に実行中です。"
+    },
+    "noticeBatchEmpty": {
+      "message": "DualTran: このフォルダにマークダウンノートはありません。"
+    },
+    "noticeBatchOverLimit": {
+      "message": "DualTran: このフォルダには $LIMIT$ 件を超えるノートがあります。バッチに分割してください。"
+    },
+    "noticeBatchDone": {
+      "message": "DualTran: バッチ完了 — $DONE$ 件翻訳、$SKIPPED$ 件スキップ、$FAILED$ 件失敗。"
+    },
+    "noticeBatchPaused": {
+      "message": "DualTran: バッチ一時停止 — 残り $PENDING$ ノート。前回のバッチを再開してください。"
+    },
+    "noticeBatchCancelled": {
+      "message": "DualTran: バッチをキャンセルしました。完了したノートは保存されています。"
+    },
+    "noticeNoBatch": {
+      "message": "DualTran: 未完了のバッチはありません。"
     }
   },
   "ko": {
@@ -6639,6 +8862,123 @@ export const LOCALES: Record<string, LocaleCatalogue> = {
     },
     "noticeReadingRestored": {
       "message": "DualTran: 읽기 보기가 복원되었습니다."
+    },
+    "sectionGlossary": {
+      "message": "용어집"
+    },
+    "settingGlossary": {
+      "message": "용어집"
+    },
+    "settingGlossaryDesc": {
+      "message": "한 줄에 `source=target` 하나씩 입력합니다. $COUNT$개 용어. AI 프롬프트와 정확한 용어 보호에 사용됩니다."
+    },
+    "glossaryImport": {
+      "message": "가져오기…"
+    },
+    "glossaryExport": {
+      "message": "내보내기"
+    },
+    "noticeGlossaryImported": {
+      "message": "DualTran: 용어집 $COUNT$개를 가져왔습니다."
+    },
+    "noticeGlossaryExported": {
+      "message": "DualTran: 용어집을 $PATH$에 내보냈습니다."
+    },
+    "noticeGlossaryEmpty": {
+      "message": "DualTran: 먼저 용어집 용어를 하나 이상 추가하세요."
+    },
+    "noticeGlossaryNeedsCopy": {
+      "message": "DualTran: 용어를 확인하려면 .bilingual.md 사본을 열거나 이 노트를 이중 언어 사본으로 번역하세요."
+    },
+    "noticeGlossaryConsistent": {
+      "message": "DualTran: 모든 용어집 용어가 일관됩니다."
+    },
+    "noticeGlossaryIssues": {
+      "message": "DualTran: 용어집 문제 $COUNT$개."
+    },
+    "sectionBatch": {
+      "message": "일괄 번역"
+    },
+    "settingBatchLimit": {
+      "message": "배치당 노트 수"
+    },
+    "settingBatchLimitDesc": {
+      "message": "실행당 최대 20개 노트. 더 큰 폴더는 배치로 나누세요."
+    },
+    "settingBatchConcurrency": {
+      "message": "병렬 노트 수"
+    },
+    "settingBatchSkip": {
+      "message": "기존 번역 건너뛰기"
+    },
+    "settingBatchSkipDesc": {
+      "message": "출력 파일이 이미 있으면 두 번째 사본을 만들지 않습니다."
+    },
+    "cmdBatchFolder": {
+      "message": "폴더 번역…"
+    },
+    "cmdBatchResume": {
+      "message": "마지막 배치 재개"
+    },
+    "cmdCheckGlossary": {
+      "message": "용어집 일관성 확인"
+    },
+    "batchModalTitle": {
+      "message": "폴더 번역"
+    },
+    "batchFolder": {
+      "message": "폴더"
+    },
+    "batchRootFolder": {
+      "message": "볼트 루트"
+    },
+    "batchRecursive": {
+      "message": "하위 폴더 포함"
+    },
+    "batchSkipExisting": {
+      "message": "기존 번역 건너뛰기"
+    },
+    "batchSkipExistingDesc": {
+      "message": "출력 파일이 이미 있는 노트는 건너뛰고 덮어쓰지 않습니다."
+    },
+    "batchCalculating": {
+      "message": "계산 중…"
+    },
+    "batchStart": {
+      "message": "번역 시작"
+    },
+    "batchEstimate": {
+      "message": "$COUNT$개 노트 · $CHARS$자 · $COST$"
+    },
+    "batchOverLimit": {
+      "message": "$COUNT$개 노트를 찾았습니다. 이번 실행은 $LIMIT$개까지 허용됩니다. 폴더를 더 작은 배치로 나누세요."
+    },
+    "batchLoading": {
+      "message": "DualTran: 폴더 번역 중…"
+    },
+    "batchProgress": {
+      "message": "DualTran: $DONE$/$TOTAL$ 노트"
+    },
+    "noticeBatchRunning": {
+      "message": "DualTran: 이미 배치가 실행 중입니다."
+    },
+    "noticeBatchEmpty": {
+      "message": "DualTran: 이 폴더에 마크다운 노트가 없습니다."
+    },
+    "noticeBatchOverLimit": {
+      "message": "DualTran: 이 폴더에 노트가 $LIMIT$개를 초과합니다. 배치로 나누세요."
+    },
+    "noticeBatchDone": {
+      "message": "DualTran: 배치 완료 — $DONE$개 번역, $SKIPPED$개 건너뜀, $FAILED$개 실패."
+    },
+    "noticeBatchPaused": {
+      "message": "DualTran: 배치 일시 중지 — $PENDING$개 노트 남음. 마지막 배치 재개를 사용하세요."
+    },
+    "noticeBatchCancelled": {
+      "message": "DualTran: 배치 취소됨. 완료된 노트는 저장되었습니다."
+    },
+    "noticeNoBatch": {
+      "message": "DualTran: 미완료 배치가 없습니다."
     }
   },
   "lv": {
@@ -6971,6 +9311,123 @@ export const LOCALES: Record<string, LocaleCatalogue> = {
     },
     "noticeReadingRestored": {
       "message": "DualTran: lasīšanas skats atjaunots."
+    },
+    "sectionGlossary": {
+      "message": "Glosārijs"
+    },
+    "settingGlossary": {
+      "message": "Glosārijs"
+    },
+    "settingGlossaryDesc": {
+      "message": "Viena `source=target` rinda katrā rindā. $COUNT$ termini. Izmanto AI uzvednēs un precīzai terminu aizsardzībai."
+    },
+    "glossaryImport": {
+      "message": "Importēt…"
+    },
+    "glossaryExport": {
+      "message": "Eksportēt"
+    },
+    "noticeGlossaryImported": {
+      "message": "DualTran: importēti $COUNT$ glosārija termini."
+    },
+    "noticeGlossaryExported": {
+      "message": "DualTran: glosārijs eksportēts uz $PATH$."
+    },
+    "noticeGlossaryEmpty": {
+      "message": "DualTran: vispirms pievienojiet vismaz vienu glosārija terminu."
+    },
+    "noticeGlossaryNeedsCopy": {
+      "message": "DualTran: atveriet .bilingual.md kopiju (vai tulkot šo piezīmi uz divvalodu kopiju), lai pārbaudītu terminus."
+    },
+    "noticeGlossaryConsistent": {
+      "message": "DualTran: visi glosārija termini ir konsekventi."
+    },
+    "noticeGlossaryIssues": {
+      "message": "DualTran: $COUNT$ glosārija problēma(-s)."
+    },
+    "sectionBatch": {
+      "message": "Pakešu tulkošana"
+    },
+    "settingBatchLimit": {
+      "message": "Piezīmes paketē"
+    },
+    "settingBatchLimitDesc": {
+      "message": "Ne vairāk kā 20 piezīmes vienā palaišanā; sadaliet lielākas mapes paketēs."
+    },
+    "settingBatchConcurrency": {
+      "message": "Paralēlas piezīmes"
+    },
+    "settingBatchSkip": {
+      "message": "Izlaist esošos tulkojumus"
+    },
+    "settingBatchSkipDesc": {
+      "message": "Neveidot otru kopiju, ja izvades fails jau pastāv."
+    },
+    "cmdBatchFolder": {
+      "message": "Tulkot mapi…"
+    },
+    "cmdBatchResume": {
+      "message": "Atsākt pēdējo paketi"
+    },
+    "cmdCheckGlossary": {
+      "message": "Pārbaudīt glosārija konsekvenci"
+    },
+    "batchModalTitle": {
+      "message": "Tulkot mapi"
+    },
+    "batchFolder": {
+      "message": "Mape"
+    },
+    "batchRootFolder": {
+      "message": "Glabātuves sakne"
+    },
+    "batchRecursive": {
+      "message": "Iekļaut apakšmapes"
+    },
+    "batchSkipExisting": {
+      "message": "Izlaist esošos tulkojumus"
+    },
+    "batchSkipExistingDesc": {
+      "message": "Izlaist piezīmes, kuru izvades fails jau pastāv; nekad nepārrakstīt."
+    },
+    "batchCalculating": {
+      "message": "Aprēķina…"
+    },
+    "batchStart": {
+      "message": "Sākt tulkošanu"
+    },
+    "batchEstimate": {
+      "message": "$COUNT$ piezīmes · $CHARS$ rakstzīmes · $COST$"
+    },
+    "batchOverLimit": {
+      "message": "Atrastas $COUNT$ piezīmes; šajā palaišanā atļauts $LIMIT$. Sadaliet mapi mazākās paketēs."
+    },
+    "batchLoading": {
+      "message": "DualTran: tulko mapi…"
+    },
+    "batchProgress": {
+      "message": "DualTran: $DONE$/$TOTAL$ piezīmes"
+    },
+    "noticeBatchRunning": {
+      "message": "DualTran: pakete jau darbojas."
+    },
+    "noticeBatchEmpty": {
+      "message": "DualTran: šajā mapē nav markdown piezīmju."
+    },
+    "noticeBatchOverLimit": {
+      "message": "DualTran: šajā mapē ir vairāk nekā $LIMIT$ piezīmes; sadaliet to paketēs."
+    },
+    "noticeBatchDone": {
+      "message": "DualTran: pakete pabeigta — $DONE$ tulkotas, $SKIPPED$ izlaistas, $FAILED$ neizdevās."
+    },
+    "noticeBatchPaused": {
+      "message": "DualTran: pakete apturēta — atlikušas $PENDING$ piezīmes; izmantojiet Atsākt pēdējo paketi."
+    },
+    "noticeBatchCancelled": {
+      "message": "DualTran: pakete atcelta; pabeigtās piezīmes ir saglabātas."
+    },
+    "noticeNoBatch": {
+      "message": "DualTran: nav nepabeigtas paketes."
     }
   },
   "nl": {
@@ -7303,6 +9760,123 @@ export const LOCALES: Record<string, LocaleCatalogue> = {
     },
     "noticeReadingRestored": {
       "message": "DualTran: leesweergave hersteld."
+    },
+    "sectionGlossary": {
+      "message": "Woordenlijst"
+    },
+    "settingGlossary": {
+      "message": "Woordenlijst"
+    },
+    "settingGlossaryDesc": {
+      "message": "Eén `source=target` per regel. $COUNT$ termen. Gebruikt voor AI-prompts en exacte termbeveiliging."
+    },
+    "glossaryImport": {
+      "message": "Importeren…"
+    },
+    "glossaryExport": {
+      "message": "Exporteren"
+    },
+    "noticeGlossaryImported": {
+      "message": "DualTran: $COUNT$ woordenlijsttermen geïmporteerd."
+    },
+    "noticeGlossaryExported": {
+      "message": "DualTran: woordenlijst geëxporteerd naar $PATH$."
+    },
+    "noticeGlossaryEmpty": {
+      "message": "DualTran: voeg eerst minstens één woordenlijstterm toe."
+    },
+    "noticeGlossaryNeedsCopy": {
+      "message": "DualTran: open een .bilingual.md-kopie (of vertaal deze notitie naar een tweetalige kopie) om termen te controleren."
+    },
+    "noticeGlossaryConsistent": {
+      "message": "DualTran: alle woordenlijsttermen zijn consistent."
+    },
+    "noticeGlossaryIssues": {
+      "message": "DualTran: $COUNT$ woordenlijstprobleem/problemen."
+    },
+    "sectionBatch": {
+      "message": "Batchvertaling"
+    },
+    "settingBatchLimit": {
+      "message": "Notities per batch"
+    },
+    "settingBatchLimitDesc": {
+      "message": "Maximaal 20 notities per run; splits grotere mappen in batches."
+    },
+    "settingBatchConcurrency": {
+      "message": "Parallelle notities"
+    },
+    "settingBatchSkip": {
+      "message": "Bestaande vertalingen overslaan"
+    },
+    "settingBatchSkipDesc": {
+      "message": "Maak geen tweede kopie als het uitvoerbestand al bestaat."
+    },
+    "cmdBatchFolder": {
+      "message": "Map vertalen…"
+    },
+    "cmdBatchResume": {
+      "message": "Laatste batch hervatten"
+    },
+    "cmdCheckGlossary": {
+      "message": "Woordenlijstconsistentie controleren"
+    },
+    "batchModalTitle": {
+      "message": "Map vertalen"
+    },
+    "batchFolder": {
+      "message": "Map"
+    },
+    "batchRootFolder": {
+      "message": "Vault-hoofdmap"
+    },
+    "batchRecursive": {
+      "message": "Submappen meenemen"
+    },
+    "batchSkipExisting": {
+      "message": "Bestaande vertalingen overslaan"
+    },
+    "batchSkipExistingDesc": {
+      "message": "Sla notities over waarvan het uitvoerbestand al bestaat; nooit overschrijven."
+    },
+    "batchCalculating": {
+      "message": "Berekenen…"
+    },
+    "batchStart": {
+      "message": "Vertaling starten"
+    },
+    "batchEstimate": {
+      "message": "$COUNT$ notities · $CHARS$ tekens · $COST$"
+    },
+    "batchOverLimit": {
+      "message": "$COUNT$ notities gevonden; deze run staat $LIMIT$ toe. Splits de map in kleinere batches."
+    },
+    "batchLoading": {
+      "message": "DualTran: map vertalen…"
+    },
+    "batchProgress": {
+      "message": "DualTran: $DONE$/$TOTAL$ notities"
+    },
+    "noticeBatchRunning": {
+      "message": "DualTran: er loopt al een batch."
+    },
+    "noticeBatchEmpty": {
+      "message": "DualTran: geen markdown-notities in deze map."
+    },
+    "noticeBatchOverLimit": {
+      "message": "DualTran: deze map bevat meer dan $LIMIT$ notities; splits deze in batches."
+    },
+    "noticeBatchDone": {
+      "message": "DualTran: batch voltooid — $DONE$ vertaald, $SKIPPED$ overgeslagen, $FAILED$ mislukt."
+    },
+    "noticeBatchPaused": {
+      "message": "DualTran: batch gepauzeerd — $PENDING$ notities over; gebruik Laatste batch hervatten."
+    },
+    "noticeBatchCancelled": {
+      "message": "DualTran: batch geannuleerd; voltooide notities zijn opgeslagen."
+    },
+    "noticeNoBatch": {
+      "message": "DualTran: geen onvoltooide batch."
     }
   },
   "no": {
@@ -7635,6 +10209,123 @@ export const LOCALES: Record<string, LocaleCatalogue> = {
     },
     "noticeReadingRestored": {
       "message": "DualTran: leservisning gjenopprettet."
+    },
+    "sectionGlossary": {
+      "message": "Ordliste"
+    },
+    "settingGlossary": {
+      "message": "Ordliste"
+    },
+    "settingGlossaryDesc": {
+      "message": "Én `source=target` per linje. $COUNT$ termer. Brukes for AI-ledetekster og eksakt termbeskyttelse."
+    },
+    "glossaryImport": {
+      "message": "Importer…"
+    },
+    "glossaryExport": {
+      "message": "Eksporter"
+    },
+    "noticeGlossaryImported": {
+      "message": "DualTran: importerte $COUNT$ ordlistetermer."
+    },
+    "noticeGlossaryExported": {
+      "message": "DualTran: ordliste eksportert til $PATH$."
+    },
+    "noticeGlossaryEmpty": {
+      "message": "DualTran: legg til minst én ordlisteterm først."
+    },
+    "noticeGlossaryNeedsCopy": {
+      "message": "DualTran: åpne en .bilingual.md-kopi (eller oversett dette notatet til en tospråklig kopi) for å kontrollere termer."
+    },
+    "noticeGlossaryConsistent": {
+      "message": "DualTran: alle ordlistetermer er konsistente."
+    },
+    "noticeGlossaryIssues": {
+      "message": "DualTran: $COUNT$ ordlisteproblem(er)."
+    },
+    "sectionBatch": {
+      "message": "Batchoversettelse"
+    },
+    "settingBatchLimit": {
+      "message": "Notater per batch"
+    },
+    "settingBatchLimitDesc": {
+      "message": "Maksimalt 20 notater per kjøring; del større mapper i batcher."
+    },
+    "settingBatchConcurrency": {
+      "message": "Parallelle notater"
+    },
+    "settingBatchSkip": {
+      "message": "Hopp over eksisterende oversettelser"
+    },
+    "settingBatchSkipDesc": {
+      "message": "Ikke lag en ny kopi når utdatafilen allerede finnes."
+    },
+    "cmdBatchFolder": {
+      "message": "Oversett mappe…"
+    },
+    "cmdBatchResume": {
+      "message": "Fortsett siste batch"
+    },
+    "cmdCheckGlossary": {
+      "message": "Kontroller ordlistekonsistens"
+    },
+    "batchModalTitle": {
+      "message": "Oversett mappe"
+    },
+    "batchFolder": {
+      "message": "Mappe"
+    },
+    "batchRootFolder": {
+      "message": "Hvelvrot"
+    },
+    "batchRecursive": {
+      "message": "Inkluder undermapper"
+    },
+    "batchSkipExisting": {
+      "message": "Hopp over eksisterende oversettelser"
+    },
+    "batchSkipExistingDesc": {
+      "message": "Hopp over notater der utdatafilen allerede finnes; overskriv aldri."
+    },
+    "batchCalculating": {
+      "message": "Beregner…"
+    },
+    "batchStart": {
+      "message": "Start oversettelse"
+    },
+    "batchEstimate": {
+      "message": "$COUNT$ notater · $CHARS$ tegn · $COST$"
+    },
+    "batchOverLimit": {
+      "message": "$COUNT$ notater funnet; denne kjøringen tillater $LIMIT$. Del mappen i mindre batcher."
+    },
+    "batchLoading": {
+      "message": "DualTran: oversetter mappe…"
+    },
+    "batchProgress": {
+      "message": "DualTran: $DONE$/$TOTAL$ notater"
+    },
+    "noticeBatchRunning": {
+      "message": "DualTran: en batch kjører allerede."
+    },
+    "noticeBatchEmpty": {
+      "message": "DualTran: ingen markdown-notater i denne mappen."
+    },
+    "noticeBatchOverLimit": {
+      "message": "DualTran: denne mappen har mer enn $LIMIT$ notater; del den i batcher."
+    },
+    "noticeBatchDone": {
+      "message": "DualTran: batch fullført — $DONE$ oversatt, $SKIPPED$ hoppet over, $FAILED$ mislyktes."
+    },
+    "noticeBatchPaused": {
+      "message": "DualTran: batch satt på pause — $PENDING$ notater gjenstår; bruk Fortsett siste batch."
+    },
+    "noticeBatchCancelled": {
+      "message": "DualTran: batch avbrutt; fullførte notater er lagret."
+    },
+    "noticeNoBatch": {
+      "message": "DualTran: ingen ufullstendig batch."
     }
   },
   "pl": {
@@ -7967,6 +10658,123 @@ export const LOCALES: Record<string, LocaleCatalogue> = {
     },
     "noticeReadingRestored": {
       "message": "DualTran: przywrócono widok czytania."
+    },
+    "sectionGlossary": {
+      "message": "Słownik"
+    },
+    "settingGlossary": {
+      "message": "Słownik"
+    },
+    "settingGlossaryDesc": {
+      "message": "Jedna pozycja `source=target` na linię. $COUNT$ terminów. Używane w promptach AI i do ochrony dokładnych terminów."
+    },
+    "glossaryImport": {
+      "message": "Importuj…"
+    },
+    "glossaryExport": {
+      "message": "Eksportuj"
+    },
+    "noticeGlossaryImported": {
+      "message": "DualTran: zaimportowano $COUNT$ terminów słownika."
+    },
+    "noticeGlossaryExported": {
+      "message": "DualTran: wyeksportowano słownik do $PATH$."
+    },
+    "noticeGlossaryEmpty": {
+      "message": "DualTran: najpierw dodaj co najmniej jeden termin słownika."
+    },
+    "noticeGlossaryNeedsCopy": {
+      "message": "DualTran: otwórz kopię .bilingual.md (lub przetłumacz tę notatkę na kopię dwujęzyczną), aby sprawdzić terminy."
+    },
+    "noticeGlossaryConsistent": {
+      "message": "DualTran: wszystkie terminy słownika są spójne."
+    },
+    "noticeGlossaryIssues": {
+      "message": "DualTran: problemy ze słownikiem: $COUNT$."
+    },
+    "sectionBatch": {
+      "message": "Tłumaczenie wsadowe"
+    },
+    "settingBatchLimit": {
+      "message": "Notatki na partię"
+    },
+    "settingBatchLimitDesc": {
+      "message": "Maksymalnie 20 notatek na uruchomienie; większe foldery podziel na partie."
+    },
+    "settingBatchConcurrency": {
+      "message": "Równoległe notatki"
+    },
+    "settingBatchSkip": {
+      "message": "Pomiń istniejące tłumaczenia"
+    },
+    "settingBatchSkipDesc": {
+      "message": "Nie twórz drugiej kopii, jeśli plik wyjściowy już istnieje."
+    },
+    "cmdBatchFolder": {
+      "message": "Przetłumacz folder…"
+    },
+    "cmdBatchResume": {
+      "message": "Wznów ostatnią partię"
+    },
+    "cmdCheckGlossary": {
+      "message": "Sprawdź spójność słownika"
+    },
+    "batchModalTitle": {
+      "message": "Przetłumacz folder"
+    },
+    "batchFolder": {
+      "message": "Folder"
+    },
+    "batchRootFolder": {
+      "message": "Katalog główny sejfu"
+    },
+    "batchRecursive": {
+      "message": "Uwzględnij podfoldery"
+    },
+    "batchSkipExisting": {
+      "message": "Pomiń istniejące tłumaczenia"
+    },
+    "batchSkipExistingDesc": {
+      "message": "Pomiń notatki, których plik wyjściowy już istnieje; nigdy nie nadpisuj."
+    },
+    "batchCalculating": {
+      "message": "Obliczanie…"
+    },
+    "batchStart": {
+      "message": "Rozpocznij tłumaczenie"
+    },
+    "batchEstimate": {
+      "message": "$COUNT$ notatek · $CHARS$ znaków · $COST$"
+    },
+    "batchOverLimit": {
+      "message": "Znaleziono $COUNT$ notatek; to uruchomienie pozwala na $LIMIT$. Podziel folder na mniejsze partie."
+    },
+    "batchLoading": {
+      "message": "DualTran: tłumaczenie folderu…"
+    },
+    "batchProgress": {
+      "message": "DualTran: $DONE$/$TOTAL$ notatek"
+    },
+    "noticeBatchRunning": {
+      "message": "DualTran: partia jest już uruchomiona."
+    },
+    "noticeBatchEmpty": {
+      "message": "DualTran: brak notatek markdown w tym folderze."
+    },
+    "noticeBatchOverLimit": {
+      "message": "DualTran: ten folder ma więcej niż $LIMIT$ notatek; podziel go na partie."
+    },
+    "noticeBatchDone": {
+      "message": "DualTran: partia zakończona — przetłumaczono $DONE$, pominięto $SKIPPED$, niepowodzenia $FAILED$."
+    },
+    "noticeBatchPaused": {
+      "message": "DualTran: partia wstrzymana — pozostało $PENDING$ notatek; użyj Wznów ostatnią partię."
+    },
+    "noticeBatchCancelled": {
+      "message": "DualTran: partia anulowana; ukończone notatki zostały zapisane."
+    },
+    "noticeNoBatch": {
+      "message": "DualTran: brak nieukończonej partii."
     }
   },
   "pt_BR": {
@@ -8299,6 +11107,123 @@ export const LOCALES: Record<string, LocaleCatalogue> = {
     },
     "noticeReadingRestored": {
       "message": "DualTran: modo de leitura restaurado."
+    },
+    "sectionGlossary": {
+      "message": "Glossário"
+    },
+    "settingGlossary": {
+      "message": "Glossário"
+    },
+    "settingGlossaryDesc": {
+      "message": "Um `source=target` por linha. $COUNT$ termos. Usado para prompts de IA e proteção exata de termos."
+    },
+    "glossaryImport": {
+      "message": "Importar…"
+    },
+    "glossaryExport": {
+      "message": "Exportar"
+    },
+    "noticeGlossaryImported": {
+      "message": "DualTran: $COUNT$ termos do glossário importados."
+    },
+    "noticeGlossaryExported": {
+      "message": "DualTran: glossário exportado para $PATH$."
+    },
+    "noticeGlossaryEmpty": {
+      "message": "DualTran: adicione pelo menos um termo ao glossário primeiro."
+    },
+    "noticeGlossaryNeedsCopy": {
+      "message": "DualTran: abra uma cópia .bilingual.md (ou traduza esta nota para uma cópia bilíngue) para verificar os termos."
+    },
+    "noticeGlossaryConsistent": {
+      "message": "DualTran: todos os termos do glossário estão consistentes."
+    },
+    "noticeGlossaryIssues": {
+      "message": "DualTran: $COUNT$ problema(s) no glossário."
+    },
+    "sectionBatch": {
+      "message": "Tradução em lote"
+    },
+    "settingBatchLimit": {
+      "message": "Notas por lote"
+    },
+    "settingBatchLimitDesc": {
+      "message": "Máximo de 20 notas por execução; divida pastas maiores em lotes."
+    },
+    "settingBatchConcurrency": {
+      "message": "Notas em paralelo"
+    },
+    "settingBatchSkip": {
+      "message": "Pular traduções existentes"
+    },
+    "settingBatchSkipDesc": {
+      "message": "Não criar uma segunda cópia quando o arquivo de saída já existir."
+    },
+    "cmdBatchFolder": {
+      "message": "Traduzir pasta…"
+    },
+    "cmdBatchResume": {
+      "message": "Retomar último lote"
+    },
+    "cmdCheckGlossary": {
+      "message": "Verificar consistência do glossário"
+    },
+    "batchModalTitle": {
+      "message": "Traduzir pasta"
+    },
+    "batchFolder": {
+      "message": "Pasta"
+    },
+    "batchRootFolder": {
+      "message": "Raiz do cofre"
+    },
+    "batchRecursive": {
+      "message": "Incluir subpastas"
+    },
+    "batchSkipExisting": {
+      "message": "Pular traduções existentes"
+    },
+    "batchSkipExistingDesc": {
+      "message": "Pular notas cujo arquivo de saída já existe; nunca sobrescrever."
+    },
+    "batchCalculating": {
+      "message": "Calculando…"
+    },
+    "batchStart": {
+      "message": "Iniciar tradução"
+    },
+    "batchEstimate": {
+      "message": "$COUNT$ notas · $CHARS$ caracteres · $COST$"
+    },
+    "batchOverLimit": {
+      "message": "$COUNT$ notas encontradas; esta execução permite $LIMIT$. Divida a pasta em lotes menores."
+    },
+    "batchLoading": {
+      "message": "DualTran: traduzindo pasta…"
+    },
+    "batchProgress": {
+      "message": "DualTran: $DONE$/$TOTAL$ notas"
+    },
+    "noticeBatchRunning": {
+      "message": "DualTran: um lote já está em execução."
+    },
+    "noticeBatchEmpty": {
+      "message": "DualTran: nenhuma nota markdown nesta pasta."
+    },
+    "noticeBatchOverLimit": {
+      "message": "DualTran: esta pasta tem mais de $LIMIT$ notas; divida em lotes."
+    },
+    "noticeBatchDone": {
+      "message": "DualTran: lote concluído — $DONE$ traduzidas, $SKIPPED$ puladas, $FAILED$ com falha."
+    },
+    "noticeBatchPaused": {
+      "message": "DualTran: lote pausado — $PENDING$ notas restantes; use Retomar último lote."
+    },
+    "noticeBatchCancelled": {
+      "message": "DualTran: lote cancelado; notas concluídas foram salvas."
+    },
+    "noticeNoBatch": {
+      "message": "DualTran: nenhum lote inacabado."
     }
   },
   "pt_PT": {
@@ -8631,6 +11556,123 @@ export const LOCALES: Record<string, LocaleCatalogue> = {
     },
     "noticeReadingRestored": {
       "message": "DualTran: vista de leitura restaurada."
+    },
+    "sectionGlossary": {
+      "message": "Glossário"
+    },
+    "settingGlossary": {
+      "message": "Glossário"
+    },
+    "settingGlossaryDesc": {
+      "message": "Um `source=target` por linha. $COUNT$ termos. Usado para prompts de IA e proteção exata de termos."
+    },
+    "glossaryImport": {
+      "message": "Importar…"
+    },
+    "glossaryExport": {
+      "message": "Exportar"
+    },
+    "noticeGlossaryImported": {
+      "message": "DualTran: $COUNT$ termos do glossário importados."
+    },
+    "noticeGlossaryExported": {
+      "message": "DualTran: glossário exportado para $PATH$."
+    },
+    "noticeGlossaryEmpty": {
+      "message": "DualTran: adicione pelo menos um termo ao glossário primeiro."
+    },
+    "noticeGlossaryNeedsCopy": {
+      "message": "DualTran: abra uma cópia .bilingual.md (ou traduza esta nota para uma cópia bilingue) para verificar os termos."
+    },
+    "noticeGlossaryConsistent": {
+      "message": "DualTran: todos os termos do glossário estão consistentes."
+    },
+    "noticeGlossaryIssues": {
+      "message": "DualTran: $COUNT$ problema(s) no glossário."
+    },
+    "sectionBatch": {
+      "message": "Tradução em lote"
+    },
+    "settingBatchLimit": {
+      "message": "Notas por lote"
+    },
+    "settingBatchLimitDesc": {
+      "message": "Máximo de 20 notas por execução; divida pastas maiores em lotes."
+    },
+    "settingBatchConcurrency": {
+      "message": "Notas em paralelo"
+    },
+    "settingBatchSkip": {
+      "message": "Ignorar traduções existentes"
+    },
+    "settingBatchSkipDesc": {
+      "message": "Não criar uma segunda cópia quando o ficheiro de saída já existe."
+    },
+    "cmdBatchFolder": {
+      "message": "Traduzir pasta…"
+    },
+    "cmdBatchResume": {
+      "message": "Retomar último lote"
+    },
+    "cmdCheckGlossary": {
+      "message": "Verificar consistência do glossário"
+    },
+    "batchModalTitle": {
+      "message": "Traduzir pasta"
+    },
+    "batchFolder": {
+      "message": "Pasta"
+    },
+    "batchRootFolder": {
+      "message": "Raiz do cofre"
+    },
+    "batchRecursive": {
+      "message": "Incluir subpastas"
+    },
+    "batchSkipExisting": {
+      "message": "Ignorar traduções existentes"
+    },
+    "batchSkipExistingDesc": {
+      "message": "Ignorar notas cujo ficheiro de saída já existe; nunca substituir."
+    },
+    "batchCalculating": {
+      "message": "A calcular…"
+    },
+    "batchStart": {
+      "message": "Iniciar tradução"
+    },
+    "batchEstimate": {
+      "message": "$COUNT$ notas · $CHARS$ caracteres · $COST$"
+    },
+    "batchOverLimit": {
+      "message": "$COUNT$ notas encontradas; esta execução permite $LIMIT$. Divida a pasta em lotes menores."
+    },
+    "batchLoading": {
+      "message": "DualTran: a traduzir pasta…"
+    },
+    "batchProgress": {
+      "message": "DualTran: $DONE$/$TOTAL$ notas"
+    },
+    "noticeBatchRunning": {
+      "message": "DualTran: já está um lote em execução."
+    },
+    "noticeBatchEmpty": {
+      "message": "DualTran: não há notas markdown nesta pasta."
+    },
+    "noticeBatchOverLimit": {
+      "message": "DualTran: esta pasta tem mais de $LIMIT$ notas; divida-a em lotes."
+    },
+    "noticeBatchDone": {
+      "message": "DualTran: lote concluído — $DONE$ traduzidas, $SKIPPED$ ignoradas, $FAILED$ falhadas."
+    },
+    "noticeBatchPaused": {
+      "message": "DualTran: lote em pausa — $PENDING$ notas restantes; use Retomar último lote."
+    },
+    "noticeBatchCancelled": {
+      "message": "DualTran: lote cancelado; as notas concluídas foram guardadas."
+    },
+    "noticeNoBatch": {
+      "message": "DualTran: não há lote por concluir."
     }
   },
   "ro": {
@@ -8963,6 +12005,123 @@ export const LOCALES: Record<string, LocaleCatalogue> = {
     },
     "noticeReadingRestored": {
       "message": "DualTran: vizualizarea lectură a fost restabilită."
+    },
+    "sectionGlossary": {
+      "message": "Glosar"
+    },
+    "settingGlossary": {
+      "message": "Glosar"
+    },
+    "settingGlossaryDesc": {
+      "message": "Un `source=target` pe linie. $COUNT$ termeni. Folosit pentru prompturile AI și protecția exactă a termenilor."
+    },
+    "glossaryImport": {
+      "message": "Importă…"
+    },
+    "glossaryExport": {
+      "message": "Exportă"
+    },
+    "noticeGlossaryImported": {
+      "message": "DualTran: $COUNT$ termeni de glosar importați."
+    },
+    "noticeGlossaryExported": {
+      "message": "DualTran: glosar exportat în $PATH$."
+    },
+    "noticeGlossaryEmpty": {
+      "message": "DualTran: adaugă mai întâi cel puțin un termen de glosar."
+    },
+    "noticeGlossaryNeedsCopy": {
+      "message": "DualTran: deschide o copie .bilingual.md (sau traduce această notă într-o copie bilingvă) pentru a verifica termenii."
+    },
+    "noticeGlossaryConsistent": {
+      "message": "DualTran: toți termenii de glosar sunt consecvenți."
+    },
+    "noticeGlossaryIssues": {
+      "message": "DualTran: $COUNT$ problemă(e) de glosar."
+    },
+    "sectionBatch": {
+      "message": "Traducere în lot"
+    },
+    "settingBatchLimit": {
+      "message": "Note per lot"
+    },
+    "settingBatchLimitDesc": {
+      "message": "Maximum 20 de note per rulare; împarte folderele mai mari în loturi."
+    },
+    "settingBatchConcurrency": {
+      "message": "Note paralele"
+    },
+    "settingBatchSkip": {
+      "message": "Omite traducerile existente"
+    },
+    "settingBatchSkipDesc": {
+      "message": "Nu crea o a doua copie când fișierul de ieșire există deja."
+    },
+    "cmdBatchFolder": {
+      "message": "Traduce folderul…"
+    },
+    "cmdBatchResume": {
+      "message": "Reia ultimul lot"
+    },
+    "cmdCheckGlossary": {
+      "message": "Verifică consecvența glosarului"
+    },
+    "batchModalTitle": {
+      "message": "Traduce folderul"
+    },
+    "batchFolder": {
+      "message": "Folder"
+    },
+    "batchRootFolder": {
+      "message": "Rădăcina vault-ului"
+    },
+    "batchRecursive": {
+      "message": "Include subfoldere"
+    },
+    "batchSkipExisting": {
+      "message": "Omite traducerile existente"
+    },
+    "batchSkipExistingDesc": {
+      "message": "Omite notele al căror fișier de ieșire există deja; nu suprascrie niciodată."
+    },
+    "batchCalculating": {
+      "message": "Se calculează…"
+    },
+    "batchStart": {
+      "message": "Începe traducerea"
+    },
+    "batchEstimate": {
+      "message": "$COUNT$ note · $CHARS$ caractere · $COST$"
+    },
+    "batchOverLimit": {
+      "message": "$COUNT$ note găsite; această rulare permite $LIMIT$. Împarte folderul în loturi mai mici."
+    },
+    "batchLoading": {
+      "message": "DualTran: se traduce folderul…"
+    },
+    "batchProgress": {
+      "message": "DualTran: $DONE$/$TOTAL$ note"
+    },
+    "noticeBatchRunning": {
+      "message": "DualTran: un lot este deja în curs."
+    },
+    "noticeBatchEmpty": {
+      "message": "DualTran: nicio notă markdown în acest folder."
+    },
+    "noticeBatchOverLimit": {
+      "message": "DualTran: acest folder are mai mult de $LIMIT$ note; împarte-l în loturi."
+    },
+    "noticeBatchDone": {
+      "message": "DualTran: lot finalizat — $DONE$ traduse, $SKIPPED$ omise, $FAILED$ eșuate."
+    },
+    "noticeBatchPaused": {
+      "message": "DualTran: lot întrerupt — $PENDING$ note rămase; folosește Reia ultimul lot."
+    },
+    "noticeBatchCancelled": {
+      "message": "DualTran: lot anulat; notele finalizate sunt salvate."
+    },
+    "noticeNoBatch": {
+      "message": "DualTran: niciun lot neterminat."
     }
   },
   "ru": {
@@ -9295,6 +12454,123 @@ export const LOCALES: Record<string, LocaleCatalogue> = {
     },
     "noticeReadingRestored": {
       "message": "DualTran: режим чтения восстановлен."
+    },
+    "sectionGlossary": {
+      "message": "Глоссарий"
+    },
+    "settingGlossary": {
+      "message": "Глоссарий"
+    },
+    "settingGlossaryDesc": {
+      "message": "Одна пара `source=target` на строку. Терминов: $COUNT$. Используется для AI-запросов и точной защиты терминов."
+    },
+    "glossaryImport": {
+      "message": "Импорт…"
+    },
+    "glossaryExport": {
+      "message": "Экспорт"
+    },
+    "noticeGlossaryImported": {
+      "message": "DualTran: импортировано терминов глоссария: $COUNT$."
+    },
+    "noticeGlossaryExported": {
+      "message": "DualTran: глоссарий экспортирован в $PATH$."
+    },
+    "noticeGlossaryEmpty": {
+      "message": "DualTran: сначала добавьте хотя бы один термин глоссария."
+    },
+    "noticeGlossaryNeedsCopy": {
+      "message": "DualTran: откройте копию .bilingual.md (или переведите эту заметку в двуязычную копию), чтобы проверить термины."
+    },
+    "noticeGlossaryConsistent": {
+      "message": "DualTran: все термины глоссария согласованы."
+    },
+    "noticeGlossaryIssues": {
+      "message": "DualTran: проблем с глоссарием: $COUNT$."
+    },
+    "sectionBatch": {
+      "message": "Пакетный перевод"
+    },
+    "settingBatchLimit": {
+      "message": "Заметок в пакете"
+    },
+    "settingBatchLimitDesc": {
+      "message": "Не более 20 заметок за запуск; большие папки разбивайте на пакеты."
+    },
+    "settingBatchConcurrency": {
+      "message": "Параллельных заметок"
+    },
+    "settingBatchSkip": {
+      "message": "Пропускать существующие переводы"
+    },
+    "settingBatchSkipDesc": {
+      "message": "Не создавать вторую копию, если выходной файл уже существует."
+    },
+    "cmdBatchFolder": {
+      "message": "Перевести папку…"
+    },
+    "cmdBatchResume": {
+      "message": "Продолжить последний пакет"
+    },
+    "cmdCheckGlossary": {
+      "message": "Проверить согласованность глоссария"
+    },
+    "batchModalTitle": {
+      "message": "Перевести папку"
+    },
+    "batchFolder": {
+      "message": "Папка"
+    },
+    "batchRootFolder": {
+      "message": "Корень хранилища"
+    },
+    "batchRecursive": {
+      "message": "Включая подпапки"
+    },
+    "batchSkipExisting": {
+      "message": "Пропускать существующие переводы"
+    },
+    "batchSkipExistingDesc": {
+      "message": "Пропускать заметки, для которых выходной файл уже существует; никогда не перезаписывать."
+    },
+    "batchCalculating": {
+      "message": "Вычисление…"
+    },
+    "batchStart": {
+      "message": "Начать перевод"
+    },
+    "batchEstimate": {
+      "message": "Заметок: $COUNT$ · символов: $CHARS$ · $COST$"
+    },
+    "batchOverLimit": {
+      "message": "Найдено заметок: $COUNT$; этот запуск допускает $LIMIT$. Разбейте папку на меньшие пакеты."
+    },
+    "batchLoading": {
+      "message": "DualTran: перевод папки…"
+    },
+    "batchProgress": {
+      "message": "DualTran: $DONE$/$TOTAL$ заметок"
+    },
+    "noticeBatchRunning": {
+      "message": "DualTran: пакет уже выполняется."
+    },
+    "noticeBatchEmpty": {
+      "message": "DualTran: в этой папке нет markdown-заметок."
+    },
+    "noticeBatchOverLimit": {
+      "message": "DualTran: в этой папке больше $LIMIT$ заметок; разбейте её на пакеты."
+    },
+    "noticeBatchDone": {
+      "message": "DualTran: пакет завершён — переведено: $DONE$, пропущено: $SKIPPED$, с ошибкой: $FAILED$."
+    },
+    "noticeBatchPaused": {
+      "message": "DualTran: пакет приостановлен — осталось заметок: $PENDING$; используйте «Продолжить последний пакет»."
+    },
+    "noticeBatchCancelled": {
+      "message": "DualTran: пакет отменён; завершённые заметки сохранены."
+    },
+    "noticeNoBatch": {
+      "message": "DualTran: нет незавершённого пакета."
     }
   },
   "sl": {
@@ -9627,6 +12903,123 @@ export const LOCALES: Record<string, LocaleCatalogue> = {
     },
     "noticeReadingRestored": {
       "message": "DualTran: bralni pogled obnovljen."
+    },
+    "sectionGlossary": {
+      "message": "Slovarček"
+    },
+    "settingGlossary": {
+      "message": "Slovarček"
+    },
+    "settingGlossaryDesc": {
+      "message": "En `source=target` na vrstico. $COUNT$ izrazov. Uporablja se za AI pozive in natančno zaščito izrazov."
+    },
+    "glossaryImport": {
+      "message": "Uvozi…"
+    },
+    "glossaryExport": {
+      "message": "Izvozi"
+    },
+    "noticeGlossaryImported": {
+      "message": "DualTran: uvoženih $COUNT$ izrazov slovarčka."
+    },
+    "noticeGlossaryExported": {
+      "message": "DualTran: slovarček izvožen v $PATH$."
+    },
+    "noticeGlossaryEmpty": {
+      "message": "DualTran: najprej dodajte vsaj en izraz slovarčka."
+    },
+    "noticeGlossaryNeedsCopy": {
+      "message": "DualTran: odprite kopijo .bilingual.md (ali prevedite to opombo v dvojezično kopijo) za preverjanje izrazov."
+    },
+    "noticeGlossaryConsistent": {
+      "message": "DualTran: vsi izrazi slovarčka so skladni."
+    },
+    "noticeGlossaryIssues": {
+      "message": "DualTran: $COUNT$ težav slovarčka."
+    },
+    "sectionBatch": {
+      "message": "Paketno prevajanje"
+    },
+    "settingBatchLimit": {
+      "message": "Opomb na paket"
+    },
+    "settingBatchLimitDesc": {
+      "message": "Največ 20 opomb na zagon; večje mape razdelite na pakete."
+    },
+    "settingBatchConcurrency": {
+      "message": "Vzporedne opombe"
+    },
+    "settingBatchSkip": {
+      "message": "Preskoči obstoječe prevode"
+    },
+    "settingBatchSkipDesc": {
+      "message": "Ne ustvari druge kopije, če izhodna datoteka že obstaja."
+    },
+    "cmdBatchFolder": {
+      "message": "Prevedi mapo…"
+    },
+    "cmdBatchResume": {
+      "message": "Nadaljuj zadnji paket"
+    },
+    "cmdCheckGlossary": {
+      "message": "Preveri skladnost slovarčka"
+    },
+    "batchModalTitle": {
+      "message": "Prevedi mapo"
+    },
+    "batchFolder": {
+      "message": "Mapa"
+    },
+    "batchRootFolder": {
+      "message": "Korensko okolje"
+    },
+    "batchRecursive": {
+      "message": "Vključi podmape"
+    },
+    "batchSkipExisting": {
+      "message": "Preskoči obstoječe prevode"
+    },
+    "batchSkipExistingDesc": {
+      "message": "Preskoči opombe, katerih izhodna datoteka že obstaja; nikoli ne prepiši."
+    },
+    "batchCalculating": {
+      "message": "Izračunavanje…"
+    },
+    "batchStart": {
+      "message": "Začni prevajanje"
+    },
+    "batchEstimate": {
+      "message": "$COUNT$ opomb · $CHARS$ znakov · $COST$"
+    },
+    "batchOverLimit": {
+      "message": "Najdenih $COUNT$ opomb; ta zagon dovoljuje $LIMIT$. Mapo razdelite na manjše pakete."
+    },
+    "batchLoading": {
+      "message": "DualTran: prevajanje mape…"
+    },
+    "batchProgress": {
+      "message": "DualTran: $DONE$/$TOTAL$ opomb"
+    },
+    "noticeBatchRunning": {
+      "message": "DualTran: paket se že izvaja."
+    },
+    "noticeBatchEmpty": {
+      "message": "DualTran: v tej mapi ni markdown opomb."
+    },
+    "noticeBatchOverLimit": {
+      "message": "DualTran: ta mapa ima več kot $LIMIT$ opomb; razdelite jo na pakete."
+    },
+    "noticeBatchDone": {
+      "message": "DualTran: paket končan — $DONE$ prevedenih, $SKIPPED$ preskočenih, $FAILED$ neuspešnih."
+    },
+    "noticeBatchPaused": {
+      "message": "DualTran: paket zaustavljen — ostalo je $PENDING$ opomb; uporabite Nadaljuj zadnji paket."
+    },
+    "noticeBatchCancelled": {
+      "message": "DualTran: paket preklican; dokončane opombe so shranjene."
+    },
+    "noticeNoBatch": {
+      "message": "DualTran: ni nedokončanega paketa."
     }
   },
   "sr": {
@@ -9959,6 +13352,123 @@ export const LOCALES: Record<string, LocaleCatalogue> = {
     },
     "noticeReadingRestored": {
       "message": "DualTran: prikaz za čitanje je vraćen."
+    },
+    "sectionGlossary": {
+      "message": "Pojmovnik"
+    },
+    "settingGlossary": {
+      "message": "Pojmovnik"
+    },
+    "settingGlossaryDesc": {
+      "message": "Jedan `source=target` po liniji. $COUNT$ termina. Koristi se za AI upite i zaštitu tačnih termina."
+    },
+    "glossaryImport": {
+      "message": "Uvezi…"
+    },
+    "glossaryExport": {
+      "message": "Izvezi"
+    },
+    "noticeGlossaryImported": {
+      "message": "DualTran: uvezeno $COUNT$ termina pojmovnika."
+    },
+    "noticeGlossaryExported": {
+      "message": "DualTran: pojmovnik izvezen u $PATH$."
+    },
+    "noticeGlossaryEmpty": {
+      "message": "DualTran: prvo dodajte barem jedan termin pojmovnika."
+    },
+    "noticeGlossaryNeedsCopy": {
+      "message": "DualTran: otvorite .bilingual.md kopiju (ili prevedite ovu belešku u dvojezičnu kopiju) da biste proverili termine."
+    },
+    "noticeGlossaryConsistent": {
+      "message": "DualTran: svi termini pojmovnika su usklađeni."
+    },
+    "noticeGlossaryIssues": {
+      "message": "DualTran: $COUNT$ problem(a) sa pojmovnikom."
+    },
+    "sectionBatch": {
+      "message": "Grupno prevođenje"
+    },
+    "settingBatchLimit": {
+      "message": "Beleške po grupi"
+    },
+    "settingBatchLimitDesc": {
+      "message": "Najviše 20 beleški po pokretanju; podelite veće fascikle u grupe."
+    },
+    "settingBatchConcurrency": {
+      "message": "Paralelne beleške"
+    },
+    "settingBatchSkip": {
+      "message": "Preskoči postojeće prevode"
+    },
+    "settingBatchSkipDesc": {
+      "message": "Ne pravi drugu kopiju ako izlazni fajl već postoji."
+    },
+    "cmdBatchFolder": {
+      "message": "Prevedi fasciklu…"
+    },
+    "cmdBatchResume": {
+      "message": "Nastavi poslednju grupu"
+    },
+    "cmdCheckGlossary": {
+      "message": "Proveri usklađenost pojmovnika"
+    },
+    "batchModalTitle": {
+      "message": "Prevedi fasciklu"
+    },
+    "batchFolder": {
+      "message": "Fascikla"
+    },
+    "batchRootFolder": {
+      "message": "Koren trezora"
+    },
+    "batchRecursive": {
+      "message": "Uključi podfascikle"
+    },
+    "batchSkipExisting": {
+      "message": "Preskoči postojeće prevode"
+    },
+    "batchSkipExistingDesc": {
+      "message": "Preskoči beleške čiji izlazni fajl već postoji; nikada ne prepisuj."
+    },
+    "batchCalculating": {
+      "message": "Izračunavanje…"
+    },
+    "batchStart": {
+      "message": "Započni prevođenje"
+    },
+    "batchEstimate": {
+      "message": "$COUNT$ beleški · $CHARS$ znakova · $COST$"
+    },
+    "batchOverLimit": {
+      "message": "Pronađeno $COUNT$ beleški; ovo pokretanje dozvoljava $LIMIT$. Podelite fasciklu u manje grupe."
+    },
+    "batchLoading": {
+      "message": "DualTran: prevodim fasciklu…"
+    },
+    "batchProgress": {
+      "message": "DualTran: $DONE$/$TOTAL$ beleški"
+    },
+    "noticeBatchRunning": {
+      "message": "DualTran: grupa je već u toku."
+    },
+    "noticeBatchEmpty": {
+      "message": "DualTran: nema markdown beleški u ovoj fascikli."
+    },
+    "noticeBatchOverLimit": {
+      "message": "DualTran: ova fascikla ima više od $LIMIT$ beleški; podelite je u grupe."
+    },
+    "noticeBatchDone": {
+      "message": "DualTran: grupa završena — $DONE$ prevedeno, $SKIPPED$ preskočeno, $FAILED$ neuspešno."
+    },
+    "noticeBatchPaused": {
+      "message": "DualTran: grupa pauzirana — preostalo $PENDING$ beleški; koristite Nastavi poslednju grupu."
+    },
+    "noticeBatchCancelled": {
+      "message": "DualTran: grupa otkazana; završene beleške su sačuvane."
+    },
+    "noticeNoBatch": {
+      "message": "DualTran: nema nedovršene grupe."
     }
   },
   "sv": {
@@ -10291,6 +13801,123 @@ export const LOCALES: Record<string, LocaleCatalogue> = {
     },
     "noticeReadingRestored": {
       "message": "DualTran: läsvyn återställd."
+    },
+    "sectionGlossary": {
+      "message": "Ordlista"
+    },
+    "settingGlossary": {
+      "message": "Ordlista"
+    },
+    "settingGlossaryDesc": {
+      "message": "En `source=target` per rad. $COUNT$ termer. Används för AI-prompter och exakt termskydd."
+    },
+    "glossaryImport": {
+      "message": "Importera…"
+    },
+    "glossaryExport": {
+      "message": "Exportera"
+    },
+    "noticeGlossaryImported": {
+      "message": "DualTran: importerade $COUNT$ ordlistetermer."
+    },
+    "noticeGlossaryExported": {
+      "message": "DualTran: ordlista exporterad till $PATH$."
+    },
+    "noticeGlossaryEmpty": {
+      "message": "DualTran: lägg till minst en ordlisteterm först."
+    },
+    "noticeGlossaryNeedsCopy": {
+      "message": "DualTran: öppna en .bilingual.md-kopia (eller översätt denna anteckning till en tvåspråkig kopia) för att kontrollera termer."
+    },
+    "noticeGlossaryConsistent": {
+      "message": "DualTran: alla ordlistetermer är konsekventa."
+    },
+    "noticeGlossaryIssues": {
+      "message": "DualTran: $COUNT$ ordlisteproblem."
+    },
+    "sectionBatch": {
+      "message": "Batchöversättning"
+    },
+    "settingBatchLimit": {
+      "message": "Anteckningar per batch"
+    },
+    "settingBatchLimitDesc": {
+      "message": "Högst 20 anteckningar per körning; dela upp större mappar i batchar."
+    },
+    "settingBatchConcurrency": {
+      "message": "Parallella anteckningar"
+    },
+    "settingBatchSkip": {
+      "message": "Hoppa över befintliga översättningar"
+    },
+    "settingBatchSkipDesc": {
+      "message": "Skapa inte en andra kopia när utdatafilen redan finns."
+    },
+    "cmdBatchFolder": {
+      "message": "Översätt mapp…"
+    },
+    "cmdBatchResume": {
+      "message": "Återuppta senaste batch"
+    },
+    "cmdCheckGlossary": {
+      "message": "Kontrollera ordlistekonsekvens"
+    },
+    "batchModalTitle": {
+      "message": "Översätt mapp"
+    },
+    "batchFolder": {
+      "message": "Mapp"
+    },
+    "batchRootFolder": {
+      "message": "Valvrot"
+    },
+    "batchRecursive": {
+      "message": "Inkludera undermappar"
+    },
+    "batchSkipExisting": {
+      "message": "Hoppa över befintliga översättningar"
+    },
+    "batchSkipExistingDesc": {
+      "message": "Hoppa över anteckningar vars utdatafil redan finns; skriv aldrig över."
+    },
+    "batchCalculating": {
+      "message": "Beräknar…"
+    },
+    "batchStart": {
+      "message": "Starta översättning"
+    },
+    "batchEstimate": {
+      "message": "$COUNT$ anteckningar · $CHARS$ tecken · $COST$"
+    },
+    "batchOverLimit": {
+      "message": "$COUNT$ anteckningar hittades; denna körning tillåter $LIMIT$. Dela upp mappen i mindre batchar."
+    },
+    "batchLoading": {
+      "message": "DualTran: översätter mapp…"
+    },
+    "batchProgress": {
+      "message": "DualTran: $DONE$/$TOTAL$ anteckningar"
+    },
+    "noticeBatchRunning": {
+      "message": "DualTran: en batch körs redan."
+    },
+    "noticeBatchEmpty": {
+      "message": "DualTran: inga markdown-anteckningar i denna mapp."
+    },
+    "noticeBatchOverLimit": {
+      "message": "DualTran: denna mapp har fler än $LIMIT$ anteckningar; dela upp den i batchar."
+    },
+    "noticeBatchDone": {
+      "message": "DualTran: batch klar — $DONE$ översatta, $SKIPPED$ överhoppade, $FAILED$ misslyckade."
+    },
+    "noticeBatchPaused": {
+      "message": "DualTran: batch pausad — $PENDING$ anteckningar kvar; använd Återuppta senaste batch."
+    },
+    "noticeBatchCancelled": {
+      "message": "DualTran: batch avbruten; slutförda anteckningar har sparats."
+    },
+    "noticeNoBatch": {
+      "message": "DualTran: ingen oavslutad batch."
     }
   },
   "th": {
@@ -10623,6 +14250,123 @@ export const LOCALES: Record<string, LocaleCatalogue> = {
     },
     "noticeReadingRestored": {
       "message": "DualTran: คืนค่ามุมมองการอ่านแล้ว"
+    },
+    "sectionGlossary": {
+      "message": "อภิธานศัพท์"
+    },
+    "settingGlossary": {
+      "message": "อภิธานศัพท์"
+    },
+    "settingGlossaryDesc": {
+      "message": "หนึ่ง `source=target` ต่อบรรทัด $COUNT$ คำ ใช้สำหรับพรอมต์ AI และการป้องกันคำศัพท์แบบตรงตัว"
+    },
+    "glossaryImport": {
+      "message": "นำเข้า…"
+    },
+    "glossaryExport": {
+      "message": "ส่งออก"
+    },
+    "noticeGlossaryImported": {
+      "message": "DualTran: นำเข้าคำอภิธานศัพท์ $COUNT$ คำแล้ว"
+    },
+    "noticeGlossaryExported": {
+      "message": "DualTran: ส่งออกอภิธานศัพท์ไปยัง $PATH$ แล้ว"
+    },
+    "noticeGlossaryEmpty": {
+      "message": "DualTran: กรุณาเพิ่มคำอภิธานศัพท์อย่างน้อยหนึ่งคำก่อน"
+    },
+    "noticeGlossaryNeedsCopy": {
+      "message": "DualTran: เปิดสำเนา .bilingual.md (หรือแปลโน้ตนี้เป็นสำเนาสองภาษา) เพื่อตรวจสอบคำศัพท์"
+    },
+    "noticeGlossaryConsistent": {
+      "message": "DualTran: คำอภิธานศัพท์ทั้งหมดสอดคล้องกัน"
+    },
+    "noticeGlossaryIssues": {
+      "message": "DualTran: พบปัญหาในอภิธานศัพท์ $COUNT$ รายการ"
+    },
+    "sectionBatch": {
+      "message": "การแปลแบบกลุ่ม"
+    },
+    "settingBatchLimit": {
+      "message": "โน้ตต่อกลุ่ม"
+    },
+    "settingBatchLimitDesc": {
+      "message": "สูงสุด 20 โน้ตต่อครั้ง แบ่งโฟลเดอร์ที่ใหญ่กว่าออกเป็นกลุ่ม"
+    },
+    "settingBatchConcurrency": {
+      "message": "โน้ตแบบขนาน"
+    },
+    "settingBatchSkip": {
+      "message": "ข้ามการแปลที่มีอยู่แล้ว"
+    },
+    "settingBatchSkipDesc": {
+      "message": "ไม่สร้างสำเนาที่สองเมื่อไฟล์ผลลัพธ์มีอยู่แล้ว"
+    },
+    "cmdBatchFolder": {
+      "message": "แปลโฟลเดอร์…"
+    },
+    "cmdBatchResume": {
+      "message": "ทำกลุ่มล่าสุดต่อ"
+    },
+    "cmdCheckGlossary": {
+      "message": "ตรวจสอบความสอดคล้องของอภิธานศัพท์"
+    },
+    "batchModalTitle": {
+      "message": "แปลโฟลเดอร์"
+    },
+    "batchFolder": {
+      "message": "โฟลเดอร์"
+    },
+    "batchRootFolder": {
+      "message": "โฟลเดอร์หลักของ Vault"
+    },
+    "batchRecursive": {
+      "message": "รวมโฟลเดอร์ย่อย"
+    },
+    "batchSkipExisting": {
+      "message": "ข้ามการแปลที่มีอยู่แล้ว"
+    },
+    "batchSkipExistingDesc": {
+      "message": "ข้ามโน้ตที่ไฟล์ผลลัพธ์มีอยู่แล้ว ไม่เขียนทับ"
+    },
+    "batchCalculating": {
+      "message": "กำลังคำนวณ…"
+    },
+    "batchStart": {
+      "message": "เริ่มการแปล"
+    },
+    "batchEstimate": {
+      "message": "$COUNT$ โน้ต · $CHARS$ ตัวอักษร · $COST$"
+    },
+    "batchOverLimit": {
+      "message": "พบ $COUNT$ โน้ต การรันนี้รองรับ $LIMIT$ โน้ต แบ่งโฟลเดอร์ออกเป็นกลุ่มที่เล็กลง"
+    },
+    "batchLoading": {
+      "message": "DualTran: กำลังแปลโฟลเดอร์…"
+    },
+    "batchProgress": {
+      "message": "DualTran: $DONE$/$TOTAL$ โน้ต"
+    },
+    "noticeBatchRunning": {
+      "message": "DualTran: กำลังรันกลุ่มอยู่แล้ว"
+    },
+    "noticeBatchEmpty": {
+      "message": "DualTran: ไม่มีโน้ต markdown ในโฟลเดอร์นี้"
+    },
+    "noticeBatchOverLimit": {
+      "message": "DualTran: โฟลเดอร์นี้มีโน้ตมากกว่า $LIMIT$ รายการ แบ่งออกเป็นกลุ่ม"
+    },
+    "noticeBatchDone": {
+      "message": "DualTran: กลุ่มเสร็จสิ้น — แปลแล้ว $DONE$ ข้าม $SKIPPED$ ล้มเหลว $FAILED$"
+    },
+    "noticeBatchPaused": {
+      "message": "DualTran: หยุดกลุ่มชั่วคราว — เหลือ $PENDING$ โน้ต ใช้ทำกลุ่มล่าสุดต่อ"
+    },
+    "noticeBatchCancelled": {
+      "message": "DualTran: ยกเลิกกลุ่มแล้ว โน้ตที่เสร็จสิ้นถูกบันทึกไว้"
+    },
+    "noticeNoBatch": {
+      "message": "DualTran: ไม่มีกลุ่มที่ยังไม่เสร็จสิ้น"
     }
   },
   "tr": {
@@ -10955,6 +14699,123 @@ export const LOCALES: Record<string, LocaleCatalogue> = {
     },
     "noticeReadingRestored": {
       "message": "DualTran: okuma görünümü geri yüklendi."
+    },
+    "sectionGlossary": {
+      "message": "Sözlük"
+    },
+    "settingGlossary": {
+      "message": "Sözlük"
+    },
+    "settingGlossaryDesc": {
+      "message": "Her satırda bir `kaynak=hedef`. $COUNT$ terim. AI istemleri ve tam terim koruması için kullanılır."
+    },
+    "glossaryImport": {
+      "message": "İçe aktar…"
+    },
+    "glossaryExport": {
+      "message": "Dışa aktar"
+    },
+    "noticeGlossaryImported": {
+      "message": "DualTran: $COUNT$ sözlük terimi içe aktarıldı."
+    },
+    "noticeGlossaryExported": {
+      "message": "DualTran: sözlük $PATH$ konumuna dışa aktarıldı."
+    },
+    "noticeGlossaryEmpty": {
+      "message": "DualTran: önce en az bir sözlük terimi ekleyin."
+    },
+    "noticeGlossaryNeedsCopy": {
+      "message": "DualTran: terimleri denetlemek için bir .bilingual.md kopyası açın (veya bu notu iki dilli bir kopyaya çevirin)."
+    },
+    "noticeGlossaryConsistent": {
+      "message": "DualTran: tüm sözlük terimleri tutarlı."
+    },
+    "noticeGlossaryIssues": {
+      "message": "DualTran: $COUNT$ sözlük sorunu."
+    },
+    "sectionBatch": {
+      "message": "Toplu çeviri"
+    },
+    "settingBatchLimit": {
+      "message": "Toplu iş başına not"
+    },
+    "settingBatchLimitDesc": {
+      "message": "Çalıştırma başına en fazla 20 not; daha büyük klasörleri toplu işlere bölün."
+    },
+    "settingBatchConcurrency": {
+      "message": "Paralel notlar"
+    },
+    "settingBatchSkip": {
+      "message": "Mevcut çevirileri atla"
+    },
+    "settingBatchSkipDesc": {
+      "message": "Çıktı dosyası zaten varsa ikinci bir kopya oluşturma."
+    },
+    "cmdBatchFolder": {
+      "message": "Klasörü çevir…"
+    },
+    "cmdBatchResume": {
+      "message": "Son toplu işi sürdür"
+    },
+    "cmdCheckGlossary": {
+      "message": "Sözlük tutarlılığını denetle"
+    },
+    "batchModalTitle": {
+      "message": "Klasörü çevir"
+    },
+    "batchFolder": {
+      "message": "Klasör"
+    },
+    "batchRootFolder": {
+      "message": "Kasa kökü"
+    },
+    "batchRecursive": {
+      "message": "Alt klasörleri dahil et"
+    },
+    "batchSkipExisting": {
+      "message": "Mevcut çevirileri atla"
+    },
+    "batchSkipExistingDesc": {
+      "message": "Çıktı dosyası zaten var olan notları atla; asla üzerine yazma."
+    },
+    "batchCalculating": {
+      "message": "Hesaplanıyor…"
+    },
+    "batchStart": {
+      "message": "Çeviriyi başlat"
+    },
+    "batchEstimate": {
+      "message": "$COUNT$ not · $CHARS$ karakter · $COST$"
+    },
+    "batchOverLimit": {
+      "message": "$COUNT$ not bulundu; bu çalıştırma $LIMIT$ notaya izin veriyor. Klasörü daha küçük toplu işlere bölün."
+    },
+    "batchLoading": {
+      "message": "DualTran: klasör çevriliyor…"
+    },
+    "batchProgress": {
+      "message": "DualTran: $DONE$/$TOTAL$ not"
+    },
+    "noticeBatchRunning": {
+      "message": "DualTran: zaten çalışan bir toplu iş var."
+    },
+    "noticeBatchEmpty": {
+      "message": "DualTran: bu klasörde markdown notu yok."
+    },
+    "noticeBatchOverLimit": {
+      "message": "DualTran: bu klasörde $LIMIT$ notadan fazla var; toplu işlere bölün."
+    },
+    "noticeBatchDone": {
+      "message": "DualTran: toplu iş tamamlandı — $DONE$ çevrildi, $SKIPPED$ atlandı, $FAILED$ başarısız."
+    },
+    "noticeBatchPaused": {
+      "message": "DualTran: toplu iş duraklatıldı — $PENDING$ not kaldı; Son toplu işi sürdür seçeneğini kullanın."
+    },
+    "noticeBatchCancelled": {
+      "message": "DualTran: toplu iş iptal edildi; tamamlanan notlar kaydedildi."
+    },
+    "noticeNoBatch": {
+      "message": "DualTran: tamamlanmamış toplu iş yok."
     }
   },
   "ug": {
@@ -11287,6 +15148,123 @@ export const LOCALES: Record<string, LocaleCatalogue> = {
     },
     "noticeReadingRestored": {
       "message": "DualTran: ئوقۇش كۆرۈنۈشى ئەسلىگە كەلتۈرۈلدى."
+    },
+    "sectionGlossary": {
+      "message": "ئاتالغۇلار"
+    },
+    "settingGlossary": {
+      "message": "ئاتالغۇلار"
+    },
+    "settingGlossaryDesc": {
+      "message": "ھەر قۇردا بىر `source=target`. $COUNT$ ئاتالغۇ. سۈنئىي ئىدراك تەلەپلىرى ۋە ئاتالغۇلارنى دەل قوغداش ئۈچۈن ئىشلىتىلىدۇ."
+    },
+    "glossaryImport": {
+      "message": "ئەكىرىش…"
+    },
+    "glossaryExport": {
+      "message": "چىقىرىش"
+    },
+    "noticeGlossaryImported": {
+      "message": "DualTran: $COUNT$ ئاتالغۇ ئەكىرىلدى."
+    },
+    "noticeGlossaryExported": {
+      "message": "DualTran: ئاتالغۇلار $PATH$ غا چىقىرىلدى."
+    },
+    "noticeGlossaryEmpty": {
+      "message": "DualTran: ئالدى بىلەن كەم دېگەندە بىر ئاتالغۇ قوشۇڭ."
+    },
+    "noticeGlossaryNeedsCopy": {
+      "message": "DualTran: ئاتالغۇلارنى تەكشۈرۈش ئۈچۈن .bilingual.md كۆچۈرمىسىنى ئېچىڭ (ياكى بۇ خاتىرىنى ئىككى تىللىق كۆچۈرمىگە تەرجىمە قىلىڭ)."
+    },
+    "noticeGlossaryConsistent": {
+      "message": "DualTran: بارلىق ئاتالغۇلار ماس كېلىدۇ."
+    },
+    "noticeGlossaryIssues": {
+      "message": "DualTran: $COUNT$ ئاتالغۇ مەسىلىسى."
+    },
+    "sectionBatch": {
+      "message": "توپ تەرجىمە"
+    },
+    "settingBatchLimit": {
+      "message": "ھەر توپتىكى خاتىرە سانى"
+    },
+    "settingBatchLimitDesc": {
+      "message": "ھەر قېتىملىق ئىجرادا ئەڭ كۆپ 20 خاتىرە؛ چوڭ قىسقۇچلارنى توپلارغا بۆلۈڭ."
+    },
+    "settingBatchConcurrency": {
+      "message": "پاراللېل خاتىرىلەر"
+    },
+    "settingBatchSkip": {
+      "message": "مەۋجۇت تەرجىمىلەرنى ئاتلاش"
+    },
+    "settingBatchSkipDesc": {
+      "message": "چىقىرىش ھۆججىتى مەۋجۇت بولسا ئىككىنچى كۆچۈرمە قۇرماڭ."
+    },
+    "cmdBatchFolder": {
+      "message": "قىسقۇچنى تەرجىمە قىلىش…"
+    },
+    "cmdBatchResume": {
+      "message": "ئاخىرقى توپنى داۋاملاشتۇرۇش"
+    },
+    "cmdCheckGlossary": {
+      "message": "ئاتالغۇلارنىڭ ماسلىقىنى تەكشۈرۈش"
+    },
+    "batchModalTitle": {
+      "message": "قىسقۇچنى تەرجىمە قىلىش"
+    },
+    "batchFolder": {
+      "message": "قىسقۇچ"
+    },
+    "batchRootFolder": {
+      "message": "ئامبار يىلتىزى"
+    },
+    "batchRecursive": {
+      "message": "تارماق قىسقۇچلارنى قوشۇش"
+    },
+    "batchSkipExisting": {
+      "message": "مەۋجۇت تەرجىمىلەرنى ئاتلاش"
+    },
+    "batchSkipExistingDesc": {
+      "message": "چىقىرىش ھۆججىتى مەۋجۇت بولغان خاتىرىلەرنى ئاتلاڭ؛ ھەرگىز قايتا يازماڭ."
+    },
+    "batchCalculating": {
+      "message": "ھېسابلىنىۋاتىدۇ…"
+    },
+    "batchStart": {
+      "message": "تەرجىمىنى باشلاش"
+    },
+    "batchEstimate": {
+      "message": "$COUNT$ خاتىرە · $CHARS$ ھەرپ · $COST$"
+    },
+    "batchOverLimit": {
+      "message": "$COUNT$ خاتىرە تېپىلدى؛ بۇ قېتىملىق ئىجرادا $LIMIT$ خاتىرىگە رۇخسەت قىلىنىدۇ. قىسقۇچنى كىچىكرەك توپلارغا بۆلۈڭ."
+    },
+    "batchLoading": {
+      "message": "DualTran: قىسقۇچ تەرجىمە قىلىنىۋاتىدۇ…"
+    },
+    "batchProgress": {
+      "message": "DualTran: $DONE$/$TOTAL$ خاتىرە"
+    },
+    "noticeBatchRunning": {
+      "message": "DualTran: بىر توپ ئاللىبۇرۇن ئىجرا بولۇۋاتىدۇ."
+    },
+    "noticeBatchEmpty": {
+      "message": "DualTran: بۇ قىسقۇچتا markdown خاتىرىسى يوق."
+    },
+    "noticeBatchOverLimit": {
+      "message": "DualTran: بۇ قىسقۇچتا $LIMIT$ دىن كۆپ خاتىرە بار؛ ئۇنى توپلارغا بۆلۈڭ."
+    },
+    "noticeBatchDone": {
+      "message": "DualTran: توپ تاماملاندى — $DONE$ تەرجىمە قىلىندى، $SKIPPED$ ئاتلاندى، $FAILED$ مەغلۇپ بولدى."
+    },
+    "noticeBatchPaused": {
+      "message": "DualTran: توپ توختىتىلدى — $PENDING$ خاتىرە قالدى؛ ئاخىرقى توپنى داۋاملاشتۇرۇشنى ئىشلىتىڭ."
+    },
+    "noticeBatchCancelled": {
+      "message": "DualTran: توپ بىكار قىلىندى؛ تاماملانغان خاتىرىلەر ساقلاندى."
+    },
+    "noticeNoBatch": {
+      "message": "DualTran: تاماملانمىغان توپ يوق."
     }
   },
   "uk": {
@@ -11619,6 +15597,123 @@ export const LOCALES: Record<string, LocaleCatalogue> = {
     },
     "noticeReadingRestored": {
       "message": "DualTran: режим читання відновлено."
+    },
+    "sectionGlossary": {
+      "message": "Глосарій"
+    },
+    "settingGlossary": {
+      "message": "Глосарій"
+    },
+    "settingGlossaryDesc": {
+      "message": "Один `source=target` на рядок. Термінів: $COUNT$. Використовується для запитів AI та точного захисту термінів."
+    },
+    "glossaryImport": {
+      "message": "Імпорт…"
+    },
+    "glossaryExport": {
+      "message": "Експорт"
+    },
+    "noticeGlossaryImported": {
+      "message": "DualTran: імпортовано термінів глосарію: $COUNT$."
+    },
+    "noticeGlossaryExported": {
+      "message": "DualTran: глосарій експортовано до $PATH$."
+    },
+    "noticeGlossaryEmpty": {
+      "message": "DualTran: спочатку додайте хоча б один термін глосарію."
+    },
+    "noticeGlossaryNeedsCopy": {
+      "message": "DualTran: відкрийте копію .bilingual.md (або перекладіть цю нотатку в двомовну копію), щоб перевірити терміни."
+    },
+    "noticeGlossaryConsistent": {
+      "message": "DualTran: усі терміни глосарію узгоджені."
+    },
+    "noticeGlossaryIssues": {
+      "message": "DualTran: проблем із глосарієм: $COUNT$."
+    },
+    "sectionBatch": {
+      "message": "Пакетний переклад"
+    },
+    "settingBatchLimit": {
+      "message": "Нотаток у пакеті"
+    },
+    "settingBatchLimitDesc": {
+      "message": "Не більше 20 нотаток за запуск; розділяйте більші папки на пакети."
+    },
+    "settingBatchConcurrency": {
+      "message": "Паралельних нотаток"
+    },
+    "settingBatchSkip": {
+      "message": "Пропускати наявні переклади"
+    },
+    "settingBatchSkipDesc": {
+      "message": "Не створювати другу копію, якщо вихідний файл уже існує."
+    },
+    "cmdBatchFolder": {
+      "message": "Перекласти папку…"
+    },
+    "cmdBatchResume": {
+      "message": "Продовжити останній пакет"
+    },
+    "cmdCheckGlossary": {
+      "message": "Перевірити узгодженість глосарію"
+    },
+    "batchModalTitle": {
+      "message": "Перекласти папку"
+    },
+    "batchFolder": {
+      "message": "Папка"
+    },
+    "batchRootFolder": {
+      "message": "Корінь сховища"
+    },
+    "batchRecursive": {
+      "message": "Включно з підпапками"
+    },
+    "batchSkipExisting": {
+      "message": "Пропускати наявні переклади"
+    },
+    "batchSkipExistingDesc": {
+      "message": "Пропускати нотатки, чий вихідний файл уже існує; ніколи не перезаписувати."
+    },
+    "batchCalculating": {
+      "message": "Обчислення…"
+    },
+    "batchStart": {
+      "message": "Почати переклад"
+    },
+    "batchEstimate": {
+      "message": "$COUNT$ нотаток · $CHARS$ символів · $COST$"
+    },
+    "batchOverLimit": {
+      "message": "Знайдено нотаток: $COUNT$; цей запуск дозволяє $LIMIT$. Розділіть папку на менші пакети."
+    },
+    "batchLoading": {
+      "message": "DualTran: переклад папки…"
+    },
+    "batchProgress": {
+      "message": "DualTran: $DONE$/$TOTAL$ нотаток"
+    },
+    "noticeBatchRunning": {
+      "message": "DualTran: пакет уже виконується."
+    },
+    "noticeBatchEmpty": {
+      "message": "DualTran: у цій папці немає нотаток markdown."
+    },
+    "noticeBatchOverLimit": {
+      "message": "DualTran: у цій папці більше ніж $LIMIT$ нотаток; розділіть її на пакети."
+    },
+    "noticeBatchDone": {
+      "message": "DualTran: пакет завершено — перекладено: $DONE$, пропущено: $SKIPPED$, з помилками: $FAILED$."
+    },
+    "noticeBatchPaused": {
+      "message": "DualTran: пакет призупинено — залишилося нотаток: $PENDING$; скористайтеся «Продовжити останній пакет»."
+    },
+    "noticeBatchCancelled": {
+      "message": "DualTran: пакет скасовано; завершені нотатки збережено."
+    },
+    "noticeNoBatch": {
+      "message": "DualTran: немає незавершеного пакета."
     }
   },
   "vi": {
@@ -11951,6 +16046,123 @@ export const LOCALES: Record<string, LocaleCatalogue> = {
     },
     "noticeReadingRestored": {
       "message": "DualTran: đã khôi phục chế độ đọc."
+    },
+    "sectionGlossary": {
+      "message": "Bảng thuật ngữ"
+    },
+    "settingGlossary": {
+      "message": "Bảng thuật ngữ"
+    },
+    "settingGlossaryDesc": {
+      "message": "Mỗi dòng một mục `nguồn=đích`. $COUNT$ thuật ngữ. Dùng cho gợi ý AI và bảo vệ thuật ngữ chính xác."
+    },
+    "glossaryImport": {
+      "message": "Nhập…"
+    },
+    "glossaryExport": {
+      "message": "Xuất"
+    },
+    "noticeGlossaryImported": {
+      "message": "DualTran: đã nhập $COUNT$ thuật ngữ bảng thuật ngữ."
+    },
+    "noticeGlossaryExported": {
+      "message": "DualTran: đã xuất bảng thuật ngữ ra $PATH$."
+    },
+    "noticeGlossaryEmpty": {
+      "message": "DualTran: hãy thêm ít nhất một thuật ngữ vào bảng thuật ngữ trước."
+    },
+    "noticeGlossaryNeedsCopy": {
+      "message": "DualTran: mở bản sao .bilingual.md (hoặc dịch ghi chú này thành bản sao song ngữ) để kiểm tra thuật ngữ."
+    },
+    "noticeGlossaryConsistent": {
+      "message": "DualTran: tất cả thuật ngữ trong bảng thuật ngữ đều nhất quán."
+    },
+    "noticeGlossaryIssues": {
+      "message": "DualTran: $COUNT$ vấn đề về bảng thuật ngữ."
+    },
+    "sectionBatch": {
+      "message": "Dịch hàng loạt"
+    },
+    "settingBatchLimit": {
+      "message": "Số ghi chú mỗi lô"
+    },
+    "settingBatchLimitDesc": {
+      "message": "Tối đa 20 ghi chú mỗi lần chạy; chia thư mục lớn thành nhiều lô."
+    },
+    "settingBatchConcurrency": {
+      "message": "Ghi chú song song"
+    },
+    "settingBatchSkip": {
+      "message": "Bỏ qua bản dịch đã có"
+    },
+    "settingBatchSkipDesc": {
+      "message": "Không tạo bản sao thứ hai khi tệp đầu ra đã tồn tại."
+    },
+    "cmdBatchFolder": {
+      "message": "Dịch thư mục…"
+    },
+    "cmdBatchResume": {
+      "message": "Tiếp tục lô trước"
+    },
+    "cmdCheckGlossary": {
+      "message": "Kiểm tra tính nhất quán bảng thuật ngữ"
+    },
+    "batchModalTitle": {
+      "message": "Dịch thư mục"
+    },
+    "batchFolder": {
+      "message": "Thư mục"
+    },
+    "batchRootFolder": {
+      "message": "Thư mục gốc vault"
+    },
+    "batchRecursive": {
+      "message": "Bao gồm thư mục con"
+    },
+    "batchSkipExisting": {
+      "message": "Bỏ qua bản dịch đã có"
+    },
+    "batchSkipExistingDesc": {
+      "message": "Bỏ qua ghi chú có tệp đầu ra đã tồn tại; không bao giờ ghi đè."
+    },
+    "batchCalculating": {
+      "message": "Đang tính…"
+    },
+    "batchStart": {
+      "message": "Bắt đầu dịch"
+    },
+    "batchEstimate": {
+      "message": "$COUNT$ ghi chú · $CHARS$ ký tự · $COST$"
+    },
+    "batchOverLimit": {
+      "message": "Tìm thấy $COUNT$ ghi chú; lần chạy này cho phép $LIMIT$. Hãy chia thư mục thành các lô nhỏ hơn."
+    },
+    "batchLoading": {
+      "message": "DualTran: đang dịch thư mục…"
+    },
+    "batchProgress": {
+      "message": "DualTran: $DONE$/$TOTAL$ ghi chú"
+    },
+    "noticeBatchRunning": {
+      "message": "DualTran: một lô đang chạy."
+    },
+    "noticeBatchEmpty": {
+      "message": "DualTran: không có ghi chú markdown trong thư mục này."
+    },
+    "noticeBatchOverLimit": {
+      "message": "DualTran: thư mục này có hơn $LIMIT$ ghi chú; hãy chia thành các lô."
+    },
+    "noticeBatchDone": {
+      "message": "DualTran: lô hoàn tất — $DONE$ đã dịch, $SKIPPED$ bỏ qua, $FAILED$ thất bại."
+    },
+    "noticeBatchPaused": {
+      "message": "DualTran: lô tạm dừng — còn $PENDING$ ghi chú; dùng Tiếp tục lô trước."
+    },
+    "noticeBatchCancelled": {
+      "message": "DualTran: lô đã hủy; các ghi chú đã hoàn thành được lưu."
+    },
+    "noticeNoBatch": {
+      "message": "DualTran: không có lô chưa hoàn thành."
     }
   },
   "zh_CN": {
@@ -12283,6 +16495,123 @@ export const LOCALES: Record<string, LocaleCatalogue> = {
     },
     "noticeReadingRestored": {
       "message": "DualTran：阅读视图已还原。"
+    },
+    "sectionGlossary": {
+      "message": "术语表"
+    },
+    "settingGlossary": {
+      "message": "术语表"
+    },
+    "settingGlossaryDesc": {
+      "message": "每行一条 `原文=译文`，共 $COUNT$ 条。AI 会按此翻译，机翻会做精确术语保护。"
+    },
+    "glossaryImport": {
+      "message": "导入…"
+    },
+    "glossaryExport": {
+      "message": "导出"
+    },
+    "noticeGlossaryImported": {
+      "message": "DualTran：已导入 $COUNT$ 条术语。"
+    },
+    "noticeGlossaryExported": {
+      "message": "DualTran：术语表已导出到 $PATH$。"
+    },
+    "noticeGlossaryEmpty": {
+      "message": "DualTran：请先添加至少一条术语。"
+    },
+    "noticeGlossaryNeedsCopy": {
+      "message": "DualTran：请打开 `.bilingual.md` 双语副本（或先生成本篇的双语副本）再检查术语。"
+    },
+    "noticeGlossaryConsistent": {
+      "message": "DualTran：所有术语都一致。"
+    },
+    "noticeGlossaryIssues": {
+      "message": "DualTran：发现 $COUNT$ 处术语不一致。"
+    },
+    "sectionBatch": {
+      "message": "批量翻译"
+    },
+    "settingBatchLimit": {
+      "message": "每批篇数"
+    },
+    "settingBatchLimitDesc": {
+      "message": "单次最多 20 篇，超过请分批。"
+    },
+    "settingBatchConcurrency": {
+      "message": "并行篇数"
+    },
+    "settingBatchSkip": {
+      "message": "跳过已有译文"
+    },
+    "settingBatchSkipDesc": {
+      "message": "目标文件已存在时不再生成副本。"
+    },
+    "cmdBatchFolder": {
+      "message": "批量翻译文件夹…"
+    },
+    "cmdBatchResume": {
+      "message": "继续上次批量"
+    },
+    "cmdCheckGlossary": {
+      "message": "检查术语一致性"
+    },
+    "batchModalTitle": {
+      "message": "批量翻译"
+    },
+    "batchFolder": {
+      "message": "文件夹"
+    },
+    "batchRootFolder": {
+      "message": "库根目录"
+    },
+    "batchRecursive": {
+      "message": "包含子文件夹"
+    },
+    "batchSkipExisting": {
+      "message": "跳过已有译文"
+    },
+    "batchSkipExistingDesc": {
+      "message": "目标文件已存在时跳过，永不覆盖。"
+    },
+    "batchCalculating": {
+      "message": "计算中…"
+    },
+    "batchStart": {
+      "message": "开始翻译"
+    },
+    "batchEstimate": {
+      "message": "共 $COUNT$ 篇 · $CHARS$ 字符 · $COST$"
+    },
+    "batchOverLimit": {
+      "message": "找到 $COUNT$ 篇，本次上限 $LIMIT$ 篇；请分批。"
+    },
+    "batchLoading": {
+      "message": "DualTran：正在翻译文件夹…"
+    },
+    "batchProgress": {
+      "message": "DualTran：已完成 $DONE$/$TOTAL$ 篇"
+    },
+    "noticeBatchRunning": {
+      "message": "DualTran：已有批量任务在运行。"
+    },
+    "noticeBatchEmpty": {
+      "message": "DualTran：这个文件夹里没有 Markdown 笔记。"
+    },
+    "noticeBatchOverLimit": {
+      "message": "DualTran：这个文件夹超过 $LIMIT$ 篇，请分批。"
+    },
+    "noticeBatchDone": {
+      "message": "DualTran：批量完成：$DONE$ 成功，$SKIPPED$ 跳过，$FAILED$ 失败。"
+    },
+    "noticeBatchPaused": {
+      "message": "DualTran：批量已暂停：剩余 $PENDING$ 篇，可用「继续上次批量」。"
+    },
+    "noticeBatchCancelled": {
+      "message": "DualTran：批量已取消，已完成的笔记已保存。"
+    },
+    "noticeNoBatch": {
+      "message": "DualTran：没有未完成的批量任务。"
     }
   },
   "zh_TW": {
@@ -12615,6 +16944,123 @@ export const LOCALES: Record<string, LocaleCatalogue> = {
     },
     "noticeReadingRestored": {
       "message": "DualTran：閱讀檢視已還原。"
+    },
+    "sectionGlossary": {
+      "message": "術語表"
+    },
+    "settingGlossary": {
+      "message": "術語表"
+    },
+    "settingGlossaryDesc": {
+      "message": "每行一條 `原文=譯文`，共 $COUNT$ 條。AI 會按此翻譯，機翻會做精確術語保護。"
+    },
+    "glossaryImport": {
+      "message": "匯入…"
+    },
+    "glossaryExport": {
+      "message": "匯出"
+    },
+    "noticeGlossaryImported": {
+      "message": "DualTran：已匯入 $COUNT$ 條術語。"
+    },
+    "noticeGlossaryExported": {
+      "message": "DualTran：術語表已匯出到 $PATH$。"
+    },
+    "noticeGlossaryEmpty": {
+      "message": "DualTran：請先新增至少一條術語。"
+    },
+    "noticeGlossaryNeedsCopy": {
+      "message": "DualTran：請開啟 `.bilingual.md` 雙語副本（或先產生本篇的雙語副本）再檢查術語。"
+    },
+    "noticeGlossaryConsistent": {
+      "message": "DualTran：所有術語都一致。"
+    },
+    "noticeGlossaryIssues": {
+      "message": "DualTran：發現 $COUNT$ 處術語不一致。"
+    },
+    "sectionBatch": {
+      "message": "批次翻譯"
+    },
+    "settingBatchLimit": {
+      "message": "每批篇數"
+    },
+    "settingBatchLimitDesc": {
+      "message": "單次最多 20 篇，超過請分批。"
+    },
+    "settingBatchConcurrency": {
+      "message": "平行篇數"
+    },
+    "settingBatchSkip": {
+      "message": "跳過已有譯文"
+    },
+    "settingBatchSkipDesc": {
+      "message": "目標檔案已存在時不再產生副本。"
+    },
+    "cmdBatchFolder": {
+      "message": "批次翻譯資料夾…"
+    },
+    "cmdBatchResume": {
+      "message": "繼續上次批次"
+    },
+    "cmdCheckGlossary": {
+      "message": "檢查術語一致性"
+    },
+    "batchModalTitle": {
+      "message": "批次翻譯"
+    },
+    "batchFolder": {
+      "message": "資料夾"
+    },
+    "batchRootFolder": {
+      "message": "庫根目錄"
+    },
+    "batchRecursive": {
+      "message": "包含子資料夾"
+    },
+    "batchSkipExisting": {
+      "message": "跳過已有譯文"
+    },
+    "batchSkipExistingDesc": {
+      "message": "目標檔案已存在時跳過，永不覆蓋。"
+    },
+    "batchCalculating": {
+      "message": "計算中…"
+    },
+    "batchStart": {
+      "message": "開始翻譯"
+    },
+    "batchEstimate": {
+      "message": "共 $COUNT$ 篇 · $CHARS$ 字元 · $COST$"
+    },
+    "batchOverLimit": {
+      "message": "找到 $COUNT$ 篇，本次上限 $LIMIT$ 篇；請分批。"
+    },
+    "batchLoading": {
+      "message": "DualTran：正在翻譯資料夾…"
+    },
+    "batchProgress": {
+      "message": "DualTran：已完成 $DONE$/$TOTAL$ 篇"
+    },
+    "noticeBatchRunning": {
+      "message": "DualTran：已有批次任務在執行。"
+    },
+    "noticeBatchEmpty": {
+      "message": "DualTran：這個資料夾裡沒有 Markdown 筆記。"
+    },
+    "noticeBatchOverLimit": {
+      "message": "DualTran：這個資料夾超過 $LIMIT$ 篇，請分批。"
+    },
+    "noticeBatchDone": {
+      "message": "DualTran：批次完成：$DONE$ 成功，$SKIPPED$ 跳過，$FAILED$ 失敗。"
+    },
+    "noticeBatchPaused": {
+      "message": "DualTran：批次已暫停：剩餘 $PENDING$ 篇，可用「繼續上次批次」。"
+    },
+    "noticeBatchCancelled": {
+      "message": "DualTran：批次已取消，已完成的筆記已儲存。"
+    },
+    "noticeNoBatch": {
+      "message": "DualTran：沒有未完成的批次任務。"
     }
   }
 };

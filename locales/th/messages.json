@@ -328,5 +328,122 @@
   },
   "noticeReadingRestored": {
     "message": "DualTran: คืนค่ามุมมองการอ่านแล้ว"
+  },
+  "sectionGlossary": {
+    "message": "อภิธานศัพท์"
+  },
+  "settingGlossary": {
+    "message": "อภิธานศัพท์"
+  },
+  "settingGlossaryDesc": {
+    "message": "หนึ่ง `source=target` ต่อบรรทัด $COUNT$ คำ ใช้สำหรับพรอมต์ AI และการป้องกันคำศัพท์แบบตรงตัว"
+  },
+  "glossaryImport": {
+    "message": "นำเข้า…"
+  },
+  "glossaryExport": {
+    "message": "ส่งออก"
+  },
+  "noticeGlossaryImported": {
+    "message": "DualTran: นำเข้าคำอภิธานศัพท์ $COUNT$ คำแล้ว"
+  },
+  "noticeGlossaryExported": {
+    "message": "DualTran: ส่งออกอภิธานศัพท์ไปยัง $PATH$ แล้ว"
+  },
+  "noticeGlossaryEmpty": {
+    "message": "DualTran: กรุณาเพิ่มคำอภิธานศัพท์อย่างน้อยหนึ่งคำก่อน"
+  },
+  "noticeGlossaryNeedsCopy": {
+    "message": "DualTran: เปิดสำเนา .bilingual.md (หรือแปลโน้ตนี้เป็นสำเนาสองภาษา) เพื่อตรวจสอบคำศัพท์"
+  },
+  "noticeGlossaryConsistent": {
+    "message": "DualTran: คำอภิธานศัพท์ทั้งหมดสอดคล้องกัน"
+  },
+  "noticeGlossaryIssues": {
+    "message": "DualTran: พบปัญหาในอภิธานศัพท์ $COUNT$ รายการ"
+  },
+  "sectionBatch": {
+    "message": "การแปลแบบกลุ่ม"
+  },
+  "settingBatchLimit": {
+    "message": "โน้ตต่อกลุ่ม"
+  },
+  "settingBatchLimitDesc": {
+    "message": "สูงสุด 20 โน้ตต่อครั้ง แบ่งโฟลเดอร์ที่ใหญ่กว่าออกเป็นกลุ่ม"
+  },
+  "settingBatchConcurrency": {
+    "message": "โน้ตแบบขนาน"
+  },
+  "settingBatchSkip": {
+    "message": "ข้ามการแปลที่มีอยู่แล้ว"
+  },
+  "settingBatchSkipDesc": {
+    "message": "ไม่สร้างสำเนาที่สองเมื่อไฟล์ผลลัพธ์มีอยู่แล้ว"
+  },
+  "cmdBatchFolder": {
+    "message": "แปลโฟลเดอร์…"
+  },
+  "cmdBatchResume": {
+    "message": "ทำกลุ่มล่าสุดต่อ"
+  },
+  "cmdCheckGlossary": {
+    "message": "ตรวจสอบความสอดคล้องของอภิธานศัพท์"
+  },
+  "batchModalTitle": {
+    "message": "แปลโฟลเดอร์"
+  },
+  "batchFolder": {
+    "message": "โฟลเดอร์"
+  },
+  "batchRootFolder": {
+    "message": "โฟลเดอร์หลักของ Vault"
+  },
+  "batchRecursive": {
+    "message": "รวมโฟลเดอร์ย่อย"
+  },
+  "batchSkipExisting": {
+    "message": "ข้ามการแปลที่มีอยู่แล้ว"
+  },
+  "batchSkipExistingDesc": {
+    "message": "ข้ามโน้ตที่ไฟล์ผลลัพธ์มีอยู่แล้ว ไม่เขียนทับ"
+  },
+  "batchCalculating": {
+    "message": "กำลังคำนวณ…"
+  },
+  "batchStart": {
+    "message": "เริ่มการแปล"
+  },
+  "batchEstimate": {
+    "message": "$COUNT$ โน้ต · $CHARS$ ตัวอักษร · $COST$"
+  },
+  "batchOverLimit": {
+    "message": "พบ $COUNT$ โน้ต การรันนี้รองรับ $LIMIT$ โน้ต แบ่งโฟลเดอร์ออกเป็นกลุ่มที่เล็กลง"
+  },
+  "batchLoading": {
+    "message": "DualTran: กำลังแปลโฟลเดอร์…"
+  },
+  "batchProgress": {
+    "message": "DualTran: $DONE$/$TOTAL$ โน้ต"
+  },
+  "noticeBatchRunning": {
+    "message": "DualTran: กำลังรันกลุ่มอยู่แล้ว"
+  },
+  "noticeBatchEmpty": {
+    "message": "DualTran: ไม่มีโน้ต markdown ในโฟลเดอร์นี้"
+  },
+  "noticeBatchOverLimit": {
+    "message": "DualTran: โฟลเดอร์นี้มีโน้ตมากกว่า $LIMIT$ รายการ แบ่งออกเป็นกลุ่ม"
+  },
+  "noticeBatchDone": {
+    "message": "DualTran: กลุ่มเสร็จสิ้น — แปลแล้ว $DONE$ ข้าม $SKIPPED$ ล้มเหลว $FAILED$"
+  },
+  "noticeBatchPaused": {
+    "message": "DualTran: หยุดกลุ่มชั่วคราว — เหลือ $PENDING$ โน้ต ใช้ทำกลุ่มล่าสุดต่อ"
+  },
+  "noticeBatchCancelled": {
+    "message": "DualTran: ยกเลิกกลุ่มแล้ว โน้ตที่เสร็จสิ้นถูกบันทึกไว้"
+  },
+  "noticeNoBatch": {
+    "message": "DualTran: ไม่มีกลุ่มที่ยังไม่เสร็จสิ้น"
   }
 }

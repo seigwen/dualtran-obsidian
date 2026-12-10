@@ -8,6 +8,7 @@ import {
   PluginSettingTab,
   Setting,
   TFile,
+  TFolder,
   getLanguage,
   requestUrl,
   setIcon,
@@ -52,8 +53,21 @@ import { createObsidianStorage } from "./storage";
 import { LOCALE_CODES, LOCALE_NAMES, createTranslator, obsidianLocale, type Translator } from "./i18n";
 import { planNote, applyResults } from "./noteTranslation";
 import { translatableChars } from "./markdown";
-import { buildOutput, uniquePath } from "./noteOutput";
+import { buildOutput, outputPath, uniquePath } from "./noteOutput";
 import { estimateChars, findPricing } from "./estimate";
+import {
+  createBatchState,
+  isValidBatchState,
+  listBatchFiles,
+  markFile,
+  nextPending,
+  summarizeBatch,
+  type BatchOptions,
+  type BatchState,
+} from "./batch";
+import { parseGlossary, serializeGlossary } from "./glossary";
+import { scanConsistency } from "./consistency";
+import { BatchTranslateModal, type BatchPreview } from "./ui/batchModal";
 import { TranslateNoteModal, type NoteModalOptions } from "./ui/noteModal";
 import { FirstRunModal } from "./ui/firstRunModal";
 import { SelectionModal } from "./ui/selectionModal";
@@ -91,6 +105,9 @@ export default class DualTranPlugin extends Plugin {
   readingView!: ReadingView;
   private readingCache!: ReadingCache;
   private readingFab: HTMLElement | null = null;
+  /** Persisted batch queue; null when no resumable job exists. */
+  private batchState: BatchState | null = null;
+  private batchRunning = false;
 
   async onload(): Promise<void> {
     this.settings = sanitizeSettings(await this.loadData());
@@ -154,6 +171,7 @@ export default class DualTranPlugin extends Plugin {
     this.readingView = new ReadingView(this, readingTranslator);
     this.registerMarkdownPostProcessor((el, ctx) => this.readingView.postProcess(el, ctx));
     this.applyReadingStyle();
+    void this.loadBatchState();
 
     this.addSettingTab(new DualTranSettingTab(this.app, this));
     this.registerCommands();
@@ -254,6 +272,21 @@ export default class DualTranPlugin extends Plugin {
         id: "reading-restore",
         name: this.t("cmdReadingRestore"),
         callback: () => this.readingView.restore(),
+      },
+      {
+        id: "batch-translate-folder",
+        name: this.t("cmdBatchFolder"),
+        callback: () => this.openBatchModal(),
+      },
+      {
+        id: "batch-resume",
+        name: this.t("cmdBatchResume"),
+        callback: () => void this.resumeBatch(),
+      },
+      {
+        id: "check-glossary",
+        name: this.t("cmdCheckGlossary"),
+        callback: () => void this.checkGlossary(),
       },
     ];
     for (const command of commands) {
@@ -494,72 +527,91 @@ export default class DualTranPlugin extends Plugin {
   }
 
   private async performNoteTranslation(source: string, file: TFile, options: NoteModalOptions): Promise<void> {
-    const plan = planNote(source);
-    if (plan.items.length === 0) {
-      new Notice(this.t("noticeNoteEmpty"));
-      return;
-    }
     const abort = new AbortController();
     this.showLoading(this.t("loadingNote"), abort);
     try {
-      const results = await this.bridge.translateTexts(
-        plan.items.map((item) => item.protectedText),
-        {
-          preservePlaceholders: true,
-          signal: abort.signal,
-          onProgress: (done, total) =>
-            this.updateLoading(this.t("loadingNoteProgress", { DONE: done, TOTAL: total })),
-        }
-      );
+      const result = await this.writeNoteTranslation(source, file, options, {
+        signal: abort.signal,
+        onProgress: (done, total) =>
+          this.updateLoading(this.t("loadingNoteProgress", { DONE: done, TOTAL: total })),
+      });
+      this.hideLoading();
+      if (result.empty) {
+        new Notice(this.t("noticeNoteEmpty"));
+        return;
+      }
+      new Notice(this.t("noticeWrote", { PATH: result.path }));
+      if (result.failed > 0) {
+        noticeError(this.t("noticePartial", { FAILED: result.failed }));
+      }
+    } catch (error) {
+      this.hideLoading();
       if (abort.signal.aborted) {
         new Notice(this.t("noticeCancelled"));
         return;
       }
-      const applied = applyResults(plan, results);
-      const translatableSegments = plan.parsed.segments.filter((segment) => segment.texts.length > 0).length;
-      if (translatableSegments > 0 && applied.failedSegments / translatableSegments > 0.3) {
-        throw new Error(
-          this.t("noticeTooManyFailures", {
-            FAILED: applied.failedSegments,
-            TOTAL: translatableSegments,
-          })
-        );
-      }
-      const headingIndex = plan.parsed.segments.findIndex(
-        (segment) => segment.kind === "heading" && segment.texts.length > 0
-      );
-      const translatedTitle = headingIndex >= 0 ? applied.translations[headingIndex]?.[0] ?? null : null;
-      const built = buildOutput({
-        parsed: plan.parsed,
-        translations: applied.translations,
-        mode: options.mode,
-        sourcePath: file.path,
-        sourceName: file.basename,
-        targetLanguage: options.targetLanguage,
-        translatedTitle,
-        translateFileName: options.translateFileName,
-        addBacklink: options.addBacklink,
-      });
-      const outPath = uniquePath(
-        built.path,
-        (candidate) => this.app.vault.getAbstractFileByPath(candidate) !== null
-      );
-      const outFile = await this.app.vault.create(outPath, built.content);
-      if (options.mode === "split") {
-        const leaf = this.app.workspace.getLeaf("split");
-        await leaf.openFile(outFile);
-      }
-      this.hideLoading();
-      new Notice(this.t("noticeWrote", { PATH: outPath }));
-      if (applied.failedSegments > 0) {
-        noticeError(this.t("noticePartial", { FAILED: applied.failedSegments }));
-      }
-    } catch (error) {
-      this.hideLoading();
       noticeError(this.t("noticeError", { ERROR: error instanceof Error ? error.message : String(error) }));
     } finally {
       this.hideLoading();
     }
+  }
+
+  /**
+   * Quiet whole-note pipeline shared by the single-note command and the batch
+   * queue: no loading Notice, no per-file success message, source never edited.
+   */
+  private async writeNoteTranslation(
+    source: string,
+    file: TFile,
+    options: NoteModalOptions,
+    run: { signal?: AbortSignal; openSplit?: boolean; onProgress?: (done: number, total: number) => void } = {}
+  ): Promise<{ path: string; failed: number; empty: boolean }> {
+    const plan = planNote(source);
+    if (plan.items.length === 0) return { path: "", failed: 0, empty: true };
+    const results = await this.bridge.translateTexts(
+      plan.items.map((item) => item.protectedText),
+      {
+        preservePlaceholders: true,
+        signal: run.signal,
+        onProgress: run.onProgress,
+      }
+    );
+    if (run.signal?.aborted) throw new Error("Cancelled");
+    const applied = applyResults(plan, results);
+    const translatableSegments = plan.parsed.segments.filter((segment) => segment.texts.length > 0).length;
+    if (translatableSegments > 0 && applied.failedSegments / translatableSegments > 0.3) {
+      throw new Error(
+        this.t("noticeTooManyFailures", {
+          FAILED: applied.failedSegments,
+          TOTAL: translatableSegments,
+        })
+      );
+    }
+    const headingIndex = plan.parsed.segments.findIndex(
+      (segment) => segment.kind === "heading" && segment.texts.length > 0
+    );
+    const translatedTitle = headingIndex >= 0 ? applied.translations[headingIndex]?.[0] ?? null : null;
+    const built = buildOutput({
+      parsed: plan.parsed,
+      translations: applied.translations,
+      mode: options.mode,
+      sourcePath: file.path,
+      sourceName: file.basename,
+      targetLanguage: options.targetLanguage,
+      translatedTitle,
+      translateFileName: options.translateFileName,
+      addBacklink: options.addBacklink,
+    });
+    const outPath = uniquePath(
+      built.path,
+      (candidate) => this.app.vault.getAbstractFileByPath(candidate) !== null
+    );
+    const outFile = await this.app.vault.create(outPath, built.content);
+    if (options.mode === "split" && run.openSplit !== false) {
+      const leaf = this.app.workspace.getLeaf("split");
+      await leaf.openFile(outFile);
+    }
+    return { path: outPath, failed: applied.failedSegments, empty: false };
   }
 
   /** Read-only translation of the current selection; never edits the note. */
@@ -632,6 +684,26 @@ export default class DualTranPlugin extends Plugin {
           .onClick(() => executeCommand(this.app, "dualtran-translate:reading-restore"))
       );
     }
+    menu.addItem((item) =>
+      item
+        .setTitle(this.t("cmdBatchFolder"))
+        .setIcon("folder-input")
+        .onClick(() => executeCommand(this.app, "dualtran-translate:batch-translate-folder"))
+    );
+    if (this.batchState) {
+      menu.addItem((item) =>
+        item
+          .setTitle(this.t("cmdBatchResume"))
+          .setIcon("play")
+          .onClick(() => executeCommand(this.app, "dualtran-translate:batch-resume"))
+      );
+    }
+    menu.addItem((item) =>
+      item
+        .setTitle(this.t("cmdCheckGlossary"))
+        .setIcon("list-checks")
+        .onClick(() => executeCommand(this.app, "dualtran-translate:check-glossary"))
+    );
     menu.addSeparator();
     menu.addItem((item) =>
       item
@@ -672,6 +744,279 @@ export default class DualTranPlugin extends Plugin {
       return;
     }
     void this.translateNote(active.editor, active.file);
+  }
+
+  // ── glossary consistency ───────────────────────────────────────────
+
+  /** Folders for the batch picker; "" is the vault root. */
+  folders(): string[] {
+    const folders = this.app.vault
+      .getAllLoadedFiles()
+      .filter((file): file is TFolder => file instanceof TFolder && file.path !== "/")
+      .map((folder) => folder.path)
+      .sort((a, b) => a.localeCompare(b));
+    return ["", ...folders];
+  }
+
+  private batchStatePath(): string {
+    return "DualTran/batch-state.json";
+  }
+
+  private async ensureDataFolder(): Promise<void> {
+    if (!this.app.vault.getAbstractFileByPath("DualTran")) {
+      await this.app.vault.createFolder("DualTran").catch(() => undefined);
+    }
+  }
+
+  private async loadBatchState(): Promise<void> {
+    try {
+      const path = this.batchStatePath();
+      if (!(await this.app.vault.adapter.exists(path))) return;
+      const parsed = JSON.parse(await this.app.vault.adapter.read(path)) as unknown;
+      if (!isValidBatchState(parsed) || parsed.done || !nextPending(parsed)) return;
+      this.batchState = parsed;
+    } catch {
+      this.batchState = null;
+    }
+  }
+
+  private async saveBatchState(): Promise<void> {
+    if (!this.batchState) return;
+    try {
+      await this.ensureDataFolder();
+      await this.app.vault.adapter.write(this.batchStatePath(), JSON.stringify(this.batchState, null, 2));
+    } catch {
+      // A read-only vault must not abort the translation itself.
+    }
+  }
+
+  private async clearBatchState(): Promise<void> {
+    try {
+      if (await this.app.vault.adapter.exists(this.batchStatePath())) {
+        await this.app.vault.adapter.remove(this.batchStatePath());
+      }
+    } catch {
+      // Best effort; a stale state is ignored by loadBatchState when done.
+    }
+  }
+
+  async checkGlossary(): Promise<void> {
+    const entries = this.settings.glossary;
+    if (entries.length === 0) {
+      new Notice(this.t("noticeGlossaryEmpty"));
+      return;
+    }
+    const active = this.app.workspace.getActiveFile();
+    if (!active) {
+      new Notice(this.t("noticeNoActiveNote"));
+      return;
+    }
+    let target = active;
+    if (!active.path.endsWith(".bilingual.md")) {
+      const candidate = outputPath({
+        sourcePath: active.path,
+        sourceName: active.basename,
+        mode: "bilingual",
+        targetLanguage: this.settings.targetLanguage,
+        translatedTitle: null,
+        translateFileName: false,
+      });
+      const found = this.app.vault.getAbstractFileByPath(candidate);
+      if (!(found instanceof TFile)) {
+        new Notice(this.t("noticeGlossaryNeedsCopy"));
+        return;
+      }
+      target = found;
+    }
+    const issues = scanConsistency(await this.app.vault.read(target), entries);
+    if (issues.length === 0) {
+      new Notice(this.t("noticeGlossaryConsistent"));
+      return;
+    }
+    const text = issues
+      .map((issue) => `L${issue.line}: ${issue.source} → ${issue.target}\n  ${issue.snippet}`)
+      .join("\n\n");
+    new Notice(this.t("noticeGlossaryIssues", { COUNT: issues.length }));
+    new SelectionModal(this, text).open();
+  }
+
+  // ── batch queue ─────────────────────────────────────────────────────
+
+  private openBatchModal(): void {
+    new BatchTranslateModal(
+      {
+        app: this.app,
+        t: this.t,
+        languageNames: () => this.languageNames(),
+        folders: () => this.folders(),
+        preview: (options) => this.previewBatch(options),
+        start: (options) => void this.startBatch(options),
+      },
+      {
+        folder: "",
+        recursive: false,
+        mode: this.settings.noteOutputMode,
+        targetLanguage: this.settings.targetLanguage,
+        skipExisting: this.settings.batchSkipExisting,
+        limit: Math.min(20, Math.max(1, this.settings.batchLimit)),
+      }
+    ).open();
+  }
+
+  private async previewBatch(options: BatchOptions): Promise<BatchPreview> {
+    const paths = this.app.vault.getMarkdownFiles().map((file) => file.path);
+    const candidates = listBatchFiles(paths, options);
+    const selected = candidates.slice(0, Math.max(1, options.limit));
+    let chars = 0;
+    for (const path of selected) {
+      const file = this.app.vault.getAbstractFileByPath(path);
+      if (!(file instanceof TFile)) continue;
+      try {
+        chars += translatableChars(planNote(await this.app.vault.read(file)).parsed);
+      } catch {
+        // Unreadable file: count it but do not estimate its content.
+      }
+    }
+    const estimate = estimateChars({ chars, pricing: this.pricingForNote() });
+    return {
+      count: candidates.length,
+      chars,
+      usd: estimate.usd,
+      free: this.settings.engine === "google",
+      overLimit: candidates.length > options.limit,
+    };
+  }
+
+  private async startBatch(options: BatchOptions): Promise<void> {
+    if (this.batchRunning) {
+      new Notice(this.t("noticeBatchRunning"));
+      return;
+    }
+    const paths = this.app.vault.getMarkdownFiles().map((file) => file.path);
+    const candidates = listBatchFiles(paths, options);
+    if (candidates.length === 0) {
+      new Notice(this.t("noticeBatchEmpty"));
+      return;
+    }
+    if (candidates.length > options.limit) {
+      new Notice(this.t("noticeBatchOverLimit", { LIMIT: options.limit }));
+      return;
+    }
+    this.settings.batchLimit = Math.min(20, Math.max(1, options.limit));
+    this.settings.batchSkipExisting = options.skipExisting;
+    this.settings.noteOutputMode = options.mode;
+    this.settings.targetLanguage = options.targetLanguage;
+    await this.saveSettings();
+    this.batchState = createBatchState(options, candidates);
+    await this.saveBatchState();
+    await this.runBatch();
+  }
+
+  async resumeBatch(): Promise<void> {
+    if (this.batchRunning) {
+      new Notice(this.t("noticeBatchRunning"));
+      return;
+    }
+    if (!this.batchState || this.batchState.done || !nextPending(this.batchState)) {
+      new Notice(this.t("noticeNoBatch"));
+      return;
+    }
+    await this.runBatch();
+  }
+
+  private async runBatch(): Promise<void> {
+    const state = this.batchState;
+    if (!state || this.batchRunning) return;
+    this.batchRunning = true;
+    const abort = new AbortController();
+    const total = state.files.length;
+    const update = () => {
+      const done = state.files.filter((file) => file.status !== "pending").length;
+      this.updateLoading(this.t("batchProgress", { DONE: done, TOTAL: total }));
+    };
+    update();
+    this.showLoading(this.t("batchLoading"), abort);
+    update();
+    const claimed = new Set<string>();
+    const worker = async (): Promise<void> => {
+      for (;;) {
+        if (abort.signal.aborted) return;
+        const fileState = state.files.find((entry) => entry.status === "pending" && !claimed.has(entry.path));
+        if (!fileState) return;
+        claimed.add(fileState.path);
+        try {
+          const file = this.app.vault.getAbstractFileByPath(fileState.path);
+          if (!(file instanceof TFile)) {
+            markFile(state, fileState.path, "failed", { error: "File not found" });
+            continue;
+          }
+          const expected = outputPath({
+            sourcePath: file.path,
+            sourceName: file.basename,
+            mode: state.options.mode,
+            targetLanguage: state.options.targetLanguage,
+            translatedTitle: null,
+            translateFileName: false,
+          });
+          if (state.options.skipExisting && this.app.vault.getAbstractFileByPath(expected)) {
+            markFile(state, fileState.path, "skipped", { output: expected });
+            continue;
+          }
+          const source = await this.app.vault.read(file);
+          const result = await this.writeNoteTranslation(
+            source,
+            file,
+            {
+              mode: state.options.mode,
+              targetLanguage: state.options.targetLanguage,
+              translateFileName: false,
+              addBacklink: this.settings.addBacklink,
+            },
+            { signal: abort.signal, openSplit: false }
+          );
+          if (result.empty) {
+            markFile(state, fileState.path, "skipped");
+          } else {
+            markFile(state, fileState.path, "done", { output: result.path });
+          }
+        } catch (error) {
+          if (abort.signal.aborted) return;
+          markFile(state, fileState.path, "failed", {
+            error: error instanceof Error ? error.message : String(error),
+          });
+        } finally {
+          claimed.delete(fileState.path);
+          update();
+          await this.saveBatchState();
+        }
+      }
+    };
+    try {
+      const workers = Math.min(3, Math.max(1, this.settings.batchConcurrency));
+      await Promise.all(Array.from({ length: workers }, () => worker()));
+    } finally {
+      this.batchRunning = false;
+      this.hideLoading();
+    }
+    if (abort.signal.aborted) {
+      new Notice(this.t("noticeBatchCancelled"));
+      return;
+    }
+    const summary = summarizeBatch(state);
+    if (summary.pending === 0) {
+      await this.clearBatchState();
+      this.batchState = null;
+      new Notice(
+        this.t("noticeBatchDone", {
+          DONE: summary.done,
+          SKIPPED: summary.skipped,
+          FAILED: summary.failed,
+        })
+      );
+    } else {
+      await this.saveBatchState();
+      new Notice(this.t("noticeBatchPaused", { PENDING: summary.pending }));
+    }
   }
 
   async saveSettings(): Promise<void> {
@@ -982,6 +1327,56 @@ class DualTranSettingTab extends PluginSettingTab {
         }
       });
 
+    new Setting(containerEl).setName(this.plugin.t("sectionGlossary")).setHeading();
+    const glossarySetting = new Setting(containerEl)
+      .setName(this.plugin.t("settingGlossary"))
+      .setDesc(this.plugin.t("settingGlossaryDesc", { COUNT: settings.glossary.length }));
+    glossarySetting.addTextArea((text) => {
+      text.setValue(serializeGlossary(settings.glossary));
+      text.inputEl.rows = 8;
+      text.inputEl.addClass("dualtran-glossary-input");
+      text.onChange(async (value) => {
+        settings.glossary = parseGlossary(value);
+        await this.plugin.saveSettings();
+      });
+    });
+    glossarySetting.addButton((button) =>
+      button.setButtonText(this.plugin.t("glossaryImport")).onClick(() => this.importGlossary())
+    );
+    glossarySetting.addButton((button) =>
+      button.setButtonText(this.plugin.t("glossaryExport")).onClick(() => void this.exportGlossary())
+    );
+
+    new Setting(containerEl).setName(this.plugin.t("sectionBatch")).setHeading();
+    new Setting(containerEl)
+      .setName(this.plugin.t("settingBatchLimit"))
+      .setDesc(this.plugin.t("settingBatchLimitDesc"))
+      .addDropdown((dropdown) => {
+        for (const value of [5, 10, 15, 20]) dropdown.addOption(String(value), String(value));
+        dropdown.setValue(String(settings.batchLimit)).onChange(async (value) => {
+          settings.batchLimit = Number(value);
+          await this.plugin.saveSettings();
+        });
+      });
+    new Setting(containerEl)
+      .setName(this.plugin.t("settingBatchConcurrency"))
+      .addDropdown((dropdown) => {
+        for (const value of [1, 2, 3]) dropdown.addOption(String(value), String(value));
+        dropdown.setValue(String(settings.batchConcurrency)).onChange(async (value) => {
+          settings.batchConcurrency = Number(value);
+          await this.plugin.saveSettings();
+        });
+      });
+    new Setting(containerEl)
+      .setName(this.plugin.t("settingBatchSkip"))
+      .setDesc(this.plugin.t("settingBatchSkipDesc"))
+      .addToggle((toggle) =>
+        toggle.setValue(settings.batchSkipExisting).onChange(async (value) => {
+          settings.batchSkipExisting = value;
+          await this.plugin.saveSettings();
+        })
+      );
+
     new Setting(containerEl).setName(this.plugin.t("sectionReading")).setHeading();
     new Setting(containerEl)
       .setName(this.plugin.t("settingReadingStyle"))
@@ -1131,6 +1526,49 @@ class DualTranSettingTab extends PluginSettingTab {
     try {
       const [translated] = await this.plugin.translateBlocks([this.plugin.t("translateExampleText")]);
       new Notice(this.plugin.t("noticeExample", { TEXT: translated ?? "" }));
+    } catch (error) {
+      noticeError(this.plugin.t("noticeError", { ERROR: error instanceof Error ? error.message : String(error) }));
+    }
+  }
+
+  /** Import a `source=target` text file into the glossary. */
+  private importGlossary(): void {
+    const input = this.containerEl.createEl("input", { type: "file" });
+    input.accept = ".txt,.md,text/plain,text/markdown";
+    input.addClass("dualtran-file-input");
+    input.addEventListener("change", () => {
+      void this.readGlossaryFile(input);
+    });
+    input.click();
+  }
+
+  private async readGlossaryFile(input: HTMLInputElement): Promise<void> {
+    const file = input.files?.[0];
+    input.remove();
+    if (!file) return;
+    try {
+      const entries = parseGlossary(await file.text());
+      this.plugin.settings.glossary = entries;
+      await this.plugin.saveSettings();
+      new Notice(this.plugin.t("noticeGlossaryImported", { COUNT: entries.length }));
+      this.display();
+    } catch (error) {
+      noticeError(this.plugin.t("noticeError", { ERROR: error instanceof Error ? error.message : String(error) }));
+    }
+  }
+
+  /** Export the glossary as `DualTran/glossary.txt` (round-trippable). */
+  private async exportGlossary(): Promise<void> {
+    try {
+      if (!this.plugin.app.vault.getAbstractFileByPath("DualTran")) {
+        await this.plugin.app.vault.createFolder("DualTran");
+      }
+      const path = "DualTran/glossary.txt";
+      await this.plugin.app.vault.adapter.write(
+        path,
+        serializeGlossary(this.plugin.settings.glossary) + "\n"
+      );
+      new Notice(this.plugin.t("noticeGlossaryExported", { PATH: path }));
     } catch (error) {
       noticeError(this.plugin.t("noticeError", { ERROR: error instanceof Error ? error.message : String(error) }));
     }

@@ -328,5 +328,122 @@
   },
   "noticeReadingRestored": {
     "message": "DualTran: पठन दृश्य पुनर्स्थापित किया गया।"
+  },
+  "sectionGlossary": {
+    "message": "शब्दावली"
+  },
+  "settingGlossary": {
+    "message": "शब्दावली"
+  },
+  "settingGlossaryDesc": {
+    "message": "प्रति पंक्ति एक `source=target`। $COUNT$ शब्द। AI प्रॉम्प्ट और सटीक शब्द सुरक्षा के लिए उपयोग किया जाता है।"
+  },
+  "glossaryImport": {
+    "message": "आयात…"
+  },
+  "glossaryExport": {
+    "message": "निर्यात"
+  },
+  "noticeGlossaryImported": {
+    "message": "DualTran: $COUNT$ शब्दावली शब्द आयात किए गए।"
+  },
+  "noticeGlossaryExported": {
+    "message": "DualTran: शब्दावली $PATH$ में निर्यात की गई।"
+  },
+  "noticeGlossaryEmpty": {
+    "message": "DualTran: पहले कम से कम एक शब्दावली शब्द जोड़ें।"
+  },
+  "noticeGlossaryNeedsCopy": {
+    "message": "DualTran: शब्द जाँचने के लिए .bilingual.md प्रति खोलें (या इस नोट को द्विभाषी प्रति में अनुवाद करें)।"
+  },
+  "noticeGlossaryConsistent": {
+    "message": "DualTran: सभी शब्दावली शब्द सुसंगत हैं।"
+  },
+  "noticeGlossaryIssues": {
+    "message": "DualTran: $COUNT$ शब्दावली समस्या(एँ)।"
+  },
+  "sectionBatch": {
+    "message": "बैच अनुवाद"
+  },
+  "settingBatchLimit": {
+    "message": "प्रति बैच नोट्स"
+  },
+  "settingBatchLimitDesc": {
+    "message": "प्रति रन अधिकतम 20 नोट्स; बड़े फ़ोल्डर को बैचों में विभाजित करें।"
+  },
+  "settingBatchConcurrency": {
+    "message": "समानांतर नोट्स"
+  },
+  "settingBatchSkip": {
+    "message": "मौजूदा अनुवाद छोड़ें"
+  },
+  "settingBatchSkipDesc": {
+    "message": "जब आउटपुट फ़ाइल पहले से मौजूद हो तो दूसरी प्रति न बनाएँ।"
+  },
+  "cmdBatchFolder": {
+    "message": "फ़ोल्डर अनुवाद करें…"
+  },
+  "cmdBatchResume": {
+    "message": "पिछला बैच फिर शुरू करें"
+  },
+  "cmdCheckGlossary": {
+    "message": "शब्दावली सुसंगतता जाँचें"
+  },
+  "batchModalTitle": {
+    "message": "फ़ोल्डर अनुवाद करें"
+  },
+  "batchFolder": {
+    "message": "फ़ोल्डर"
+  },
+  "batchRootFolder": {
+    "message": "वॉल्ट रूट"
+  },
+  "batchRecursive": {
+    "message": "उपफ़ोल्डर शामिल करें"
+  },
+  "batchSkipExisting": {
+    "message": "मौजूदा अनुवाद छोड़ें"
+  },
+  "batchSkipExistingDesc": {
+    "message": "उन नोट्स को छोड़ें जिनकी आउटपुट फ़ाइल पहले से मौजूद है; कभी अधिलेखित न करें।"
+  },
+  "batchCalculating": {
+    "message": "गणना हो रही है…"
+  },
+  "batchStart": {
+    "message": "अनुवाद शुरू करें"
+  },
+  "batchEstimate": {
+    "message": "$COUNT$ नोट्स · $CHARS$ अक्षर · $COST$"
+  },
+  "batchOverLimit": {
+    "message": "$COUNT$ नोट्स मिले; यह रन $LIMIT$ की अनुमति देता है। फ़ोल्डर को छोटे बैचों में विभाजित करें।"
+  },
+  "batchLoading": {
+    "message": "DualTran: फ़ोल्डर का अनुवाद हो रहा है…"
+  },
+  "batchProgress": {
+    "message": "DualTran: $DONE$/$TOTAL$ नोट्स"
+  },
+  "noticeBatchRunning": {
+    "message": "DualTran: एक बैच पहले से चल रहा है।"
+  },
+  "noticeBatchEmpty": {
+    "message": "DualTran: इस फ़ोल्डर में कोई मार्कडाउन नोट नहीं है।"
+  },
+  "noticeBatchOverLimit": {
+    "message": "DualTran: इस फ़ोल्डर में $LIMIT$ से अधिक नोट्स हैं; इसे बैचों में विभाजित करें।"
+  },
+  "noticeBatchDone": {
+    "message": "DualTran: बैच पूरा — $DONE$ अनुवादित, $SKIPPED$ छोड़े गए, $FAILED$ विफल।"
+  },
+  "noticeBatchPaused": {
+    "message": "DualTran: बैच रुका — $PENDING$ नोट्स शेष; पिछला बैच फिर शुरू करें का उपयोग करें।"
+  },
+  "noticeBatchCancelled": {
+    "message": "DualTran: बैच रद्द; पूर्ण किए गए नोट्स सहेजे गए हैं।"
+  },
+  "noticeNoBatch": {
+    "message": "DualTran: कोई अपूर्ण बैच नहीं।"
   }
 }

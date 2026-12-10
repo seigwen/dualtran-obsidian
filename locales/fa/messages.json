@@ -328,5 +328,122 @@
   },
   "noticeReadingRestored": {
     "message": "DualTran: نمای مطالعه بازیابی شد."
+  },
+  "sectionGlossary": {
+    "message": "واژه‌نامه"
+  },
+  "settingGlossary": {
+    "message": "واژه‌نامه"
+  },
+  "settingGlossaryDesc": {
+    "message": "در هر خط یک `source=target`. $COUNT$ اصطلاح. برای درخواست‌های AI و محافظت دقیق از اصطلاحات استفاده می‌شود."
+  },
+  "glossaryImport": {
+    "message": "درون‌ریزی…"
+  },
+  "glossaryExport": {
+    "message": "برون‌ریزی"
+  },
+  "noticeGlossaryImported": {
+    "message": "DualTran: $COUNT$ اصطلاح واژه‌نامه درون‌ریزی شد."
+  },
+  "noticeGlossaryExported": {
+    "message": "DualTran: واژه‌نامه در $PATH$ برون‌ریزی شد."
+  },
+  "noticeGlossaryEmpty": {
+    "message": "DualTran: ابتدا حداقل یک اصطلاح به واژه‌نامه اضافه کنید."
+  },
+  "noticeGlossaryNeedsCopy": {
+    "message": "DualTran: برای بررسی اصطلاحات، یک نسخه .bilingual.md باز کنید (یا این یادداشت را به نسخه دوزبانه ترجمه کنید)."
+  },
+  "noticeGlossaryConsistent": {
+    "message": "DualTran: همه اصطلاحات واژه‌نامه سازگار هستند."
+  },
+  "noticeGlossaryIssues": {
+    "message": "DualTran: $COUNT$ مشکل در واژه‌نامه."
+  },
+  "sectionBatch": {
+    "message": "ترجمه دسته‌ای"
+  },
+  "settingBatchLimit": {
+    "message": "یادداشت در هر دسته"
+  },
+  "settingBatchLimitDesc": {
+    "message": "حداکثر ۲۰ یادداشت در هر اجرا؛ پوشه‌های بزرگ‌تر را به دسته‌های کوچک‌تر تقسیم کنید."
+  },
+  "settingBatchConcurrency": {
+    "message": "یادداشت‌های موازی"
+  },
+  "settingBatchSkip": {
+    "message": "رد کردن ترجمه‌های موجود"
+  },
+  "settingBatchSkipDesc": {
+    "message": "اگر فایل خروجی از قبل وجود دارد، نسخه دوم ایجاد نکن."
+  },
+  "cmdBatchFolder": {
+    "message": "ترجمه پوشه…"
+  },
+  "cmdBatchResume": {
+    "message": "ادامه آخرین دسته"
+  },
+  "cmdCheckGlossary": {
+    "message": "بررسی سازگاری واژه‌نامه"
+  },
+  "batchModalTitle": {
+    "message": "ترجمه پوشه"
+  },
+  "batchFolder": {
+    "message": "پوشه"
+  },
+  "batchRootFolder": {
+    "message": "ریشه مخزن"
+  },
+  "batchRecursive": {
+    "message": "شامل زیرپوشه‌ها"
+  },
+  "batchSkipExisting": {
+    "message": "رد کردن ترجمه‌های موجود"
+  },
+  "batchSkipExistingDesc": {
+    "message": "یادداشت‌هایی که فایل خروجی‌شان از قبل وجود دارد را رد کن؛ هرگز بازنویسی نکن."
+  },
+  "batchCalculating": {
+    "message": "در حال محاسبه…"
+  },
+  "batchStart": {
+    "message": "شروع ترجمه"
+  },
+  "batchEstimate": {
+    "message": "$COUNT$ یادداشت · $CHARS$ کاراکتر · $COST$"
+  },
+  "batchOverLimit": {
+    "message": "$COUNT$ یادداشت یافت شد؛ این اجرا $LIMIT$ را مجاز می‌داند. پوشه را به دسته‌های کوچک‌تر تقسیم کنید."
+  },
+  "batchLoading": {
+    "message": "DualTran: در حال ترجمه پوشه…"
+  },
+  "batchProgress": {
+    "message": "DualTran: $DONE$/$TOTAL$ یادداشت"
+  },
+  "noticeBatchRunning": {
+    "message": "DualTran: یک دسته در حال اجراست."
+  },
+  "noticeBatchEmpty": {
+    "message": "DualTran: هیچ یادداشت مارک‌داونی در این پوشه نیست."
+  },
+  "noticeBatchOverLimit": {
+    "message": "DualTran: این پوشه بیش از $LIMIT$ یادداشت دارد؛ آن را به دسته‌ها تقسیم کنید."
+  },
+  "noticeBatchDone": {
+    "message": "DualTran: دسته تمام شد — $DONE$ ترجمه شد، $SKIPPED$ رد شد، $FAILED$ ناموفق."
+  },
+  "noticeBatchPaused": {
+    "message": "DualTran: دسته متوقف شد — $PENDING$ یادداشت باقی مانده؛ از ادامه آخرین دسته استفاده کنید."
+  },
+  "noticeBatchCancelled": {
+    "message": "DualTran: دسته لغو شد؛ یادداشت‌های تکمیل‌شده ذخیره شده‌اند."
+  },
+  "noticeNoBatch": {
+    "message": "DualTran: هیچ دسته ناتمامی وجود ندارد."
   }
 }

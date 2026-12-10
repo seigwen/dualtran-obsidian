@@ -328,5 +328,122 @@
   },
   "noticeReadingRestored": {
     "message": "DualTran: 읽기 보기가 복원되었습니다."
+  },
+  "sectionGlossary": {
+    "message": "용어집"
+  },
+  "settingGlossary": {
+    "message": "용어집"
+  },
+  "settingGlossaryDesc": {
+    "message": "한 줄에 `source=target` 하나씩 입력합니다. $COUNT$개 용어. AI 프롬프트와 정확한 용어 보호에 사용됩니다."
+  },
+  "glossaryImport": {
+    "message": "가져오기…"
+  },
+  "glossaryExport": {
+    "message": "내보내기"
+  },
+  "noticeGlossaryImported": {
+    "message": "DualTran: 용어집 $COUNT$개를 가져왔습니다."
+  },
+  "noticeGlossaryExported": {
+    "message": "DualTran: 용어집을 $PATH$에 내보냈습니다."
+  },
+  "noticeGlossaryEmpty": {
+    "message": "DualTran: 먼저 용어집 용어를 하나 이상 추가하세요."
+  },
+  "noticeGlossaryNeedsCopy": {
+    "message": "DualTran: 용어를 확인하려면 .bilingual.md 사본을 열거나 이 노트를 이중 언어 사본으로 번역하세요."
+  },
+  "noticeGlossaryConsistent": {
+    "message": "DualTran: 모든 용어집 용어가 일관됩니다."
+  },
+  "noticeGlossaryIssues": {
+    "message": "DualTran: 용어집 문제 $COUNT$개."
+  },
+  "sectionBatch": {
+    "message": "일괄 번역"
+  },
+  "settingBatchLimit": {
+    "message": "배치당 노트 수"
+  },
+  "settingBatchLimitDesc": {
+    "message": "실행당 최대 20개 노트. 더 큰 폴더는 배치로 나누세요."
+  },
+  "settingBatchConcurrency": {
+    "message": "병렬 노트 수"
+  },
+  "settingBatchSkip": {
+    "message": "기존 번역 건너뛰기"
+  },
+  "settingBatchSkipDesc": {
+    "message": "출력 파일이 이미 있으면 두 번째 사본을 만들지 않습니다."
+  },
+  "cmdBatchFolder": {
+    "message": "폴더 번역…"
+  },
+  "cmdBatchResume": {
+    "message": "마지막 배치 재개"
+  },
+  "cmdCheckGlossary": {
+    "message": "용어집 일관성 확인"
+  },
+  "batchModalTitle": {
+    "message": "폴더 번역"
+  },
+  "batchFolder": {
+    "message": "폴더"
+  },
+  "batchRootFolder": {
+    "message": "볼트 루트"
+  },
+  "batchRecursive": {
+    "message": "하위 폴더 포함"
+  },
+  "batchSkipExisting": {
+    "message": "기존 번역 건너뛰기"
+  },
+  "batchSkipExistingDesc": {
+    "message": "출력 파일이 이미 있는 노트는 건너뛰고 덮어쓰지 않습니다."
+  },
+  "batchCalculating": {
+    "message": "계산 중…"
+  },
+  "batchStart": {
+    "message": "번역 시작"
+  },
+  "batchEstimate": {
+    "message": "$COUNT$개 노트 · $CHARS$자 · $COST$"
+  },
+  "batchOverLimit": {
+    "message": "$COUNT$개 노트를 찾았습니다. 이번 실행은 $LIMIT$개까지 허용됩니다. 폴더를 더 작은 배치로 나누세요."
+  },
+  "batchLoading": {
+    "message": "DualTran: 폴더 번역 중…"
+  },
+  "batchProgress": {
+    "message": "DualTran: $DONE$/$TOTAL$ 노트"
+  },
+  "noticeBatchRunning": {
+    "message": "DualTran: 이미 배치가 실행 중입니다."
+  },
+  "noticeBatchEmpty": {
+    "message": "DualTran: 이 폴더에 마크다운 노트가 없습니다."
+  },
+  "noticeBatchOverLimit": {
+    "message": "DualTran: 이 폴더에 노트가 $LIMIT$개를 초과합니다. 배치로 나누세요."
+  },
+  "noticeBatchDone": {
+    "message": "DualTran: 배치 완료 — $DONE$개 번역, $SKIPPED$개 건너뜀, $FAILED$개 실패."
+  },
+  "noticeBatchPaused": {
+    "message": "DualTran: 배치 일시 중지 — $PENDING$개 노트 남음. 마지막 배치 재개를 사용하세요."
+  },
+  "noticeBatchCancelled": {
+    "message": "DualTran: 배치 취소됨. 완료된 노트는 저장되었습니다."
+  },
+  "noticeNoBatch": {
+    "message": "DualTran: 미완료 배치가 없습니다."
   }
 }

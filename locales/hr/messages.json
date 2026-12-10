@@ -328,5 +328,122 @@
   },
   "noticeReadingRestored": {
     "message": "DualTran: prikaz za čitanje vraćen."
+  },
+  "sectionGlossary": {
+    "message": "Pojmovnik"
+  },
+  "settingGlossary": {
+    "message": "Pojmovnik"
+  },
+  "settingGlossaryDesc": {
+    "message": "Jedan `source=target` po retku. $COUNT$ termina. Koristi se za AI upite i zaštitu točnih termina."
+  },
+  "glossaryImport": {
+    "message": "Uvezi…"
+  },
+  "glossaryExport": {
+    "message": "Izvezi"
+  },
+  "noticeGlossaryImported": {
+    "message": "DualTran: uvezeno $COUNT$ termina pojmovnika."
+  },
+  "noticeGlossaryExported": {
+    "message": "DualTran: pojmovnik izvezen u $PATH$."
+  },
+  "noticeGlossaryEmpty": {
+    "message": "DualTran: prvo dodajte barem jedan termin pojmovnika."
+  },
+  "noticeGlossaryNeedsCopy": {
+    "message": "DualTran: otvorite kopiju .bilingual.md (ili prevedite ovu bilješku u dvojezičnu kopiju) za provjeru termina."
+  },
+  "noticeGlossaryConsistent": {
+    "message": "DualTran: svi termini pojmovnika su dosljedni."
+  },
+  "noticeGlossaryIssues": {
+    "message": "DualTran: $COUNT$ problem(a) s pojmovnikom."
+  },
+  "sectionBatch": {
+    "message": "Skupno prevođenje"
+  },
+  "settingBatchLimit": {
+    "message": "Bilješke po skupini"
+  },
+  "settingBatchLimitDesc": {
+    "message": "Najviše 20 bilješki po pokretanju; veće mape podijelite u skupine."
+  },
+  "settingBatchConcurrency": {
+    "message": "Paralelne bilješke"
+  },
+  "settingBatchSkip": {
+    "message": "Preskoči postojeće prijevode"
+  },
+  "settingBatchSkipDesc": {
+    "message": "Ne stvaraj drugu kopiju ako izlazna datoteka već postoji."
+  },
+  "cmdBatchFolder": {
+    "message": "Prevedi mapu…"
+  },
+  "cmdBatchResume": {
+    "message": "Nastavi zadnju skupinu"
+  },
+  "cmdCheckGlossary": {
+    "message": "Provjeri dosljednost pojmovnika"
+  },
+  "batchModalTitle": {
+    "message": "Prevedi mapu"
+  },
+  "batchFolder": {
+    "message": "Mapa"
+  },
+  "batchRootFolder": {
+    "message": "Korijen trezora"
+  },
+  "batchRecursive": {
+    "message": "Uključi podmape"
+  },
+  "batchSkipExisting": {
+    "message": "Preskoči postojeće prijevode"
+  },
+  "batchSkipExistingDesc": {
+    "message": "Preskoči bilješke čija izlazna datoteka već postoji; nikad ne prepisuj."
+  },
+  "batchCalculating": {
+    "message": "Izračunavanje…"
+  },
+  "batchStart": {
+    "message": "Započni prevođenje"
+  },
+  "batchEstimate": {
+    "message": "$COUNT$ bilješki · $CHARS$ znakova · $COST$"
+  },
+  "batchOverLimit": {
+    "message": "Nađeno $COUNT$ bilješki; ovo pokretanje dopušta $LIMIT$. Podijelite mapu u manje skupine."
+  },
+  "batchLoading": {
+    "message": "DualTran: prevođenje mape…"
+  },
+  "batchProgress": {
+    "message": "DualTran: $DONE$/$TOTAL$ bilješki"
+  },
+  "noticeBatchRunning": {
+    "message": "DualTran: skupina se već izvršava."
+  },
+  "noticeBatchEmpty": {
+    "message": "DualTran: nema markdown bilješki u ovoj mapi."
+  },
+  "noticeBatchOverLimit": {
+    "message": "DualTran: ova mapa ima više od $LIMIT$ bilješki; podijelite je u skupine."
+  },
+  "noticeBatchDone": {
+    "message": "DualTran: skupina dovršena — $DONE$ prevedeno, $SKIPPED$ preskočeno, $FAILED$ neuspjelo."
+  },
+  "noticeBatchPaused": {
+    "message": "DualTran: skupina pauzirana — preostalo $PENDING$ bilješki; upotrijebite Nastavi zadnju skupinu."
+  },
+  "noticeBatchCancelled": {
+    "message": "DualTran: skupina otkazana; dovršene bilješke su spremljene."
+  },
+  "noticeNoBatch": {
+    "message": "DualTran: nema nedovršene skupine."
   }
 }

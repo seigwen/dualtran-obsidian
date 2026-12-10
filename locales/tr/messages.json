@@ -328,5 +328,122 @@
   },
   "noticeReadingRestored": {
     "message": "DualTran: okuma görünümü geri yüklendi."
+  },
+  "sectionGlossary": {
+    "message": "Sözlük"
+  },
+  "settingGlossary": {
+    "message": "Sözlük"
+  },
+  "settingGlossaryDesc": {
+    "message": "Her satırda bir `kaynak=hedef`. $COUNT$ terim. AI istemleri ve tam terim koruması için kullanılır."
+  },
+  "glossaryImport": {
+    "message": "İçe aktar…"
+  },
+  "glossaryExport": {
+    "message": "Dışa aktar"
+  },
+  "noticeGlossaryImported": {
+    "message": "DualTran: $COUNT$ sözlük terimi içe aktarıldı."
+  },
+  "noticeGlossaryExported": {
+    "message": "DualTran: sözlük $PATH$ konumuna dışa aktarıldı."
+  },
+  "noticeGlossaryEmpty": {
+    "message": "DualTran: önce en az bir sözlük terimi ekleyin."
+  },
+  "noticeGlossaryNeedsCopy": {
+    "message": "DualTran: terimleri denetlemek için bir .bilingual.md kopyası açın (veya bu notu iki dilli bir kopyaya çevirin)."
+  },
+  "noticeGlossaryConsistent": {
+    "message": "DualTran: tüm sözlük terimleri tutarlı."
+  },
+  "noticeGlossaryIssues": {
+    "message": "DualTran: $COUNT$ sözlük sorunu."
+  },
+  "sectionBatch": {
+    "message": "Toplu çeviri"
+  },
+  "settingBatchLimit": {
+    "message": "Toplu iş başına not"
+  },
+  "settingBatchLimitDesc": {
+    "message": "Çalıştırma başına en fazla 20 not; daha büyük klasörleri toplu işlere bölün."
+  },
+  "settingBatchConcurrency": {
+    "message": "Paralel notlar"
+  },
+  "settingBatchSkip": {
+    "message": "Mevcut çevirileri atla"
+  },
+  "settingBatchSkipDesc": {
+    "message": "Çıktı dosyası zaten varsa ikinci bir kopya oluşturma."
+  },
+  "cmdBatchFolder": {
+    "message": "Klasörü çevir…"
+  },
+  "cmdBatchResume": {
+    "message": "Son toplu işi sürdür"
+  },
+  "cmdCheckGlossary": {
+    "message": "Sözlük tutarlılığını denetle"
+  },
+  "batchModalTitle": {
+    "message": "Klasörü çevir"
+  },
+  "batchFolder": {
+    "message": "Klasör"
+  },
+  "batchRootFolder": {
+    "message": "Kasa kökü"
+  },
+  "batchRecursive": {
+    "message": "Alt klasörleri dahil et"
+  },
+  "batchSkipExisting": {
+    "message": "Mevcut çevirileri atla"
+  },
+  "batchSkipExistingDesc": {
+    "message": "Çıktı dosyası zaten var olan notları atla; asla üzerine yazma."
+  },
+  "batchCalculating": {
+    "message": "Hesaplanıyor…"
+  },
+  "batchStart": {
+    "message": "Çeviriyi başlat"
+  },
+  "batchEstimate": {
+    "message": "$COUNT$ not · $CHARS$ karakter · $COST$"
+  },
+  "batchOverLimit": {
+    "message": "$COUNT$ not bulundu; bu çalıştırma $LIMIT$ notaya izin veriyor. Klasörü daha küçük toplu işlere bölün."
+  },
+  "batchLoading": {
+    "message": "DualTran: klasör çevriliyor…"
+  },
+  "batchProgress": {
+    "message": "DualTran: $DONE$/$TOTAL$ not"
+  },
+  "noticeBatchRunning": {
+    "message": "DualTran: zaten çalışan bir toplu iş var."
+  },
+  "noticeBatchEmpty": {
+    "message": "DualTran: bu klasörde markdown notu yok."
+  },
+  "noticeBatchOverLimit": {
+    "message": "DualTran: bu klasörde $LIMIT$ notadan fazla var; toplu işlere bölün."
+  },
+  "noticeBatchDone": {
+    "message": "DualTran: toplu iş tamamlandı — $DONE$ çevrildi, $SKIPPED$ atlandı, $FAILED$ başarısız."
+  },
+  "noticeBatchPaused": {
+    "message": "DualTran: toplu iş duraklatıldı — $PENDING$ not kaldı; Son toplu işi sürdür seçeneğini kullanın."
+  },
+  "noticeBatchCancelled": {
+    "message": "DualTran: toplu iş iptal edildi; tamamlanan notlar kaydedildi."
+  },
+  "noticeNoBatch": {
+    "message": "DualTran: tamamlanmamış toplu iş yok."
   }
 }

@@ -328,5 +328,122 @@
   },
   "noticeReadingRestored": {
     "message": "DualTran: 閲覧ビューを復元しました"
+  },
+  "sectionGlossary": {
+    "message": "用語集"
+  },
+  "settingGlossary": {
+    "message": "用語集"
+  },
+  "settingGlossaryDesc": {
+    "message": "1行に1つ `source=target` を記述します。$COUNT$ 件の用語。AIプロンプトと用語の完全一致保護に使用されます。"
+  },
+  "glossaryImport": {
+    "message": "インポート…"
+  },
+  "glossaryExport": {
+    "message": "エクスポート"
+  },
+  "noticeGlossaryImported": {
+    "message": "DualTran: $COUNT$ 件の用語集をインポートしました。"
+  },
+  "noticeGlossaryExported": {
+    "message": "DualTran: 用語集を $PATH$ にエクスポートしました。"
+  },
+  "noticeGlossaryEmpty": {
+    "message": "DualTran: 先に用語集の用語を1件以上追加してください。"
+  },
+  "noticeGlossaryNeedsCopy": {
+    "message": "DualTran: 用語を確認するには .bilingual.md コピーを開くか、このノートをバイリンガルコピーに翻訳してください。"
+  },
+  "noticeGlossaryConsistent": {
+    "message": "DualTran: すべての用語集の用語が一致しています。"
+  },
+  "noticeGlossaryIssues": {
+    "message": "DualTran: 用語集の問題が $COUNT$ 件あります。"
+  },
+  "sectionBatch": {
+    "message": "バッチ翻訳"
+  },
+  "settingBatchLimit": {
+    "message": "バッチあたりのノート数"
+  },
+  "settingBatchLimitDesc": {
+    "message": "1回の実行で最大20ノート。大きなフォルダはバッチに分割してください。"
+  },
+  "settingBatchConcurrency": {
+    "message": "並列ノート数"
+  },
+  "settingBatchSkip": {
+    "message": "既存の翻訳をスキップ"
+  },
+  "settingBatchSkipDesc": {
+    "message": "出力ファイルが既に存在する場合は2つ目のコピーを作成しません。"
+  },
+  "cmdBatchFolder": {
+    "message": "フォルダを翻訳…"
+  },
+  "cmdBatchResume": {
+    "message": "前回のバッチを再開"
+  },
+  "cmdCheckGlossary": {
+    "message": "用語集の一貫性を確認"
+  },
+  "batchModalTitle": {
+    "message": "フォルダを翻訳"
+  },
+  "batchFolder": {
+    "message": "フォルダ"
+  },
+  "batchRootFolder": {
+    "message": "Vault ルート"
+  },
+  "batchRecursive": {
+    "message": "サブフォルダを含める"
+  },
+  "batchSkipExisting": {
+    "message": "既存の翻訳をスキップ"
+  },
+  "batchSkipExistingDesc": {
+    "message": "出力ファイルが既に存在するノートをスキップし、上書きは行いません。"
+  },
+  "batchCalculating": {
+    "message": "計算中…"
+  },
+  "batchStart": {
+    "message": "翻訳を開始"
+  },
+  "batchEstimate": {
+    "message": "$COUNT$ ノート · $CHARS$ 文字 · $COST$"
+  },
+  "batchOverLimit": {
+    "message": "$COUNT$ ノートが見つかりました。この実行では $LIMIT$ 件までです。フォルダを小さなバッチに分割してください。"
+  },
+  "batchLoading": {
+    "message": "DualTran: フォルダを翻訳中…"
+  },
+  "batchProgress": {
+    "message": "DualTran: $DONE$/$TOTAL$ ノート"
+  },
+  "noticeBatchRunning": {
+    "message": "DualTran: バッチは既に実行中です。"
+  },
+  "noticeBatchEmpty": {
+    "message": "DualTran: このフォルダにマークダウンノートはありません。"
+  },
+  "noticeBatchOverLimit": {
+    "message": "DualTran: このフォルダには $LIMIT$ 件を超えるノートがあります。バッチに分割してください。"
+  },
+  "noticeBatchDone": {
+    "message": "DualTran: バッチ完了 — $DONE$ 件翻訳、$SKIPPED$ 件スキップ、$FAILED$ 件失敗。"
+  },
+  "noticeBatchPaused": {
+    "message": "DualTran: バッチ一時停止 — 残り $PENDING$ ノート。前回のバッチを再開してください。"
+  },
+  "noticeBatchCancelled": {
+    "message": "DualTran: バッチをキャンセルしました。完了したノートは保存されています。"
+  },
+  "noticeNoBatch": {
+    "message": "DualTran: 未完了のバッチはありません。"
   }
 }

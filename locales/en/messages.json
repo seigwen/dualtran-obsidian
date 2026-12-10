@@ -328,5 +328,122 @@
   },
   "noticeReadingRestored": {
     "message": "DualTran: reading view restored."
+  },
+  "sectionGlossary": {
+    "message": "Glossary"
+  },
+  "settingGlossary": {
+    "message": "Glossary"
+  },
+  "settingGlossaryDesc": {
+    "message": "One `source=target` per line. $COUNT$ terms. Used for AI prompts and exact term protection."
+  },
+  "glossaryImport": {
+    "message": "Import…"
+  },
+  "glossaryExport": {
+    "message": "Export"
+  },
+  "noticeGlossaryImported": {
+    "message": "DualTran: imported $COUNT$ glossary terms."
+  },
+  "noticeGlossaryExported": {
+    "message": "DualTran: glossary exported to $PATH$."
+  },
+  "noticeGlossaryEmpty": {
+    "message": "DualTran: add at least one glossary term first."
+  },
+  "noticeGlossaryNeedsCopy": {
+    "message": "DualTran: open a .bilingual.md copy (or translate this note to a bilingual copy) to check terms."
+  },
+  "noticeGlossaryConsistent": {
+    "message": "DualTran: all glossary terms are consistent."
+  },
+  "noticeGlossaryIssues": {
+    "message": "DualTran: $COUNT$ glossary issue(s)."
+  },
+  "sectionBatch": {
+    "message": "Batch translation"
+  },
+  "settingBatchLimit": {
+    "message": "Notes per batch"
+  },
+  "settingBatchLimitDesc": {
+    "message": "Maximum 20 notes per run; split larger folders into batches."
+  },
+  "settingBatchConcurrency": {
+    "message": "Parallel notes"
+  },
+  "settingBatchSkip": {
+    "message": "Skip existing translations"
+  },
+  "settingBatchSkipDesc": {
+    "message": "Do not create a second copy when the output file already exists."
+  },
+  "cmdBatchFolder": {
+    "message": "Translate folder…"
+  },
+  "cmdBatchResume": {
+    "message": "Resume last batch"
+  },
+  "cmdCheckGlossary": {
+    "message": "Check glossary consistency"
+  },
+  "batchModalTitle": {
+    "message": "Translate folder"
+  },
+  "batchFolder": {
+    "message": "Folder"
+  },
+  "batchRootFolder": {
+    "message": "Vault root"
+  },
+  "batchRecursive": {
+    "message": "Include subfolders"
+  },
+  "batchSkipExisting": {
+    "message": "Skip existing translations"
+  },
+  "batchSkipExistingDesc": {
+    "message": "Skip notes whose output file already exists; never overwrite."
+  },
+  "batchCalculating": {
+    "message": "Calculating…"
+  },
+  "batchStart": {
+    "message": "Start translation"
+  },
+  "batchEstimate": {
+    "message": "$COUNT$ notes · $CHARS$ characters · $COST$"
+  },
+  "batchOverLimit": {
+    "message": "$COUNT$ notes found; this run allows $LIMIT$. Split the folder into smaller batches."
+  },
+  "batchLoading": {
+    "message": "DualTran: translating folder…"
+  },
+  "batchProgress": {
+    "message": "DualTran: $DONE$/$TOTAL$ notes"
+  },
+  "noticeBatchRunning": {
+    "message": "DualTran: a batch is already running."
+  },
+  "noticeBatchEmpty": {
+    "message": "DualTran: no markdown notes in this folder."
+  },
+  "noticeBatchOverLimit": {
+    "message": "DualTran: this folder has more than $LIMIT$ notes; split it into batches."
+  },
+  "noticeBatchDone": {
+    "message": "DualTran: batch done — $DONE$ translated, $SKIPPED$ skipped, $FAILED$ failed."
+  },
+  "noticeBatchPaused": {
+    "message": "DualTran: batch paused — $PENDING$ notes left; use Resume last batch."
+  },
+  "noticeBatchCancelled": {
+    "message": "DualTran: batch cancelled; completed notes are saved."
+  },
+  "noticeNoBatch": {
+    "message": "DualTran: no unfinished batch."
   }
 }

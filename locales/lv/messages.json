@@ -328,5 +328,122 @@
   },
   "noticeReadingRestored": {
     "message": "DualTran: lasīšanas skats atjaunots."
+  },
+  "sectionGlossary": {
+    "message": "Glosārijs"
+  },
+  "settingGlossary": {
+    "message": "Glosārijs"
+  },
+  "settingGlossaryDesc": {
+    "message": "Viena `source=target` rinda katrā rindā. $COUNT$ termini. Izmanto AI uzvednēs un precīzai terminu aizsardzībai."
+  },
+  "glossaryImport": {
+    "message": "Importēt…"
+  },
+  "glossaryExport": {
+    "message": "Eksportēt"
+  },
+  "noticeGlossaryImported": {
+    "message": "DualTran: importēti $COUNT$ glosārija termini."
+  },
+  "noticeGlossaryExported": {
+    "message": "DualTran: glosārijs eksportēts uz $PATH$."
+  },
+  "noticeGlossaryEmpty": {
+    "message": "DualTran: vispirms pievienojiet vismaz vienu glosārija terminu."
+  },
+  "noticeGlossaryNeedsCopy": {
+    "message": "DualTran: atveriet .bilingual.md kopiju (vai tulkot šo piezīmi uz divvalodu kopiju), lai pārbaudītu terminus."
+  },
+  "noticeGlossaryConsistent": {
+    "message": "DualTran: visi glosārija termini ir konsekventi."
+  },
+  "noticeGlossaryIssues": {
+    "message": "DualTran: $COUNT$ glosārija problēma(-s)."
+  },
+  "sectionBatch": {
+    "message": "Pakešu tulkošana"
+  },
+  "settingBatchLimit": {
+    "message": "Piezīmes paketē"
+  },
+  "settingBatchLimitDesc": {
+    "message": "Ne vairāk kā 20 piezīmes vienā palaišanā; sadaliet lielākas mapes paketēs."
+  },
+  "settingBatchConcurrency": {
+    "message": "Paralēlas piezīmes"
+  },
+  "settingBatchSkip": {
+    "message": "Izlaist esošos tulkojumus"
+  },
+  "settingBatchSkipDesc": {
+    "message": "Neveidot otru kopiju, ja izvades fails jau pastāv."
+  },
+  "cmdBatchFolder": {
+    "message": "Tulkot mapi…"
+  },
+  "cmdBatchResume": {
+    "message": "Atsākt pēdējo paketi"
+  },
+  "cmdCheckGlossary": {
+    "message": "Pārbaudīt glosārija konsekvenci"
+  },
+  "batchModalTitle": {
+    "message": "Tulkot mapi"
+  },
+  "batchFolder": {
+    "message": "Mape"
+  },
+  "batchRootFolder": {
+    "message": "Glabātuves sakne"
+  },
+  "batchRecursive": {
+    "message": "Iekļaut apakšmapes"
+  },
+  "batchSkipExisting": {
+    "message": "Izlaist esošos tulkojumus"
+  },
+  "batchSkipExistingDesc": {
+    "message": "Izlaist piezīmes, kuru izvades fails jau pastāv; nekad nepārrakstīt."
+  },
+  "batchCalculating": {
+    "message": "Aprēķina…"
+  },
+  "batchStart": {
+    "message": "Sākt tulkošanu"
+  },
+  "batchEstimate": {
+    "message": "$COUNT$ piezīmes · $CHARS$ rakstzīmes · $COST$"
+  },
+  "batchOverLimit": {
+    "message": "Atrastas $COUNT$ piezīmes; šajā palaišanā atļauts $LIMIT$. Sadaliet mapi mazākās paketēs."
+  },
+  "batchLoading": {
+    "message": "DualTran: tulko mapi…"
+  },
+  "batchProgress": {
+    "message": "DualTran: $DONE$/$TOTAL$ piezīmes"
+  },
+  "noticeBatchRunning": {
+    "message": "DualTran: pakete jau darbojas."
+  },
+  "noticeBatchEmpty": {
+    "message": "DualTran: šajā mapē nav markdown piezīmju."
+  },
+  "noticeBatchOverLimit": {
+    "message": "DualTran: šajā mapē ir vairāk nekā $LIMIT$ piezīmes; sadaliet to paketēs."
+  },
+  "noticeBatchDone": {
+    "message": "DualTran: pakete pabeigta — $DONE$ tulkotas, $SKIPPED$ izlaistas, $FAILED$ neizdevās."
+  },
+  "noticeBatchPaused": {
+    "message": "DualTran: pakete apturēta — atlikušas $PENDING$ piezīmes; izmantojiet Atsākt pēdējo paketi."
+  },
+  "noticeBatchCancelled": {
+    "message": "DualTran: pakete atcelta; pabeigtās piezīmes ir saglabātas."
+  },
+  "noticeNoBatch": {
+    "message": "DualTran: nav nepabeigtas paketes."
   }
 }

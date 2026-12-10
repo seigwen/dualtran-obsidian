@@ -122,3 +122,14 @@
     bottom: 76px;
   }
 }
+
+/* Glossary import input is triggered by its button. */
+.dualtran-file-input {
+  display: none;
+}
+
+.dualtran-glossary-input {
+  width: 100%;
+  min-height: 8em;
+  font-family: var(--font-monospace);
+}

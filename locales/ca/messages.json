@@ -328,5 +328,122 @@
   },
   "noticeReadingRestored": {
     "message": "DualTran: vista de lectura restaurada."
+  },
+  "sectionGlossary": {
+    "message": "Glossari"
+  },
+  "settingGlossary": {
+    "message": "Glossari"
+  },
+  "settingGlossaryDesc": {
+    "message": "Un `source=target` per línia. $COUNT$ termes. S'utilitza per als prompts d'IA i la protecció exacta de termes."
+  },
+  "glossaryImport": {
+    "message": "Importa…"
+  },
+  "glossaryExport": {
+    "message": "Exporta"
+  },
+  "noticeGlossaryImported": {
+    "message": "DualTran: s'han importat $COUNT$ termes del glossari."
+  },
+  "noticeGlossaryExported": {
+    "message": "DualTran: glossari exportat a $PATH$."
+  },
+  "noticeGlossaryEmpty": {
+    "message": "DualTran: afegeix almenys un terme al glossari primer."
+  },
+  "noticeGlossaryNeedsCopy": {
+    "message": "DualTran: obre una còpia .bilingual.md (o tradueix aquesta nota a una còpia bilingüe) per comprovar els termes."
+  },
+  "noticeGlossaryConsistent": {
+    "message": "DualTran: tots els termes del glossari són coherents."
+  },
+  "noticeGlossaryIssues": {
+    "message": "DualTran: $COUNT$ problema(s) al glossari."
+  },
+  "sectionBatch": {
+    "message": "Traducció per lots"
+  },
+  "settingBatchLimit": {
+    "message": "Notes per lot"
+  },
+  "settingBatchLimitDesc": {
+    "message": "Màxim 20 notes per execució; divideix les carpetes més grans en lots."
+  },
+  "settingBatchConcurrency": {
+    "message": "Notes en paral·lel"
+  },
+  "settingBatchSkip": {
+    "message": "Omet les traduccions existents"
+  },
+  "settingBatchSkipDesc": {
+    "message": "No creïs una segona còpia si el fitxer de sortida ja existeix."
+  },
+  "cmdBatchFolder": {
+    "message": "Tradueix la carpeta…"
+  },
+  "cmdBatchResume": {
+    "message": "Reprèn l'últim lot"
+  },
+  "cmdCheckGlossary": {
+    "message": "Comprova la coherència del glossari"
+  },
+  "batchModalTitle": {
+    "message": "Tradueix la carpeta"
+  },
+  "batchFolder": {
+    "message": "Carpeta"
+  },
+  "batchRootFolder": {
+    "message": "Arrel de la cambra"
+  },
+  "batchRecursive": {
+    "message": "Inclou les subcarpetes"
+  },
+  "batchSkipExisting": {
+    "message": "Omet les traduccions existents"
+  },
+  "batchSkipExistingDesc": {
+    "message": "Omet les notes el fitxer de sortida de les quals ja existeix; no sobreescriguis mai."
+  },
+  "batchCalculating": {
+    "message": "Calculant…"
+  },
+  "batchStart": {
+    "message": "Inicia la traducció"
+  },
+  "batchEstimate": {
+    "message": "$COUNT$ notes · $CHARS$ caràcters · $COST$"
+  },
+  "batchOverLimit": {
+    "message": "S'han trobat $COUNT$ notes; aquesta execució permet $LIMIT$. Divideix la carpeta en lots més petits."
+  },
+  "batchLoading": {
+    "message": "DualTran: traduint la carpeta…"
+  },
+  "batchProgress": {
+    "message": "DualTran: $DONE$/$TOTAL$ notes"
+  },
+  "noticeBatchRunning": {
+    "message": "DualTran: ja s'està executant un lot."
+  },
+  "noticeBatchEmpty": {
+    "message": "DualTran: no hi ha notes markdown en aquesta carpeta."
+  },
+  "noticeBatchOverLimit": {
+    "message": "DualTran: aquesta carpeta té més de $LIMIT$ notes; divideix-la en lots."
+  },
+  "noticeBatchDone": {
+    "message": "DualTran: lot completat — $DONE$ traduïdes, $SKIPPED$ omeses, $FAILED$ fallides."
+  },
+  "noticeBatchPaused": {
+    "message": "DualTran: lot en pausa — queden $PENDING$ notes; utilitza Reprèn l'últim lot."
+  },
+  "noticeBatchCancelled": {
+    "message": "DualTran: lot cancel·lat; les notes completades s'han desat."
+  },
+  "noticeNoBatch": {
+    "message": "DualTran: no hi ha cap lot inacabat."
   }
 }

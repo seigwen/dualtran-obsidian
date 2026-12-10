@@ -328,5 +328,122 @@
   },
   "noticeReadingRestored": {
     "message": "DualTran: bralni pogled obnovljen."
+  },
+  "sectionGlossary": {
+    "message": "Slovarček"
+  },
+  "settingGlossary": {
+    "message": "Slovarček"
+  },
+  "settingGlossaryDesc": {
+    "message": "En `source=target` na vrstico. $COUNT$ izrazov. Uporablja se za AI pozive in natančno zaščito izrazov."
+  },
+  "glossaryImport": {
+    "message": "Uvozi…"
+  },
+  "glossaryExport": {
+    "message": "Izvozi"
+  },
+  "noticeGlossaryImported": {
+    "message": "DualTran: uvoženih $COUNT$ izrazov slovarčka."
+  },
+  "noticeGlossaryExported": {
+    "message": "DualTran: slovarček izvožen v $PATH$."
+  },
+  "noticeGlossaryEmpty": {
+    "message": "DualTran: najprej dodajte vsaj en izraz slovarčka."
+  },
+  "noticeGlossaryNeedsCopy": {
+    "message": "DualTran: odprite kopijo .bilingual.md (ali prevedite to opombo v dvojezično kopijo) za preverjanje izrazov."
+  },
+  "noticeGlossaryConsistent": {
+    "message": "DualTran: vsi izrazi slovarčka so skladni."
+  },
+  "noticeGlossaryIssues": {
+    "message": "DualTran: $COUNT$ težav slovarčka."
+  },
+  "sectionBatch": {
+    "message": "Paketno prevajanje"
+  },
+  "settingBatchLimit": {
+    "message": "Opomb na paket"
+  },
+  "settingBatchLimitDesc": {
+    "message": "Največ 20 opomb na zagon; večje mape razdelite na pakete."
+  },
+  "settingBatchConcurrency": {
+    "message": "Vzporedne opombe"
+  },
+  "settingBatchSkip": {
+    "message": "Preskoči obstoječe prevode"
+  },
+  "settingBatchSkipDesc": {
+    "message": "Ne ustvari druge kopije, če izhodna datoteka že obstaja."
+  },
+  "cmdBatchFolder": {
+    "message": "Prevedi mapo…"
+  },
+  "cmdBatchResume": {
+    "message": "Nadaljuj zadnji paket"
+  },
+  "cmdCheckGlossary": {
+    "message": "Preveri skladnost slovarčka"
+  },
+  "batchModalTitle": {
+    "message": "Prevedi mapo"
+  },
+  "batchFolder": {
+    "message": "Mapa"
+  },
+  "batchRootFolder": {
+    "message": "Korensko okolje"
+  },
+  "batchRecursive": {
+    "message": "Vključi podmape"
+  },
+  "batchSkipExisting": {
+    "message": "Preskoči obstoječe prevode"
+  },
+  "batchSkipExistingDesc": {
+    "message": "Preskoči opombe, katerih izhodna datoteka že obstaja; nikoli ne prepiši."
+  },
+  "batchCalculating": {
+    "message": "Izračunavanje…"
+  },
+  "batchStart": {
+    "message": "Začni prevajanje"
+  },
+  "batchEstimate": {
+    "message": "$COUNT$ opomb · $CHARS$ znakov · $COST$"
+  },
+  "batchOverLimit": {
+    "message": "Najdenih $COUNT$ opomb; ta zagon dovoljuje $LIMIT$. Mapo razdelite na manjše pakete."
+  },
+  "batchLoading": {
+    "message": "DualTran: prevajanje mape…"
+  },
+  "batchProgress": {
+    "message": "DualTran: $DONE$/$TOTAL$ opomb"
+  },
+  "noticeBatchRunning": {
+    "message": "DualTran: paket se že izvaja."
+  },
+  "noticeBatchEmpty": {
+    "message": "DualTran: v tej mapi ni markdown opomb."
+  },
+  "noticeBatchOverLimit": {
+    "message": "DualTran: ta mapa ima več kot $LIMIT$ opomb; razdelite jo na pakete."
+  },
+  "noticeBatchDone": {
+    "message": "DualTran: paket končan — $DONE$ prevedenih, $SKIPPED$ preskočenih, $FAILED$ neuspešnih."
+  },
+  "noticeBatchPaused": {
+    "message": "DualTran: paket zaustavljen — ostalo je $PENDING$ opomb; uporabite Nadaljuj zadnji paket."
+  },
+  "noticeBatchCancelled": {
+    "message": "DualTran: paket preklican; dokončane opombe so shranjene."
+  },
+  "noticeNoBatch": {
+    "message": "DualTran: ni nedokončanega paketa."
   }
 }

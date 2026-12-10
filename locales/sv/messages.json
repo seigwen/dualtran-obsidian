@@ -328,5 +328,122 @@
   },
   "noticeReadingRestored": {
     "message": "DualTran: läsvyn återställd."
+  },
+  "sectionGlossary": {
+    "message": "Ordlista"
+  },
+  "settingGlossary": {
+    "message": "Ordlista"
+  },
+  "settingGlossaryDesc": {
+    "message": "En `source=target` per rad. $COUNT$ termer. Används för AI-prompter och exakt termskydd."
+  },
+  "glossaryImport": {
+    "message": "Importera…"
+  },
+  "glossaryExport": {
+    "message": "Exportera"
+  },
+  "noticeGlossaryImported": {
+    "message": "DualTran: importerade $COUNT$ ordlistetermer."
+  },
+  "noticeGlossaryExported": {
+    "message": "DualTran: ordlista exporterad till $PATH$."
+  },
+  "noticeGlossaryEmpty": {
+    "message": "DualTran: lägg till minst en ordlisteterm först."
+  },
+  "noticeGlossaryNeedsCopy": {
+    "message": "DualTran: öppna en .bilingual.md-kopia (eller översätt denna anteckning till en tvåspråkig kopia) för att kontrollera termer."
+  },
+  "noticeGlossaryConsistent": {
+    "message": "DualTran: alla ordlistetermer är konsekventa."
+  },
+  "noticeGlossaryIssues": {
+    "message": "DualTran: $COUNT$ ordlisteproblem."
+  },
+  "sectionBatch": {
+    "message": "Batchöversättning"
+  },
+  "settingBatchLimit": {
+    "message": "Anteckningar per batch"
+  },
+  "settingBatchLimitDesc": {
+    "message": "Högst 20 anteckningar per körning; dela upp större mappar i batchar."
+  },
+  "settingBatchConcurrency": {
+    "message": "Parallella anteckningar"
+  },
+  "settingBatchSkip": {
+    "message": "Hoppa över befintliga översättningar"
+  },
+  "settingBatchSkipDesc": {
+    "message": "Skapa inte en andra kopia när utdatafilen redan finns."
+  },
+  "cmdBatchFolder": {
+    "message": "Översätt mapp…"
+  },
+  "cmdBatchResume": {
+    "message": "Återuppta senaste batch"
+  },
+  "cmdCheckGlossary": {
+    "message": "Kontrollera ordlistekonsekvens"
+  },
+  "batchModalTitle": {
+    "message": "Översätt mapp"
+  },
+  "batchFolder": {
+    "message": "Mapp"
+  },
+  "batchRootFolder": {
+    "message": "Valvrot"
+  },
+  "batchRecursive": {
+    "message": "Inkludera undermappar"
+  },
+  "batchSkipExisting": {
+    "message": "Hoppa över befintliga översättningar"
+  },
+  "batchSkipExistingDesc": {
+    "message": "Hoppa över anteckningar vars utdatafil redan finns; skriv aldrig över."
+  },
+  "batchCalculating": {
+    "message": "Beräknar…"
+  },
+  "batchStart": {
+    "message": "Starta översättning"
+  },
+  "batchEstimate": {
+    "message": "$COUNT$ anteckningar · $CHARS$ tecken · $COST$"
+  },
+  "batchOverLimit": {
+    "message": "$COUNT$ anteckningar hittades; denna körning tillåter $LIMIT$. Dela upp mappen i mindre batchar."
+  },
+  "batchLoading": {
+    "message": "DualTran: översätter mapp…"
+  },
+  "batchProgress": {
+    "message": "DualTran: $DONE$/$TOTAL$ anteckningar"
+  },
+  "noticeBatchRunning": {
+    "message": "DualTran: en batch körs redan."
+  },
+  "noticeBatchEmpty": {
+    "message": "DualTran: inga markdown-anteckningar i denna mapp."
+  },
+  "noticeBatchOverLimit": {
+    "message": "DualTran: denna mapp har fler än $LIMIT$ anteckningar; dela upp den i batchar."
+  },
+  "noticeBatchDone": {
+    "message": "DualTran: batch klar — $DONE$ översatta, $SKIPPED$ överhoppade, $FAILED$ misslyckade."
+  },
+  "noticeBatchPaused": {
+    "message": "DualTran: batch pausad — $PENDING$ anteckningar kvar; använd Återuppta senaste batch."
+  },
+  "noticeBatchCancelled": {
+    "message": "DualTran: batch avbruten; slutförda anteckningar har sparats."
+  },
+  "noticeNoBatch": {
+    "message": "DualTran: ingen oavslutad batch."
   }
 }

@@ -328,5 +328,122 @@
   },
   "noticeReadingRestored": {
     "message": "DualTran：阅读视图已还原。"
+  },
+  "sectionGlossary": {
+    "message": "术语表"
+  },
+  "settingGlossary": {
+    "message": "术语表"
+  },
+  "settingGlossaryDesc": {
+    "message": "每行一条 `原文=译文`，共 $COUNT$ 条。AI 会按此翻译，机翻会做精确术语保护。"
+  },
+  "glossaryImport": {
+    "message": "导入…"
+  },
+  "glossaryExport": {
+    "message": "导出"
+  },
+  "noticeGlossaryImported": {
+    "message": "DualTran：已导入 $COUNT$ 条术语。"
+  },
+  "noticeGlossaryExported": {
+    "message": "DualTran：术语表已导出到 $PATH$。"
+  },
+  "noticeGlossaryEmpty": {
+    "message": "DualTran：请先添加至少一条术语。"
+  },
+  "noticeGlossaryNeedsCopy": {
+    "message": "DualTran：请打开 `.bilingual.md` 双语副本（或先生成本篇的双语副本）再检查术语。"
+  },
+  "noticeGlossaryConsistent": {
+    "message": "DualTran：所有术语都一致。"
+  },
+  "noticeGlossaryIssues": {
+    "message": "DualTran：发现 $COUNT$ 处术语不一致。"
+  },
+  "sectionBatch": {
+    "message": "批量翻译"
+  },
+  "settingBatchLimit": {
+    "message": "每批篇数"
+  },
+  "settingBatchLimitDesc": {
+    "message": "单次最多 20 篇，超过请分批。"
+  },
+  "settingBatchConcurrency": {
+    "message": "并行篇数"
+  },
+  "settingBatchSkip": {
+    "message": "跳过已有译文"
+  },
+  "settingBatchSkipDesc": {
+    "message": "目标文件已存在时不再生成副本。"
+  },
+  "cmdBatchFolder": {
+    "message": "批量翻译文件夹…"
+  },
+  "cmdBatchResume": {
+    "message": "继续上次批量"
+  },
+  "cmdCheckGlossary": {
+    "message": "检查术语一致性"
+  },
+  "batchModalTitle": {
+    "message": "批量翻译"
+  },
+  "batchFolder": {
+    "message": "文件夹"
+  },
+  "batchRootFolder": {
+    "message": "库根目录"
+  },
+  "batchRecursive": {
+    "message": "包含子文件夹"
+  },
+  "batchSkipExisting": {
+    "message": "跳过已有译文"
+  },
+  "batchSkipExistingDesc": {
+    "message": "目标文件已存在时跳过，永不覆盖。"
+  },
+  "batchCalculating": {
+    "message": "计算中…"
+  },
+  "batchStart": {
+    "message": "开始翻译"
+  },
+  "batchEstimate": {
+    "message": "共 $COUNT$ 篇 · $CHARS$ 字符 · $COST$"
+  },
+  "batchOverLimit": {
+    "message": "找到 $COUNT$ 篇，本次上限 $LIMIT$ 篇；请分批。"
+  },
+  "batchLoading": {
+    "message": "DualTran：正在翻译文件夹…"
+  },
+  "batchProgress": {
+    "message": "DualTran：已完成 $DONE$/$TOTAL$ 篇"
+  },
+  "noticeBatchRunning": {
+    "message": "DualTran：已有批量任务在运行。"
+  },
+  "noticeBatchEmpty": {
+    "message": "DualTran：这个文件夹里没有 Markdown 笔记。"
+  },
+  "noticeBatchOverLimit": {
+    "message": "DualTran：这个文件夹超过 $LIMIT$ 篇，请分批。"
+  },
+  "noticeBatchDone": {
+    "message": "DualTran：批量完成：$DONE$ 成功，$SKIPPED$ 跳过，$FAILED$ 失败。"
+  },
+  "noticeBatchPaused": {
+    "message": "DualTran：批量已暂停：剩余 $PENDING$ 篇，可用「继续上次批量」。"
+  },
+  "noticeBatchCancelled": {
+    "message": "DualTran：批量已取消，已完成的笔记已保存。"
+  },
+  "noticeNoBatch": {
+    "message": "DualTran：没有未完成的批量任务。"
   }
 }
