@@ -48,6 +48,13 @@ const V05_NOTE = [
   "",
 ].join("\n");
 
+const READING_NOTE = [
+  "# Reading fixture",
+  "",
+  ...Array.from({ length: 30 }, (_, index) => `Paragraph ${index} has a unique sentence for the scroll test.`),
+  "",
+].join("\n\n");
+
 const sleep = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
 
 async function startMock() {
@@ -115,6 +122,7 @@ function seedVault(base) {
   fs.mkdirSync(pluginDir, { recursive: true });
   fs.writeFileSync(path.join(vault, "note.md"), "Hello world, this is a test note.\n", "utf8");
   fs.writeFileSync(path.join(vault, "v05-note.md"), V05_NOTE, "utf8");
+  fs.writeFileSync(path.join(vault, "v06-reading.md"), READING_NOTE, "utf8");
   fs.writeFileSync(path.join(pluginDir, "main.js"), fs.readFileSync(path.join(ROOT, "main.js")));
   fs.writeFileSync(path.join(pluginDir, "manifest.json"), fs.readFileSync(path.join(ROOT, "manifest.json")));
   // Obsidian loads the plugin's styles.css from its folder; the e2e asserts the
@@ -233,7 +241,7 @@ async function main() {
     // 1) commands registered
     const commands = await page.evaluate(() => Object.keys(window.app.commands.commands));
     const pluginCommands = commands.filter((id) => id.startsWith("dualtran-translate:"));
-    assert(pluginCommands.length === 4, `expected 4 plugin commands, got ${pluginCommands.join(", ")}`);
+    assert(pluginCommands.length === 6, `expected 6 plugin commands, got ${pluginCommands.join(", ")}`);
     fs.writeFileSync(path.join(ARTIFACTS, "commands.json"), JSON.stringify(pluginCommands, null, 2));
 
     // 1b) the whole-note command opens the v0.5 dialog (wiring smoke)
@@ -572,6 +580,100 @@ async function main() {
     assert(v05.secondExists, "a second run must create a numbered copy, never overwrite");
     fs.writeFileSync(path.join(ARTIFACTS, "v05-note-output.md"), v05.first);
     await page.screenshot({ path: path.join(ARTIFACTS, "v05-note.png") });
+
+    // 7) reading view: virtual-scroll-safe ::after rendering, cache, restore
+    mock.clear();
+    const reading = await page.evaluate(async () => {
+      const plugin = window.app.plugins.plugins["dualtran-translate"];
+      const file = window.app.vault.getAbstractFileByPath("v06-reading.md");
+      const before = await window.app.vault.read(file);
+      const leaf = window.app.workspace.getLeaf(true);
+      await leaf.openFile(file);
+      await leaf.setViewState({ type: "markdown", state: { file: file.path, mode: "preview" } });
+      await new Promise((resolve) => setTimeout(resolve, 900));
+      const mode = leaf.view.getMode ? leaf.view.getMode() : null;
+      await window.app.commands.executeCommandById("dualtran-translate:reading-translate");
+      const deadline = Date.now() + 12000;
+      const selector = ".markdown-preview-view [data-dualtran-tr]";
+      while (Date.now() < deadline && document.querySelectorAll(selector).length === 0) {
+        await new Promise((resolve) => setTimeout(resolve, 100));
+      }
+      const visible = Array.from(document.querySelectorAll(selector));
+      const first = visible[0];
+      const after = await window.app.vault.read(file);
+      return {
+        mode,
+        count: visible.length,
+        texts: visible.map((el) => el.dataset.dualtranTr),
+        css: first ? getComputedStyle(first, "::after").content : null,
+        sourceUnchanged: before === after,
+        active: plugin.readingView.isActive,
+        debug: {
+          keys: document.querySelectorAll("[data-dualtran-key]").length,
+          sections: document.querySelectorAll(".markdown-preview-view .markdown-preview-section").length,
+          paragraphs: document.querySelectorAll(".markdown-preview-view .el-p").length,
+          sample: Array.from(document.querySelectorAll(".markdown-preview-view .el-p"))
+            .slice(0, 3)
+            .map((el) => ({
+              cls: el.className,
+              text: (el.textContent || "").slice(0, 40),
+              key: el.dataset.dualtranKey || null,
+              tr: el.dataset.dualtranTr || null,
+            })),
+          notices: Array.from(document.querySelectorAll(".notice")).map((node) => node.textContent),
+        },
+      };
+    });
+    assert(reading.mode === "preview", `the reading-view fixture must open in preview mode, got ${reading.mode}`);
+    assert(reading.count > 0, `reading view produced no translated blocks: ${JSON.stringify(reading)}`);
+    assert(reading.texts.some((text) => String(text).includes("译文")), `reading translation missing: ${JSON.stringify(reading)}`);
+    assert(reading.sourceUnchanged, "reading-view translation must never modify the source note");
+    assert(reading.active, "reading view must stay active after translation");
+    const firstCalls = mock.requests.length;
+    assert(firstCalls > 0, "the first reading-view run did not reach the mock");
+
+    const scrolled = await page.evaluate(async () => {
+      const scroller =
+        document.querySelector(".workspace-leaf.mod-active .markdown-preview-view") ||
+        document.querySelector(".markdown-preview-view");
+      if (!scroller) return { count: 0, scrollTop: 0, scrollHeight: 0 };
+      scroller.scrollTop = scroller.scrollHeight;
+      await new Promise((resolve) => setTimeout(resolve, 900));
+      return {
+        count: document.querySelectorAll(".markdown-preview-view [data-dualtran-tr]").length,
+        scrollTop: scroller.scrollTop,
+        scrollHeight: scroller.scrollHeight,
+      };
+    });
+    assert(scrolled.scrollTop > 0, `reading view did not scroll: ${JSON.stringify(scrolled)}`);
+    assert(scrolled.count > 0, `virtual scroll lost every translation: ${JSON.stringify(scrolled)}`);
+
+    const second = await page.evaluate(async () => {
+      await window.app.commands.executeCommandById("dualtran-translate:reading-translate");
+      const deadline = Date.now() + 5000;
+      while (Date.now() < deadline && document.querySelectorAll(".markdown-preview-view [data-dualtran-tr]").length === 0) {
+        await new Promise((resolve) => setTimeout(resolve, 100));
+      }
+      return document.querySelectorAll(".markdown-preview-view [data-dualtran-tr]").length;
+    });
+    assert(second > 0, "the second reading-view run rendered nothing");
+    assert(
+      mock.requests.length === firstCalls,
+      `reading-view cache missed: ${mock.requests.length - firstCalls} extra request(s) on the second run`
+    );
+    await page.screenshot({ path: path.join(ARTIFACTS, "reading-view.png") });
+
+    const restored = await page.evaluate(async () => {
+      await window.app.commands.executeCommandById("dualtran-translate:reading-restore");
+      await new Promise((resolve) => setTimeout(resolve, 300));
+      return {
+        translations: document.querySelectorAll("[data-dualtran-tr]").length,
+        keys: document.querySelectorAll("[data-dualtran-key]").length,
+      };
+    });
+    assert(restored.translations === 0, `restore left ${restored.translations} translation attribute(s)`);
+    fs.writeFileSync(path.join(ARTIFACTS, "reading-view.json"), JSON.stringify({ reading, scrolled, second, restored }, null, 2));
+    await page.screenshot({ path: path.join(ARTIFACTS, "reading-view-restored.png") });
 
     fs.writeFileSync(path.join(ARTIFACTS, "ok.txt"), "obsidian e2e passed\n");
     console.log("\nObsidian E2E: all checks passed");

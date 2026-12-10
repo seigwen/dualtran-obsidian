@@ -280,5 +280,53 @@
   },
   "feedbackIntro": {
     "message": "버그를 발견하셨나요? 버전과 시스템이 미리 입력된 상태로 GitHub 이슈를 열거나 이메일로 문의해 주세요"
+  },
+  "sectionReading": {
+    "message": "읽기 보기"
+  },
+  "settingReadingStyle": {
+    "message": "번역 스타일"
+  },
+  "settingReadingStyleDesc": {
+    "message": "읽기 보기에서 각 문단 아래에 번역이 표시되는 방식입니다."
+  },
+  "readingStyleAccent": {
+    "message": "강조선"
+  },
+  "readingStyleQuote": {
+    "message": "인용 블록"
+  },
+  "readingStyleMuted": {
+    "message": "흐리게"
+  },
+  "readingStyleUnderline": {
+    "message": "점선 밑줄"
+  },
+  "settingReadingButton": {
+    "message": "플로팅 버튼"
+  },
+  "settingReadingButtonDesc": {
+    "message": "읽기 보기의 오른쪽 아래 모서리에 번역 버튼을 표시합니다 (모바일에서 유용)."
+  },
+  "cmdReadingTranslate": {
+    "message": "이 노트 번역 (읽기 보기)"
+  },
+  "cmdReadingRestore": {
+    "message": "원본 복원 (읽기 보기)"
+  },
+  "readingFabLabel": {
+    "message": "DualTran: 이 노트 번역"
+  },
+  "loadingReading": {
+    "message": "DualTran: 노트 번역 중…"
+  },
+  "noticeReadingMode": {
+    "message": "DualTran: 먼저 읽기 보기로 전환하세요."
+  },
+  "noticeReadingDone": {
+    "message": "DualTran: $COUNT$개 문단을 번역했습니다."
+  },
+  "noticeReadingRestored": {
+    "message": "DualTran: 읽기 보기가 복원되었습니다."
   }
 }

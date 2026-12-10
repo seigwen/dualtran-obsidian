@@ -280,5 +280,53 @@
   },
   "feedbackIntro": {
     "message": "Een bug gevonden? Open een GitHub-issue met je versie en systeem al ingevuld — of stuur ons een e-mail"
+  },
+  "sectionReading": {
+    "message": "Leesweergave"
+  },
+  "settingReadingStyle": {
+    "message": "Vertaalstijl"
+  },
+  "settingReadingStyleDesc": {
+    "message": "Hoe de vertaling onder elke alinea in de leesweergave wordt weergegeven."
+  },
+  "readingStyleAccent": {
+    "message": "Accentlijn"
+  },
+  "readingStyleQuote": {
+    "message": "Geciteerd blok"
+  },
+  "readingStyleMuted": {
+    "message": "Gedempt"
+  },
+  "readingStyleUnderline": {
+    "message": "Gestippelde onderstreping"
+  },
+  "settingReadingButton": {
+    "message": "Zwevende knop"
+  },
+  "settingReadingButtonDesc": {
+    "message": "Toon een vertaalknop in de rechteronderhoek van de leesweergave (handig op mobiel)."
+  },
+  "cmdReadingTranslate": {
+    "message": "Deze notitie vertalen (leesweergave)"
+  },
+  "cmdReadingRestore": {
+    "message": "Origineel herstellen (leesweergave)"
+  },
+  "readingFabLabel": {
+    "message": "DualTran: deze notitie vertalen"
+  },
+  "loadingReading": {
+    "message": "DualTran: notitie vertalen…"
+  },
+  "noticeReadingMode": {
+    "message": "DualTran: schakel eerst over naar de leesweergave."
+  },
+  "noticeReadingDone": {
+    "message": "DualTran: $COUNT$ alinea's vertaald."
+  },
+  "noticeReadingRestored": {
+    "message": "DualTran: leesweergave hersteld."
   }
 }

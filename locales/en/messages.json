@@ -280,5 +280,53 @@
   },
   "feedbackIntro": {
     "message": "Found a bug? Open a GitHub issue with your version and system already filled in — or email us instead."
+  },
+  "sectionReading": {
+    "message": "Reading view"
+  },
+  "settingReadingStyle": {
+    "message": "Translation style"
+  },
+  "settingReadingStyleDesc": {
+    "message": "How the translation is drawn under each paragraph in reading view."
+  },
+  "readingStyleAccent": {
+    "message": "Accent line"
+  },
+  "readingStyleQuote": {
+    "message": "Quoted block"
+  },
+  "readingStyleMuted": {
+    "message": "Muted"
+  },
+  "readingStyleUnderline": {
+    "message": "Dotted underline"
+  },
+  "settingReadingButton": {
+    "message": "Floating button"
+  },
+  "settingReadingButtonDesc": {
+    "message": "Show a translate button in the bottom-right corner of reading view (useful on mobile)."
+  },
+  "cmdReadingTranslate": {
+    "message": "Translate this note (reading view)"
+  },
+  "cmdReadingRestore": {
+    "message": "Restore original (reading view)"
+  },
+  "readingFabLabel": {
+    "message": "DualTran: translate this note"
+  },
+  "loadingReading": {
+    "message": "DualTran: translating note…"
+  },
+  "noticeReadingMode": {
+    "message": "DualTran: switch to reading view first."
+  },
+  "noticeReadingDone": {
+    "message": "DualTran: translated $COUNT$ paragraphs."
+  },
+  "noticeReadingRestored": {
+    "message": "DualTran: reading view restored."
   }
 }

@@ -4,6 +4,11 @@
  */
 export type Engine = "google" | "ai";
 
+/** Reading-view translation style; all values map to CSS classes. */
+export type ReadingStyle = "accent" | "quote" | "muted" | "underline";
+
+export const READING_STYLES: ReadingStyle[] = ["accent", "quote", "muted", "underline"];
+
 /** How a whole-note translation is written next to the source note. */
 export type NoteOutputMode = "translation" | "bilingual" | "split";
 
@@ -50,6 +55,10 @@ export interface DualTranSettings {
   firstRunDone: boolean;
   /** How many times the user chose "later" on the first-run prompt. */
   firstRunSkips: number;
+  /** Reading-view translation style. */
+  readingStyle: ReadingStyle;
+  /** Show the floating translate button in reading view. */
+  readingButton: boolean;
 }
 
 /**
@@ -73,6 +82,8 @@ export const DEFAULT_SETTINGS: DualTranSettings = {
   addBacklink: true,
   firstRunDone: false,
   firstRunSkips: 0,
+  readingStyle: "accent",
+  readingButton: true,
 };
 
 /**
@@ -121,5 +132,9 @@ export function sanitizeSettings(raw: unknown): DualTranSettings {
   if (typeof source.firstRunSkips === "number" && Number.isFinite(source.firstRunSkips) && source.firstRunSkips >= 0) {
     settings.firstRunSkips = Math.floor(source.firstRunSkips);
   }
+  if (typeof source.readingStyle === "string" && READING_STYLES.includes(source.readingStyle as ReadingStyle)) {
+    settings.readingStyle = source.readingStyle as ReadingStyle;
+  }
+  if (typeof source.readingButton === "boolean") settings.readingButton = source.readingButton;
   return settings;
 }

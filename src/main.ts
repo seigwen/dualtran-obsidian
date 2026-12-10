@@ -1,5 +1,6 @@
 import {
   App,
+  MarkdownView,
   Menu,
   Notice,
   Platform,
@@ -9,6 +10,7 @@ import {
   TFile,
   getLanguage,
   requestUrl,
+  setIcon,
 } from "obsidian";
 import type { Editor } from "obsidian";
 import { createBridge, createRequestUrlFetch, createResponseFetch } from "./bridge";
@@ -40,8 +42,10 @@ import {
   DEFAULT_SETTINGS,
   DualTranSettings,
   LOWEST_REASONING,
+  READING_STYLES,
   sanitizeSettings,
   type NoteOutputMode,
+  type ReadingStyle,
 } from "./settings";
 import { feedbackEntries, openFeedback } from "./feedback";
 import { createObsidianStorage } from "./storage";
@@ -53,6 +57,7 @@ import { estimateChars, findPricing } from "./estimate";
 import { TranslateNoteModal, type NoteModalOptions } from "./ui/noteModal";
 import { FirstRunModal } from "./ui/firstRunModal";
 import { SelectionModal } from "./ui/selectionModal";
+import { ReadingCache, ReadingTranslator, ReadingView } from "./readingMode";
 
 /** Cache key for the models.dev payload (device-local, see src/storage.ts). */
 const MODELSDEV_CACHE_KEY = "dualtran:modelsdev:v1";
@@ -82,6 +87,10 @@ export default class DualTranPlugin extends Plugin {
   /** Resolved catalogue code ("de", "zh_CN", …) and its translator. */
   locale = "en";
   t: Translator["t"] = (key) => key;
+  /** Reading-view translation; owns the map + post-processor. */
+  readingView!: ReadingView;
+  private readingCache!: ReadingCache;
+  private readingFab: HTMLElement | null = null;
 
   async onload(): Promise<void> {
     this.settings = sanitizeSettings(await this.loadData());
@@ -128,12 +137,79 @@ export default class DualTranPlugin extends Plugin {
       providerRequiredError: () => this.t("providerRequiredError"),
     });
 
+    this.readingCache = new ReadingCache(
+      {
+        read: (path) => this.app.vault.adapter.read(path),
+        write: (path, data) => this.app.vault.adapter.write(path, data),
+        exists: (path) => this.app.vault.adapter.exists(path),
+      },
+      `${this.app.vault.configDir}/plugins/${this.manifest.id}/cache.json`
+    );
+    void this.readingCache.load();
+    const readingTranslator = new ReadingTranslator({
+      translateTexts: (texts, options) => this.bridge.translateTexts(texts, options),
+      targetLanguage: () => this.settings.targetLanguage,
+      cache: this.readingCache,
+    });
+    this.readingView = new ReadingView(this, readingTranslator);
+    this.registerMarkdownPostProcessor((el, ctx) => this.readingView.postProcess(el, ctx));
+    this.applyReadingStyle();
+
     this.addSettingTab(new DualTranSettingTab(this.app, this));
     this.registerCommands();
     this.addRibbonIcon("languages", this.t("ribbonTooltip"), (event: MouseEvent) => this.openRibbonMenu(event));
+    this.registerEvent(this.app.workspace.on("layout-change", () => this.updateReadingFab()));
+    this.registerEvent(this.app.workspace.on("active-leaf-change", () => this.updateReadingFab()));
+    this.registerEvent(this.app.workspace.on("file-open", () => this.updateReadingFab()));
     this.app.workspace.onLayoutReady(() => {
+      this.updateReadingFab();
       void this.maybeShowFirstRun();
     });
+  }
+
+  onunload(): void {
+    this.readingFab?.remove();
+    this.readingFab = null;
+  }
+
+  /** Body class drives the four `::after` styles in styles.css. */
+  applyReadingStyle(): void {
+    for (const style of READING_STYLES) {
+      document.body.classList.remove(`dualtran-reading-style-${style}`);
+    }
+    document.body.classList.add(`dualtran-reading-style-${this.settings.readingStyle}`);
+  }
+
+  /** One floating action in reading view (mobile has no ribbon). */
+  updateReadingFab(): void {
+    const view = this.app.workspace.getActiveViewOfType(MarkdownView);
+    const show = this.settings.readingButton && !!view && view.getMode() === "preview";
+    if (!show) {
+      this.readingFab?.remove();
+      this.readingFab = null;
+      return;
+    }
+    if (!this.readingFab) {
+      this.readingFab = document.body.createDiv({ cls: "dualtran-reading-fab" });
+      setIcon(this.readingFab, "languages");
+      this.readingFab.setAttribute("role", "button");
+      this.readingFab.setAttribute("tabindex", "0");
+      this.readingFab.addEventListener("click", () => this.toggleReadingTranslation());
+      this.readingFab.addEventListener("keydown", (event) => {
+        if (event.key === "Enter" || event.key === " ") {
+          event.preventDefault();
+          this.toggleReadingTranslation();
+        }
+      });
+    }
+    this.readingFab.setAttribute("aria-label", this.t("readingFabLabel"));
+    this.readingFab.classList.toggle("is-active", this.readingView.isActive);
+  }
+
+  private toggleReadingTranslation(): void {
+    if (this.readingView.isActive) this.readingView.restore();
+    else void this.readingView.translateCurrentNote();
+    window.setTimeout(() => this.updateReadingFab(), 100);
   }
 
   /**
@@ -168,6 +244,16 @@ export default class DualTranPlugin extends Plugin {
         id: "translate-selection-view",
         name: this.t("cmdSelectionView"),
         editorCallback: (editor: Editor) => this.translateSelectionView(editor),
+      },
+      {
+        id: "reading-translate",
+        name: this.t("cmdReadingTranslate"),
+        callback: () => void this.readingView.translateCurrentNote(),
+      },
+      {
+        id: "reading-restore",
+        name: this.t("cmdReadingRestore"),
+        callback: () => this.readingView.restore(),
       },
     ];
     for (const command of commands) {
@@ -254,7 +340,7 @@ export default class DualTranPlugin extends Plugin {
   private loadingNotice: Notice | null = null;
   private loadingLabel: HTMLElement | null = null;
 
-  private showLoading(message: string, abort?: AbortController): void {
+  showLoading(message: string, abort?: AbortController): void {
     this.hideLoading();
     const notice = new Notice("", 0);
     // CSS comes from styles.css (the directory forbids injecting <style>), so the
@@ -276,11 +362,11 @@ export default class DualTranPlugin extends Plugin {
     this.loadingNotice = notice;
   }
 
-  private updateLoading(message: string): void {
+  updateLoading(message: string): void {
     if (this.loadingLabel) this.loadingLabel.textContent = message;
   }
 
-  private hideLoading(): void {
+  hideLoading(): void {
     if (!this.loadingNotice) return;
     this.loadingNotice.hide();
     this.loadingNotice = null;
@@ -534,6 +620,21 @@ export default class DualTranPlugin extends Plugin {
     const menu = new Menu();
     menu.addItem((item) =>
       item
+        .setTitle(this.t("cmdReadingTranslate"))
+        .setIcon("book-open")
+        .onClick(() => executeCommand(this.app, "dualtran-translate:reading-translate"))
+    );
+    if (this.readingView.isActive) {
+      menu.addItem((item) =>
+        item
+          .setTitle(this.t("cmdReadingRestore"))
+          .setIcon("undo-2")
+          .onClick(() => executeCommand(this.app, "dualtran-translate:reading-restore"))
+      );
+    }
+    menu.addSeparator();
+    menu.addItem((item) =>
+      item
         .setTitle(this.t("cmdTranslateNote"))
         .setIcon("file-output")
         .onClick(() => this.openNoteModalForActive())
@@ -575,6 +676,19 @@ export default class DualTranPlugin extends Plugin {
 
   async saveSettings(): Promise<void> {
     await this.saveData(this.settings);
+  }
+
+  // ReadingView host adapters (kept thin so the view has no Notice dependency).
+  notice(text: string): void {
+    new Notice(text);
+  }
+
+  error(text: string): void {
+    noticeError(text);
+  }
+
+  async saveReadingCache(): Promise<void> {
+    await this.readingCache.flush();
   }
 }
 
@@ -867,6 +981,33 @@ class DualTranSettingTab extends PluginSettingTab {
           button.buttonEl.setAttribute("aria-label", this.plugin.t("providerRequiredError"));
         }
       });
+
+    new Setting(containerEl).setName(this.plugin.t("sectionReading")).setHeading();
+    new Setting(containerEl)
+      .setName(this.plugin.t("settingReadingStyle"))
+      .setDesc(this.plugin.t("settingReadingStyleDesc"))
+      .addDropdown((dropdown) => {
+        dropdown.addOption("accent", this.plugin.t("readingStyleAccent"));
+        dropdown.addOption("quote", this.plugin.t("readingStyleQuote"));
+        dropdown.addOption("muted", this.plugin.t("readingStyleMuted"));
+        dropdown.addOption("underline", this.plugin.t("readingStyleUnderline"));
+        dropdown.setValue(settings.readingStyle).onChange(async (value) => {
+          settings.readingStyle = value as ReadingStyle;
+          await this.plugin.saveSettings();
+          this.plugin.applyReadingStyle();
+        });
+      });
+
+    new Setting(containerEl)
+      .setName(this.plugin.t("settingReadingButton"))
+      .setDesc(this.plugin.t("settingReadingButtonDesc"))
+      .addToggle((toggle) =>
+        toggle.setValue(settings.readingButton).onChange(async (value) => {
+          settings.readingButton = value;
+          await this.plugin.saveSettings();
+          this.plugin.updateReadingFab();
+        })
+      );
 
     new Setting(containerEl).setName(this.plugin.t("sectionNote")).setHeading();
     new Setting(containerEl)

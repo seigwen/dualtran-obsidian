@@ -280,5 +280,53 @@
   },
   "feedbackIntro": {
     "message": "Bir hata mı buldunuz? Sürümünüz ve sisteminiz önceden doldurulmuş olarak GitHub'da bir sorun bildirin — veya bunun yerine bize e-posta gönderin"
+  },
+  "sectionReading": {
+    "message": "Okuma görünümü"
+  },
+  "settingReadingStyle": {
+    "message": "Çeviri stili"
+  },
+  "settingReadingStyleDesc": {
+    "message": "Okuma görünümünde çevirinin her paragrafın altında nasıl gösterileceği."
+  },
+  "readingStyleAccent": {
+    "message": "Vurgu çizgisi"
+  },
+  "readingStyleQuote": {
+    "message": "Alıntı bloğu"
+  },
+  "readingStyleMuted": {
+    "message": "Soluk"
+  },
+  "readingStyleUnderline": {
+    "message": "Noktalı alt çizgi"
+  },
+  "settingReadingButton": {
+    "message": "Yüzen düğme"
+  },
+  "settingReadingButtonDesc": {
+    "message": "Okuma görünümünün sağ alt köşesinde bir çeviri düğmesi göster (mobilde kullanışlıdır)."
+  },
+  "cmdReadingTranslate": {
+    "message": "Bu notu çevir (okuma görünümü)"
+  },
+  "cmdReadingRestore": {
+    "message": "Orijinali geri yükle (okuma görünümü)"
+  },
+  "readingFabLabel": {
+    "message": "DualTran: bu notu çevir"
+  },
+  "loadingReading": {
+    "message": "DualTran: not çevriliyor…"
+  },
+  "noticeReadingMode": {
+    "message": "DualTran: önce okuma görünümüne geçin."
+  },
+  "noticeReadingDone": {
+    "message": "DualTran: $COUNT$ paragraf çevrildi."
+  },
+  "noticeReadingRestored": {
+    "message": "DualTran: okuma görünümü geri yüklendi."
   }
 }

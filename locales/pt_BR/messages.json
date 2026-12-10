@@ -280,5 +280,53 @@
   },
   "feedbackIntro": {
     "message": "Encontrou um bug? Abra uma issue no GitHub com sua versão e sistema já preenchidos — ou envie um e-mail para nós"
+  },
+  "sectionReading": {
+    "message": "Modo de leitura"
+  },
+  "settingReadingStyle": {
+    "message": "Estilo de tradução"
+  },
+  "settingReadingStyleDesc": {
+    "message": "Como a tradução é exibida sob cada parágrafo no modo de leitura."
+  },
+  "readingStyleAccent": {
+    "message": "Linha de destaque"
+  },
+  "readingStyleQuote": {
+    "message": "Bloco de citação"
+  },
+  "readingStyleMuted": {
+    "message": "Suave"
+  },
+  "readingStyleUnderline": {
+    "message": "Sublinhado pontilhado"
+  },
+  "settingReadingButton": {
+    "message": "Botão flutuante"
+  },
+  "settingReadingButtonDesc": {
+    "message": "Mostrar um botão de tradução no canto inferior direito do modo de leitura (útil no celular)."
+  },
+  "cmdReadingTranslate": {
+    "message": "Traduzir esta nota (modo de leitura)"
+  },
+  "cmdReadingRestore": {
+    "message": "Restaurar original (modo de leitura)"
+  },
+  "readingFabLabel": {
+    "message": "DualTran: traduzir esta nota"
+  },
+  "loadingReading": {
+    "message": "DualTran: traduzindo nota…"
+  },
+  "noticeReadingMode": {
+    "message": "DualTran: mude para o modo de leitura primeiro."
+  },
+  "noticeReadingDone": {
+    "message": "DualTran: $COUNT$ parágrafos traduzidos."
+  },
+  "noticeReadingRestored": {
+    "message": "DualTran: modo de leitura restaurado."
   }
 }

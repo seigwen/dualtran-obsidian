@@ -280,5 +280,53 @@
   },
   "feedbackIntro": {
     "message": "Našli jste chybu? Otevřete issue na GitHubu s již vyplněnou verzí a systémem — nebo nám napište e-mailem."
+  },
+  "sectionReading": {
+    "message": "Zobrazení čtení"
+  },
+  "settingReadingStyle": {
+    "message": "Styl překladu"
+  },
+  "settingReadingStyleDesc": {
+    "message": "Jak se překlad zobrazuje pod každým odstavcem v zobrazení čtení."
+  },
+  "readingStyleAccent": {
+    "message": "Zvýrazňující čára"
+  },
+  "readingStyleQuote": {
+    "message": "Citovaný blok"
+  },
+  "readingStyleMuted": {
+    "message": "Ztlumený"
+  },
+  "readingStyleUnderline": {
+    "message": "Tečkované podtržení"
+  },
+  "settingReadingButton": {
+    "message": "Plovoucí tlačítko"
+  },
+  "settingReadingButtonDesc": {
+    "message": "Zobrazit tlačítko překladu v pravém dolním rohu zobrazení čtení (užitečné na mobilu)."
+  },
+  "cmdReadingTranslate": {
+    "message": "Přeložit tuto poznámku (zobrazení čtení)"
+  },
+  "cmdReadingRestore": {
+    "message": "Obnovit originál (zobrazení čtení)"
+  },
+  "readingFabLabel": {
+    "message": "DualTran: přeložit tuto poznámku"
+  },
+  "loadingReading": {
+    "message": "DualTran: překládání poznámky…"
+  },
+  "noticeReadingMode": {
+    "message": "DualTran: nejprve přepněte do zobrazení čtení."
+  },
+  "noticeReadingDone": {
+    "message": "DualTran: přeloženo $COUNT$ odstavců."
+  },
+  "noticeReadingRestored": {
+    "message": "DualTran: zobrazení čtení obnoveno."
   }
 }

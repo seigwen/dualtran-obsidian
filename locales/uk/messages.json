@@ -280,5 +280,53 @@
   },
   "feedbackIntro": {
     "message": "Знайшли помилку? Відкрийте issue на GitHub із уже заповненими версією та системою — або напишіть нам на email"
+  },
+  "sectionReading": {
+    "message": "Режим читання"
+  },
+  "settingReadingStyle": {
+    "message": "Стиль перекладу"
+  },
+  "settingReadingStyleDesc": {
+    "message": "Як переклад відображається під кожним абзацом у режимі читання."
+  },
+  "readingStyleAccent": {
+    "message": "Акцентна лінія"
+  },
+  "readingStyleQuote": {
+    "message": "Цитатний блок"
+  },
+  "readingStyleMuted": {
+    "message": "Приглушений"
+  },
+  "readingStyleUnderline": {
+    "message": "Пунктирне підкреслення"
+  },
+  "settingReadingButton": {
+    "message": "Плаваюча кнопка"
+  },
+  "settingReadingButtonDesc": {
+    "message": "Показувати кнопку перекладу в правому нижньому куті режиму читання (корисно на мобільних пристроях)."
+  },
+  "cmdReadingTranslate": {
+    "message": "Перекласти цю нотатку (режим читання)"
+  },
+  "cmdReadingRestore": {
+    "message": "Відновити оригінал (режим читання)"
+  },
+  "readingFabLabel": {
+    "message": "DualTran: перекласти цю нотатку"
+  },
+  "loadingReading": {
+    "message": "DualTran: переклад нотатки…"
+  },
+  "noticeReadingMode": {
+    "message": "DualTran: спочатку перейдіть у режим читання."
+  },
+  "noticeReadingDone": {
+    "message": "DualTran: перекладено $COUNT$ абзаців."
+  },
+  "noticeReadingRestored": {
+    "message": "DualTran: режим читання відновлено."
   }
 }

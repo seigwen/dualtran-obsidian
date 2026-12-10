@@ -280,5 +280,53 @@
   },
   "feedbackIntro": {
     "message": "Znalazłeś błąd? Otwórz zgłoszenie na GitHubie z już wypełnioną wersją i systemem — albo napisz do nas e-mailem"
+  },
+  "sectionReading": {
+    "message": "Widok czytania"
+  },
+  "settingReadingStyle": {
+    "message": "Styl tłumaczenia"
+  },
+  "settingReadingStyleDesc": {
+    "message": "Sposób wyświetlania tłumaczenia pod każdym akapitem w widoku czytania."
+  },
+  "readingStyleAccent": {
+    "message": "Linia akcentu"
+  },
+  "readingStyleQuote": {
+    "message": "Blok cytatu"
+  },
+  "readingStyleMuted": {
+    "message": "Wyciszony"
+  },
+  "readingStyleUnderline": {
+    "message": "Kropkowane podkreślenie"
+  },
+  "settingReadingButton": {
+    "message": "Pływający przycisk"
+  },
+  "settingReadingButtonDesc": {
+    "message": "Pokaż przycisk tłumaczenia w prawym dolnym rogu widoku czytania (przydatne na urządzeniach mobilnych)."
+  },
+  "cmdReadingTranslate": {
+    "message": "Przetłumacz tę notatkę (widok czytania)"
+  },
+  "cmdReadingRestore": {
+    "message": "Przywróć oryginał (widok czytania)"
+  },
+  "readingFabLabel": {
+    "message": "DualTran: przetłumacz tę notatkę"
+  },
+  "loadingReading": {
+    "message": "DualTran: tłumaczenie notatki…"
+  },
+  "noticeReadingMode": {
+    "message": "DualTran: najpierw przełącz na widok czytania."
+  },
+  "noticeReadingDone": {
+    "message": "DualTran: przetłumaczono $COUNT$ akapitów."
+  },
+  "noticeReadingRestored": {
+    "message": "DualTran: przywrócono widok czytania."
   }
 }

@@ -280,5 +280,53 @@
   },
   "feedbackIntro": {
     "message": "هل وجدت خطأ؟ افتح مشكلة على GitHub مع تعبئة إصدارك ونظامك مسبقًا — أو راسلنا عبر البريد الإلكتروني بدلًا من ذلك."
+  },
+  "sectionReading": {
+    "message": "عرض القراءة"
+  },
+  "settingReadingStyle": {
+    "message": "نمط الترجمة"
+  },
+  "settingReadingStyleDesc": {
+    "message": "كيفية عرض الترجمة أسفل كل فقرة في عرض القراءة."
+  },
+  "readingStyleAccent": {
+    "message": "خط التمييز"
+  },
+  "readingStyleQuote": {
+    "message": "كتلة مقتبسة"
+  },
+  "readingStyleMuted": {
+    "message": "باهت"
+  },
+  "readingStyleUnderline": {
+    "message": "تسطير منقّط"
+  },
+  "settingReadingButton": {
+    "message": "زر عائم"
+  },
+  "settingReadingButtonDesc": {
+    "message": "إظهار زر ترجمة في الزاوية السفلية اليمنى من عرض القراءة (مفيد على الهاتف المحمول)."
+  },
+  "cmdReadingTranslate": {
+    "message": "ترجمة هذه الملاحظة (عرض القراءة)"
+  },
+  "cmdReadingRestore": {
+    "message": "استعادة الأصل (عرض القراءة)"
+  },
+  "readingFabLabel": {
+    "message": "DualTran: ترجمة هذه الملاحظة"
+  },
+  "loadingReading": {
+    "message": "DualTran: جارٍ ترجمة الملاحظة…"
+  },
+  "noticeReadingMode": {
+    "message": "DualTran: انتقل إلى عرض القراءة أولاً."
+  },
+  "noticeReadingDone": {
+    "message": "DualTran: تمت ترجمة $COUNT$ فقرة."
+  },
+  "noticeReadingRestored": {
+    "message": "DualTran: تمت استعادة عرض القراءة."
   }
 }

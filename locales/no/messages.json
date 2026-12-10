@@ -280,5 +280,53 @@
   },
   "feedbackIntro": {
     "message": "Funnet en feil? Åpne en GitHub-sak med versjonen og systemet ditt allerede fylt ut – eller send oss en e-post i stedet."
+  },
+  "sectionReading": {
+    "message": "Leservisning"
+  },
+  "settingReadingStyle": {
+    "message": "Oversettelsesstil"
+  },
+  "settingReadingStyleDesc": {
+    "message": "Hvordan oversettelsen vises under hvert avsnitt i leservisning."
+  },
+  "readingStyleAccent": {
+    "message": "Aksentlinje"
+  },
+  "readingStyleQuote": {
+    "message": "Sitatblokk"
+  },
+  "readingStyleMuted": {
+    "message": "Dempet"
+  },
+  "readingStyleUnderline": {
+    "message": "Stiplet understreking"
+  },
+  "settingReadingButton": {
+    "message": "Flytende knapp"
+  },
+  "settingReadingButtonDesc": {
+    "message": "Vis en oversett-knapp nederst til høyre i leservisning (nyttig på mobil)."
+  },
+  "cmdReadingTranslate": {
+    "message": "Oversett dette notatet (leservisning)"
+  },
+  "cmdReadingRestore": {
+    "message": "Gjenopprett original (leservisning)"
+  },
+  "readingFabLabel": {
+    "message": "DualTran: oversett dette notatet"
+  },
+  "loadingReading": {
+    "message": "DualTran: oversetter notat…"
+  },
+  "noticeReadingMode": {
+    "message": "DualTran: bytt til leservisning først."
+  },
+  "noticeReadingDone": {
+    "message": "DualTran: oversatte $COUNT$ avsnitt."
+  },
+  "noticeReadingRestored": {
+    "message": "DualTran: leservisning gjenopprettet."
   }
 }

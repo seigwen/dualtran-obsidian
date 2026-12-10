@@ -280,5 +280,53 @@
   },
   "feedbackIntro": {
     "message": "發現問題？開啟已自動填入版本與系統資訊的 GitHub issue，或直接寄信給我們。"
+  },
+  "sectionReading": {
+    "message": "閱讀模式"
+  },
+  "settingReadingStyle": {
+    "message": "譯文樣式"
+  },
+  "settingReadingStyleDesc": {
+    "message": "閱讀檢視中每段譯文下方的顯示樣式。"
+  },
+  "readingStyleAccent": {
+    "message": "左側強調線"
+  },
+  "readingStyleQuote": {
+    "message": "引用區塊"
+  },
+  "readingStyleMuted": {
+    "message": "淡化"
+  },
+  "readingStyleUnderline": {
+    "message": "虛線底線"
+  },
+  "settingReadingButton": {
+    "message": "浮動按鈕"
+  },
+  "settingReadingButtonDesc": {
+    "message": "在閱讀檢視右下角顯示翻譯按鈕（行動端更方便）。"
+  },
+  "cmdReadingTranslate": {
+    "message": "閱讀模式：翻譯本篇"
+  },
+  "cmdReadingRestore": {
+    "message": "閱讀模式：還原本篇"
+  },
+  "readingFabLabel": {
+    "message": "DualTran：翻譯本篇"
+  },
+  "loadingReading": {
+    "message": "DualTran：正在翻譯…"
+  },
+  "noticeReadingMode": {
+    "message": "DualTran：請先切換到閱讀檢視。"
+  },
+  "noticeReadingDone": {
+    "message": "DualTran：已翻譯 $COUNT$ 段。"
+  },
+  "noticeReadingRestored": {
+    "message": "DualTran：閱讀檢視已還原。"
   }
 }

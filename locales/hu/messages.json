@@ -280,5 +280,53 @@
   },
   "feedbackIntro": {
     "message": "Hibát talált? Nyisson GitHub-issue-t az verzió és rendszer már kitöltve — vagy írjon nekünk e-mailt helyette."
+  },
+  "sectionReading": {
+    "message": "Olvasási nézet"
+  },
+  "settingReadingStyle": {
+    "message": "Fordítási stílus"
+  },
+  "settingReadingStyleDesc": {
+    "message": "Hogyan jelenjen meg a fordítás az egyes bekezdések alatt olvasási nézetben."
+  },
+  "readingStyleAccent": {
+    "message": "Kiemelő vonal"
+  },
+  "readingStyleQuote": {
+    "message": "Idézett blokk"
+  },
+  "readingStyleMuted": {
+    "message": "Halvány"
+  },
+  "readingStyleUnderline": {
+    "message": "Pontozott aláhúzás"
+  },
+  "settingReadingButton": {
+    "message": "Lebegő gomb"
+  },
+  "settingReadingButtonDesc": {
+    "message": "Fordítás gomb megjelenítése az olvasási nézet jobb alsó sarkában (mobilon hasznos)."
+  },
+  "cmdReadingTranslate": {
+    "message": "Jegyzet fordítása (olvasási nézet)"
+  },
+  "cmdReadingRestore": {
+    "message": "Eredeti visszaállítása (olvasási nézet)"
+  },
+  "readingFabLabel": {
+    "message": "DualTran: jegyzet fordítása"
+  },
+  "loadingReading": {
+    "message": "DualTran: jegyzet fordítása…"
+  },
+  "noticeReadingMode": {
+    "message": "DualTran: először váltson olvasási nézetre."
+  },
+  "noticeReadingDone": {
+    "message": "DualTran: $COUNT$ bekezdés lefordítva."
+  },
+  "noticeReadingRestored": {
+    "message": "DualTran: olvasási nézet visszaállítva."
   }
 }

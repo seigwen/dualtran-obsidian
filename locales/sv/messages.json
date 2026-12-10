@@ -280,5 +280,53 @@
   },
   "feedbackIntro": {
     "message": "Hittat en bugg? Öppna en GitHub-issue med din version och ditt system redan ifyllt — eller mejla oss i stället"
+  },
+  "sectionReading": {
+    "message": "Läsvy"
+  },
+  "settingReadingStyle": {
+    "message": "Översättningsstil"
+  },
+  "settingReadingStyleDesc": {
+    "message": "Hur översättningen ritas under varje stycke i läsvyn."
+  },
+  "readingStyleAccent": {
+    "message": "Accentlinje"
+  },
+  "readingStyleQuote": {
+    "message": "Citatblock"
+  },
+  "readingStyleMuted": {
+    "message": "Dämpad"
+  },
+  "readingStyleUnderline": {
+    "message": "Prickad understrykning"
+  },
+  "settingReadingButton": {
+    "message": "Flytande knapp"
+  },
+  "settingReadingButtonDesc": {
+    "message": "Visa en översättningsknapp i nedre högra hörnet av läsvyn (användbart på mobil)."
+  },
+  "cmdReadingTranslate": {
+    "message": "Översätt denna anteckning (läsvy)"
+  },
+  "cmdReadingRestore": {
+    "message": "Återställ original (läsvy)"
+  },
+  "readingFabLabel": {
+    "message": "DualTran: översätt denna anteckning"
+  },
+  "loadingReading": {
+    "message": "DualTran: översätter anteckning…"
+  },
+  "noticeReadingMode": {
+    "message": "DualTran: byt till läsvy först."
+  },
+  "noticeReadingDone": {
+    "message": "DualTran: översatte $COUNT$ stycken."
+  },
+  "noticeReadingRestored": {
+    "message": "DualTran: läsvyn återställd."
   }
 }

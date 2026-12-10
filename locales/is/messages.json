@@ -280,5 +280,53 @@
   },
   "feedbackIntro": {
     "message": "Fannstu villu? Opnaðu GitHub-issue með útgáfunni þinni og kerfinu þegar fyllt út — eða sendu okkur tölvupóst í staðinn."
+  },
+  "sectionReading": {
+    "message": "Lestrarviðmót"
+  },
+  "settingReadingStyle": {
+    "message": "Þýðingarstíll"
+  },
+  "settingReadingStyleDesc": {
+    "message": "Hvernig þýðingin birtist undir hverri málsgrein í lestrarviðmóti."
+  },
+  "readingStyleAccent": {
+    "message": "Áherslulína"
+  },
+  "readingStyleQuote": {
+    "message": "Tilvitnunarblokk"
+  },
+  "readingStyleMuted": {
+    "message": "Daufur"
+  },
+  "readingStyleUnderline": {
+    "message": "Punktuð undirstrikun"
+  },
+  "settingReadingButton": {
+    "message": "Fljótandi hnappur"
+  },
+  "settingReadingButtonDesc": {
+    "message": "Sýna þýðingarhnapp í neðra hægra horni lestrarviðmóts (gagnlegt í farsíma)."
+  },
+  "cmdReadingTranslate": {
+    "message": "Þýða þessa athugasemd (lestrarviðmót)"
+  },
+  "cmdReadingRestore": {
+    "message": "Endurheimta upprunalegt (lestrarviðmót)"
+  },
+  "readingFabLabel": {
+    "message": "DualTran: þýða þessa athugasemd"
+  },
+  "loadingReading": {
+    "message": "DualTran: þýði athugasemd…"
+  },
+  "noticeReadingMode": {
+    "message": "DualTran: skiptu fyrst yfir í lestrarviðmót."
+  },
+  "noticeReadingDone": {
+    "message": "DualTran: þýddi $COUNT$ málsgreinar."
+  },
+  "noticeReadingRestored": {
+    "message": "DualTran: lestrarviðmót endurheimt."
   }
 }
