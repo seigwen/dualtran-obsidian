@@ -1,9 +1,9 @@
 {
   "id": "dualtran-translate",
   "name": "DualTran",
-  "version": "0.4.2",
+  "version": "0.4.3",
   "minAppVersion": "1.8.7",
-  "description": "Open-source (MPL-2.0) bilingual translation for Obsidian: translate selections and whole notes with Google or your own AI model (BYOK).",
+  "description": "Open-source (MPL-2.0) bilingual translation: translate selections and whole notes with Google or your own AI model (BYOK).",
   "author": "seigwen",
   "authorUrl": "https://github.com/seigwen",
   "isDesktopOnly": false
