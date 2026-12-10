@@ -53,6 +53,14 @@ const styles = fs.readFileSync(stylesPath, "utf8");
 assert.ok(styles.includes(".dualtran-spinner"), "styles.css must style .dualtran-spinner");
 assert.ok(styles.includes("@keyframes dualtran-spin"), "styles.css must define the dualtran-spin animation");
 
+// The directory's manifest scanner rejects a description that names the host app
+// ("Plugin description must not include the word \"Obsidian\"", manifest.json:6).
+// 0.4.2 shipped "…translation for Obsidian: …" and was delisted for it.
+assert.ok(
+  !/\bobsidian\b/i.test(manifest.description ?? ""),
+  'manifest.description must not contain the word "Obsidian" (directory Error finding)'
+);
+
 // minAppVersion must cover the newest Obsidian API we call: App.saveLocalStorage
 // is @since 1.8.7 (obsidian.d.ts), and the scanner fails the release when the
 // manifest declares an older floor.
