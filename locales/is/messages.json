@@ -502,5 +502,20 @@
   },
   "staleUnreadable": {
     "message": "ólesanlegur uppruni"
+  },
+  "reviewTitle": {
+    "message": "Hefur DualTran hjálpað þér að lesa?"
+  },
+  "reviewBody": {
+    "message": "Ef það sparaði þér tíma getur umsögn á viðbótarsíðunni hjálpað öðrum að finna hana. Umsagnir eru valfrjálsar og engu er sent neitt."
+  },
+  "reviewGo": {
+    "message": "Skilja eftir umsögn"
+  },
+  "reviewLater": {
+    "message": "Kannski seinna"
+  },
+  "reviewDontAsk": {
+    "message": "Ekki spyrja aftur"
   }
 }

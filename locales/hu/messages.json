@@ -502,5 +502,20 @@
   },
   "staleUnreadable": {
     "message": "olvashatatlan forrás"
+  },
+  "reviewTitle": {
+    "message": "Segített a DualTran az olvasásban?"
+  },
+  "reviewBody": {
+    "message": "Ha időt spórolt neked, egy értékelés a plugin oldalán segít másoknak megtalálni. Az értékelés nem kötelező, és semmi nem kerül elküldésre."
+  },
+  "reviewGo": {
+    "message": "Értékelés írása"
+  },
+  "reviewLater": {
+    "message": "Talán később"
+  },
+  "reviewDontAsk": {
+    "message": "Ne kérdezd újra"
   }
 }

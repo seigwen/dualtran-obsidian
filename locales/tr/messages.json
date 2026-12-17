@@ -502,5 +502,20 @@
   },
   "staleUnreadable": {
     "message": "kaynak okunamıyor"
+  },
+  "reviewTitle": {
+    "message": "DualTran okumanıza yardımcı oldu mu?"
+  },
+  "reviewBody": {
+    "message": "Size zaman kazandırdıysa, eklenti sayfasında bırakacağınız bir inceleme başkalarının da onu bulmasına yardımcı olur. İncelemeler isteğe bağlıdır ve hiçbir yere gönderilmez."
+  },
+  "reviewGo": {
+    "message": "İnceleme bırak"
+  },
+  "reviewLater": {
+    "message": "Belki daha sonra"
+  },
+  "reviewDontAsk": {
+    "message": "Bir daha sorma"
   }
 }

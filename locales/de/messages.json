@@ -502,5 +502,20 @@
   },
   "staleUnreadable": {
     "message": "Quelle nicht lesbar"
+  },
+  "reviewTitle": {
+    "message": "Hat DualTran dir beim Lesen geholfen?"
+  },
+  "reviewBody": {
+    "message": "Wenn es dir Zeit gespart hat, hilft eine Bewertung auf der Plugin-Seite anderen, es zu finden. Bewertungen sind optional und es wird nichts irgendwohin gesendet."
+  },
+  "reviewGo": {
+    "message": "Bewertung abgeben"
+  },
+  "reviewLater": {
+    "message": "Vielleicht später"
+  },
+  "reviewDontAsk": {
+    "message": "Nicht mehr fragen"
   }
 }

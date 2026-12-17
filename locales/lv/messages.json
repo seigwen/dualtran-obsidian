@@ -502,5 +502,20 @@
   },
   "staleUnreadable": {
     "message": "avots nav nolasāms"
+  },
+  "reviewTitle": {
+    "message": "Vai DualTran jums palīdzēja lasīt?"
+  },
+  "reviewBody": {
+    "message": "Ja tas ietaupīja jūsu laiku, atsauksme spraudņa lapā palīdz citiem to atrast. Atsauksmes nav obligātas, un nekas netiek nekur nosūtīts."
+  },
+  "reviewGo": {
+    "message": "Atstāt atsauksmi"
+  },
+  "reviewLater": {
+    "message": "Varbūt vēlāk"
+  },
+  "reviewDontAsk": {
+    "message": "Vairs nejautāt"
   }
 }

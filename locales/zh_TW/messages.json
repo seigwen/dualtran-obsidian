@@ -502,5 +502,20 @@
   },
   "staleUnreadable": {
     "message": "來源檔案不可讀"
+  },
+  "reviewTitle": {
+    "message": "DualTran 幫你讀完過外文筆記嗎？"
+  },
+  "reviewBody": {
+    "message": "如果它幫你省了時間，去外掛頁留個評價，能讓更多人找到它。評價完全自願，不會上傳任何資料。"
+  },
+  "reviewGo": {
+    "message": "去評價"
+  },
+  "reviewLater": {
+    "message": "以後再說"
+  },
+  "reviewDontAsk": {
+    "message": "不再提示"
   }
 }

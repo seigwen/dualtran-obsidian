@@ -502,5 +502,20 @@
   },
   "staleUnreadable": {
     "message": "lähde ei ole luettavissa"
+  },
+  "reviewTitle": {
+    "message": "Onko DualTran auttanut sinua lukemaan?"
+  },
+  "reviewBody": {
+    "message": "Jos se säästi aikaasi, arvostelu liitännäissivulla auttaa muita löytämään sen. Arvostelut ovat vapaaehtoisia eikä mitään lähetetä minnekään."
+  },
+  "reviewGo": {
+    "message": "Jätä arvostelu"
+  },
+  "reviewLater": {
+    "message": "Ehkä myöhemmin"
+  },
+  "reviewDontAsk": {
+    "message": "Älä kysy uudelleen"
   }
 }

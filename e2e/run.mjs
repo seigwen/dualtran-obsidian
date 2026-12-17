@@ -243,6 +243,13 @@ async function main() {
     const pluginCommands = commands.filter((id) => id.startsWith("dualtran-translate:"));
     assert(pluginCommands.length === 10, `expected 10 plugin commands, got ${pluginCommands.join(", ")}`);
     fs.writeFileSync(path.join(ARTIFACTS, "commands.json"), JSON.stringify(pluginCommands, null, 2));
+    // Keep the review prompt out of the functional scenarios; it has its own probe below.
+    await page.evaluate(async () => {
+      const plugin = window.app.plugins.plugins["dualtran-translate"];
+      plugin.settings.reviewPromptDone = true;
+      plugin.settings.successCount = 0;
+      await plugin.saveSettings();
+    });
 
     // 1b) the whole-note command opens the v0.5 dialog (wiring smoke)
     const modalProbe = await page.evaluate(async () => {
@@ -869,6 +876,28 @@ async function main() {
     assert(outFolder.exists, `output folder did not receive the translated copy: ${JSON.stringify(outFolder)}`);
     assert(!outFolder.rootExists, "translated copy also appeared in the source folder");
     assert(outFolder.content.includes("译文"), `translated copy is empty: ${JSON.stringify(outFolder)}`);
+
+    // 13) review prompt: local threshold, shown in whichever window Obsidian uses
+    const review = await page.evaluate(async () => {
+      const plugin = window.app.plugins.plugins["dualtran-translate"];
+      plugin.settings.reviewPromptDone = false;
+      plugin.settings.reviewPromptedAt = 0;
+      plugin.settings.successCount = 10;
+      plugin.maybeShowReviewPrompt();
+      await new Promise((resolve) => setTimeout(resolve, 400));
+      return {
+        shown: plugin.reviewPromptShowing,
+        modal: Array.from(document.querySelectorAll(".modal")).map((node) => node.textContent).join("\n"),
+      };
+    });
+    let reviewText = review.modal;
+    for (const candidate of browser.contexts()[0].pages()) {
+      const text = await candidate
+        .evaluate(() => Array.from(document.querySelectorAll(".modal")).map((node) => node.textContent).join("\n"))
+        .catch(() => "");
+      reviewText += "\n" + text;
+    }
+    assert(review.shown || /DualTran|review|评价|评价/.test(reviewText), `review prompt did not open: ${JSON.stringify(review)}`);
 
     fs.writeFileSync(path.join(ARTIFACTS, "ok.txt"), "obsidian e2e passed\n");
     console.log("\nObsidian E2E: all checks passed");

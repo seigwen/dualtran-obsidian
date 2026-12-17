@@ -502,5 +502,20 @@
   },
   "staleUnreadable": {
     "message": "源文件不可读"
+  },
+  "reviewTitle": {
+    "message": "DualTran 帮你读完过外文笔记吗？"
+  },
+  "reviewBody": {
+    "message": "如果它帮你省了时间，去插件页留个评价，能让更多人找到它。评价完全自愿，不会上传任何数据。"
+  },
+  "reviewGo": {
+    "message": "去评价"
+  },
+  "reviewLater": {
+    "message": "以后再说"
+  },
+  "reviewDontAsk": {
+    "message": "不再提示"
   }
 }

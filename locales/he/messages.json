@@ -502,5 +502,20 @@
   },
   "staleUnreadable": {
     "message": "מקור לא קריא"
+  },
+  "reviewTitle": {
+    "message": "האם DualTran עזר לך לקרוא?"
+  },
+  "reviewBody": {
+    "message": "אם הוא חסך לך זמן, ביקורת בעמוד התוסף עוזרת לאנשים אחרים למצוא אותו. ביקורות הן אופציונליות ושום דבר לא נשלח לשום מקום."
+  },
+  "reviewGo": {
+    "message": "כתיבת ביקורת"
+  },
+  "reviewLater": {
+    "message": "אולי מאוחר יותר"
+  },
+  "reviewDontAsk": {
+    "message": "אל תשאל שוב"
   }
 }

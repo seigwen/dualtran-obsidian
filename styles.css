@@ -130,8 +130,39 @@
 
 .dualtran-glossary-input {
   width: 100%;
+  min-width: 280px;
   min-height: 8em;
   font-family: var(--font-monospace);
+}
+
+.setting-item:has(.dualtran-glossary-input) {
+  flex-direction: column;
+  align-items: stretch;
+  gap: 8px;
+}
+
+.setting-item:has(.dualtran-glossary-input) .setting-item-info {
+  width: 100%;
+  margin-right: 0;
+}
+
+.setting-item:has(.dualtran-glossary-input) .setting-item-control {
+  flex: 0 0 auto;
+  width: 100%;
+  max-width: 100%;
+  justify-content: flex-start;
+  gap: 8px;
+}
+
+.setting-item:has(.dualtran-glossary-input) .dualtran-glossary-input {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+@media (max-width: 600px) {
+  .setting-item:has(.dualtran-glossary-input) .setting-item-control {
+    flex-wrap: wrap;
+  }
 }
 
 /* v0.8 selection bubble (reading view, desktop, opt-in) */

@@ -505,6 +505,21 @@ export const LOCALES: Record<string, LocaleCatalogue> = {
     },
     "staleUnreadable": {
       "message": "bron onleesbaar"
+    },
+    "reviewTitle": {
+      "message": "Het DualTran jou gehelp om te lees?"
+    },
+    "reviewBody": {
+      "message": "As dit jou tyd bespaar het, help 'n resensie op die inpropbladsy ander mense om dit te vind. Resensies is opsioneel en niks word enige plek heen gestuur nie."
+    },
+    "reviewGo": {
+      "message": "Laat 'n resensie"
+    },
+    "reviewLater": {
+      "message": "Miskien later"
+    },
+    "reviewDontAsk": {
+      "message": "Moenie weer vra nie"
     }
   },
   "ar": {
@@ -1011,6 +1026,21 @@ export const LOCALES: Record<string, LocaleCatalogue> = {
     },
     "staleUnreadable": {
       "message": "المصدر غير قابل للقراءة"
+    },
+    "reviewTitle": {
+      "message": "هل ساعدك DualTran على القراءة؟"
+    },
+    "reviewBody": {
+      "message": "إذا وفّر عليك الوقت، فإن تقييمًا على صفحة الإضافة يساعد الآخرين على العثور عليها. التقييمات اختيارية ولا يُرسل أي شيء إلى أي مكان."
+    },
+    "reviewGo": {
+      "message": "اترك تقييمًا"
+    },
+    "reviewLater": {
+      "message": "ربما لاحقًا"
+    },
+    "reviewDontAsk": {
+      "message": "لا تسأل مرة أخرى"
     }
   },
   "ca": {
@@ -1517,6 +1547,21 @@ export const LOCALES: Record<string, LocaleCatalogue> = {
     },
     "staleUnreadable": {
       "message": "origen il·legible"
+    },
+    "reviewTitle": {
+      "message": "T'ha ajudat DualTran a llegir?"
+    },
+    "reviewBody": {
+      "message": "Si t'ha estalviat temps, una ressenya a la pàgina del connector ajuda altres persones a trobar-lo. Les ressenyes són opcionals i no s'envia res enlloc."
+    },
+    "reviewGo": {
+      "message": "Deixa una ressenya"
+    },
+    "reviewLater": {
+      "message": "Potser més tard"
+    },
+    "reviewDontAsk": {
+      "message": "No ho tornis a preguntar"
     }
   },
   "cs": {
@@ -2023,6 +2068,21 @@ export const LOCALES: Record<string, LocaleCatalogue> = {
     },
     "staleUnreadable": {
       "message": "nečitelný zdroj"
+    },
+    "reviewTitle": {
+      "message": "Pomohl vám DualTran číst?"
+    },
+    "reviewBody": {
+      "message": "Pokud vám ušetřil čas, recenze na stránce pluginu pomůže ostatním lidem ho najít. Recenze jsou dobrovolné a nic se nikam neposílá."
+    },
+    "reviewGo": {
+      "message": "Napsat recenzi"
+    },
+    "reviewLater": {
+      "message": "Možná později"
+    },
+    "reviewDontAsk": {
+      "message": "Už se neptat"
     }
   },
   "da": {
@@ -2529,6 +2589,21 @@ export const LOCALES: Record<string, LocaleCatalogue> = {
     },
     "staleUnreadable": {
       "message": "ulæselig kilde"
+    },
+    "reviewTitle": {
+      "message": "Har DualTran hjulpet dig med at læse?"
+    },
+    "reviewBody": {
+      "message": "Hvis det har sparet dig tid, kan en anmeldelse på plugin-siden hjælpe andre med at finde det. Anmeldelser er valgfrie, og der sendes intet nogen steder"
+    },
+    "reviewGo": {
+      "message": "Skriv en anmeldelse"
+    },
+    "reviewLater": {
+      "message": "Måske senere"
+    },
+    "reviewDontAsk": {
+      "message": "Spørg ikke igen"
     }
   },
   "de": {
@@ -3035,6 +3110,21 @@ export const LOCALES: Record<string, LocaleCatalogue> = {
     },
     "staleUnreadable": {
       "message": "Quelle nicht lesbar"
+    },
+    "reviewTitle": {
+      "message": "Hat DualTran dir beim Lesen geholfen?"
+    },
+    "reviewBody": {
+      "message": "Wenn es dir Zeit gespart hat, hilft eine Bewertung auf der Plugin-Seite anderen, es zu finden. Bewertungen sind optional und es wird nichts irgendwohin gesendet."
+    },
+    "reviewGo": {
+      "message": "Bewertung abgeben"
+    },
+    "reviewLater": {
+      "message": "Vielleicht später"
+    },
+    "reviewDontAsk": {
+      "message": "Nicht mehr fragen"
     }
   },
   "el": {
@@ -3541,6 +3631,21 @@ export const LOCALES: Record<string, LocaleCatalogue> = {
     },
     "staleUnreadable": {
       "message": "μη αναγνώσιμη προέλευση"
+    },
+    "reviewTitle": {
+      "message": "Σε βοήθησε το DualTran να διαβάσεις;"
+    },
+    "reviewBody": {
+      "message": "Αν σου εξοικονόμησε χρόνο, μια κριτική στη σελίδα του plugin βοηθά άλλους να το βρουν. Οι κριτικές είναι προαιρετικές και τίποτα δεν αποστέλλεται πουθενά."
+    },
+    "reviewGo": {
+      "message": "Άφησε κριτική"
+    },
+    "reviewLater": {
+      "message": "Ίσως αργότερα"
+    },
+    "reviewDontAsk": {
+      "message": "Να μη ρωτήσει ξανά"
     }
   },
   "en": {
@@ -4047,6 +4152,21 @@ export const LOCALES: Record<string, LocaleCatalogue> = {
     },
     "staleUnreadable": {
       "message": "unreadable source"
+    },
+    "reviewTitle": {
+      "message": "Has DualTran helped you read?"
+    },
+    "reviewBody": {
+      "message": "If it saved you time, a review on the plugin page helps other people find it. Reviews are optional and nothing is sent anywhere."
+    },
+    "reviewGo": {
+      "message": "Leave a review"
+    },
+    "reviewLater": {
+      "message": "Maybe later"
+    },
+    "reviewDontAsk": {
+      "message": "Don't ask again"
     }
   },
   "es": {
@@ -4553,6 +4673,21 @@ export const LOCALES: Record<string, LocaleCatalogue> = {
     },
     "staleUnreadable": {
       "message": "origen ilegible"
+    },
+    "reviewTitle": {
+      "message": "¿Te ha ayudado DualTran a leer?"
+    },
+    "reviewBody": {
+      "message": "Si te ha ahorrado tiempo, una reseña en la página del plugin ayuda a que otras personas lo encuentren. Las reseñas son opcionales y no se envía nada a ningún sitio."
+    },
+    "reviewGo": {
+      "message": "Dejar una reseña"
+    },
+    "reviewLater": {
+      "message": "Quizás más tarde"
+    },
+    "reviewDontAsk": {
+      "message": "No volver a preguntar"
     }
   },
   "fa": {
@@ -5059,6 +5194,21 @@ export const LOCALES: Record<string, LocaleCatalogue> = {
     },
     "staleUnreadable": {
       "message": "مبدأ ناخوانا"
+    },
+    "reviewTitle": {
+      "message": "آیا DualTran به شما در خواندن کمک کرده است؟"
+    },
+    "reviewBody": {
+      "message": "اگر در وقت شما صرفه‌جویی کرده، یک نظر در صفحه افزونه به دیگران کمک می‌کند آن را پیدا کنند. نظرها اختیاری هستند و هیچ چیزی به جایی ارسال نمی‌شود."
+    },
+    "reviewGo": {
+      "message": "ثبت نظر"
+    },
+    "reviewLater": {
+      "message": "شاید بعداً"
+    },
+    "reviewDontAsk": {
+      "message": "دیگر نپرس"
     }
   },
   "fi": {
@@ -5565,6 +5715,21 @@ export const LOCALES: Record<string, LocaleCatalogue> = {
     },
     "staleUnreadable": {
       "message": "lähde ei ole luettavissa"
+    },
+    "reviewTitle": {
+      "message": "Onko DualTran auttanut sinua lukemaan?"
+    },
+    "reviewBody": {
+      "message": "Jos se säästi aikaasi, arvostelu liitännäissivulla auttaa muita löytämään sen. Arvostelut ovat vapaaehtoisia eikä mitään lähetetä minnekään."
+    },
+    "reviewGo": {
+      "message": "Jätä arvostelu"
+    },
+    "reviewLater": {
+      "message": "Ehkä myöhemmin"
+    },
+    "reviewDontAsk": {
+      "message": "Älä kysy uudelleen"
     }
   },
   "fr": {
@@ -6071,6 +6236,21 @@ export const LOCALES: Record<string, LocaleCatalogue> = {
     },
     "staleUnreadable": {
       "message": "source illisible"
+    },
+    "reviewTitle": {
+      "message": "DualTran vous a-t-il aidé à lire ?"
+    },
+    "reviewBody": {
+      "message": "S'il vous a fait gagner du temps, un avis sur la page du plugin aide d'autres personnes à le trouver. Les avis sont facultatifs et rien n'est envoyé nulle part."
+    },
+    "reviewGo": {
+      "message": "Laisser un avis"
+    },
+    "reviewLater": {
+      "message": "Plus tard"
+    },
+    "reviewDontAsk": {
+      "message": "Ne plus demander"
     }
   },
   "he": {
@@ -6577,6 +6757,21 @@ export const LOCALES: Record<string, LocaleCatalogue> = {
     },
     "staleUnreadable": {
       "message": "מקור לא קריא"
+    },
+    "reviewTitle": {
+      "message": "האם DualTran עזר לך לקרוא?"
+    },
+    "reviewBody": {
+      "message": "אם הוא חסך לך זמן, ביקורת בעמוד התוסף עוזרת לאנשים אחרים למצוא אותו. ביקורות הן אופציונליות ושום דבר לא נשלח לשום מקום."
+    },
+    "reviewGo": {
+      "message": "כתיבת ביקורת"
+    },
+    "reviewLater": {
+      "message": "אולי מאוחר יותר"
+    },
+    "reviewDontAsk": {
+      "message": "אל תשאל שוב"
     }
   },
   "hi": {
@@ -7083,6 +7278,21 @@ export const LOCALES: Record<string, LocaleCatalogue> = {
     },
     "staleUnreadable": {
       "message": "स्रोत अपठनीय"
+    },
+    "reviewTitle": {
+      "message": "क्या DualTran ने आपको पढ़ने में मदद की?"
+    },
+    "reviewBody": {
+      "message": "अगर इससे आपका समय बचा है, तो प्लगइन पेज पर एक समीक्षा दूसरों को इसे खोजने में मदद करती है। समीक्षाएँ वैकल्पिक हैं और कहीं कुछ नहीं भेजा जाता।"
+    },
+    "reviewGo": {
+      "message": "समीक्षा लिखें"
+    },
+    "reviewLater": {
+      "message": "शायद बाद में"
+    },
+    "reviewDontAsk": {
+      "message": "दोबारा न पूछें"
     }
   },
   "hr": {
@@ -7589,6 +7799,21 @@ export const LOCALES: Record<string, LocaleCatalogue> = {
     },
     "staleUnreadable": {
       "message": "nečitljiv izvor"
+    },
+    "reviewTitle": {
+      "message": "Je li vam DualTran pomogao u čitanju?"
+    },
+    "reviewBody": {
+      "message": "Ako vam je uštedio vrijeme, recenzija na stranici dodatka pomaže drugima da ga pronađu. Recenzije su neobavezne i ništa se ne šalje nikamo."
+    },
+    "reviewGo": {
+      "message": "Ostavite recenziju"
+    },
+    "reviewLater": {
+      "message": "Možda kasnije"
+    },
+    "reviewDontAsk": {
+      "message": "Ne pitaj ponovno"
     }
   },
   "hu": {
@@ -8095,6 +8320,21 @@ export const LOCALES: Record<string, LocaleCatalogue> = {
     },
     "staleUnreadable": {
       "message": "olvashatatlan forrás"
+    },
+    "reviewTitle": {
+      "message": "Segített a DualTran az olvasásban?"
+    },
+    "reviewBody": {
+      "message": "Ha időt spórolt neked, egy értékelés a plugin oldalán segít másoknak megtalálni. Az értékelés nem kötelező, és semmi nem kerül elküldésre."
+    },
+    "reviewGo": {
+      "message": "Értékelés írása"
+    },
+    "reviewLater": {
+      "message": "Talán később"
+    },
+    "reviewDontAsk": {
+      "message": "Ne kérdezd újra"
     }
   },
   "is": {
@@ -8601,6 +8841,21 @@ export const LOCALES: Record<string, LocaleCatalogue> = {
     },
     "staleUnreadable": {
       "message": "ólesanlegur uppruni"
+    },
+    "reviewTitle": {
+      "message": "Hefur DualTran hjálpað þér að lesa?"
+    },
+    "reviewBody": {
+      "message": "Ef það sparaði þér tíma getur umsögn á viðbótarsíðunni hjálpað öðrum að finna hana. Umsagnir eru valfrjálsar og engu er sent neitt."
+    },
+    "reviewGo": {
+      "message": "Skilja eftir umsögn"
+    },
+    "reviewLater": {
+      "message": "Kannski seinna"
+    },
+    "reviewDontAsk": {
+      "message": "Ekki spyrja aftur"
     }
   },
   "it": {
@@ -9107,6 +9362,21 @@ export const LOCALES: Record<string, LocaleCatalogue> = {
     },
     "staleUnreadable": {
       "message": "origine illeggibile"
+    },
+    "reviewTitle": {
+      "message": "DualTran ti ha aiutato a leggere?"
+    },
+    "reviewBody": {
+      "message": "Se ti ha fatto risparmiare tempo, una recensione sulla pagina del plugin aiuta altre persone a trovarlo. Le recensioni sono facoltative e nulla viene inviato da nessuna parte."
+    },
+    "reviewGo": {
+      "message": "Lascia una recensione"
+    },
+    "reviewLater": {
+      "message": "Magari più tardi"
+    },
+    "reviewDontAsk": {
+      "message": "Non chiedere più"
     }
   },
   "ja": {
@@ -9613,6 +9883,21 @@ export const LOCALES: Record<string, LocaleCatalogue> = {
     },
     "staleUnreadable": {
       "message": "ソースを読み取れません"
+    },
+    "reviewTitle": {
+      "message": "DualTranは読書の役に立ちましたか"
+    },
+    "reviewBody": {
+      "message": "時間の節約になったなら、プラグインページでのレビューが他の人の発見につながります。レビューは任意で、どこにも送信されません"
+    },
+    "reviewGo": {
+      "message": "レビューを書く"
+    },
+    "reviewLater": {
+      "message": "後で"
+    },
+    "reviewDontAsk": {
+      "message": "今後表示しない"
     }
   },
   "ko": {
@@ -10119,6 +10404,21 @@ export const LOCALES: Record<string, LocaleCatalogue> = {
     },
     "staleUnreadable": {
       "message": "원본 읽기 불가"
+    },
+    "reviewTitle": {
+      "message": "DualTran이 읽기에 도움이 되었나요?"
+    },
+    "reviewBody": {
+      "message": "시간을 절약했다면 플러그인 페이지에 리뷰를 남겨 다른 사람들이 찾을 수 있도록 도와주세요. 리뷰는 선택 사항이며 어디에도 전송되지 않습니다."
+    },
+    "reviewGo": {
+      "message": "리뷰 남기기"
+    },
+    "reviewLater": {
+      "message": "나중에"
+    },
+    "reviewDontAsk": {
+      "message": "다시 묻지 않기"
     }
   },
   "lv": {
@@ -10625,6 +10925,21 @@ export const LOCALES: Record<string, LocaleCatalogue> = {
     },
     "staleUnreadable": {
       "message": "avots nav nolasāms"
+    },
+    "reviewTitle": {
+      "message": "Vai DualTran jums palīdzēja lasīt?"
+    },
+    "reviewBody": {
+      "message": "Ja tas ietaupīja jūsu laiku, atsauksme spraudņa lapā palīdz citiem to atrast. Atsauksmes nav obligātas, un nekas netiek nekur nosūtīts."
+    },
+    "reviewGo": {
+      "message": "Atstāt atsauksmi"
+    },
+    "reviewLater": {
+      "message": "Varbūt vēlāk"
+    },
+    "reviewDontAsk": {
+      "message": "Vairs nejautāt"
     }
   },
   "nl": {
@@ -11131,6 +11446,21 @@ export const LOCALES: Record<string, LocaleCatalogue> = {
     },
     "staleUnreadable": {
       "message": "bron onleesbaar"
+    },
+    "reviewTitle": {
+      "message": "Heeft DualTran je geholpen met lezen?"
+    },
+    "reviewBody": {
+      "message": "Als het je tijd heeft bespaard, helpt een review op de pluginpagina anderen om het te vinden. Reviews zijn optioneel en er wordt niets verzonden."
+    },
+    "reviewGo": {
+      "message": "Laat een review achter"
+    },
+    "reviewLater": {
+      "message": "Misschien later"
+    },
+    "reviewDontAsk": {
+      "message": "Niet meer vragen"
     }
   },
   "no": {
@@ -11637,6 +11967,21 @@ export const LOCALES: Record<string, LocaleCatalogue> = {
     },
     "staleUnreadable": {
       "message": "uleselig kilde"
+    },
+    "reviewTitle": {
+      "message": "Har DualTran hjulpet deg med å lese?"
+    },
+    "reviewBody": {
+      "message": "Hvis det sparte deg tid, hjelper en anmeldelse på plugin-siden andre med å finne det. Anmeldelser er valgfrie, og ingenting sendes noe sted."
+    },
+    "reviewGo": {
+      "message": "Skriv en anmeldelse"
+    },
+    "reviewLater": {
+      "message": "Kanskje senere"
+    },
+    "reviewDontAsk": {
+      "message": "Ikke spør igjen"
     }
   },
   "pl": {
@@ -12143,6 +12488,21 @@ export const LOCALES: Record<string, LocaleCatalogue> = {
     },
     "staleUnreadable": {
       "message": "nieczytelne źródło"
+    },
+    "reviewTitle": {
+      "message": "Czy DualTran pomógł Ci w czytaniu?"
+    },
+    "reviewBody": {
+      "message": "Jeśli zaoszczędził Ci czas, recenzja na stronie wtyczki pomoże innym go znaleźć. Recenzje są opcjonalne i nic nie jest nigdzie wysyłane."
+    },
+    "reviewGo": {
+      "message": "Napisz recenzję"
+    },
+    "reviewLater": {
+      "message": "Może później"
+    },
+    "reviewDontAsk": {
+      "message": "Nie pytaj ponownie"
     }
   },
   "pt_BR": {
@@ -12649,6 +13009,21 @@ export const LOCALES: Record<string, LocaleCatalogue> = {
     },
     "staleUnreadable": {
       "message": "origem ilegível"
+    },
+    "reviewTitle": {
+      "message": "O DualTran ajudou você a ler?"
+    },
+    "reviewBody": {
+      "message": "Se ele economizou seu tempo, uma avaliação na página do plugin ajuda outras pessoas a encontrá-lo. As avaliações são opcionais e nada é enviado a lugar nenhum."
+    },
+    "reviewGo": {
+      "message": "Deixar uma avaliação"
+    },
+    "reviewLater": {
+      "message": "Talvez mais tarde"
+    },
+    "reviewDontAsk": {
+      "message": "Não perguntar novamente"
     }
   },
   "pt_PT": {
@@ -13155,6 +13530,21 @@ export const LOCALES: Record<string, LocaleCatalogue> = {
     },
     "staleUnreadable": {
       "message": "origem ilegível"
+    },
+    "reviewTitle": {
+      "message": "O DualTran ajudou-o a ler?"
+    },
+    "reviewBody": {
+      "message": "Se lhe poupou tempo, uma avaliação na página do plugin ajuda outras pessoas a encontrá-lo. As avaliações são opcionais e nada é enviado para lado nenhum."
+    },
+    "reviewGo": {
+      "message": "Deixar uma avaliação"
+    },
+    "reviewLater": {
+      "message": "Talvez mais tarde"
+    },
+    "reviewDontAsk": {
+      "message": "Não perguntar novamente"
     }
   },
   "ro": {
@@ -13661,6 +14051,21 @@ export const LOCALES: Record<string, LocaleCatalogue> = {
     },
     "staleUnreadable": {
       "message": "sursă ilizibilă"
+    },
+    "reviewTitle": {
+      "message": "Te-a ajutat DualTran să citești?"
+    },
+    "reviewBody": {
+      "message": "Dacă ți-a economisit timp, o recenzie pe pagina pluginului îi ajută pe alții să îl găsească. Recenziile sunt opționale și nimic nu este trimis nicăieri."
+    },
+    "reviewGo": {
+      "message": "Lasă o recenzie"
+    },
+    "reviewLater": {
+      "message": "Poate mai târziu"
+    },
+    "reviewDontAsk": {
+      "message": "Nu mai întreba"
     }
   },
   "ru": {
@@ -14167,6 +14572,21 @@ export const LOCALES: Record<string, LocaleCatalogue> = {
     },
     "staleUnreadable": {
       "message": "исходник не читается"
+    },
+    "reviewTitle": {
+      "message": "Помог ли вам DualTran читать?"
+    },
+    "reviewBody": {
+      "message": "Если он сэкономил ваше время, отзыв на странице плагина поможет другим людям найти его. Отзывы необязательны, и ничего никуда не отправляется."
+    },
+    "reviewGo": {
+      "message": "Оставить отзыв"
+    },
+    "reviewLater": {
+      "message": "Может быть позже"
+    },
+    "reviewDontAsk": {
+      "message": "Больше не спрашивать"
     }
   },
   "sl": {
@@ -14673,6 +15093,21 @@ export const LOCALES: Record<string, LocaleCatalogue> = {
     },
     "staleUnreadable": {
       "message": "izvor ni berljiv"
+    },
+    "reviewTitle": {
+      "message": "Vam je DualTran pomagal pri branju?"
+    },
+    "reviewBody": {
+      "message": "Če vam je prihranil čas, lahko z oceno na strani vtičnika pomagate drugim, da ga najdejo. Ocene so neobvezne in nič ni nikamor poslano."
+    },
+    "reviewGo": {
+      "message": "Oddajte oceno"
+    },
+    "reviewLater": {
+      "message": "Morda pozneje"
+    },
+    "reviewDontAsk": {
+      "message": "Ne vprašaj več"
     }
   },
   "sr": {
@@ -15179,6 +15614,21 @@ export const LOCALES: Record<string, LocaleCatalogue> = {
     },
     "staleUnreadable": {
       "message": "izvor se ne može pročitati"
+    },
+    "reviewTitle": {
+      "message": "Da li vam je DualTran pomogao u čitanju?"
+    },
+    "reviewBody": {
+      "message": "Ako vam je uštedeo vreme, recenzija na stranici dodatka pomaže drugima da ga pronađu. Recenzije su opcione i ništa se nigde ne šalje."
+    },
+    "reviewGo": {
+      "message": "Ostavite recenziju"
+    },
+    "reviewLater": {
+      "message": "Možda kasnije"
+    },
+    "reviewDontAsk": {
+      "message": "Ne pitaj ponovo"
     }
   },
   "sv": {
@@ -15685,6 +16135,21 @@ export const LOCALES: Record<string, LocaleCatalogue> = {
     },
     "staleUnreadable": {
       "message": "oläsbar källa"
+    },
+    "reviewTitle": {
+      "message": "Har DualTran hjälpt dig att läsa?"
+    },
+    "reviewBody": {
+      "message": "Om det sparade dig tid hjälper en recension på plugin-sidan andra att hitta det. Recensioner är frivilliga och inget skickas någonstans."
+    },
+    "reviewGo": {
+      "message": "Lämna en recension"
+    },
+    "reviewLater": {
+      "message": "Kanske senare"
+    },
+    "reviewDontAsk": {
+      "message": "Fråga inte igen"
     }
   },
   "th": {
@@ -16191,6 +16656,21 @@ export const LOCALES: Record<string, LocaleCatalogue> = {
     },
     "staleUnreadable": {
       "message": "อ่านต้นฉบับไม่ได้"
+    },
+    "reviewTitle": {
+      "message": "DualTran ช่วยให้คุณอ่านได้หรือไม่"
+    },
+    "reviewBody": {
+      "message": "หากมันช่วยประหยัดเวลาของคุณ รีวิวบนหน้าปลั๊กอินจะช่วยให้ผู้อื่นค้นพบมัน รีวิวเป็นทางเลือกและไม่มีข้อมูลใดถูกส่งไปที่ใด"
+    },
+    "reviewGo": {
+      "message": "เขียนรีวิว"
+    },
+    "reviewLater": {
+      "message": "ไว้ทีหลัง"
+    },
+    "reviewDontAsk": {
+      "message": "ไม่ต้องถามอีก"
     }
   },
   "tr": {
@@ -16697,6 +17177,21 @@ export const LOCALES: Record<string, LocaleCatalogue> = {
     },
     "staleUnreadable": {
       "message": "kaynak okunamıyor"
+    },
+    "reviewTitle": {
+      "message": "DualTran okumanıza yardımcı oldu mu?"
+    },
+    "reviewBody": {
+      "message": "Size zaman kazandırdıysa, eklenti sayfasında bırakacağınız bir inceleme başkalarının da onu bulmasına yardımcı olur. İncelemeler isteğe bağlıdır ve hiçbir yere gönderilmez."
+    },
+    "reviewGo": {
+      "message": "İnceleme bırak"
+    },
+    "reviewLater": {
+      "message": "Belki daha sonra"
+    },
+    "reviewDontAsk": {
+      "message": "Bir daha sorma"
     }
   },
   "ug": {
@@ -17203,6 +17698,21 @@ export const LOCALES: Record<string, LocaleCatalogue> = {
     },
     "staleUnreadable": {
       "message": "ئوقۇغىلى بولمايدىغان ئەسلى"
+    },
+    "reviewTitle": {
+      "message": "DualTran ئوقۇشىڭىزغا ياردەم بەردىمۇ؟"
+    },
+    "reviewBody": {
+      "message": "ئەگەر ۋاقتىڭىزنى تېجىگەن بولسا، قىستۇرما بېتىدە باھا قالدۇرۇش باشقىلارنىڭ ئۇنى تېپىشىغا ياردەم بېرىدۇ. باھا قالدۇرۇش ئىختىيارىي، ھېچقانداق ئۇچۇر ھەيەرقەيەرگە ئەۋەتىلمەيدۇ."
+    },
+    "reviewGo": {
+      "message": "باھا قالدۇرۇش"
+    },
+    "reviewLater": {
+      "message": "كېيىنرەك"
+    },
+    "reviewDontAsk": {
+      "message": "قايتا سورىمىسۇن"
     }
   },
   "uk": {
@@ -17709,6 +18219,21 @@ export const LOCALES: Record<string, LocaleCatalogue> = {
     },
     "staleUnreadable": {
       "message": "нечитабельне джерело"
+    },
+    "reviewTitle": {
+      "message": "Чи допоміг вам DualTran у читанні?"
+    },
+    "reviewBody": {
+      "message": "Якщо він зекономив ваш час, відгук на сторінці плагіна допоможе іншим людям знайти його. Відгуки необов'язкові, і нічого нікуди не надсилається."
+    },
+    "reviewGo": {
+      "message": "Залишити відгук"
+    },
+    "reviewLater": {
+      "message": "Можливо, пізніше"
+    },
+    "reviewDontAsk": {
+      "message": "Більше не питати"
     }
   },
   "vi": {
@@ -18215,6 +18740,21 @@ export const LOCALES: Record<string, LocaleCatalogue> = {
     },
     "staleUnreadable": {
       "message": "nguồn không đọc được"
+    },
+    "reviewTitle": {
+      "message": "DualTran có giúp bạn đọc tốt hơn không?"
+    },
+    "reviewBody": {
+      "message": "Nếu nó giúp bạn tiết kiệm thời gian, một đánh giá trên trang plugin sẽ giúp người khác tìm thấy nó. Đánh giá là tùy chọn và không có gì được gửi đi đâu cả."
+    },
+    "reviewGo": {
+      "message": "Để lại đánh giá"
+    },
+    "reviewLater": {
+      "message": "Để sau"
+    },
+    "reviewDontAsk": {
+      "message": "Không hỏi lại"
     }
   },
   "zh_CN": {
@@ -18721,6 +19261,21 @@ export const LOCALES: Record<string, LocaleCatalogue> = {
     },
     "staleUnreadable": {
       "message": "源文件不可读"
+    },
+    "reviewTitle": {
+      "message": "DualTran 帮你读完过外文笔记吗？"
+    },
+    "reviewBody": {
+      "message": "如果它帮你省了时间，去插件页留个评价，能让更多人找到它。评价完全自愿，不会上传任何数据。"
+    },
+    "reviewGo": {
+      "message": "去评价"
+    },
+    "reviewLater": {
+      "message": "以后再说"
+    },
+    "reviewDontAsk": {
+      "message": "不再提示"
     }
   },
   "zh_TW": {
@@ -19227,6 +19782,21 @@ export const LOCALES: Record<string, LocaleCatalogue> = {
     },
     "staleUnreadable": {
       "message": "來源檔案不可讀"
+    },
+    "reviewTitle": {
+      "message": "DualTran 幫你讀完過外文筆記嗎？"
+    },
+    "reviewBody": {
+      "message": "如果它幫你省了時間，去外掛頁留個評價，能讓更多人找到它。評價完全自願，不會上傳任何資料。"
+    },
+    "reviewGo": {
+      "message": "去評價"
+    },
+    "reviewLater": {
+      "message": "以後再說"
+    },
+    "reviewDontAsk": {
+      "message": "不再提示"
     }
   }
 };
