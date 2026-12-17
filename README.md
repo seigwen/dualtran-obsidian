@@ -7,6 +7,12 @@ OpenRouter、本地 Ollama 等）。设置页的服务商与模型都是下拉�
 
 **开源（MPL-2.0）**：代码可审计、可自行构建，AI 引擎可指向任意 OpenAI 兼容端点——无账号、无统计、无厂商锁定。源码：https://github.com/seigwen/dualtran-obsidian
 
+## 三个使用场景
+
+1. **读英文论文 / 文档**：用「阅读模式」把整篇译文逐段放在原文下面，滚动到哪翻到哪，原文件不动。
+2. **做一份可交付的译稿**：用「整篇翻译为副本」选上下对照、仅译文或并排分屏，先看字符数和费用，再生成安全副本。
+3. **整理旧库**：用「批量翻译文件夹」一次处理最多 20 篇，跳过已有译文；源笔记改动后，过期检查会告诉你哪些副本需要重做。
+
 ## 界面语言 / Languages
 
 界面提供 **38 种语言**（与浏览器扩展同一套 `locales/<code>/messages.json`）：
@@ -65,6 +71,34 @@ npm run i18n:check   # 缺键 / 空值 / 丢失占位符 / 中文残留 → 失�
 - 目录列表每天自动刷新一次；想立刻拉最新可点 **Provider & model list → Refresh**。
 - **AI API key** 只存本机；若库通过 Obsidian Sync/iCloud 同步，`data.json` 会一起上云，介意请用单独 Key 或自建端点。
 
+## 与其它插件对比（截至 2026-12 的公开资料）
+
+| | DualTran | Interlinear | Translate | 沉浸式翻译插件 |
+|---|---|---|---|---|
+| 阅读模式逐段对照 | ✅ | ✅ | ❌ | ❌ |
+| 选中查看 / 插入 / 替换 | ✅ | 部分 | ✅ | ✅ |
+| 整篇安全副本（3 种输出） | ✅ | ❌ | ❌ | ❌ |
+| 库级术语表 + 一致性检查 | ✅ | ❌ | ❌ | ❌ |
+| 批量文件夹 + 费用预估 + 续跑 | ✅ | ❌ | ❌ | ❌ |
+| BYOK（20+ 服务商 / 任意兼容端点） | ✅ | 4 LLM + 2 MT | 部分 | ❌（依赖自有 SDK/登录） |
+| Google 免费默认 | ✅ | ✅ | ✅ | ✅ |
+| 38 语言界面 | ✅ | ❌ | 部分 | 部分 |
+| 结构保护 / 永不覆盖 | ✅ | ❌ | 部分 | ❌ |
+| 译文过期提示 | ✅ | ❌ | ❌ | ❌ |
+| 无账号 / 无遥测 | ✅ | ✅ | ✅ | ❌ |
+
+说明：Interlinear 只做阅读模式且无术语表；Translate 等头部插件已停更于 2024；沉浸式插件依赖的 SDK 登录路径在 2026 年反复失效（论坛 #121952）。对比只列公开能力，不评价翻译质量。
+
+## 从其它插件迁移
+
+1. 先在旧插件里导出/记下目标语言、快捷键与自定义术语。
+2. 停用旧插件，安装 DualTran；首次打开会询问目标语言（中文界面推荐 `zh-CN`）。
+3. **从 Translate**：命令一一对应——选中替换/插入、选中查看、整篇副本；建议在 Obsidian 快捷键里给「翻译选中并插入」绑 `Ctrl+Shift+T`（插件不默认占用快捷键）。
+4. **从 Interlinear**：DualTran 的阅读模式是「原文下方逐段译文」，用命令或右下角浮动按钮开启；伪元素译文不可选中，需要可复制的译文时用「整篇翻译为副本」。
+5. **从沉浸式翻译插件**：把原来的 API Key 填进 DualTran 的 AI provider（或直接用 Google 免费默认）；不需要登录任何 DualTran 账号。
+6. **术语**：把旧插件的术语整理成 `原文=译文`，粘进设置 → 术语表，或导入 `.txt`；整篇/批量/划词都会强制使用。
+7. 旧译文副本不会自动迁移；先在小文件夹里用「批量翻译文件夹」试 2–3 篇，再扩大。
+
 ## 浏览器里也想用？
 
 同一套引擎也有浏览器扩展，支持 Chrome / Firefox / Edge：
@@ -108,6 +142,18 @@ extracted from the [DualTran browser extension](https://github.com/seigwen/DualT
 The glossary is stored in `data.json` as `source=target` lines; AI and Google
 both protect terms with `⟦GT:n⟧` tokens, so the target term is exact and never
 translated away by the engine.
+
+## Comparison (public capabilities, Dec 2026)
+
+DualTran combines reading-view bilingual, select/insert/replace, safe whole-note copies, library glossary, folder batch, stale markers and BYOK. Interlinear is reading-only and has no glossary; the older top plugins have been unmaintained since 2024; the immersive plugin's SDK/login path keeps breaking. See the Chinese table above for the full matrix.
+
+## Migrating
+
+- **From Translate:** the commands map 1:1 (replace, insert, view, whole note). Bind `Ctrl+Shift+T` to "Translate selection (insert below)" yourself; DualTran does not take a shortcut by default.
+- **From Interlinear:** use the reading-view command or the floating button. Pseudo-element translations are not selectable — use "Translate note to a copy…" when you need copyable text.
+- **From the immersive plugin:** paste the same API key into DualTran's AI provider, or use the free Google default. No DualTran account is required.
+- **Glossary:** paste `source=target` lines into Settings → Glossary, or import a `.txt`; reading, whole-note and batch all enforce it.
+- Existing translated copies are not migrated; start with two or three notes in "Translate folder…" before a larger run.
 
 The e2e run drives the real Obsidian app and finishes with a language switch
 (settings dropdown path → German settings labels, German command names).

@@ -502,5 +502,20 @@
   },
   "staleUnreadable": {
     "message": "nečitelný zdroj"
+  },
+  "reviewTitle": {
+    "message": "Pomohl vám DualTran číst?"
+  },
+  "reviewBody": {
+    "message": "Pokud vám ušetřil čas, recenze na stránce pluginu pomůže ostatním lidem ho najít. Recenze jsou dobrovolné a nic se nikam neposílá."
+  },
+  "reviewGo": {
+    "message": "Napsat recenzi"
+  },
+  "reviewLater": {
+    "message": "Možná později"
+  },
+  "reviewDontAsk": {
+    "message": "Už se neptat"
   }
 }

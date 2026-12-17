@@ -502,5 +502,20 @@
   },
   "staleUnreadable": {
     "message": "nečitljiv izvor"
+  },
+  "reviewTitle": {
+    "message": "Je li vam DualTran pomogao u čitanju?"
+  },
+  "reviewBody": {
+    "message": "Ako vam je uštedio vrijeme, recenzija na stranici dodatka pomaže drugima da ga pronađu. Recenzije su neobavezne i ništa se ne šalje nikamo."
+  },
+  "reviewGo": {
+    "message": "Ostavite recenziju"
+  },
+  "reviewLater": {
+    "message": "Možda kasnije"
+  },
+  "reviewDontAsk": {
+    "message": "Ne pitaj ponovno"
   }
 }

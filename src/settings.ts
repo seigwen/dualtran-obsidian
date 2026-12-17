@@ -73,6 +73,12 @@ export interface DualTranSettings {
   batchConcurrency: number;
   /** Skip notes whose canonical output already exists. */
   batchSkipExisting: boolean;
+  /** Number of successful translations (local only). */
+  successCount: number;
+  /** Last time the review prompt was shown (0 = never). */
+  reviewPromptedAt: number;
+  /** User asked not to see the review prompt again. */
+  reviewPromptDone: boolean;
 }
 
 /**
@@ -104,6 +110,9 @@ export const DEFAULT_SETTINGS: DualTranSettings = {
   batchLimit: 20,
   batchConcurrency: 2,
   batchSkipExisting: true,
+  successCount: 0,
+  reviewPromptedAt: 0,
+  reviewPromptDone: false,
 };
 
 /**
@@ -171,5 +180,12 @@ export function sanitizeSettings(raw: unknown): DualTranSettings {
     settings.batchConcurrency = Math.min(3, Math.max(1, Math.floor(source.batchConcurrency)));
   }
   if (typeof source.batchSkipExisting === "boolean") settings.batchSkipExisting = source.batchSkipExisting;
+  if (typeof source.successCount === "number" && Number.isFinite(source.successCount) && source.successCount >= 0) {
+    settings.successCount = Math.floor(source.successCount);
+  }
+  if (typeof source.reviewPromptedAt === "number" && Number.isFinite(source.reviewPromptedAt) && source.reviewPromptedAt >= 0) {
+    settings.reviewPromptedAt = Math.floor(source.reviewPromptedAt);
+  }
+  if (typeof source.reviewPromptDone === "boolean") settings.reviewPromptDone = source.reviewPromptDone;
   return settings;
 }

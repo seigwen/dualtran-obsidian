@@ -502,5 +502,20 @@
   },
   "staleUnreadable": {
     "message": "nieczytelne źródło"
+  },
+  "reviewTitle": {
+    "message": "Czy DualTran pomógł Ci w czytaniu?"
+  },
+  "reviewBody": {
+    "message": "Jeśli zaoszczędził Ci czas, recenzja na stronie wtyczki pomoże innym go znaleźć. Recenzje są opcjonalne i nic nie jest nigdzie wysyłane."
+  },
+  "reviewGo": {
+    "message": "Napisz recenzję"
+  },
+  "reviewLater": {
+    "message": "Może później"
+  },
+  "reviewDontAsk": {
+    "message": "Nie pytaj ponownie"
   }
 }

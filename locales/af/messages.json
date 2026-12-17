@@ -502,5 +502,20 @@
   },
   "staleUnreadable": {
     "message": "bron onleesbaar"
+  },
+  "reviewTitle": {
+    "message": "Het DualTran jou gehelp om te lees?"
+  },
+  "reviewBody": {
+    "message": "As dit jou tyd bespaar het, help 'n resensie op die inpropbladsy ander mense om dit te vind. Resensies is opsioneel en niks word enige plek heen gestuur nie."
+  },
+  "reviewGo": {
+    "message": "Laat 'n resensie"
+  },
+  "reviewLater": {
+    "message": "Miskien later"
+  },
+  "reviewDontAsk": {
+    "message": "Moenie weer vra nie"
   }
 }

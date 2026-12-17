@@ -502,5 +502,20 @@
   },
   "staleUnreadable": {
     "message": "origen il·legible"
+  },
+  "reviewTitle": {
+    "message": "T'ha ajudat DualTran a llegir?"
+  },
+  "reviewBody": {
+    "message": "Si t'ha estalviat temps, una ressenya a la pàgina del connector ajuda altres persones a trobar-lo. Les ressenyes són opcionals i no s'envia res enlloc."
+  },
+  "reviewGo": {
+    "message": "Deixa una ressenya"
+  },
+  "reviewLater": {
+    "message": "Potser més tard"
+  },
+  "reviewDontAsk": {
+    "message": "No ho tornis a preguntar"
   }
 }

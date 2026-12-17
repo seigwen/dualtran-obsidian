@@ -502,5 +502,20 @@
   },
   "staleUnreadable": {
     "message": "ulæselig kilde"
+  },
+  "reviewTitle": {
+    "message": "Har DualTran hjulpet dig med at læse?"
+  },
+  "reviewBody": {
+    "message": "Hvis det har sparet dig tid, kan en anmeldelse på plugin-siden hjælpe andre med at finde det. Anmeldelser er valgfrie, og der sendes intet nogen steder"
+  },
+  "reviewGo": {
+    "message": "Skriv en anmeldelse"
+  },
+  "reviewLater": {
+    "message": "Måske senere"
+  },
+  "reviewDontAsk": {
+    "message": "Spørg ikke igen"
   }
 }

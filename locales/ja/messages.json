@@ -502,5 +502,20 @@
   },
   "staleUnreadable": {
     "message": "ソースを読み取れません"
+  },
+  "reviewTitle": {
+    "message": "DualTranは読書の役に立ちましたか"
+  },
+  "reviewBody": {
+    "message": "時間の節約になったなら、プラグインページでのレビューが他の人の発見につながります。レビューは任意で、どこにも送信されません"
+  },
+  "reviewGo": {
+    "message": "レビューを書く"
+  },
+  "reviewLater": {
+    "message": "後で"
+  },
+  "reviewDontAsk": {
+    "message": "今後表示しない"
   }
 }

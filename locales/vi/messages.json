@@ -502,5 +502,20 @@
   },
   "staleUnreadable": {
     "message": "nguồn không đọc được"
+  },
+  "reviewTitle": {
+    "message": "DualTran có giúp bạn đọc tốt hơn không?"
+  },
+  "reviewBody": {
+    "message": "Nếu nó giúp bạn tiết kiệm thời gian, một đánh giá trên trang plugin sẽ giúp người khác tìm thấy nó. Đánh giá là tùy chọn và không có gì được gửi đi đâu cả."
+  },
+  "reviewGo": {
+    "message": "Để lại đánh giá"
+  },
+  "reviewLater": {
+    "message": "Để sau"
+  },
+  "reviewDontAsk": {
+    "message": "Không hỏi lại"
   }
 }

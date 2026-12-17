@@ -69,6 +69,8 @@ import { parseGlossary, serializeGlossary } from "./glossary";
 import { scanConsistency } from "./consistency";
 import { BatchTranslateModal, type BatchPreview } from "./ui/batchModal";
 import { SelectionBubble } from "./ui/selectionBubble";
+import { ReviewPromptModal } from "./ui/reviewModal";
+import { shouldShowReviewPrompt } from "./review";
 import { TranslationIndex, staleStatus } from "./translationIndex";
 import { hashText } from "./readingCore";
 import { TranslateNoteModal, type NoteModalOptions } from "./ui/noteModal";
@@ -115,6 +117,7 @@ export default class DualTranPlugin extends Plugin {
   private selectionBubble!: SelectionBubble;
   private staleNotified = new Set<string>();
   private hashCache = new Map<string, string>();
+  private reviewPromptShowing = false;
 
   async onload(): Promise<void> {
     this.settings = sanitizeSettings(await this.loadData());
@@ -492,6 +495,7 @@ export default class DualTranPlugin extends Plugin {
       } else {
         insertBelowSelection(editor, translated ?? "");
       }
+      await this.recordSuccess();
     } catch (error) {
       this.hideLoading();
       noticeError(this.t("noticeError", { ERROR: error instanceof Error ? error.message : String(error) }));
@@ -582,6 +586,7 @@ export default class DualTranPlugin extends Plugin {
         return;
       }
       new Notice(this.t("noticeWrote", { PATH: result.path }));
+      await this.recordSuccess();
       if (result.failed > 0) {
         noticeError(this.t("noticePartial", { FAILED: result.failed }));
       }
@@ -670,6 +675,7 @@ export default class DualTranPlugin extends Plugin {
       const [translated] = await this.translateBlocks([selection]);
       this.hideLoading();
       new SelectionModal(this, translated ?? "").open();
+      void this.recordSuccess(1, false);
     } catch (error) {
       this.hideLoading();
       noticeError(this.t("noticeError", { ERROR: error instanceof Error ? error.message : String(error) }));
@@ -855,6 +861,7 @@ export default class DualTranPlugin extends Plugin {
   private async translateSelectionText(text: string, signal: AbortSignal): Promise<string> {
     const [result] = await this.bridge.translateTexts([text], { signal, preservePlaceholders: false });
     if (!result?.ok) throw new Error(result?.error || "Translation failed");
+    void this.recordSuccess(1, false);
     return result.text;
   }
 
@@ -1142,6 +1149,7 @@ export default class DualTranPlugin extends Plugin {
             markFile(state, fileState.path, "skipped");
           } else {
             markFile(state, fileState.path, "done", { output: result.path });
+            this.settings.successCount += 1;
           }
         } catch (error) {
           if (abort.signal.aborted) return;
@@ -1170,6 +1178,7 @@ export default class DualTranPlugin extends Plugin {
     if (summary.pending === 0) {
       await this.clearBatchState();
       this.batchState = null;
+      await this.saveSettings();
       new Notice(
         this.t("noticeBatchDone", {
           DONE: summary.done,
@@ -1177,6 +1186,7 @@ export default class DualTranPlugin extends Plugin {
           FAILED: summary.failed,
         })
       );
+      this.maybeShowReviewPrompt();
     } else {
       await this.saveBatchState();
       new Notice(this.t("noticeBatchPaused", { PENDING: summary.pending }));
@@ -1185,6 +1195,38 @@ export default class DualTranPlugin extends Plugin {
 
   async saveSettings(): Promise<void> {
     await this.saveData(this.settings);
+  }
+
+  /** Count a successful translation; the counter never leaves this device. */
+  async recordSuccess(count = 1, prompt = true): Promise<void> {
+    this.settings.successCount += Math.max(0, count);
+    await this.saveSettings().catch(() => undefined);
+    if (prompt) this.maybeShowReviewPrompt();
+  }
+
+  /** One soft ask after 10 successes, cooldown 90 days, local-only. */
+  maybeShowReviewPrompt(): void {
+    if (this.reviewPromptShowing) return;
+    if (!this.settings.firstRunDone && this.settings.targetLanguage === "en") return;
+    if (!shouldShowReviewPrompt(this.settings, Date.now())) return;
+    this.reviewPromptShowing = true;
+    this.settings.reviewPromptedAt = Date.now();
+    void this.saveSettings();
+    new ReviewPromptModal({
+      app: this.app,
+      t: this.t,
+      prompted: async () => {
+        this.settings.reviewPromptedAt = Date.now();
+        await this.saveSettings();
+      },
+      dontAsk: async () => {
+        this.settings.reviewPromptDone = true;
+        await this.saveSettings();
+      },
+      closed: () => {
+        this.reviewPromptShowing = false;
+      },
+    }).open();
   }
 
   // ReadingView host adapters (kept thin so the view has no Notice dependency).

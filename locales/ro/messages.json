@@ -502,5 +502,20 @@
   },
   "staleUnreadable": {
     "message": "sursă ilizibilă"
+  },
+  "reviewTitle": {
+    "message": "Te-a ajutat DualTran să citești?"
+  },
+  "reviewBody": {
+    "message": "Dacă ți-a economisit timp, o recenzie pe pagina pluginului îi ajută pe alții să îl găsească. Recenziile sunt opționale și nimic nu este trimis nicăieri."
+  },
+  "reviewGo": {
+    "message": "Lasă o recenzie"
+  },
+  "reviewLater": {
+    "message": "Poate mai târziu"
+  },
+  "reviewDontAsk": {
+    "message": "Nu mai întreba"
   }
 }

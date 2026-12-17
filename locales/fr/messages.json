@@ -502,5 +502,20 @@
   },
   "staleUnreadable": {
     "message": "source illisible"
+  },
+  "reviewTitle": {
+    "message": "DualTran vous a-t-il aidé à lire ?"
+  },
+  "reviewBody": {
+    "message": "S'il vous a fait gagner du temps, un avis sur la page du plugin aide d'autres personnes à le trouver. Les avis sont facultatifs et rien n'est envoyé nulle part."
+  },
+  "reviewGo": {
+    "message": "Laisser un avis"
+  },
+  "reviewLater": {
+    "message": "Plus tard"
+  },
+  "reviewDontAsk": {
+    "message": "Ne plus demander"
   }
 }
