@@ -2,7 +2,7 @@ import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { describe, expect, it } from "vitest";
-import { LOCALE_NAMES, createTranslator, detectLocale, normalizeTag, obsidianLocale } from "../../src/i18n";
+import { LOCALE_NAMES, createTranslator, detectLocale, languageTableKey, normalizeTag, obsidianLocale } from "../../src/i18n";
 import { LOCALE_CODES, LOCALES } from "../../src/i18n.generated";
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "../..");
@@ -45,6 +45,40 @@ describe("createTranslator", () => {
     const { code, t } = createTranslator("xx");
     expect(code).toBe("en");
     expect(t("btnRefresh")).toBe("Refresh");
+  });
+});
+
+describe("languageTableKey", () => {
+  // The keys the core ships in allLanguagesNames (snapshot from the bundle).
+  const CORE_KEYS = [
+    "en", "ar", "ca", "zh-CN", "zh-TW", "hr", "cs", "da", "nl", "fi", "fr", "de",
+    "el", "he", "hi", "hu", "it", "ja", "ko", "fa", "pl", "pt-PT", "pt-BR", "ro",
+    "ru", "sl", "es", "sv", "th", "tr", "uk", "vi", "is",
+  ];
+
+  it("maps catalogue codes onto the core BCP-47 keys", () => {
+    expect(languageTableKey("zh_CN", CORE_KEYS)).toBe("zh-CN");
+    expect(languageTableKey("zh_TW", CORE_KEYS)).toBe("zh-TW");
+    expect(languageTableKey("pt_BR", CORE_KEYS)).toBe("pt-BR");
+    expect(languageTableKey("pt_PT", CORE_KEYS)).toBe("pt-PT");
+    expect(languageTableKey("en", CORE_KEYS)).toBe("en");
+    expect(languageTableKey("de", CORE_KEYS)).toBe("de");
+  });
+
+  it("is case- and separator-insensitive and falls back through base language", () => {
+    expect(languageTableKey("ZH-cn", CORE_KEYS)).toBe("zh-CN");
+    expect(languageTableKey("pt_br", CORE_KEYS)).toBe("pt-BR");
+    expect(languageTableKey("pt-PT", CORE_KEYS)).toBe("pt-PT");
+    expect(languageTableKey("de-AT", CORE_KEYS)).toBe("de");
+    expect(languageTableKey("zh-Hant-HK", CORE_KEYS)).toBe("zh-CN");
+  });
+
+  it("falls back to English, or the first available table, when nothing matches", () => {
+    expect(languageTableKey("xx-YY", CORE_KEYS)).toBe("en");
+    expect(languageTableKey("", CORE_KEYS)).toBe("en");
+    expect(languageTableKey(undefined, CORE_KEYS)).toBe("en");
+    expect(languageTableKey("xx", ["fr", "de"])).toBe("fr");
+    expect(languageTableKey("de", [])).toBe("en");
   });
 });
 

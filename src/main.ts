@@ -50,7 +50,7 @@ import {
 } from "./settings";
 import { feedbackEntries, openFeedback } from "./feedback";
 import { createObsidianStorage } from "./storage";
-import { LOCALE_CODES, LOCALE_NAMES, createTranslator, obsidianLocale, type Translator } from "./i18n";
+import { LOCALE_CODES, LOCALE_NAMES, createTranslator, languageTableKey, obsidianLocale, type Translator } from "./i18n";
 import { planNote, applyResults } from "./noteTranslation";
 import { translatableChars } from "./markdown";
 import { buildOutput, outputPath, uniquePath } from "./noteOutput";
@@ -536,13 +536,9 @@ export default class DualTranPlugin extends Plugin {
   /** Interface-language name table for the target-language dropdown. */
   languageNames(): Record<string, string> {
     const tables = this.languageTables;
-    const fallback = tables.en || {};
-    const wanted = getLanguage().toLowerCase();
-    const exact = Object.keys(tables).find((code) => code.toLowerCase() === wanted);
-    if (exact) return tables[exact];
-    const prefix = wanted.split("-")[0];
-    const near = Object.keys(tables).find((code) => code.toLowerCase().split("-")[0] === prefix);
-    return (near && tables[near]) || fallback;
+    const interfaceLanguage = this.settings.uiLang || obsidianLocale(getLanguage());
+    const key = languageTableKey(interfaceLanguage, Object.keys(tables));
+    return tables[key] || tables.en || {};
   }
 
   /** Character count + optional price estimate for the whole-note dialog. */

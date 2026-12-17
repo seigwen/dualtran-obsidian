@@ -77,6 +77,26 @@ export function createTranslator(preferred: string | undefined | null): Translat
 }
 
 /**
+ * Pick the core `allLanguagesNames` table for a plugin interface language.
+ * Catalogue codes use underscores (zh_CN, zh_TW, pt_BR, pt_PT) while the core
+ * keys use BCP-47 tags (zh-CN, zh-TW, pt-BR, pt-PT); match case- and
+ * separator-insensitively, then by base language, then fall back to English
+ * (or the first table the core ships).
+ */
+export function languageTableKey(preferred: string | undefined | null, available: string[]): string {
+  const keys = available && available.length ? available : ["en"];
+  const normalize = (value: string) => String(value || "").trim().replace(/_/g, "-").toLowerCase();
+  const wanted = normalize(preferred || "");
+  if (!wanted) return keys.indexOf("en") >= 0 ? "en" : keys[0];
+  const exact = keys.filter((key) => normalize(key) === wanted)[0];
+  if (exact) return exact;
+  const base = wanted.split("-")[0];
+  const near = keys.filter((key) => normalize(key).split("-")[0] === base)[0];
+  if (near) return near;
+  return keys.indexOf("en") >= 0 ? "en" : keys[0];
+}
+
+/**
  * The language Obsidian itself is running in. Callers pass Obsidian's
  * `getLanguage()` first; this module deliberately imports nothing from the
  * Obsidian API so it stays unit-testable in a plain node environment.
