@@ -5,7 +5,7 @@
 OpenRouter、本地 Ollama 等）。设置页的服务商与模型都是下拉列表，内置一批常用服务商，
 其余来自 [models.dev](https://models.dev) 目录（200+ 服务商），也可以手填自定义模型。
 
-**开源（MPL-2.0）**：代码可审计、可自行构建，AI 引擎可指向任意 OpenAI 兼容端点——无账号、无统计、无厂商锁定。源码：https://github.com/seigwen/dualtran-obsidian
+**开源（插件代码 MIT；内置 `@dualtran/core` 为 MPL-2.0）**：代码可审计、可自行构建，AI 引擎可指向任意 OpenAI 兼容端点——无账号、无统计、无厂商锁定。源码：https://github.com/seigwen/dualtran-obsidian
 
 ## 三个使用场景
 
