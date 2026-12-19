@@ -145,7 +145,16 @@ export class ReadingView {
     try {
       const result = await this.translator.translate(source, {
         signal: this.abort.signal,
-        onProgress: (done, total) => this.host.updateLoading(this.host.t("loadingNoteProgress", { DONE: done, TOTAL: total })),
+        onProgress: (done, total) =>
+          this.host.updateLoading(this.host.t("loadingNoteProgress", { DONE: done, TOTAL: total })),
+        onPartial: (partial, done, total) => {
+          if (run !== this.generation || !this.active || this.abort?.signal.aborted) return;
+          this.map = partial;
+          this.applyToRendered();
+          this.host.updateLoading(
+            this.host.t("loadingNoteProgress", { DONE: done, TOTAL: total })
+          );
+        },
       });
       if (run !== this.generation || this.abort.signal.aborted) {
         this.host.notice(this.host.t("noticeCancelled"));

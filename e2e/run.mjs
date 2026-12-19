@@ -132,6 +132,26 @@ function seedVault(base) {
   fs.writeFileSync(path.join(vault, "note.md"), "Hello world, this is a test note.\n", "utf8");
   fs.writeFileSync(path.join(vault, "v05-note.md"), V05_NOTE, "utf8");
   fs.writeFileSync(path.join(vault, "v06-reading.md"), READING_NOTE, "utf8");
+  fs.writeFileSync(
+    path.join(vault, "v07-incremental.md"),
+    [
+      "# Incremental fixture",
+      "",
+      "First incremental paragraph.",
+      "",
+      "Second incremental paragraph.",
+      "",
+      "Third incremental paragraph.",
+      "",
+      "Fourth incremental paragraph.",
+      "",
+      "Fifth incremental paragraph.",
+      "",
+      "Sixth incremental paragraph.",
+      "",
+    ].join("\n"),
+    "utf8"
+  );
   fs.writeFileSync(path.join(pluginDir, "main.js"), fs.readFileSync(path.join(ROOT, "main.js")));
   fs.writeFileSync(path.join(pluginDir, "manifest.json"), fs.readFileSync(path.join(ROOT, "manifest.json")));
   // Obsidian loads the plugin's styles.css from its folder; the e2e asserts the
@@ -614,6 +634,12 @@ async function main() {
       while (Date.now() < deadline && document.querySelectorAll(selector).length === 0) {
         await new Promise((resolve) => setTimeout(resolve, 100));
       }
+      // Incremental rendering can expose a paragraph before the table/cache
+      // pass finishes; the table assertions below require the final map.
+      const finishDeadline = Date.now() + 20000;
+      while (Date.now() < finishDeadline && plugin.readingView.isTranslating) {
+        await new Promise((resolve) => setTimeout(resolve, 50));
+      }
       const visible = Array.from(document.querySelectorAll(selector));
       const first = visible[0];
       const after = await window.app.vault.read(file);
@@ -872,6 +898,62 @@ async function main() {
     assert(restored.translations === 0, `restore left ${restored.translations} translation attribute(s): ${JSON.stringify(restored.left)}`);
     fs.writeFileSync(path.join(ARTIFACTS, "reading-view.json"), JSON.stringify({ reading, scrolled, second, restored }, null, 2));
     await page.screenshot({ path: path.join(ARTIFACTS, "reading-view-restored.png") });
+
+    // 7c) incremental rendering: the first paragraph is visible before the
+    // last paragraph finishes. This needs a slow AI mock; a fast response
+    // cannot distinguish incremental from all-at-once.
+    mock.clear();
+    mock.setAi({ status: 200, delayMs: 220, echoTokens: false });
+    const incremental = await page.evaluate(async (origin) => {
+      const plugin = window.app.plugins.plugins["dualtran-translate"];
+      Object.assign(plugin.settings, {
+        engine: "ai",
+        targetLanguage: "zh-CN",
+        aiProvider: "openai",
+        aiApiKey: "test-key",
+        aiModel: "gpt-5",
+        aiBaseUrl: origin + "/v1",
+        aiReasoningDepth: "high",
+      });
+      await plugin.saveSettings();
+      const file = window.app.vault.getAbstractFileByPath("v07-incremental.md");
+      const before = await window.app.vault.read(file);
+      const leaf = window.app.workspace.getLeaf(true);
+      await leaf.openFile(file);
+      await leaf.setViewState({ type: "markdown", state: { file: file.path, mode: "preview" } });
+      await new Promise((resolve) => setTimeout(resolve, 700));
+      const selector = ".workspace-leaf.mod-active .markdown-preview-view .el-p[data-dualtran-tr]";
+      await window.app.commands.executeCommandById("dualtran-translate:reading-translate");
+      const started = Date.now();
+      let firstCount = 0;
+      let firstAt = null;
+      while (Date.now() - started < 8000) {
+        const count = document.querySelectorAll(selector).length;
+        if (count > 0) {
+          firstCount = count;
+          firstAt = Date.now() - started;
+          break;
+        }
+        await new Promise((resolve) => setTimeout(resolve, 25));
+      }
+      const deadline = Date.now() + 12000;
+      while (Date.now() < deadline && plugin.readingView.isTranslating) {
+        await new Promise((resolve) => setTimeout(resolve, 50));
+      }
+      const finalCount = document.querySelectorAll(selector).length;
+      return {
+        firstCount,
+        firstAt,
+        finalCount,
+        total: document.querySelectorAll(".workspace-leaf.mod-active .markdown-preview-view .el-p").length,
+        sourceUnchanged: before === (await window.app.vault.read(file)),
+      };
+    }, mock.origin);
+    assert(incremental.firstCount > 0, `incremental reading showed nothing before completion: ${JSON.stringify(incremental)}`);
+    assert(incremental.finalCount > incremental.firstCount, `incremental reading only appeared at completion: ${JSON.stringify(incremental)}`);
+    assert(incremental.finalCount >= 6, `incremental reading missed paragraphs: ${JSON.stringify(incremental)}`);
+    assert(incremental.sourceUnchanged, "incremental reading modified the source note");
+    fs.writeFileSync(path.join(ARTIFACTS, "incremental-reading.json"), JSON.stringify(incremental, null, 2));
 
     // 8) glossary protection reaches the real bridge (AI mock echoes the token)
     mock.setAi({ status: 200, echoTokens: true, delayMs: 0 });

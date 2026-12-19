@@ -84,6 +84,8 @@ export interface TranslateOptions {
   /** Note path: ask the model to keep ⟦DT:n⟧ tokens intact. */
   preservePlaceholders?: boolean;
   onProgress?: (done: number, total: number) => void;
+  /** Called as soon as one input unit has an outcome (AI: per block). */
+  onUnitResult?: (index: number, result: TextTranslation) => void;
   signal?: AbortSignal;
   /** Library glossary; defaults to the settings value at dispatch time. */
   glossary?: GlossaryEntry[];
@@ -185,7 +187,9 @@ export function createBridge({
     for (let index = 0; index < blocks.length; index += 1) {
       const content = blocks[index];
       if (options.signal?.aborted) {
-        results.push({ ok: false, text: content, error: "Cancelled" });
+        const cancelled = { ok: false, text: content, error: "Cancelled" };
+        results.push(cancelled);
+        options.onUnitResult?.(index, cancelled);
         continue;
       }
       try {
@@ -237,13 +241,17 @@ export function createBridge({
         if (!restored.ok) {
           throw new Error("The AI provider dropped a glossary token");
         }
-        results.push({ ok: true, text: restored.text });
+        const result = { ok: true, text: restored.text };
+        results.push(result);
+        options.onUnitResult?.(index, result);
       } catch (error) {
-        results.push({
+        const result = {
           ok: false,
           text: content,
           error: error instanceof Error ? error.message : String(error),
-        });
+        };
+        results.push(result);
+        options.onUnitResult?.(index, result);
       }
       options.onProgress?.(index + 1, blocks.length);
     }
@@ -267,7 +275,7 @@ export function createBridge({
         cache: null,
         fetchImpl,
       });
-      return blocks.map((text, index) => {
+      const results = blocks.map((text, index) => {
         const result = translated[index];
         if (!result) {
           return { ok: false, text, error: "Google returned fewer translations than requested" };
@@ -278,9 +286,13 @@ export function createBridge({
         }
         return { ok: true, text: restored.text };
       });
+      results.forEach((result, index) => options.onUnitResult?.(index, result));
+      return results;
     } catch (error) {
       const message = error instanceof Error ? error.message : String(error);
-      return blocks.map((text) => ({ ok: false, text, error: message }));
+      const results = blocks.map((text) => ({ ok: false, text, error: message }));
+      results.forEach((result, index) => options.onUnitResult?.(index, result));
+      return results;
     }
   }
 
