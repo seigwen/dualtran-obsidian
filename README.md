@@ -50,7 +50,7 @@ npm run i18n:check   # 缺键 / 空值 / 丢失占位符 / 中文残留 → 失�
 
 整篇翻译会先解析 Markdown：frontmatter、代码块、公式、双链、嵌入、链接、标签、表格分隔行都不会被翻译或破坏；原文一个字都不改；同名文件自动编号，**永不覆盖**。中文界面首次启用会询问是否把目标语言改为简体中文。
 
-阅读模式（0.6）用 Obsidian 的 `data-*` 属性 + CSS `::after` 渲染，兼容阅读视图的虚拟滚动：点命令或右下角浮动按钮，整篇译文逐段出现在原文下方；滚动到新段落自动补上；`还原本篇` 一键清除。译文只存在于内存属性，不写入笔记，也不能被选中/复制——需要可复制的译文请用「整篇翻译为副本」。
+阅读模式（0.6）用 Obsidian 的 `data-*` 属性 + CSS `::after` 渲染，兼容阅读视图的虚拟滚动：点命令或右下角浮动按钮，整篇译文逐段出现在原文下方；表格按单元格在原文下方显示译文并保留表格结构；滚动到新段落自动补上；`还原本篇` 一键清除。译文只存在于内存属性，不写入笔记，也不能被选中/复制——需要可复制的译文请用「整篇翻译为副本」。
 
 在 设置 → DualTran 里：
 
@@ -123,9 +123,9 @@ extracted from the [DualTran browser extension](https://github.com/seigwen/DualT
   never modified; frontmatter, code, math, wikilinks, embeds, links, tags and
   table separators are protected; existing files are never overwritten.
 - **Translate this note (reading view)** — translates the whole note in place,
-  paragraph by paragraph, under the original. It writes `data-*` attributes and
-  uses CSS `::after`, so it survives reading-view virtual scrolling; the source
-  file is never modified.
+  paragraph by paragraph (and table cell by table cell), under the original. It
+  writes `data-*` attributes and uses CSS `::after`, so it survives reading-view
+  virtual scrolling; the source file is never modified.
 - **Restore original (reading view)** — removes every translation attribute.
 - **Translate folder…** — batch translates up to 20 notes, with a cost preflight,
   skip-existing, failure isolation, and a resumable queue.

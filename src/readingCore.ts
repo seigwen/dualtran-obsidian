@@ -27,6 +27,11 @@ export function hashText(text: string): string {
   return `${text.length.toString(36)}-${(hash >>> 0).toString(36)}`;
 }
 
+/** Namespace table-cell keys; a cell can repeat a paragraph's exact text. */
+export function tableCellKey(text: string): string {
+  return hashText(`table\n${text}`);
+}
+
 /** Collapse whitespace so a rendered block and its source segment share a key. */
 export function normalizePlain(text: string): string {
   return text.replace(/\s+/g, " ").trim();
@@ -192,6 +197,22 @@ export class ReadingTranslator {
     const applied = applyResults(plan, complete);
     const map = new Map<string, string>();
     plan.parsed.segments.forEach((segment, index) => {
+      // A table segment carries one translated string per cell. Key each cell
+      // by the textContent Obsidian exposes, so the reading-view post-processor
+      // can find it without relying on the whole table's section text.
+      if (segment.kind === "table") {
+        const translation = applied.translations[index];
+        if (!translation) return;
+        segment.texts.forEach((text, textIndex) => {
+          const translated = translation[textIndex];
+          if (!translated) return;
+          const plain = plainText(text);
+          if (!plain) return;
+          const display = plainText(translated).trim();
+          if (display) map.set(tableCellKey(normalizePlain(plain)), display);
+        });
+        return;
+      }
       if (SKIP_KINDS.has(segment.kind) || segment.texts.length === 0) return;
       const translation = applied.translations[index];
       if (!translation || translation.length === 0) return;

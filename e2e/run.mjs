@@ -48,8 +48,17 @@ const V05_NOTE = [
   "",
 ].join("\n");
 
+const READING_TABLE = [
+  "| Term | Meaning |",
+  "| --- | --- |",
+  "| attention | focus |",
+  "| token | unit |",
+].join("\n");
+
 const READING_NOTE = [
   "# Reading fixture",
+  "",
+  READING_TABLE,
   "",
   ...Array.from({ length: 30 }, (_, index) => `Paragraph ${index} has a unique sentence for the scroll test.`),
   "",
@@ -615,6 +624,13 @@ async function main() {
         css: first ? getComputedStyle(first, "::after").content : null,
         sourceUnchanged: before === after,
         active: plugin.readingView.isActive,
+        table: {
+          count: document.querySelectorAll(".markdown-preview-view table").length,
+          cells: document.querySelectorAll(".markdown-preview-view table th, .markdown-preview-view table td").length,
+          translated: document.querySelectorAll(".markdown-preview-view table th[data-dualtran-tr], .markdown-preview-view table td[data-dualtran-tr]").length,
+          headers: Array.from(document.querySelectorAll(".markdown-preview-view table th")).map((el) => el.textContent || ""),
+          texts: Array.from(document.querySelectorAll(".markdown-preview-view table th[data-dualtran-tr], .markdown-preview-view table td[data-dualtran-tr]")).map((el) => el.dataset.dualtranTr || ""),
+        },
         debug: {
           keys: document.querySelectorAll("[data-dualtran-key]").length,
           sections: document.querySelectorAll(".markdown-preview-view .markdown-preview-section").length,
@@ -636,6 +652,33 @@ async function main() {
     assert(reading.texts.some((text) => String(text).includes("译文")), `reading translation missing: ${JSON.stringify(reading)}`);
     assert(reading.sourceUnchanged, "reading-view translation must never modify the source note");
     assert(reading.active, "reading view must stay active after translation");
+    assert(reading.table.count === 1, `reading view table missing: ${JSON.stringify(reading.table)}`);
+    assert(reading.table.cells >= 6, `reading view table cells missing: ${JSON.stringify(reading.table)}`);
+    assert(reading.table.translated === reading.table.cells, `table cells not translated: ${JSON.stringify(reading.table)}`);
+    assert(reading.table.headers.includes("Term") && reading.table.headers.includes("Meaning"), `table header structure changed: ${JSON.stringify(reading.table)}`);
+    const tableView = await page.evaluate(async () => {
+      const scroller =
+        document.querySelector(".workspace-leaf.mod-active .markdown-preview-view") ||
+        document.querySelector(".markdown-preview-view");
+      const table = scroller ? scroller.querySelector("table") : null;
+      if (!scroller || !table) return { found: false };
+      const scrollerRect = scroller.getBoundingClientRect();
+      const tableRect = table.getBoundingClientRect();
+      scroller.scrollTop += tableRect.top - scrollerRect.top - 80;
+      await new Promise((resolve) => setTimeout(resolve, 500));
+      const cells = Array.from(table.querySelectorAll("th, td"));
+      return {
+        found: true,
+        rect: table.getBoundingClientRect().toJSON(),
+        rows: table.querySelectorAll("tr").length,
+        translated: cells.filter((cell) => cell.dataset.dualtranTr).length,
+        firstCellAfter: cells[0] ? getComputedStyle(cells[0], "::after").content : null,
+      };
+    });
+    assert(tableView.found && tableView.rows >= 3, `table did not render for visual check: ${JSON.stringify(tableView)}`);
+    assert(tableView.translated === reading.table.cells, `table visual check lost translations: ${JSON.stringify(tableView)}`);
+    await page.screenshot({ path: path.join(ARTIFACTS, "reading-table.png") });
+    fs.writeFileSync(path.join(ARTIFACTS, "reading-table.json"), JSON.stringify(tableView, null, 2));
     const firstCalls = mock.requests.length;
     assert(firstCalls > 0, "the first reading-view run did not reach the mock");
 
@@ -676,9 +719,15 @@ async function main() {
       return {
         translations: document.querySelectorAll("[data-dualtran-tr]").length,
         keys: document.querySelectorAll("[data-dualtran-key]").length,
+        left: Array.from(document.querySelectorAll("[data-dualtran-tr]")).map((el) => ({
+          tag: el.tagName,
+          cls: el.className,
+          key: el.dataset.dualtranKey || null,
+          text: (el.textContent || "").slice(0, 40),
+        })),
       };
     });
-    assert(restored.translations === 0, `restore left ${restored.translations} translation attribute(s)`);
+    assert(restored.translations === 0, `restore left ${restored.translations} translation attribute(s): ${JSON.stringify(restored.left)}`);
     fs.writeFileSync(path.join(ARTIFACTS, "reading-view.json"), JSON.stringify({ reading, scrolled, second, restored }, null, 2));
     await page.screenshot({ path: path.join(ARTIFACTS, "reading-view-restored.png") });
 

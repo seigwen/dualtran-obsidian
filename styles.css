@@ -87,6 +87,21 @@
   background: transparent;
 }
 
+/* Table cells need a compact second line, not the paragraph callout block. */
+body .markdown-preview-view th[data-dualtran-tr]::after,
+body .markdown-preview-view td[data-dualtran-tr]::after {
+  display: block;
+  margin: 0.2em 0 0;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  color: var(--text-muted);
+  font-size: 0.86em;
+  line-height: 1.35;
+  white-space: normal;
+}
+
 .dualtran-reading-fab {
   position: fixed;
   right: 24px;
