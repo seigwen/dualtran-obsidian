@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { ReadingCache, ReadingTranslator, hashText, normalizePlain, plainText, type CacheAdapter } from "../../src/readingCore";
+import { ReadingCache, ReadingTranslator, hashText, normalizePlain, plainText, tableCellKey, type CacheAdapter } from "../../src/readingCore";
 
 class MemoryAdapter implements CacheAdapter {
   files = new Map<string, string>();
@@ -61,7 +61,7 @@ describe("ReadingCache", () => {
 });
 
 describe("ReadingTranslator", () => {
-  it("builds a map for translatable segments and skips fences/tables", async () => {
+  it("builds a map for translatable segments and table cells, skipping fences", async () => {
     const calls: string[][] = [];
     const cache = new ReadingCache(new MemoryAdapter(), "cache.json");
     const translator = new ReadingTranslator({
@@ -77,7 +77,9 @@ describe("ReadingTranslator", () => {
     expect(result.map.get(hashText("Title"))).toBe("译:Title");
     expect(result.map.get(hashText("Hello Note and code."))).toBe("译:Hello [[Note]] and `code`.");
     expect(result.map.has(hashText("```js\nconst x = 1;\n```"))).toBe(false);
-    expect(result.translated).toBe(2);
+    expect(result.map.get(tableCellKey("A"))).toBe("译:A");
+    expect(result.map.get(tableCellKey("2"))).toBe("译:2");
+    expect(result.translated).toBe(6);
     expect(result.cacheHits).toBe(0);
   });
 

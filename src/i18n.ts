@@ -97,6 +97,14 @@ export function languageTableKey(preferred: string | undefined | null, available
 }
 
 /**
+ * Build a translator for the host application's language, independent of the
+ * plugin's own `uiLang` override. First-run copy must follow the host.
+ */
+export function createHostTranslator(hostLanguage?: string | null): Translator {
+  return createTranslator(obsidianLocale(hostLanguage || undefined));
+}
+
+/**
  * The language Obsidian itself is running in. Callers pass Obsidian's
  * `getLanguage()` first; this module deliberately imports nothing from the
  * Obsidian API so it stays unit-testable in a plain node environment.

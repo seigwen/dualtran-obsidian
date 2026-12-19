@@ -50,7 +50,7 @@ import {
 } from "./settings";
 import { feedbackEntries, openFeedback } from "./feedback";
 import { createObsidianStorage } from "./storage";
-import { LOCALE_CODES, LOCALE_NAMES, createTranslator, languageTableKey, obsidianLocale, type Translator } from "./i18n";
+import { LOCALE_CODES, LOCALE_NAMES, createHostTranslator, createTranslator, languageTableKey, obsidianLocale, type Translator } from "./i18n";
 import { planNote, applyResults } from "./noteTranslation";
 import { translatableChars } from "./markdown";
 import { buildOutput, outputPath, uniquePath } from "./noteOutput";
@@ -698,9 +698,12 @@ export default class DualTranPlugin extends Plugin {
     if (this.settings.targetLanguage !== "en") return;
     const language = String(getLanguage() || "").toLowerCase();
     if (!language.startsWith("zh")) return;
+    // The host is Chinese, but the plugin UI may be set to English. The
+    // first-run explanation must match the host language, not uiLang.
+    const hostT = createHostTranslator(getLanguage()).t;
     new FirstRunModal({
       app: this.app,
-      t: this.t,
+      t: hostT,
       choose: async (targetLanguage) => {
         this.settings.targetLanguage = targetLanguage;
         this.settings.firstRunDone = true;

@@ -1,5 +1,5 @@
 import { MarkdownView, type App, type MarkdownPostProcessorContext } from "obsidian";
-import { hashText, normalizePlain, type ReadingTranslator } from "./readingCore";
+import { hashText, normalizePlain, tableCellKey, type ReadingTranslator } from "./readingCore";
 
 export { hashText, normalizePlain, plainText, ReadingCache, ReadingTranslator } from "./readingCore";
 export type { CacheAdapter, ReadingResult, ReadingTranslatorDeps } from "./readingCore";
@@ -21,6 +21,7 @@ export class ReadingView {
   private map = new Map<string, string>();
   private abort: AbortController | null = null;
   private pendingRaw = new Set<string>();
+  private generation = 0;
 
   constructor(
     private host: ReadingHost,
@@ -37,6 +38,17 @@ export class ReadingView {
   }
 
   postProcess(el: HTMLElement, ctx: MarkdownPostProcessorContext): void {
+    // A table is handled cell by cell; its textContent is the whole table and
+    // cannot be keyed as one translation unit. The post-processor may also
+    // visit a cell directly, so both entry points are supported.
+    if (el.matches("table, .el-table")) {
+      this.markTable(el);
+      return;
+    }
+    if (el.matches("th, td")) {
+      this.markTableCell(el);
+      return;
+    }
     if (this.shouldSkip(el)) return;
     const info = ctx.getSectionInfo(el);
     if (!info) return;
@@ -56,6 +68,25 @@ export class ReadingView {
       // Do not race the whole-note run; its final applyToRendered covers this.
       if (!this.abort) void this.ensureRaw(raw, key);
     }
+  }
+
+  /** Mark every cell once; translation activation updates them in place. */
+  private markTable(table: HTMLElement): void {
+    table.querySelectorAll<HTMLElement>("th, td").forEach((cell) => this.markTableCell(cell));
+  }
+
+  private markTableCell(cell: HTMLElement): void {
+    const raw = normalizePlain(cell.textContent || "");
+    if (!raw || raw.length > 5000) return;
+    const key = tableCellKey(raw);
+    cell.dataset.dualtranKey = key;
+    if (!this.active) {
+      delete cell.dataset.dualtranTr;
+      return;
+    }
+    const translation = this.map.get(key);
+    if (translation) cell.dataset.dualtranTr = translation;
+    else delete cell.dataset.dualtranTr;
   }
 
   private shouldSkip(el: HTMLElement): boolean {
@@ -90,6 +121,7 @@ export class ReadingView {
   }
 
   async translateCurrentNote(): Promise<void> {
+    const run = ++this.generation;
     const view = this.getReadingView();
     if (!view) {
       this.host.notice(this.host.t("noticeReadingMode"));
@@ -115,7 +147,7 @@ export class ReadingView {
         signal: this.abort.signal,
         onProgress: (done, total) => this.host.updateLoading(this.host.t("loadingNoteProgress", { DONE: done, TOTAL: total })),
       });
-      if (this.abort.signal.aborted) {
+      if (run !== this.generation || this.abort.signal.aborted) {
         this.host.notice(this.host.t("noticeCancelled"));
         return;
       }
@@ -135,16 +167,29 @@ export class ReadingView {
 
   restore(): void {
     this.active = false;
+    this.generation += 1;
     this.abort?.abort();
     this.abort = null;
     this.map.clear();
-    document.querySelectorAll<HTMLElement>("[data-dualtran-key]").forEach((el) => {
-      delete el.dataset.dualtranTr;
-    });
+    this.clearTranslations();
+    // Obsidian can recycle a cached reading-view block after the command
+    // returns; clear again once the virtual scroller has settled.
+    window.setTimeout(() => {
+      if (!this.active) this.clearTranslations();
+    }, 100);
     this.host.notice(this.host.t("noticeReadingRestored"));
   }
 
+  private clearTranslations(): void {
+    document.querySelectorAll<HTMLElement>("[data-dualtran-key]").forEach((el) => {
+      delete el.dataset.dualtranTr;
+    });
+  }
+
   private applyToRendered(): void {
+    // A restore can race an in-flight run's final apply; never resurrect
+    // translations after the user asked for the original reading view.
+    if (!this.active) return;
     document.querySelectorAll<HTMLElement>("[data-dualtran-key]").forEach((el) => {
       const key = el.dataset.dualtranKey;
       if (!key) return;

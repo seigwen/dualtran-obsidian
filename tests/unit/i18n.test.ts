@@ -2,7 +2,7 @@ import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { describe, expect, it } from "vitest";
-import { LOCALE_NAMES, createTranslator, detectLocale, languageTableKey, normalizeTag, obsidianLocale } from "../../src/i18n";
+import { LOCALE_NAMES, createHostTranslator, createTranslator, detectLocale, languageTableKey, normalizeTag, obsidianLocale } from "../../src/i18n";
 import { LOCALE_CODES, LOCALES } from "../../src/i18n.generated";
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "../..");
@@ -45,6 +45,25 @@ describe("createTranslator", () => {
     const { code, t } = createTranslator("xx");
     expect(code).toBe("en");
     expect(t("btnRefresh")).toBe("Refresh");
+  });
+});
+
+describe("first-run host language", () => {
+  it("can use the host language even when the plugin UI uses English", () => {
+    const host = createTranslator("zh-CN");
+    const pluginUi = createTranslator("en");
+    expect(host.code).toBe("zh_CN");
+    expect(pluginUi.code).toBe("en");
+    expect(host.t("firstRunTitle")).not.toBe(pluginUi.t("firstRunTitle"));
+    expect(host.t("firstRunTitle")).toBeTruthy();
+  });
+
+  it("builds the host translator from Obsidian's language, not the UI override", () => {
+    expect(createHostTranslator("zh-CN").code).toBe("zh_CN");
+    expect(createHostTranslator("en-US").code).toBe("en");
+    expect(createHostTranslator("zh-CN").t("firstRunTitle")).not.toBe(
+      createHostTranslator("en-US").t("firstRunTitle")
+    );
   });
 });
 
