@@ -452,6 +452,12 @@
   "settingReadingBubbleDesc": {
     "message": "Olvasási nézetben kis fordítás gomb megjelenítése szöveg kijelölése után (csak asztali gépen; alapértelmezés szerint kikapcsolva)."
   },
+  "settingReadingCopy": {
+    "message": "Fordítás másolása gomb"
+  },
+  "settingReadingCopyDesc": {
+    "message": "Másolás gomb megjelenítése, amikor az olvasó nézetben egy lefordított blokkra mutat az egér (csak asztali verzióban)."
+  },
   "bubbleTranslate": {
     "message": "Kijelölés fordítása"
   },

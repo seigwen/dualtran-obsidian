@@ -452,6 +452,12 @@
   "settingReadingBubbleDesc": {
     "message": "I lesevisning, vis en liten oversett-knapp etter at du har merket tekst (kun skrivebord; av som standard)."
   },
+  "settingReadingCopy": {
+    "message": "Kopier oversettelse-knapp"
+  },
+  "settingReadingCopyDesc": {
+    "message": "Viser en kopieringsknapp når du holder musepekeren over en oversatt blokk i lesevisning (kun Desktop)."
+  },
   "bubbleTranslate": {
     "message": "Oversett utvalg"
   },

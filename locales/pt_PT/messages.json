@@ -452,6 +452,12 @@
   "settingReadingBubbleDesc": {
     "message": "Na vista de leitura, mostrar um pequeno botão de tradução após selecionar texto (apenas no computador; desativado por predefinição)."
   },
+  "settingReadingCopy": {
+    "message": "Botão de copiar tradução"
+  },
+  "settingReadingCopyDesc": {
+    "message": "Mostra um botão de copiar ao passar o rato sobre um bloco traduzido na vista de leitura (apenas no DualTran para computador)."
+  },
   "bubbleTranslate": {
     "message": "Traduzir seleção"
   },

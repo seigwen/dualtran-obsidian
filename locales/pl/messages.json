@@ -452,6 +452,12 @@
   "settingReadingBubbleDesc": {
     "message": "W widoku czytania pokazuj mały przycisk tłumaczenia po zaznaczeniu tekstu (tylko komputer; domyślnie wyłączone)."
   },
+  "settingReadingCopy": {
+    "message": "Przycisk kopiowania tłumaczenia"
+  },
+  "settingReadingCopyDesc": {
+    "message": "Pokazuje przycisk kopiowania po najechaniu na przetłumaczony blok w widoku czytania (tylko wersja desktopowa)."
+  },
   "bubbleTranslate": {
     "message": "Przetłumacz zaznaczenie"
   },

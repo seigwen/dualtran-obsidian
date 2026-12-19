@@ -452,6 +452,12 @@
   "settingReadingBubbleDesc": {
     "message": "Trong chế độ đọc, hiển thị nút dịch nhỏ sau khi bạn chọn văn bản (chỉ trên máy tính; mặc định tắt)."
   },
+  "settingReadingCopy": {
+    "message": "Nút sao chép bản dịch"
+  },
+  "settingReadingCopyDesc": {
+    "message": "Hiển thị nút sao chép khi di chuột qua khối đã dịch trong chế độ đọc (chỉ trên máy tính)."
+  },
   "bubbleTranslate": {
     "message": "Dịch văn bản đã chọn"
   },

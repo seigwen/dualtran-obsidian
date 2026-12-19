@@ -69,6 +69,7 @@ import { parseGlossary, serializeGlossary } from "./glossary";
 import { scanConsistency } from "./consistency";
 import { BatchTranslateModal, type BatchPreview } from "./ui/batchModal";
 import { SelectionBubble } from "./ui/selectionBubble";
+import { ReadingCopyButton } from "./ui/readingCopy";
 import { ReviewPromptModal } from "./ui/reviewModal";
 import { shouldShowReviewPrompt } from "./review";
 import { TranslationIndex, staleStatus } from "./translationIndex";
@@ -115,6 +116,7 @@ export default class DualTranPlugin extends Plugin {
   private batchRunning = false;
   private translationIndex!: TranslationIndex;
   private selectionBubble!: SelectionBubble;
+  private readingCopy!: ReadingCopyButton;
   private staleNotified = new Set<string>();
   private hashCache = new Map<string, string>();
   private reviewPromptShowing = false;
@@ -199,13 +201,29 @@ export default class DualTranPlugin extends Plugin {
       translate: (text, signal) => this.translateSelectionText(text, signal),
     });
     this.selectionBubble.mount();
+    this.readingCopy = new ReadingCopyButton({
+      app: this.app,
+      t: this.t,
+      enabled: () => this.settings.readingCopyButton,
+      notice: (text) => this.notice(text),
+    });
+    this.readingCopy.mount();
 
     this.addSettingTab(new DualTranSettingTab(this.app, this));
     this.registerCommands();
     this.addRibbonIcon("languages", this.t("ribbonTooltip"), (event: MouseEvent) => this.openRibbonMenu(event));
-    this.registerEvent(this.app.workspace.on("layout-change", () => this.updateReadingFab()));
-    this.registerEvent(this.app.workspace.on("active-leaf-change", () => this.updateReadingFab()));
-    this.registerEvent(this.app.workspace.on("file-open", () => this.updateReadingFab()));
+    this.registerEvent(this.app.workspace.on("layout-change", () => {
+      this.updateReadingFab();
+      this.readingCopy?.hide();
+    }));
+    this.registerEvent(this.app.workspace.on("active-leaf-change", () => {
+      this.updateReadingFab();
+      this.readingCopy?.hide();
+    }));
+    this.registerEvent(this.app.workspace.on("file-open", () => {
+      this.updateReadingFab();
+      this.readingCopy?.hide();
+    }));
     this.registerEvent(
       this.app.workspace.on("file-open", (file) => {
         if (file) void this.notifyStale(file);
@@ -227,6 +245,7 @@ export default class DualTranPlugin extends Plugin {
     this.readingFab?.remove();
     this.readingFab = null;
     this.selectionBubble?.destroy();
+    this.readingCopy?.destroy();
   }
 
   /** Body class drives the four `::after` styles in styles.css. */
@@ -264,9 +283,18 @@ export default class DualTranPlugin extends Plugin {
   }
 
   private toggleReadingTranslation(): void {
-    if (this.readingView.isActive) this.readingView.restore();
-    else void this.readingView.translateCurrentNote();
+    if (this.readingView.isActive) {
+      this.readingView.restore();
+      this.readingCopy?.hide();
+    } else {
+      void this.readingView.translateCurrentNote();
+    }
     window.setTimeout(() => this.updateReadingFab(), 100);
+  }
+
+  /** Re-read the copy-button setting after the settings pane changes it. */
+  refreshReadingCopy(): void {
+    this.readingCopy?.refresh();
   }
 
   /**
@@ -1606,6 +1634,17 @@ class DualTranSettingTab extends PluginSettingTab {
           settings.readingButton = value;
           await this.plugin.saveSettings();
           this.plugin.updateReadingFab();
+        })
+      );
+
+    new Setting(containerEl)
+      .setName(this.plugin.t("settingReadingCopy"))
+      .setDesc(this.plugin.t("settingReadingCopyDesc"))
+      .addToggle((toggle) =>
+        toggle.setValue(settings.readingCopyButton).onChange(async (value) => {
+          settings.readingCopyButton = value;
+          await this.plugin.saveSettings();
+          this.plugin.refreshReadingCopy();
         })
       );
 

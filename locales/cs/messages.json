@@ -452,6 +452,12 @@
   "settingReadingBubbleDesc": {
     "message": "V zobrazení pro čtení zobrazit po výběru textu malé tlačítko překladu (pouze desktop; ve výchozím nastavení vypnuto)."
   },
+  "settingReadingCopy": {
+    "message": "Tlačítko Kopírovat překlad"
+  },
+  "settingReadingCopyDesc": {
+    "message": "Zobrazí tlačítko kopírování při najetí na přeložený blok v režimu čtení (pouze desktop)."
+  },
   "bubbleTranslate": {
     "message": "Přeložit výběr"
   },

@@ -91,3 +91,11 @@ describe("v0.5 settings", () => {
     expect(settings.noteOutputMode).toBe("bilingual");
   });
 });
+
+describe("v0.11 reading copy", () => {
+  it("defaults the copy button on and keeps a valid boolean", () => {
+    expect(DEFAULT_SETTINGS.readingCopyButton).toBe(true);
+    expect(sanitizeSettings({ readingCopyButton: false }).readingCopyButton).toBe(false);
+    expect(sanitizeSettings({ readingCopyButton: "no" }).readingCopyButton).toBe(true);
+  });
+});

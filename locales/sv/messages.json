@@ -452,6 +452,12 @@
   "settingReadingBubbleDesc": {
     "message": "I läsningsvyn, visa en liten översättningsknapp efter att du markerat text (endast skrivbord; av som standard)."
   },
+  "settingReadingCopy": {
+    "message": "Kopiera översättning-knapp"
+  },
+  "settingReadingCopyDesc": {
+    "message": "Visa en kopieringsknapp när du för muspekaren över ett översatt block i läsvyn (endast dator)."
+  },
   "bubbleTranslate": {
     "message": "Översätt markering"
   },

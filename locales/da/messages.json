@@ -452,6 +452,12 @@
   "settingReadingBubbleDesc": {
     "message": "I læsevisning vises en lille oversæt-knap, når du markerer tekst (kun desktop; slået fra som standard)."
   },
+  "settingReadingCopy": {
+    "message": "Kopiér-oversættelse-knap"
+  },
+  "settingReadingCopyDesc": {
+    "message": "Vis en kopier-knap, når man holder musen over en oversat blok i læsevisning (kun desktop)."
+  },
   "bubbleTranslate": {
     "message": "Oversæt markering"
   },

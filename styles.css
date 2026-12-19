@@ -180,6 +180,50 @@ body .markdown-preview-view td[data-dualtran-tr]::after {
   }
 }
 
+.dualtran-clipboard-fallback {
+  position: fixed;
+  left: 0;
+  top: 0;
+  opacity: 0;
+  pointer-events: none;
+}
+
+/* v0.11 reading copy: one fixed overlay, never injected into virtualized blocks */
+.dualtran-reading-copy {
+  position: fixed;
+  z-index: calc(var(--layer-popover) - 1);
+  display: none;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 24px;
+  border: 1px solid var(--background-modifier-border);
+  border-radius: 6px;
+  background: var(--background-secondary);
+  color: var(--text-muted);
+  box-shadow: 0 2px 6px rgb(0 0 0 / 18%);
+  cursor: pointer;
+  opacity: 0;
+  transition: opacity 120ms ease, color 120ms ease, background 120ms ease;
+}
+
+.dualtran-reading-copy.is-visible {
+  display: flex;
+  opacity: 1;
+}
+
+.dualtran-reading-copy:hover,
+.dualtran-reading-copy:focus-visible {
+  background: var(--background-modifier-hover);
+  color: var(--text-normal);
+  outline: none;
+}
+
+.dualtran-reading-copy svg {
+  width: 14px;
+  height: 14px;
+}
+
 /* v0.8 selection bubble (reading view, desktop, opt-in) */
 .dualtran-selection-bubble {
   position: fixed;

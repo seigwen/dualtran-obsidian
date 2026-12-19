@@ -452,6 +452,12 @@
   "settingReadingBubbleDesc": {
     "message": "In der Leseansicht nach der Textauswahl eine kleine Übersetzungsschaltfläche anzeigen (nur Desktop; standardmäßig aus)."
   },
+  "settingReadingCopy": {
+    "message": "Schaltfläche zum Kopieren der Übersetzung"
+  },
+  "settingReadingCopyDesc": {
+    "message": "Zeigt eine Kopierschaltfläche beim Überfahren eines übersetzten Blocks in der Leseansicht (nur Desktop)."
+  },
   "bubbleTranslate": {
     "message": "Auswahl übersetzen"
   },

@@ -452,6 +452,12 @@
   "settingReadingBubbleDesc": {
     "message": "No modo de leitura, mostra um pequeno botão de tradução após selecionar texto (apenas desktop; desativado por padrão)."
   },
+  "settingReadingCopy": {
+    "message": "Botão de copiar tradução"
+  },
+  "settingReadingCopyDesc": {
+    "message": "Exibe um botão de copiar ao passar o mouse sobre um bloco traduzido no modo de leitura (somente desktop)."
+  },
   "bubbleTranslate": {
     "message": "Traduzir seleção"
   },

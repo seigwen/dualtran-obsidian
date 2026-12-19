@@ -452,6 +452,12 @@
   "settingReadingBubbleDesc": {
     "message": "읽기 보기에서 텍스트를 선택하면 작은 번역 버튼을 표시합니다 (데스크톱 전용, 기본값 꺼짐)."
   },
+  "settingReadingCopy": {
+    "message": "번역 복사 버튼"
+  },
+  "settingReadingCopyDesc": {
+    "message": "읽기 보기에서 번역된 블록 위에 마우스를 올릴 때 복사 버튼을 표시합니다(데스크톱 전용)."
+  },
   "bubbleTranslate": {
     "message": "선택 항목 번역"
   },

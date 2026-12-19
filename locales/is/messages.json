@@ -452,6 +452,12 @@
   "settingReadingBubbleDesc": {
     "message": "Í lestrarsýn, sýndu litla þýðingarhnapp eftir að þú velur texta (aðeins á tölvu; slökkt sjálfgefið)."
   },
+  "settingReadingCopy": {
+    "message": "Afrita þýðingarhnapp"
+  },
+  "settingReadingCopyDesc": {
+    "message": "Birta afritunarhnapp þegar músarbendill er yfir þýddum blokk í lesham (aðeins fyrir tölvu)."
+  },
   "bubbleTranslate": {
     "message": "Þýða val"
   },

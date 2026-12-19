@@ -452,6 +452,12 @@
   "settingReadingBubbleDesc": {
     "message": "בתצוגת קריאה, הצג כפתור תרגום קטן לאחר בחירת טקסט (שולחני בלבד; כבוי כברירת מחדל)."
   },
+  "settingReadingCopy": {
+    "message": "כפתור העתקת תרגום"
+  },
+  "settingReadingCopyDesc": {
+    "message": "הצג כפתור העתקה בעת ריחוף מעל בלוק מתורגם בתצוגת קריאה (שולחן עבודה בלבד)."
+  },
   "bubbleTranslate": {
     "message": "תרגם בחירה"
   },

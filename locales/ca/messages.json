@@ -452,6 +452,12 @@
   "settingReadingBubbleDesc": {
     "message": "A la vista de lectura, mostra un petit botó de traducció després de seleccionar text (només escriptori; desactivat per defecte)."
   },
+  "settingReadingCopy": {
+    "message": "Botó de copiar la traducció"
+  },
+  "settingReadingCopyDesc": {
+    "message": "Mostra un botó de copiar quan es passa el cursor sobre un bloc traduït a la vista de lectura (només a l'escriptori)."
+  },
   "bubbleTranslate": {
     "message": "Tradueix la selecció"
   },

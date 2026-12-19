@@ -452,6 +452,12 @@
   "settingReadingBubbleDesc": {
     "message": "Okuma görünümünde, metin seçtikten sonra küçük bir çeviri düğmesi göster (yalnızca masaüstü; varsayılan olarak kapalı)."
   },
+  "settingReadingCopy": {
+    "message": "Çeviriyi kopyala düğmesi"
+  },
+  "settingReadingCopyDesc": {
+    "message": "Okuma görünümünde çevrilmiş bir bloğun üzerine gelindiğinde kopyala düğmesi gösterilir (yalnızca masaüstü)."
+  },
   "bubbleTranslate": {
     "message": "Seçimi çevir"
   },

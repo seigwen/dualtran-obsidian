@@ -452,6 +452,12 @@
   "settingReadingBubbleDesc": {
     "message": "リーディングビューでテキストを選択すると小さな翻訳ボタンを表示します（デスクトップのみ、デフォルトはオフ）。"
   },
+  "settingReadingCopy": {
+    "message": "翻訳をコピーするボタン"
+  },
+  "settingReadingCopyDesc": {
+    "message": "閲覧ビューで翻訳ブロックにカーソルを合わせたときにコピーボタンを表示します（デスクトップのみ）。"
+  },
   "bubbleTranslate": {
     "message": "選択範囲を翻訳"
   },
