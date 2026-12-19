@@ -8,7 +8,7 @@
  * unit-testable; the post-processor lives in `readingMode.ts`.
  */
 import type { TextTranslation } from "./bridge";
-import { applyResults, planNote } from "./noteTranslation";
+import { applyResults, planNote, type NotePlan } from "./noteTranslation";
 import { parseNote, protectInline, restoreInline, type Segment } from "./markdown";
 
 export interface CacheAdapter {
@@ -122,6 +122,7 @@ export interface ReadingTranslatorDeps {
       preservePlaceholders?: boolean;
       signal?: AbortSignal;
       onProgress?: (done: number, total: number) => void;
+      onUnitResult?: (index: number, result: TextTranslation) => void;
     }
   ) => Promise<TextTranslation[]>;
   targetLanguage: () => string;
@@ -146,6 +147,9 @@ const SKIP_KINDS = new Set<Segment["kind"]>([
   "calloutMarker",
 ]);
 
+/** Long Google notes are sent in batches so completed batches can render. */
+export const READING_CHUNK_SIZE = 20;
+
 export class ReadingTranslator {
   constructor(private deps: ReadingTranslatorDeps) {}
 
@@ -157,12 +161,83 @@ export class ReadingTranslator {
     return hashText(`${this.deps.targetLanguage()}\n${original}`);
   }
 
+  /** Restore one segment only when every item has a successful result. */
+  private segmentTranslations(
+    plan: NotePlan,
+    itemIndexes: number[],
+    results: Array<TextTranslation | null>
+  ): string[] | null {
+    const translations: string[] = [];
+    for (const itemIndex of itemIndexes) {
+      const result = results[itemIndex];
+      if (!result || !result.ok) return null;
+      const item = plan.items[itemIndex];
+      const restored = restoreInline(result.text, item.placeholders);
+      if (!restored.ok) return null;
+      translations.push(restored.text);
+    }
+    return translations;
+  }
+
+  /** Add one segment's display entries to a reading map. */
+  private appendSegmentMap(
+    map: Map<string, string>,
+    plan: NotePlan,
+    segmentIndex: number,
+    translations: string[]
+  ): void {
+    const segment = plan.parsed.segments[segmentIndex];
+    if (segment.kind === "table") {
+      segment.texts.forEach((text, textIndex) => {
+        const translated = translations[textIndex];
+        if (!translated) return;
+        const plain = plainText(text);
+        if (!plain) return;
+        const display = plainText(translated).trim();
+        if (display) map.set(tableCellKey(normalizePlain(plain)), display);
+      });
+      return;
+    }
+    if (SKIP_KINDS.has(segment.kind) || translations.length === 0) return;
+    const display = translations.join("\n").trim();
+    if (!display) return;
+    const plain = segment.texts.map((text) => plainText(text)).join(" ");
+    map.set(hashText(normalizePlain(plain)), display);
+  }
+
   /** Translate a whole note, reusing the persistent cache per source unit. */
-  async translate(source: string, options: { signal?: AbortSignal; onProgress?: (done: number, total: number) => void } = {}): Promise<ReadingResult> {
+  async translate(
+    source: string,
+    options: {
+      signal?: AbortSignal;
+      onProgress?: (done: number, total: number) => void;
+      /** Called with completed segments while the rest of the note is in flight. */
+      onPartial?: (map: Map<string, string>, done: number, total: number) => void;
+    } = {}
+  ): Promise<ReadingResult> {
     const plan = planNote(source);
     const results: Array<TextTranslation | null> = plan.items.map(() => null);
     const pending: Array<{ index: number; item: (typeof plan.items)[number]; key: string }> = [];
+    const itemsBySegment: number[][] = plan.parsed.segments.map(() => []);
+    plan.items.forEach((item, index) => itemsBySegment[item.segmentIndex].push(index));
+    const partialMap = new Map<string, string>();
+    const completedSegments = new Set<number>();
     let cacheHits = 0;
+    const total = plan.items.length;
+
+    const refreshSegment = (segmentIndex: number): void => {
+      if (completedSegments.has(segmentIndex)) return;
+      const translations = this.segmentTranslations(plan, itemsBySegment[segmentIndex], results);
+      if (!translations) return;
+      this.appendSegmentMap(partialMap, plan, segmentIndex, translations);
+      completedSegments.add(segmentIndex);
+    };
+
+    const emitPartial = (): void => {
+      const done = results.reduce((count, result) => count + (result === null ? 0 : 1), 0);
+      options.onProgress?.(done, total);
+      options.onPartial?.(partialMap, done, total);
+    };
 
     plan.items.forEach((item, index) => {
       const key = this.cacheKey(item.original);
@@ -175,51 +250,49 @@ export class ReadingTranslator {
       }
     });
 
-    if (pending.length > 0) {
+    // Cached segments can show immediately, before any request is made.
+    itemsBySegment.forEach((_items, segmentIndex) => refreshSegment(segmentIndex));
+    emitPartial();
+
+    for (let offset = 0; offset < pending.length; offset += READING_CHUNK_SIZE) {
+      const chunk = pending.slice(offset, offset + READING_CHUNK_SIZE);
       const translated = await this.deps.translateTexts(
-        pending.map((entry) => entry.item.protectedText),
+        chunk.map((entry) => entry.item.protectedText),
         {
           preservePlaceholders: true,
           signal: options.signal,
-          onProgress: (done) => {
-            options.onProgress?.(cacheHits + done, plan.items.length);
+          onUnitResult: (index, result) => {
+            const entry = chunk[index];
+            if (!entry) return;
+            results[entry.index] = result;
+            if (result.ok) this.deps.cache.set(entry.key, result.text);
+            refreshSegment(entry.item.segmentIndex);
+            emitPartial();
           },
         }
       );
-      pending.forEach((entry, index) => {
-        const result = translated[index];
-        results[entry.index] = result ?? { ok: false, text: entry.item.original, error: "missing result" };
-        if (result?.ok) this.deps.cache.set(entry.key, result.text);
+      chunk.forEach((entry, index) => {
+        if (results[entry.index] !== null) return;
+        const result = translated[index] ?? {
+          ok: false,
+          text: entry.item.original,
+          error: "missing result",
+        };
+        results[entry.index] = result;
+        if (result.ok) this.deps.cache.set(entry.key, result.text);
+        refreshSegment(entry.item.segmentIndex);
       });
+      emitPartial();
     }
 
-    const complete = results.map((result) => result ?? { ok: false, text: "", error: "missing result" });
+    const complete = results.map((result) =>
+      result ?? { ok: false, text: "", error: "missing result" }
+    );
     const applied = applyResults(plan, complete);
     const map = new Map<string, string>();
     plan.parsed.segments.forEach((segment, index) => {
-      // A table segment carries one translated string per cell. Key each cell
-      // by the textContent Obsidian exposes, so the reading-view post-processor
-      // can find it without relying on the whole table's section text.
-      if (segment.kind === "table") {
-        const translation = applied.translations[index];
-        if (!translation) return;
-        segment.texts.forEach((text, textIndex) => {
-          const translated = translation[textIndex];
-          if (!translated) return;
-          const plain = plainText(text);
-          if (!plain) return;
-          const display = plainText(translated).trim();
-          if (display) map.set(tableCellKey(normalizePlain(plain)), display);
-        });
-        return;
-      }
-      if (SKIP_KINDS.has(segment.kind) || segment.texts.length === 0) return;
-      const translation = applied.translations[index];
-      if (!translation || translation.length === 0) return;
-      const display = translation.join("\n").trim();
-      if (!display) return;
-      const plain = segment.texts.map((text) => plainText(text)).join(" ");
-      map.set(hashText(normalizePlain(plain)), display);
+      const translations = applied.translations[index];
+      if (translations) this.appendSegmentMap(map, plan, index, translations);
     });
 
     return {
@@ -227,7 +300,7 @@ export class ReadingTranslator {
       translated: map.size,
       failed: applied.failedSegments,
       cacheHits,
-      total: plan.items.length,
+      total,
     };
   }
 
