@@ -38,6 +38,13 @@ export class ReadingView {
   }
 
   postProcess(el: HTMLElement, ctx: MarkdownPostProcessorContext): void {
+    // Obsidian wraps a callout in an .el-div and does not post-process its
+    // plain <p> children separately. Mark the callout content blocks here so
+    // the title/icon/callout container stay untouched.
+    if (el.matches(".callout") || el.querySelector(".callout")) {
+      this.postProcessCallout(el);
+      return;
+    }
     // A table is handled cell by cell; its textContent is the whole table and
     // cannot be keyed as one translation unit. The post-processor may also
     // visit a cell directly, so both entry points are supported.
@@ -87,6 +94,40 @@ export class ReadingView {
     const translation = this.map.get(key);
     if (translation) cell.dataset.dualtranTr = translation;
     else delete cell.dataset.dualtranTr;
+  }
+
+  /** Mark callout content blocks, never the title or the callout container. */
+  private postProcessCallout(root: HTMLElement): void {
+    root.querySelectorAll<HTMLElement>(".callout-content").forEach((content) => {
+      content.querySelectorAll<HTMLElement>("table, .el-table").forEach((table) => this.markTable(table));
+      content.querySelectorAll<HTMLElement>("p, li, h1, h2, h3, h4, h5, h6").forEach((block) => {
+        if (block.closest("table")) return;
+        if (block.closest(".callout-title")) return;
+        this.markCalloutBlock(block);
+      });
+    });
+  }
+
+  private markCalloutBlock(el: HTMLElement): void {
+    const raw = normalizePlain(el.textContent || "");
+    if (!raw || raw.length > 5000) return;
+    const target = this.translator.targetLanguage();
+    if (target.toLowerCase().startsWith("zh")) {
+      const cjk = (raw.match(/[\u4e00-\u9fff]/g) || []).length;
+      if (cjk / raw.length > 0.3) return;
+    }
+    const key = hashText(raw);
+    const known = el.dataset.dualtranKey === key;
+    el.dataset.dualtranKey = key;
+    if (!this.active) return;
+    const translation = this.map.get(key);
+    if (translation) el.dataset.dualtranTr = translation;
+    else {
+      delete el.dataset.dualtranTr;
+      // The whole-note map may key callout prose as a quote segment; fall back
+      // to on-demand translation when the rendered text differs.
+      if (!known && !this.abort) void this.ensureRaw(raw, key);
+    }
   }
 
   private shouldSkip(el: HTMLElement): boolean {
