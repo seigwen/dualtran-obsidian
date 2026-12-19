@@ -230,6 +230,9 @@
   "btnCopyFailed": {
     "message": "Kopiranje nije uspelo"
   },
+  "btnCopyTable": {
+    "message": "Копирај превод табеле"
+  },
   "btnClose": {
     "message": "Zatvori"
   },

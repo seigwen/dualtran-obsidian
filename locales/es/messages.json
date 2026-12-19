@@ -230,6 +230,9 @@
   "btnCopyFailed": {
     "message": "Error al copiar"
   },
+  "btnCopyTable": {
+    "message": "Copiar traducción de la tabla"
+  },
   "btnClose": {
     "message": "Cerrar"
   },

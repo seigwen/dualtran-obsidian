@@ -230,6 +230,9 @@
   "btnCopyFailed": {
     "message": "Kopírování selhalo"
   },
+  "btnCopyTable": {
+    "message": "Kopírovat překlad tabulky"
+  },
   "btnClose": {
     "message": "Zavřít"
   },

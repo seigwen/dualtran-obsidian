@@ -233,6 +233,9 @@ export const LOCALES: Record<string, LocaleCatalogue> = {
     "btnCopyFailed": {
       "message": "Kopiëring het misluk"
     },
+    "btnCopyTable": {
+      "message": "Kopieer tabelvertaling"
+    },
     "btnClose": {
       "message": "Sluit"
     },
@@ -759,6 +762,9 @@ export const LOCALES: Record<string, LocaleCatalogue> = {
     },
     "btnCopyFailed": {
       "message": "فشل النسخ"
+    },
+    "btnCopyTable": {
+      "message": "نسخ ترجمة الجدول"
     },
     "btnClose": {
       "message": "إغلاق"
@@ -1287,6 +1293,9 @@ export const LOCALES: Record<string, LocaleCatalogue> = {
     "btnCopyFailed": {
       "message": "No s'ha pogut copiar"
     },
+    "btnCopyTable": {
+      "message": "Copia la traducció de la taula"
+    },
     "btnClose": {
       "message": "Tanca"
     },
@@ -1813,6 +1822,9 @@ export const LOCALES: Record<string, LocaleCatalogue> = {
     },
     "btnCopyFailed": {
       "message": "Kopírování selhalo"
+    },
+    "btnCopyTable": {
+      "message": "Kopírovat překlad tabulky"
     },
     "btnClose": {
       "message": "Zavřít"
@@ -2341,6 +2353,9 @@ export const LOCALES: Record<string, LocaleCatalogue> = {
     "btnCopyFailed": {
       "message": "Kopiering mislykkedes"
     },
+    "btnCopyTable": {
+      "message": "Kopier tabeloversættelse"
+    },
     "btnClose": {
       "message": "Luk"
     },
@@ -2867,6 +2882,9 @@ export const LOCALES: Record<string, LocaleCatalogue> = {
     },
     "btnCopyFailed": {
       "message": "Kopieren fehlgeschlagen"
+    },
+    "btnCopyTable": {
+      "message": "Tabellenübersetzung kopieren"
     },
     "btnClose": {
       "message": "Schließen"
@@ -3395,6 +3413,9 @@ export const LOCALES: Record<string, LocaleCatalogue> = {
     "btnCopyFailed": {
       "message": "Η αντιγραφή απέτυχε"
     },
+    "btnCopyTable": {
+      "message": "Αντιγραφή μετάφρασης πίνακα"
+    },
     "btnClose": {
       "message": "Κλείσιμο"
     },
@@ -3921,6 +3942,9 @@ export const LOCALES: Record<string, LocaleCatalogue> = {
     },
     "btnCopyFailed": {
       "message": "Copy failed"
+    },
+    "btnCopyTable": {
+      "message": "Copy table translation"
     },
     "btnClose": {
       "message": "Close"
@@ -4449,6 +4473,9 @@ export const LOCALES: Record<string, LocaleCatalogue> = {
     "btnCopyFailed": {
       "message": "Error al copiar"
     },
+    "btnCopyTable": {
+      "message": "Copiar traducción de la tabla"
+    },
     "btnClose": {
       "message": "Cerrar"
     },
@@ -4975,6 +5002,9 @@ export const LOCALES: Record<string, LocaleCatalogue> = {
     },
     "btnCopyFailed": {
       "message": "کپی ناموفق بود"
+    },
+    "btnCopyTable": {
+      "message": "کپی ترجمه جدول"
     },
     "btnClose": {
       "message": "بستن"
@@ -5503,6 +5533,9 @@ export const LOCALES: Record<string, LocaleCatalogue> = {
     "btnCopyFailed": {
       "message": "Kopiointi epäonnistui"
     },
+    "btnCopyTable": {
+      "message": "Kopioi taulukkokäännös"
+    },
     "btnClose": {
       "message": "Sulje"
     },
@@ -6029,6 +6062,9 @@ export const LOCALES: Record<string, LocaleCatalogue> = {
     },
     "btnCopyFailed": {
       "message": "Échec de la copie"
+    },
+    "btnCopyTable": {
+      "message": "Copier la traduction du tableau"
     },
     "btnClose": {
       "message": "Fermer"
@@ -6557,6 +6593,9 @@ export const LOCALES: Record<string, LocaleCatalogue> = {
     "btnCopyFailed": {
       "message": "ההעתקה נכשלה"
     },
+    "btnCopyTable": {
+      "message": "העתק את תרגום הטבלה"
+    },
     "btnClose": {
       "message": "סגירה"
     },
@@ -7083,6 +7122,9 @@ export const LOCALES: Record<string, LocaleCatalogue> = {
     },
     "btnCopyFailed": {
       "message": "कॉपी विफल"
+    },
+    "btnCopyTable": {
+      "message": "टेबल अनुवाद कॉपी करें"
     },
     "btnClose": {
       "message": "बंद करें"
@@ -7611,6 +7653,9 @@ export const LOCALES: Record<string, LocaleCatalogue> = {
     "btnCopyFailed": {
       "message": "Kopiranje nije uspjelo"
     },
+    "btnCopyTable": {
+      "message": "Kopiraj prijevod tablice"
+    },
     "btnClose": {
       "message": "Zatvori"
     },
@@ -8137,6 +8182,9 @@ export const LOCALES: Record<string, LocaleCatalogue> = {
     },
     "btnCopyFailed": {
       "message": "Másolás sikertelen"
+    },
+    "btnCopyTable": {
+      "message": "Tábla fordításának másolása"
     },
     "btnClose": {
       "message": "Bezárás"
@@ -8665,6 +8713,9 @@ export const LOCALES: Record<string, LocaleCatalogue> = {
     "btnCopyFailed": {
       "message": "Afritun mistókst"
     },
+    "btnCopyTable": {
+      "message": "Afrita töfluyfþýðingu"
+    },
     "btnClose": {
       "message": "Loka"
     },
@@ -9191,6 +9242,9 @@ export const LOCALES: Record<string, LocaleCatalogue> = {
     },
     "btnCopyFailed": {
       "message": "Copia non riuscita"
+    },
+    "btnCopyTable": {
+      "message": "Copia traduzione tabella"
     },
     "btnClose": {
       "message": "Chiudi"
@@ -9719,6 +9773,9 @@ export const LOCALES: Record<string, LocaleCatalogue> = {
     "btnCopyFailed": {
       "message": "コピー失敗"
     },
+    "btnCopyTable": {
+      "message": "表の翻訳をコピー"
+    },
     "btnClose": {
       "message": "閉じる"
     },
@@ -10245,6 +10302,9 @@ export const LOCALES: Record<string, LocaleCatalogue> = {
     },
     "btnCopyFailed": {
       "message": "복사 실패"
+    },
+    "btnCopyTable": {
+      "message": "표 번역 복사"
     },
     "btnClose": {
       "message": "닫기"
@@ -10773,6 +10833,9 @@ export const LOCALES: Record<string, LocaleCatalogue> = {
     "btnCopyFailed": {
       "message": "Kopēšana neizdevās"
     },
+    "btnCopyTable": {
+      "message": "Kopēt tabulas tulkojumu"
+    },
     "btnClose": {
       "message": "Aizvērt"
     },
@@ -11299,6 +11362,9 @@ export const LOCALES: Record<string, LocaleCatalogue> = {
     },
     "btnCopyFailed": {
       "message": "Kopiëren mislukt"
+    },
+    "btnCopyTable": {
+      "message": "Tabelvertaling kopiëren"
     },
     "btnClose": {
       "message": "Sluiten"
@@ -11827,6 +11893,9 @@ export const LOCALES: Record<string, LocaleCatalogue> = {
     "btnCopyFailed": {
       "message": "Kopiering mislyktes"
     },
+    "btnCopyTable": {
+      "message": "Kopier tabelloversettelse"
+    },
     "btnClose": {
       "message": "Lukk"
     },
@@ -12353,6 +12422,9 @@ export const LOCALES: Record<string, LocaleCatalogue> = {
     },
     "btnCopyFailed": {
       "message": "Kopiowanie nie powiodło się"
+    },
+    "btnCopyTable": {
+      "message": "Kopiuj tłumaczenie tabeli"
     },
     "btnClose": {
       "message": "Zamknij"
@@ -12881,6 +12953,9 @@ export const LOCALES: Record<string, LocaleCatalogue> = {
     "btnCopyFailed": {
       "message": "Falha ao copiar"
     },
+    "btnCopyTable": {
+      "message": "Copiar tradução da tabela"
+    },
     "btnClose": {
       "message": "Fechar"
     },
@@ -13407,6 +13482,9 @@ export const LOCALES: Record<string, LocaleCatalogue> = {
     },
     "btnCopyFailed": {
       "message": "Falha ao copiar"
+    },
+    "btnCopyTable": {
+      "message": "Copiar tradução da tabela"
     },
     "btnClose": {
       "message": "Fechar"
@@ -13935,6 +14013,9 @@ export const LOCALES: Record<string, LocaleCatalogue> = {
     "btnCopyFailed": {
       "message": "Copierea a eșuat"
     },
+    "btnCopyTable": {
+      "message": "Copiază traducerea tabelului"
+    },
     "btnClose": {
       "message": "Închide"
     },
@@ -14461,6 +14542,9 @@ export const LOCALES: Record<string, LocaleCatalogue> = {
     },
     "btnCopyFailed": {
       "message": "Не удалось скопировать"
+    },
+    "btnCopyTable": {
+      "message": "Копировать перевод таблицы"
     },
     "btnClose": {
       "message": "Закрыть"
@@ -14989,6 +15073,9 @@ export const LOCALES: Record<string, LocaleCatalogue> = {
     "btnCopyFailed": {
       "message": "Kopiranje ni uspelo"
     },
+    "btnCopyTable": {
+      "message": "Kopiraj prevod tabele"
+    },
     "btnClose": {
       "message": "Zapri"
     },
@@ -15515,6 +15602,9 @@ export const LOCALES: Record<string, LocaleCatalogue> = {
     },
     "btnCopyFailed": {
       "message": "Kopiranje nije uspelo"
+    },
+    "btnCopyTable": {
+      "message": "Копирај превод табеле"
     },
     "btnClose": {
       "message": "Zatvori"
@@ -16043,6 +16133,9 @@ export const LOCALES: Record<string, LocaleCatalogue> = {
     "btnCopyFailed": {
       "message": "Kopiering misslyckades"
     },
+    "btnCopyTable": {
+      "message": "Kopiera tabellöversättning"
+    },
     "btnClose": {
       "message": "Stäng"
     },
@@ -16569,6 +16662,9 @@ export const LOCALES: Record<string, LocaleCatalogue> = {
     },
     "btnCopyFailed": {
       "message": "คัดลอกไม่สำเร็จ"
+    },
+    "btnCopyTable": {
+      "message": "คัดลอกคำแปลตาราง"
     },
     "btnClose": {
       "message": "ปิด"
@@ -17097,6 +17193,9 @@ export const LOCALES: Record<string, LocaleCatalogue> = {
     "btnCopyFailed": {
       "message": "Kopyalama başarısız"
     },
+    "btnCopyTable": {
+      "message": "Tablo çevirisini kopyala"
+    },
     "btnClose": {
       "message": "Kapat"
     },
@@ -17623,6 +17722,9 @@ export const LOCALES: Record<string, LocaleCatalogue> = {
     },
     "btnCopyFailed": {
       "message": "كۆچۈرۈش مەغلۇپ بولدى"
+    },
+    "btnCopyTable": {
+      "message": "جەدۋەل تەرجىمىسىنى كۆچۈرۈش"
     },
     "btnClose": {
       "message": "تاقاش"
@@ -18151,6 +18253,9 @@ export const LOCALES: Record<string, LocaleCatalogue> = {
     "btnCopyFailed": {
       "message": "Не вдалося скопіювати"
     },
+    "btnCopyTable": {
+      "message": "Копіювати переклад таблиці"
+    },
     "btnClose": {
       "message": "Закрити"
     },
@@ -18677,6 +18782,9 @@ export const LOCALES: Record<string, LocaleCatalogue> = {
     },
     "btnCopyFailed": {
       "message": "Sao chép thất bại"
+    },
+    "btnCopyTable": {
+      "message": "Sao chép bản dịch bảng"
     },
     "btnClose": {
       "message": "Đóng"
@@ -19205,6 +19313,9 @@ export const LOCALES: Record<string, LocaleCatalogue> = {
     "btnCopyFailed": {
       "message": "复制失败"
     },
+    "btnCopyTable": {
+      "message": "复制表格译文"
+    },
     "btnClose": {
       "message": "关闭"
     },
@@ -19731,6 +19842,9 @@ export const LOCALES: Record<string, LocaleCatalogue> = {
     },
     "btnCopyFailed": {
       "message": "複製失敗"
+    },
+    "btnCopyTable": {
+      "message": "複製表格譯文"
     },
     "btnClose": {
       "message": "關閉"

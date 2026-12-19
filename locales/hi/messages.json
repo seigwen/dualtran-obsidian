@@ -230,6 +230,9 @@
   "btnCopyFailed": {
     "message": "कॉपी विफल"
   },
+  "btnCopyTable": {
+    "message": "टेबल अनुवाद कॉपी करें"
+  },
   "btnClose": {
     "message": "बंद करें"
   },

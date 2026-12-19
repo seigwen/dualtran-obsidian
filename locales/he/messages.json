@@ -230,6 +230,9 @@
   "btnCopyFailed": {
     "message": "ההעתקה נכשלה"
   },
+  "btnCopyTable": {
+    "message": "העתק את תרגום הטבלה"
+  },
   "btnClose": {
     "message": "סגירה"
   },

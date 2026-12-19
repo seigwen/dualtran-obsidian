@@ -230,6 +230,9 @@
   "btnCopyFailed": {
     "message": "コピー失敗"
   },
+  "btnCopyTable": {
+    "message": "表の翻訳をコピー"
+  },
   "btnClose": {
     "message": "閉じる"
   },

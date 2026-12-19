@@ -718,6 +718,7 @@ async function main() {
     const copy = await page.evaluate(async () => {
       const plugin = window.app.plugins.plugins["dualtran-translate"];
       const block =
+        document.querySelector(".workspace-leaf.mod-active .markdown-preview-view .el-p[data-dualtran-tr]") ||
         document.querySelector(".workspace-leaf.mod-active .markdown-preview-view [data-dualtran-tr]") ||
         document.querySelector(".markdown-preview-view [data-dualtran-tr]");
       if (!block) return { found: false };
@@ -754,16 +755,44 @@ async function main() {
       if (button) button.click();
       await new Promise((resolve) => setTimeout(resolve, 120));
       const hiddenAfterClick = !document.querySelector(".dualtran-reading-copy.is-visible");
+      let paragraphReadBack = null;
+      try {
+        paragraphReadBack = (await navigator.clipboard?.readText?.()) ?? null;
+      } catch {
+        /* readback is optional when the clipboard is not readable */
+      }
 
-      const cell = document.querySelector(".markdown-preview-view table td[data-dualtran-tr]");
+      const scroller = document.querySelector(".workspace-leaf.mod-active .markdown-preview-view");
+      if (scroller) {
+        scroller.scrollTop = 0;
+        await new Promise((resolve) => setTimeout(resolve, 600));
+      }
+      const table = scroller ? scroller.querySelector("table") : null;
+      const tableCells = table ? Array.from(table.querySelectorAll("th, td")) : [];
+      const tableTranslated = tableCells.filter((cell) => !!cell.dataset.dualtranTr).length;
+      const expectedTableLabel = plugin.t("btnCopyTable");
+      const cell = table ? table.querySelector("td[data-dualtran-tr]") : null;
       if (cell) cell.dispatchEvent(new MouseEvent("mouseover", { bubbles: true }));
-      await new Promise((resolve) => setTimeout(resolve, 180));
-      const tableButton = !!document.querySelector(".dualtran-reading-copy.is-visible");
+      await new Promise((resolve) => setTimeout(resolve, 80));
+      const tableButton = document.querySelector(".dualtran-reading-copy.is-visible");
+      const tableButtonLabel = tableButton ? tableButton.getAttribute("aria-label") : null;
+      const tableButtonRect = tableButton ? tableButton.getBoundingClientRect().toJSON() : null;
+      if (tableButton) tableButton.click();
+      await new Promise((resolve) => setTimeout(resolve, 150));
+      const tableButtonHidden = !document.querySelector(".dualtran-reading-copy.is-visible");
+      let tableReadBack = null;
+      try {
+        tableReadBack = (await navigator.clipboard?.readText?.()) ?? null;
+      } catch {
+        /* readback is optional when the clipboard is not readable */
+      }
 
       plugin.settings.readingCopyButton = false;
       await plugin.saveSettings();
       plugin.refreshReadingCopy();
-      block.dispatchEvent(new MouseEvent("mouseover", { bubbles: true }));
+      const offBlock =
+        document.querySelector(".workspace-leaf.mod-active .markdown-preview-view .el-p[data-dualtran-tr]") || block;
+      if (offBlock?.isConnected) offBlock.dispatchEvent(new MouseEvent("mouseover", { bubbles: true }));
       await new Promise((resolve) => setTimeout(resolve, 80));
       const offButton = !!document.querySelector(".dualtran-reading-copy.is-visible");
       plugin.settings.readingCopyButton = true;
@@ -785,10 +814,19 @@ async function main() {
       return {
         found: true,
         expected,
-        copied: copied ?? readBack,
+        copied: copied ?? paragraphReadBack,
+        paragraphReadBack,
         button: !!button,
         hiddenAfterClick,
-        tableButton,
+        tableButton: !!tableButton,
+        tableButtonLabel,
+        tableButtonRect,
+        tableButtonHidden,
+        tableReadBack,
+        tableRows: table ? table.rows.length : 0,
+        tableCells: tableCells.length,
+        tableTranslated,
+        tableExpectedLabel: expectedTableLabel,
         offButton,
         stub,
         stubError,
@@ -799,7 +837,16 @@ async function main() {
     assert(copy.button, `copy button did not appear: ${JSON.stringify(copy)}`);
     assert(copy.copied === copy.expected, `copy button copied the wrong text: ${JSON.stringify(copy)}`);
     assert(copy.hiddenAfterClick, `copy button did not hide after copying: ${JSON.stringify(copy)}`);
-    assert(!copy.tableButton, `copy button must not target a table cell: ${JSON.stringify(copy)}`);
+    assert(copy.tableButton, `table copy button did not appear: ${JSON.stringify(copy)}`);
+    assert(copy.tableButtonLabel === copy.tableExpectedLabel, `table button label mismatch: ${JSON.stringify(copy)}`);
+    assert(copy.tableButtonHidden, `table copy button did not hide after copying: ${JSON.stringify(copy)}`);
+    assert(copy.tableRows > 0 && copy.tableCells > 0 && copy.tableTranslated > 0, `table fixture incomplete: ${JSON.stringify(copy)}`);
+    assert(
+      typeof copy.tableReadBack === "string" &&
+        copy.tableReadBack.split("\n").length === copy.tableRows + 1 &&
+        /\| --- \|/.test(copy.tableReadBack),
+      `table clipboard output is not a translated Markdown table: ${JSON.stringify(copy)}`
+    );
     assert(!copy.offButton, `copy button ignored the disabled setting: ${JSON.stringify(copy)}`);
     assert(
       mock.requests.length === copyRequestsBefore,

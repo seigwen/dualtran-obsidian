@@ -50,11 +50,11 @@ npm run i18n:check   # 缺键 / 空值 / 丢失占位符 / 中文残留 → 失�
 
 整篇翻译会先解析 Markdown：frontmatter、代码块、公式、双链、嵌入、链接、标签、表格分隔行都不会被翻译或破坏；原文一个字都不改；同名文件自动编号，**永不覆盖**。中文界面首次启用会询问是否把目标语言改为简体中文。
 
-阅读模式（0.6）用 Obsidian 的 `data-*` 属性 + CSS `::after` 渲染，兼容阅读视图的虚拟滚动：点命令或右下角浮动按钮，整篇译文逐段出现在原文下方；表格按单元格在原文下方显示译文并保留表格结构；滚动到新段落自动补上；`还原本篇` 一键清除。译文只存在于内存属性，不写入笔记；悬停已翻译段落可点右上角复制按钮（0.11，默认开启，桌面端），不需要重新请求。
+阅读模式（0.6）用 Obsidian 的 `data-*` 属性 + CSS `::after` 渲染，兼容阅读视图的虚拟滚动：点命令或右下角浮动按钮，整篇译文逐段出现在原文下方；表格按单元格在原文下方显示译文并保留表格结构；滚动到新段落自动补上；`还原本篇` 一键清除。译文只存在于内存属性，不写入笔记；悬停已翻译段落可点右上角复制按钮（0.11，默认开启，桌面端），悬停表格可复制整张 Markdown 表格译文（0.12），都不需要重新请求。
 
 在 设置 → DualTran 里：
 
-- **Copy translation button**（默认开启，桌面端）：悬停已翻译段落显示复制按钮；关闭后不显示，也不监听悬停。
+- **Copy translation button**（默认开启，桌面端）：悬停已翻译段落或表格显示复制按钮；关闭后两者都不显示，也不监听悬停。
 - **Target language** 下拉选目标语言（默认 `en`；中文界面首次启用会自动询问改成 `zh-CN`）。
 - **AI provider / AI model** 下拉：先列内置服务商，再接 models.dev 目录里的全部服务商；
   Provider 切换后会自动挑一个合适的模型，选 `自定义…` 可手填目录里没有的模型 id。
@@ -95,7 +95,7 @@ npm run i18n:check   # 缺键 / 空值 / 丢失占位符 / 中文残留 → 失�
 1. 先在旧插件里导出/记下目标语言、快捷键与自定义术语。
 2. 停用旧插件，安装 DualTran；首次打开会询问目标语言（中文界面推荐 `zh-CN`）。
 3. **从 Translate**：命令一一对应——选中替换/插入、选中查看、整篇副本；建议在 Obsidian 快捷键里给「翻译选中并插入」绑 `Ctrl+Shift+T`（插件不默认占用快捷键）。
-4. **从 Interlinear**：DualTran 的阅读模式是「原文下方逐段译文」，用命令或右下角浮动按钮开启；伪元素译文不可选中，需要可复制的译文时用「整篇翻译为副本」。
+4. **从 Interlinear**：DualTran 的阅读模式是「原文下方逐段译文」，用命令或右下角浮动按钮开启；伪元素译文不可选中，悬停段落/表格用复制按钮，需要文件级副本时用「整篇翻译为副本」。
 5. **从沉浸式翻译插件**：把原来的 API Key 填进 DualTran 的 AI provider（或直接用 Google 免费默认）；不需要登录任何 DualTran 账号。
 6. **术语**：把旧插件的术语整理成 `原文=译文`，粘进设置 → 术语表，或导入 `.txt`；整篇/批量/划词都会强制使用。
 7. 旧译文副本不会自动迁移；先在小文件夹里用「批量翻译文件夹」试 2–3 篇，再扩大。
@@ -137,7 +137,8 @@ extracted from the [DualTran browser extension](https://github.com/seigwen/DualT
   (or whose output is missing) using `DualTran/index.json`.
 - **Copy translation** (on by default) — hover any translated block in reading
   view and click the small copy button; it copies the exact translation with no
-  new request. Desktop only.
+  new request. Hovering a translated table offers a table-level copy of the
+  translated Markdown. Desktop only.
 - **Reading selection bubble** (off by default) — select text in reading view on
   desktop, click the small button, then read/copy the translation without
   leaving the note.
@@ -154,7 +155,7 @@ DualTran combines reading-view bilingual, select/insert/replace, safe whole-note
 ## Migrating
 
 - **From Translate:** the commands map 1:1 (replace, insert, view, whole note). Bind `Ctrl+Shift+T` to "Translate selection (insert below)" yourself; DualTran does not take a shortcut by default.
-- **From Interlinear:** use the reading-view command or the floating button. Pseudo-element translations are not selectable — hover a translated block and use the copy button, or use "Translate note to a copy…" when you need copyable text.
+- **From Interlinear:** use the reading-view command or the floating button. Pseudo-element translations are not selectable — hover a translated block or table and use the copy button, or use "Translate note to a copy…" when you need a file-level copy.
 - **From the immersive plugin:** paste the same API key into DualTran's AI provider, or use the free Google default. No DualTran account is required.
 - **Glossary:** paste `source=target` lines into Settings → Glossary, or import a `.txt`; reading, whole-note and batch all enforce it.
 - Existing translated copies are not migrated; start with two or three notes in "Translate folder…" before a larger run.
