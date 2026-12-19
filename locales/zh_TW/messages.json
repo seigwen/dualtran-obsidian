@@ -452,6 +452,12 @@
   "settingReadingBubbleDesc": {
     "message": "閱讀檢視選取文字後顯示小翻譯按鈕（僅桌面，預設關閉）。"
   },
+  "settingReadingCopy": {
+    "message": "複製譯文按鈕"
+  },
+  "settingReadingCopyDesc": {
+    "message": "在閱讀視圖懸停已翻譯段落時顯示複製按鈕（僅桌面端）。"
+  },
   "bubbleTranslate": {
     "message": "翻譯選取"
   },

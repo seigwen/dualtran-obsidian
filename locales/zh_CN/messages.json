@@ -452,6 +452,12 @@
   "settingReadingBubbleDesc": {
     "message": "阅读视图选中文字后显示小翻译按钮（仅桌面，默认关闭）。"
   },
+  "settingReadingCopy": {
+    "message": "复制译文按钮"
+  },
+  "settingReadingCopyDesc": {
+    "message": "在阅读视图悬停已翻译段落时显示复制按钮（仅桌面端）。"
+  },
   "bubbleTranslate": {
     "message": "翻译选中"
   },

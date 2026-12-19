@@ -452,6 +452,12 @@
   "settingReadingBubbleDesc": {
     "message": "În vizualizarea de lectură, afișează un mic buton de traducere după ce selectezi textul (doar desktop; dezactivat implicit)."
   },
+  "settingReadingCopy": {
+    "message": "Butonul de copiere a traducerii"
+  },
+  "settingReadingCopyDesc": {
+    "message": "Afișează un buton de copiere la trecerea cu mouse-ul peste un bloc tradus în vizualizarea de lectură (doar pe desktop)."
+  },
   "bubbleTranslate": {
     "message": "Tradu selecția"
   },

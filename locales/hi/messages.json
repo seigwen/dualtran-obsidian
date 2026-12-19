@@ -452,6 +452,12 @@
   "settingReadingBubbleDesc": {
     "message": "रीडिंग व्यू में, टेक्स्ट चुनने के बाद एक छोटा अनुवाद बटन दिखाएँ (केवल डेस्कटॉप; डिफ़ॉल्ट रूप से बंद)।"
   },
+  "settingReadingCopy": {
+    "message": "अनुवाद कॉपी बटन"
+  },
+  "settingReadingCopyDesc": {
+    "message": "रीडिंग व्यू में DualTran के अनुवादित ब्लॉक पर कर्सर ले जाने पर कॉपी बटन दिखाएं (केवल डेस्कटॉप)।"
+  },
   "bubbleTranslate": {
     "message": "चयन का अनुवाद करें"
   },

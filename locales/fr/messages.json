@@ -452,6 +452,12 @@
   "settingReadingBubbleDesc": {
     "message": "En vue lecture, afficher un petit bouton de traduction après la sélection de texte (bureau uniquement ; désactivé par défaut)."
   },
+  "settingReadingCopy": {
+    "message": "Bouton Copier la traduction"
+  },
+  "settingReadingCopyDesc": {
+    "message": "Afficher un bouton de copie au survol d'un bloc traduit dans la vue lecture (bureau uniquement)."
+  },
   "bubbleTranslate": {
     "message": "Traduire la sélection"
   },

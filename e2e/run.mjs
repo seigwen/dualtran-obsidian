@@ -711,6 +711,101 @@ async function main() {
       mock.requests.length === firstCalls,
       `reading-view cache missed: ${mock.requests.length - firstCalls} extra request(s) on the second run`
     );
+
+    // 7b) copy button: hover a translated block, copy the exact attribute,
+    // send no request, ignore table cells, and obey the setting.
+    const copyRequestsBefore = mock.requests.length;
+    const copy = await page.evaluate(async () => {
+      const plugin = window.app.plugins.plugins["dualtran-translate"];
+      const block =
+        document.querySelector(".workspace-leaf.mod-active .markdown-preview-view [data-dualtran-tr]") ||
+        document.querySelector(".markdown-preview-view [data-dualtran-tr]");
+      if (!block) return { found: false };
+      const expected = block.dataset.dualtranTr || "";
+      const descriptor = Object.getOwnPropertyDescriptor(navigator, "clipboard");
+      let copied = null;
+      let stub = false;
+      let stubError = null;
+      try {
+        Object.defineProperty(navigator, "clipboard", {
+          configurable: true,
+          value: { writeText: async (text) => { copied = text; } },
+        });
+        stub = true;
+      } catch (error) {
+        stubError = String(error);
+      }
+      const originalExec = document.execCommand.bind(document);
+      try {
+        document.execCommand = (command) => {
+          if (command === "copy") {
+            const active = document.activeElement;
+            if (active && "value" in active) copied = String(active.value);
+            return true;
+          }
+          return originalExec(command);
+        };
+      } catch {
+        /* use the native clipboard path */
+      }
+      block.dispatchEvent(new MouseEvent("mouseover", { bubbles: true }));
+      await new Promise((resolve) => setTimeout(resolve, 80));
+      const button = document.querySelector(".dualtran-reading-copy.is-visible");
+      if (button) button.click();
+      await new Promise((resolve) => setTimeout(resolve, 120));
+      const hiddenAfterClick = !document.querySelector(".dualtran-reading-copy.is-visible");
+
+      const cell = document.querySelector(".markdown-preview-view table td[data-dualtran-tr]");
+      if (cell) cell.dispatchEvent(new MouseEvent("mouseover", { bubbles: true }));
+      await new Promise((resolve) => setTimeout(resolve, 180));
+      const tableButton = !!document.querySelector(".dualtran-reading-copy.is-visible");
+
+      plugin.settings.readingCopyButton = false;
+      await plugin.saveSettings();
+      plugin.refreshReadingCopy();
+      block.dispatchEvent(new MouseEvent("mouseover", { bubbles: true }));
+      await new Promise((resolve) => setTimeout(resolve, 80));
+      const offButton = !!document.querySelector(".dualtran-reading-copy.is-visible");
+      plugin.settings.readingCopyButton = true;
+      await plugin.saveSettings();
+      plugin.refreshReadingCopy();
+
+      try {
+        if (descriptor) Object.defineProperty(navigator, "clipboard", descriptor);
+        else delete navigator.clipboard;
+      } catch {
+        /* leave the test stub in place if the property is not configurable */
+      }
+      let readBack = null;
+      try {
+        readBack = (await navigator.clipboard?.readText?.()) ?? null;
+      } catch {
+        /* the copy path may not expose a readable clipboard */
+      }
+      return {
+        found: true,
+        expected,
+        copied: copied ?? readBack,
+        button: !!button,
+        hiddenAfterClick,
+        tableButton,
+        offButton,
+        stub,
+        stubError,
+        readBack,
+      };
+    });
+    assert(copy.found, `copy-button fixture block missing: ${JSON.stringify(copy)}`);
+    assert(copy.button, `copy button did not appear: ${JSON.stringify(copy)}`);
+    assert(copy.copied === copy.expected, `copy button copied the wrong text: ${JSON.stringify(copy)}`);
+    assert(copy.hiddenAfterClick, `copy button did not hide after copying: ${JSON.stringify(copy)}`);
+    assert(!copy.tableButton, `copy button must not target a table cell: ${JSON.stringify(copy)}`);
+    assert(!copy.offButton, `copy button ignored the disabled setting: ${JSON.stringify(copy)}`);
+    assert(
+      mock.requests.length === copyRequestsBefore,
+      `copy button sent ${mock.requests.length - copyRequestsBefore} request(s)`
+    );
+    fs.writeFileSync(path.join(ARTIFACTS, "reading-copy.json"), JSON.stringify(copy, null, 2));
     await page.screenshot({ path: path.join(ARTIFACTS, "reading-view.png") });
 
     const restored = await page.evaluate(async () => {

@@ -452,6 +452,12 @@
   "settingReadingBubbleDesc": {
     "message": "Lasīšanas skatā pēc teksta atlases rāda nelielu tulkošanas pogu (tikai datoram; pēc noklusējuma izslēgta)."
   },
+  "settingReadingCopy": {
+    "message": "Tulkojuma kopēšanas poga"
+  },
+  "settingReadingCopyDesc": {
+    "message": "Rāda kopēšanas pogu, novietojot kursoru uz tulkota bloka lasīšanas skatā (tikai datora versijā)."
+  },
   "bubbleTranslate": {
     "message": "Tulkot atlasi"
   },

@@ -452,6 +452,12 @@
   "settingReadingBubbleDesc": {
     "message": "U prikazu za čitanje prikaži malo dugme za prevođenje nakon što izaberete tekst (samo za desktop; podrazumevano isključeno)."
   },
+  "settingReadingCopy": {
+    "message": "Dugme za kopiranje prevoda"
+  },
+  "settingReadingCopyDesc": {
+    "message": "Prikazuje dugme za kopiranje pri prelasku miša preko prevedenog bloka u režimu čitanja (samo za računar)."
+  },
   "bubbleTranslate": {
     "message": "Prevedi selekciju"
   },

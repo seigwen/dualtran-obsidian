@@ -455,6 +455,12 @@ export const LOCALES: Record<string, LocaleCatalogue> = {
     "settingReadingBubbleDesc": {
       "message": "Wys in leesmodus 'n klein vertaalknoppie nadat jy teks selekteer (slegs vir rekenaar; by verstek af)."
     },
+    "settingReadingCopy": {
+      "message": "kopieer vertaling knoppie"
+    },
+    "settingReadingCopyDesc": {
+      "message": "wys 'n kopieer knoppie wanneer 'n vertaalde blok in leesmodus gesien word (slegs vir lessenaar)"
+    },
     "bubbleTranslate": {
       "message": "Vertaal seleksie"
     },
@@ -975,6 +981,12 @@ export const LOCALES: Record<string, LocaleCatalogue> = {
     },
     "settingReadingBubbleDesc": {
       "message": "في عرض القراءة، اعرض زر ترجمة صغيرًا بعد تحديد النص (سطح المكتب فقط؛ معطل افتراضيًا)."
+    },
+    "settingReadingCopy": {
+      "message": "زر نسخ الترجمة"
+    },
+    "settingReadingCopyDesc": {
+      "message": "إظهار زر نسخ عند تمرير المؤشر فوق مقطع مترجم في طريقة القراءة (للحاسوب المكتبي فقط)."
     },
     "bubbleTranslate": {
       "message": "ترجمة التحديد"
@@ -1497,6 +1509,12 @@ export const LOCALES: Record<string, LocaleCatalogue> = {
     "settingReadingBubbleDesc": {
       "message": "A la vista de lectura, mostra un petit botó de traducció després de seleccionar text (només escriptori; desactivat per defecte)."
     },
+    "settingReadingCopy": {
+      "message": "Botó de copiar la traducció"
+    },
+    "settingReadingCopyDesc": {
+      "message": "Mostra un botó de copiar quan es passa el cursor sobre un bloc traduït a la vista de lectura (només a l'escriptori)."
+    },
     "bubbleTranslate": {
       "message": "Tradueix la selecció"
     },
@@ -2017,6 +2035,12 @@ export const LOCALES: Record<string, LocaleCatalogue> = {
     },
     "settingReadingBubbleDesc": {
       "message": "V zobrazení pro čtení zobrazit po výběru textu malé tlačítko překladu (pouze desktop; ve výchozím nastavení vypnuto)."
+    },
+    "settingReadingCopy": {
+      "message": "Tlačítko Kopírovat překlad"
+    },
+    "settingReadingCopyDesc": {
+      "message": "Zobrazí tlačítko kopírování při najetí na přeložený blok v režimu čtení (pouze desktop)."
     },
     "bubbleTranslate": {
       "message": "Přeložit výběr"
@@ -2539,6 +2563,12 @@ export const LOCALES: Record<string, LocaleCatalogue> = {
     "settingReadingBubbleDesc": {
       "message": "I læsevisning vises en lille oversæt-knap, når du markerer tekst (kun desktop; slået fra som standard)."
     },
+    "settingReadingCopy": {
+      "message": "Kopiér-oversættelse-knap"
+    },
+    "settingReadingCopyDesc": {
+      "message": "Vis en kopier-knap, når man holder musen over en oversat blok i læsevisning (kun desktop)."
+    },
     "bubbleTranslate": {
       "message": "Oversæt markering"
     },
@@ -3059,6 +3089,12 @@ export const LOCALES: Record<string, LocaleCatalogue> = {
     },
     "settingReadingBubbleDesc": {
       "message": "In der Leseansicht nach der Textauswahl eine kleine Übersetzungsschaltfläche anzeigen (nur Desktop; standardmäßig aus)."
+    },
+    "settingReadingCopy": {
+      "message": "Schaltfläche zum Kopieren der Übersetzung"
+    },
+    "settingReadingCopyDesc": {
+      "message": "Zeigt eine Kopierschaltfläche beim Überfahren eines übersetzten Blocks in der Leseansicht (nur Desktop)."
     },
     "bubbleTranslate": {
       "message": "Auswahl übersetzen"
@@ -3581,6 +3617,12 @@ export const LOCALES: Record<string, LocaleCatalogue> = {
     "settingReadingBubbleDesc": {
       "message": "Στην προβολή ανάγνωσης, εμφάνιση ενός μικρού κουμπιού μετάφρασης μετά την επιλογή κειμένου (μόνο για υπολογιστή· απενεργοποιημένο από προεπιλογή)."
     },
+    "settingReadingCopy": {
+      "message": "Κουμπί αντιγραφής μετάφρασης"
+    },
+    "settingReadingCopyDesc": {
+      "message": "Εμφάνιση κουμπιού αντιγραφής κατά την αιώρηση πάνω από μεταφρασμένο τμήμα στην προβολή ανάγνωσης (μόνο για υπολογιστή με DualTran)."
+    },
     "bubbleTranslate": {
       "message": "Μετάφραση επιλογής"
     },
@@ -4101,6 +4143,12 @@ export const LOCALES: Record<string, LocaleCatalogue> = {
     },
     "settingReadingBubbleDesc": {
       "message": "In reading view, show a small translate button after you select text (desktop only; off by default)."
+    },
+    "settingReadingCopy": {
+      "message": "Copy translation button"
+    },
+    "settingReadingCopyDesc": {
+      "message": "Show a copy button when hovering a translated block in reading view (desktop only)."
     },
     "bubbleTranslate": {
       "message": "Translate selection"
@@ -4623,6 +4671,12 @@ export const LOCALES: Record<string, LocaleCatalogue> = {
     "settingReadingBubbleDesc": {
       "message": "En la vista de lectura, muestra un pequeño botón de traducción después de seleccionar texto (solo escritorio; desactivado por defecto)."
     },
+    "settingReadingCopy": {
+      "message": "Botón de copiar traducción"
+    },
+    "settingReadingCopyDesc": {
+      "message": "Muestra un botón de copiar al pasar el cursor sobre un bloque traducido en la vista de lectura (solo escritorio)"
+    },
     "bubbleTranslate": {
       "message": "Traducir selección"
     },
@@ -5143,6 +5197,12 @@ export const LOCALES: Record<string, LocaleCatalogue> = {
     },
     "settingReadingBubbleDesc": {
       "message": "در نمای خواندن، پس از انتخاب متن یک دکمه ترجمه کوچک نمایش داده شود (فقط دسکتاپ؛ به طور پیش‌فرض خاموش)."
+    },
+    "settingReadingCopy": {
+      "message": "دکمه کپی ترجمه"
+    },
+    "settingReadingCopyDesc": {
+      "message": "هنگام نگه‌داشتن نشانگر روی یک بخش ترجمه‌شده در نمای مطالعه، دکمه کپی نمایش داده می‌شود (فقط دسکتاپ)."
     },
     "bubbleTranslate": {
       "message": "ترجمه انتخاب"
@@ -5665,6 +5725,12 @@ export const LOCALES: Record<string, LocaleCatalogue> = {
     "settingReadingBubbleDesc": {
       "message": "Näytä lukunäkymässä pieni käännöspainike, kun valitset tekstiä (vain työpöytäversiossa; oletuksena pois päältä)."
     },
+    "settingReadingCopy": {
+      "message": "Käännä-kopiointipainike"
+    },
+    "settingReadingCopyDesc": {
+      "message": "Näyttää kopiointipainikkeen, kun kohdistat hiirellä kääntynyttä lohkoa lukunäkymässä (vain työpöytäversio)."
+    },
     "bubbleTranslate": {
       "message": "Käännä valinta"
     },
@@ -6185,6 +6251,12 @@ export const LOCALES: Record<string, LocaleCatalogue> = {
     },
     "settingReadingBubbleDesc": {
       "message": "En vue lecture, afficher un petit bouton de traduction après la sélection de texte (bureau uniquement ; désactivé par défaut)."
+    },
+    "settingReadingCopy": {
+      "message": "Bouton Copier la traduction"
+    },
+    "settingReadingCopyDesc": {
+      "message": "Afficher un bouton de copie au survol d'un bloc traduit dans la vue lecture (bureau uniquement)."
     },
     "bubbleTranslate": {
       "message": "Traduire la sélection"
@@ -6707,6 +6779,12 @@ export const LOCALES: Record<string, LocaleCatalogue> = {
     "settingReadingBubbleDesc": {
       "message": "בתצוגת קריאה, הצג כפתור תרגום קטן לאחר בחירת טקסט (שולחני בלבד; כבוי כברירת מחדל)."
     },
+    "settingReadingCopy": {
+      "message": "כפתור העתקת תרגום"
+    },
+    "settingReadingCopyDesc": {
+      "message": "הצג כפתור העתקה בעת ריחוף מעל בלוק מתורגם בתצוגת קריאה (שולחן עבודה בלבד)."
+    },
     "bubbleTranslate": {
       "message": "תרגם בחירה"
     },
@@ -7227,6 +7305,12 @@ export const LOCALES: Record<string, LocaleCatalogue> = {
     },
     "settingReadingBubbleDesc": {
       "message": "रीडिंग व्यू में, टेक्स्ट चुनने के बाद एक छोटा अनुवाद बटन दिखाएँ (केवल डेस्कटॉप; डिफ़ॉल्ट रूप से बंद)।"
+    },
+    "settingReadingCopy": {
+      "message": "अनुवाद कॉपी बटन"
+    },
+    "settingReadingCopyDesc": {
+      "message": "रीडिंग व्यू में DualTran के अनुवादित ब्लॉक पर कर्सर ले जाने पर कॉपी बटन दिखाएं (केवल डेस्कटॉप)।"
     },
     "bubbleTranslate": {
       "message": "चयन का अनुवाद करें"
@@ -7749,6 +7833,12 @@ export const LOCALES: Record<string, LocaleCatalogue> = {
     "settingReadingBubbleDesc": {
       "message": "U prikazu za čitanje prikaži mali gumb za prijevod nakon odabira teksta (samo za stolna računala; prema zadanim postavkama isključeno)."
     },
+    "settingReadingCopy": {
+      "message": "Gumb za kopiranje prijevoda"
+    },
+    "settingReadingCopyDesc": {
+      "message": "Prikaži gumb za kopiranje pri prelasku miša preko prevedenog bloka u prikazu čitanja (samo za računalo)."
+    },
     "bubbleTranslate": {
       "message": "Prevedi odabir"
     },
@@ -8269,6 +8359,12 @@ export const LOCALES: Record<string, LocaleCatalogue> = {
     },
     "settingReadingBubbleDesc": {
       "message": "Olvasási nézetben kis fordítás gomb megjelenítése szöveg kijelölése után (csak asztali gépen; alapértelmezés szerint kikapcsolva)."
+    },
+    "settingReadingCopy": {
+      "message": "Fordítás másolása gomb"
+    },
+    "settingReadingCopyDesc": {
+      "message": "Másolás gomb megjelenítése, amikor az olvasó nézetben egy lefordított blokkra mutat az egér (csak asztali verzióban)."
     },
     "bubbleTranslate": {
       "message": "Kijelölés fordítása"
@@ -8791,6 +8887,12 @@ export const LOCALES: Record<string, LocaleCatalogue> = {
     "settingReadingBubbleDesc": {
       "message": "Í lestrarsýn, sýndu litla þýðingarhnapp eftir að þú velur texta (aðeins á tölvu; slökkt sjálfgefið)."
     },
+    "settingReadingCopy": {
+      "message": "Afrita þýðingarhnapp"
+    },
+    "settingReadingCopyDesc": {
+      "message": "Birta afritunarhnapp þegar músarbendill er yfir þýddum blokk í lesham (aðeins fyrir tölvu)."
+    },
     "bubbleTranslate": {
       "message": "Þýða val"
     },
@@ -9311,6 +9413,12 @@ export const LOCALES: Record<string, LocaleCatalogue> = {
     },
     "settingReadingBubbleDesc": {
       "message": "Nella vista di lettura, mostra un piccolo pulsante di traduzione dopo aver selezionato il testo (solo desktop; disattivato per impostazione predefinita)."
+    },
+    "settingReadingCopy": {
+      "message": "Pulsante Copia traduzione"
+    },
+    "settingReadingCopyDesc": {
+      "message": "Mostra un pulsante di copia al passaggio del mouse su un blocco tradotto nella vista di lettura (solo desktop)"
     },
     "bubbleTranslate": {
       "message": "Traduci selezione"
@@ -9833,6 +9941,12 @@ export const LOCALES: Record<string, LocaleCatalogue> = {
     "settingReadingBubbleDesc": {
       "message": "リーディングビューでテキストを選択すると小さな翻訳ボタンを表示します（デスクトップのみ、デフォルトはオフ）。"
     },
+    "settingReadingCopy": {
+      "message": "翻訳をコピーするボタン"
+    },
+    "settingReadingCopyDesc": {
+      "message": "閲覧ビューで翻訳ブロックにカーソルを合わせたときにコピーボタンを表示します（デスクトップのみ）。"
+    },
     "bubbleTranslate": {
       "message": "選択範囲を翻訳"
     },
@@ -10353,6 +10467,12 @@ export const LOCALES: Record<string, LocaleCatalogue> = {
     },
     "settingReadingBubbleDesc": {
       "message": "읽기 보기에서 텍스트를 선택하면 작은 번역 버튼을 표시합니다 (데스크톱 전용, 기본값 꺼짐)."
+    },
+    "settingReadingCopy": {
+      "message": "번역 복사 버튼"
+    },
+    "settingReadingCopyDesc": {
+      "message": "읽기 보기에서 번역된 블록 위에 마우스를 올릴 때 복사 버튼을 표시합니다(데스크톱 전용)."
     },
     "bubbleTranslate": {
       "message": "선택 항목 번역"
@@ -10875,6 +10995,12 @@ export const LOCALES: Record<string, LocaleCatalogue> = {
     "settingReadingBubbleDesc": {
       "message": "Lasīšanas skatā pēc teksta atlases rāda nelielu tulkošanas pogu (tikai datoram; pēc noklusējuma izslēgta)."
     },
+    "settingReadingCopy": {
+      "message": "Tulkojuma kopēšanas poga"
+    },
+    "settingReadingCopyDesc": {
+      "message": "Rāda kopēšanas pogu, novietojot kursoru uz tulkota bloka lasīšanas skatā (tikai datora versijā)."
+    },
     "bubbleTranslate": {
       "message": "Tulkot atlasi"
     },
@@ -11395,6 +11521,12 @@ export const LOCALES: Record<string, LocaleCatalogue> = {
     },
     "settingReadingBubbleDesc": {
       "message": "Toon in leesweergave een kleine vertaalknop nadat je tekst selecteert (alleen desktop; standaard uit)."
+    },
+    "settingReadingCopy": {
+      "message": "Knop Vertaling kopiëren"
+    },
+    "settingReadingCopyDesc": {
+      "message": "Toon een kopieerknop bij het aanwijzen van een vertaald blok in de leesweergave (alleen desktop)."
     },
     "bubbleTranslate": {
       "message": "Selectie vertalen"
@@ -11917,6 +12049,12 @@ export const LOCALES: Record<string, LocaleCatalogue> = {
     "settingReadingBubbleDesc": {
       "message": "I lesevisning, vis en liten oversett-knapp etter at du har merket tekst (kun skrivebord; av som standard)."
     },
+    "settingReadingCopy": {
+      "message": "Kopier oversettelse-knapp"
+    },
+    "settingReadingCopyDesc": {
+      "message": "Viser en kopieringsknapp når du holder musepekeren over en oversatt blokk i lesevisning (kun Desktop)."
+    },
     "bubbleTranslate": {
       "message": "Oversett utvalg"
     },
@@ -12437,6 +12575,12 @@ export const LOCALES: Record<string, LocaleCatalogue> = {
     },
     "settingReadingBubbleDesc": {
       "message": "W widoku czytania pokazuj mały przycisk tłumaczenia po zaznaczeniu tekstu (tylko komputer; domyślnie wyłączone)."
+    },
+    "settingReadingCopy": {
+      "message": "Przycisk kopiowania tłumaczenia"
+    },
+    "settingReadingCopyDesc": {
+      "message": "Pokazuje przycisk kopiowania po najechaniu na przetłumaczony blok w widoku czytania (tylko wersja desktopowa)."
     },
     "bubbleTranslate": {
       "message": "Przetłumacz zaznaczenie"
@@ -12959,6 +13103,12 @@ export const LOCALES: Record<string, LocaleCatalogue> = {
     "settingReadingBubbleDesc": {
       "message": "No modo de leitura, mostra um pequeno botão de tradução após selecionar texto (apenas desktop; desativado por padrão)."
     },
+    "settingReadingCopy": {
+      "message": "Botão de copiar tradução"
+    },
+    "settingReadingCopyDesc": {
+      "message": "Exibe um botão de copiar ao passar o mouse sobre um bloco traduzido no modo de leitura (somente desktop)."
+    },
     "bubbleTranslate": {
       "message": "Traduzir seleção"
     },
@@ -13479,6 +13629,12 @@ export const LOCALES: Record<string, LocaleCatalogue> = {
     },
     "settingReadingBubbleDesc": {
       "message": "Na vista de leitura, mostrar um pequeno botão de tradução após selecionar texto (apenas no computador; desativado por predefinição)."
+    },
+    "settingReadingCopy": {
+      "message": "Botão de copiar tradução"
+    },
+    "settingReadingCopyDesc": {
+      "message": "Mostra um botão de copiar ao passar o rato sobre um bloco traduzido na vista de leitura (apenas no DualTran para computador)."
     },
     "bubbleTranslate": {
       "message": "Traduzir seleção"
@@ -14001,6 +14157,12 @@ export const LOCALES: Record<string, LocaleCatalogue> = {
     "settingReadingBubbleDesc": {
       "message": "În vizualizarea de lectură, afișează un mic buton de traducere după ce selectezi textul (doar desktop; dezactivat implicit)."
     },
+    "settingReadingCopy": {
+      "message": "Butonul de copiere a traducerii"
+    },
+    "settingReadingCopyDesc": {
+      "message": "Afișează un buton de copiere la trecerea cu mouse-ul peste un bloc tradus în vizualizarea de lectură (doar pe desktop)."
+    },
     "bubbleTranslate": {
       "message": "Tradu selecția"
     },
@@ -14521,6 +14683,12 @@ export const LOCALES: Record<string, LocaleCatalogue> = {
     },
     "settingReadingBubbleDesc": {
       "message": "В режиме чтения показывать небольшую кнопку перевода после выделения текста (только для десктопа; по умолчанию выключено)."
+    },
+    "settingReadingCopy": {
+      "message": "Кнопка копирования перевода"
+    },
+    "settingReadingCopyDesc": {
+      "message": "Показывать кнопку копирования при наведении на переведённый блок в режиме чтения (только для десктопа)."
     },
     "bubbleTranslate": {
       "message": "Перевести выделенное"
@@ -15043,6 +15211,12 @@ export const LOCALES: Record<string, LocaleCatalogue> = {
     "settingReadingBubbleDesc": {
       "message": "V pogledu za branje prikaži majhen gumb za prevajanje, ko izbereš besedilo (samo za namizje; privzeto izklopljeno)."
     },
+    "settingReadingCopy": {
+      "message": "Gumb za kopiranje prevoda"
+    },
+    "settingReadingCopyDesc": {
+      "message": "Prikaže gumb za kopiranje, ko z miško povlecete čez prevedeni blok v načinu branja (samo za namizje)."
+    },
     "bubbleTranslate": {
       "message": "Prevedi izbiro"
     },
@@ -15563,6 +15737,12 @@ export const LOCALES: Record<string, LocaleCatalogue> = {
     },
     "settingReadingBubbleDesc": {
       "message": "U prikazu za čitanje prikaži malo dugme za prevođenje nakon što izaberete tekst (samo za desktop; podrazumevano isključeno)."
+    },
+    "settingReadingCopy": {
+      "message": "Dugme za kopiranje prevoda"
+    },
+    "settingReadingCopyDesc": {
+      "message": "Prikazuje dugme za kopiranje pri prelasku miša preko prevedenog bloka u režimu čitanja (samo za računar)."
     },
     "bubbleTranslate": {
       "message": "Prevedi selekciju"
@@ -16085,6 +16265,12 @@ export const LOCALES: Record<string, LocaleCatalogue> = {
     "settingReadingBubbleDesc": {
       "message": "I läsningsvyn, visa en liten översättningsknapp efter att du markerat text (endast skrivbord; av som standard)."
     },
+    "settingReadingCopy": {
+      "message": "Kopiera översättning-knapp"
+    },
+    "settingReadingCopyDesc": {
+      "message": "Visa en kopieringsknapp när du för muspekaren över ett översatt block i läsvyn (endast dator)."
+    },
     "bubbleTranslate": {
       "message": "Översätt markering"
     },
@@ -16605,6 +16791,12 @@ export const LOCALES: Record<string, LocaleCatalogue> = {
     },
     "settingReadingBubbleDesc": {
       "message": "ในมุมมองการอ่าน แสดงปุ่มแปลเล็กๆ หลังจากคุณเลือกข้อความ (เฉพาะเดสก์ท็อป; ปิดเป็นค่าเริ่มต้น)"
+    },
+    "settingReadingCopy": {
+      "message": "ปุ่มคัดลอกคำแปล"
+    },
+    "settingReadingCopyDesc": {
+      "message": "แสดงปุ่มคัดลอกเมื่อวางเมาส์เหนือส่วนที่แปลแล้วในมุมมองการอ่าน (เฉพาะเดสก์ท็อป)"
     },
     "bubbleTranslate": {
       "message": "แปลข้อความที่เลือก"
@@ -17127,6 +17319,12 @@ export const LOCALES: Record<string, LocaleCatalogue> = {
     "settingReadingBubbleDesc": {
       "message": "Okuma görünümünde, metin seçtikten sonra küçük bir çeviri düğmesi göster (yalnızca masaüstü; varsayılan olarak kapalı)."
     },
+    "settingReadingCopy": {
+      "message": "Çeviriyi kopyala düğmesi"
+    },
+    "settingReadingCopyDesc": {
+      "message": "Okuma görünümünde çevrilmiş bir bloğun üzerine gelindiğinde kopyala düğmesi gösterilir (yalnızca masaüstü)."
+    },
     "bubbleTranslate": {
       "message": "Seçimi çevir"
     },
@@ -17647,6 +17845,12 @@ export const LOCALES: Record<string, LocaleCatalogue> = {
     },
     "settingReadingBubbleDesc": {
       "message": "ئوقۇش كۆرۈنۈشىدە، تېكىستنى تاللىغاندىن كېيىن كىچىك تەرجىمە كۇنۇپكىسىنى كۆرسىتىدۇ (پەقەت ئۈستەلئۈستى؛ سۈكۈتتە ئېتىك)."
+    },
+    "settingReadingCopy": {
+      "message": "كۆچۈرۈش كۇنۇپكىسى"
+    },
+    "settingReadingCopyDesc": {
+      "message": "ئوقۇش كۆرۈنۈشىدە تەرجىمە قىلىنغان بۆلەكنى چاشقىنەك ئۇچراتقاندا كۆچۈرۈش كۇنۇپكىسى كۆرسىتىلىدۇ (پەقەت DualTran ئۈستەل يۈزى نۇسخىسىدا)."
     },
     "bubbleTranslate": {
       "message": "تاللانمىنى تەرجىمە قىل"
@@ -18169,6 +18373,12 @@ export const LOCALES: Record<string, LocaleCatalogue> = {
     "settingReadingBubbleDesc": {
       "message": "У режимі читання показувати невелику кнопку перекладу після виділення тексту (лише для комп'ютера; вимкнено за замовчуванням)."
     },
+    "settingReadingCopy": {
+      "message": "Кнопка копіювання перекладу"
+    },
+    "settingReadingCopyDesc": {
+      "message": "Показувати кнопку копіювання при наведенні на перекладений блок у режимі читання (лише для настільної версії)."
+    },
     "bubbleTranslate": {
       "message": "Перекласти виділене"
     },
@@ -18689,6 +18899,12 @@ export const LOCALES: Record<string, LocaleCatalogue> = {
     },
     "settingReadingBubbleDesc": {
       "message": "Trong chế độ đọc, hiển thị nút dịch nhỏ sau khi bạn chọn văn bản (chỉ trên máy tính; mặc định tắt)."
+    },
+    "settingReadingCopy": {
+      "message": "Nút sao chép bản dịch"
+    },
+    "settingReadingCopyDesc": {
+      "message": "Hiển thị nút sao chép khi di chuột qua khối đã dịch trong chế độ đọc (chỉ trên máy tính)."
     },
     "bubbleTranslate": {
       "message": "Dịch văn bản đã chọn"
@@ -19211,6 +19427,12 @@ export const LOCALES: Record<string, LocaleCatalogue> = {
     "settingReadingBubbleDesc": {
       "message": "阅读视图选中文字后显示小翻译按钮（仅桌面，默认关闭）。"
     },
+    "settingReadingCopy": {
+      "message": "复制译文按钮"
+    },
+    "settingReadingCopyDesc": {
+      "message": "在阅读视图悬停已翻译段落时显示复制按钮（仅桌面端）。"
+    },
     "bubbleTranslate": {
       "message": "翻译选中"
     },
@@ -19731,6 +19953,12 @@ export const LOCALES: Record<string, LocaleCatalogue> = {
     },
     "settingReadingBubbleDesc": {
       "message": "閱讀檢視選取文字後顯示小翻譯按鈕（僅桌面，預設關閉）。"
+    },
+    "settingReadingCopy": {
+      "message": "複製譯文按鈕"
+    },
+    "settingReadingCopyDesc": {
+      "message": "在閱讀視圖懸停已翻譯段落時顯示複製按鈕（僅桌面端）。"
     },
     "bubbleTranslate": {
       "message": "翻譯選取"

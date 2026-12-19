@@ -452,6 +452,12 @@
   "settingReadingBubbleDesc": {
     "message": "En la vista de lectura, muestra un pequeño botón de traducción después de seleccionar texto (solo escritorio; desactivado por defecto)."
   },
+  "settingReadingCopy": {
+    "message": "Botón de copiar traducción"
+  },
+  "settingReadingCopyDesc": {
+    "message": "Muestra un botón de copiar al pasar el cursor sobre un bloque traducido en la vista de lectura (solo escritorio)"
+  },
   "bubbleTranslate": {
     "message": "Traducir selección"
   },

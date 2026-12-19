@@ -452,6 +452,12 @@
   "settingReadingBubbleDesc": {
     "message": "Näytä lukunäkymässä pieni käännöspainike, kun valitset tekstiä (vain työpöytäversiossa; oletuksena pois päältä)."
   },
+  "settingReadingCopy": {
+    "message": "Käännä-kopiointipainike"
+  },
+  "settingReadingCopyDesc": {
+    "message": "Näyttää kopiointipainikkeen, kun kohdistat hiirellä kääntynyttä lohkoa lukunäkymässä (vain työpöytäversio)."
+  },
   "bubbleTranslate": {
     "message": "Käännä valinta"
   },

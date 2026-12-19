@@ -452,6 +452,12 @@
   "settingReadingBubbleDesc": {
     "message": "U prikazu za čitanje prikaži mali gumb za prijevod nakon odabira teksta (samo za stolna računala; prema zadanim postavkama isključeno)."
   },
+  "settingReadingCopy": {
+    "message": "Gumb za kopiranje prijevoda"
+  },
+  "settingReadingCopyDesc": {
+    "message": "Prikaži gumb za kopiranje pri prelasku miša preko prevedenog bloka u prikazu čitanja (samo za računalo)."
+  },
   "bubbleTranslate": {
     "message": "Prevedi odabir"
   },

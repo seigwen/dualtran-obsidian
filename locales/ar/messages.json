@@ -452,6 +452,12 @@
   "settingReadingBubbleDesc": {
     "message": "في عرض القراءة، اعرض زر ترجمة صغيرًا بعد تحديد النص (سطح المكتب فقط؛ معطل افتراضيًا)."
   },
+  "settingReadingCopy": {
+    "message": "زر نسخ الترجمة"
+  },
+  "settingReadingCopyDesc": {
+    "message": "إظهار زر نسخ عند تمرير المؤشر فوق مقطع مترجم في طريقة القراءة (للحاسوب المكتبي فقط)."
+  },
   "bubbleTranslate": {
     "message": "ترجمة التحديد"
   },

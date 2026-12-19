@@ -61,6 +61,8 @@ export interface DualTranSettings {
   readingStyle: ReadingStyle;
   /** Show the floating translate button in reading view. */
   readingButton: boolean;
+  /** Show a copy button when hovering a translated block (desktop). */
+  readingCopyButton: boolean;
   /** Show the selection bubble in desktop reading view. */
   readingSelectionBubble: boolean;
   /** Optional vault-relative subfolder for translated copies ("" = same dir). */
@@ -104,6 +106,7 @@ export const DEFAULT_SETTINGS: DualTranSettings = {
   firstRunSkips: 0,
   readingStyle: "accent",
   readingButton: true,
+  readingCopyButton: true,
   readingSelectionBubble: false,
   outputFolder: "",
   glossary: [],
@@ -165,6 +168,9 @@ export function sanitizeSettings(raw: unknown): DualTranSettings {
     settings.readingStyle = source.readingStyle as ReadingStyle;
   }
   if (typeof source.readingButton === "boolean") settings.readingButton = source.readingButton;
+  if (typeof source.readingCopyButton === "boolean") {
+    settings.readingCopyButton = source.readingCopyButton;
+  }
   if (typeof source.readingSelectionBubble === "boolean") {
     settings.readingSelectionBubble = source.readingSelectionBubble;
   }

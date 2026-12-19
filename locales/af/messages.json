@@ -452,6 +452,12 @@
   "settingReadingBubbleDesc": {
     "message": "Wys in leesmodus 'n klein vertaalknoppie nadat jy teks selekteer (slegs vir rekenaar; by verstek af)."
   },
+  "settingReadingCopy": {
+    "message": "kopieer vertaling knoppie"
+  },
+  "settingReadingCopyDesc": {
+    "message": "wys 'n kopieer knoppie wanneer 'n vertaalde blok in leesmodus gesien word (slegs vir lessenaar)"
+  },
   "bubbleTranslate": {
     "message": "Vertaal seleksie"
   },

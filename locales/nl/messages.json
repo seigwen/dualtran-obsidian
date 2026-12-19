@@ -452,6 +452,12 @@
   "settingReadingBubbleDesc": {
     "message": "Toon in leesweergave een kleine vertaalknop nadat je tekst selecteert (alleen desktop; standaard uit)."
   },
+  "settingReadingCopy": {
+    "message": "Knop Vertaling kopiëren"
+  },
+  "settingReadingCopyDesc": {
+    "message": "Toon een kopieerknop bij het aanwijzen van een vertaald blok in de leesweergave (alleen desktop)."
+  },
   "bubbleTranslate": {
     "message": "Selectie vertalen"
   },
