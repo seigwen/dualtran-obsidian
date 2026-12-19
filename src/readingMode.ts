@@ -117,7 +117,6 @@ export class ReadingView {
       if (cjk / raw.length > 0.3) return;
     }
     const key = hashText(raw);
-    const known = el.dataset.dualtranKey === key;
     el.dataset.dualtranKey = key;
     if (!this.active) return;
     const translation = this.map.get(key);
@@ -125,9 +124,21 @@ export class ReadingView {
     else {
       delete el.dataset.dualtranTr;
       // The whole-note map may key callout prose as a quote segment; fall back
-      // to on-demand translation when the rendered text differs.
-      if (!known && !this.abort) void this.ensureRaw(raw, key);
+      // to on-demand translation when the rendered text differs. pendingRaw
+      // prevents duplicate requests while the note run is in flight.
+      if (!this.abort) void this.ensureRaw(raw, key);
     }
+  }
+
+  /** After the whole-note map settles, try callout blocks whose render key
+   * differs from the Markdown quote segment (notably list items). */
+  private refreshCalloutFallbacks(): void {
+    if (!this.active) return;
+    document
+      .querySelectorAll<HTMLElement>(".callout-content p, .callout-content li, .callout-content h1, .callout-content h2, .callout-content h3, .callout-content h4, .callout-content h5, .callout-content h6")
+      .forEach((block) => {
+        if (!block.dataset.dualtranTr) this.markCalloutBlock(block);
+      });
   }
 
   private shouldSkip(el: HTMLElement): boolean {
@@ -212,6 +223,7 @@ export class ReadingView {
     } finally {
       this.abort = null;
       this.host.hideLoading();
+      this.refreshCalloutFallbacks();
     }
   }
 
