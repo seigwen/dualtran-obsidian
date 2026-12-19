@@ -192,11 +192,12 @@ export class ReadingView {
     this.active = true;
     this.map.clear();
     this.abort = new AbortController();
+    const signal = this.abort.signal;
     this.applyToRendered();
     this.host.showLoading(this.host.t("loadingReading"), this.abort);
     try {
       const result = await this.translator.translate(source, {
-        signal: this.abort.signal,
+        signal,
         onProgress: (done, total) =>
           this.host.updateLoading(this.host.t("loadingNoteProgress", { DONE: done, TOTAL: total })),
         onPartial: (partial, done, total) => {
@@ -223,7 +224,8 @@ export class ReadingView {
     } finally {
       this.abort = null;
       this.host.hideLoading();
-      this.refreshCalloutFallbacks();
+      // A cancelled run must not start fallback requests after its abort.
+      if (!signal.aborted) this.refreshCalloutFallbacks();
     }
   }
 
