@@ -230,6 +230,9 @@
   "btnCopyFailed": {
     "message": "คัดลอกไม่สำเร็จ"
   },
+  "btnCopyTable": {
+    "message": "คัดลอกคำแปลตาราง"
+  },
   "btnClose": {
     "message": "ปิด"
   },

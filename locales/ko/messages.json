@@ -230,6 +230,9 @@
   "btnCopyFailed": {
     "message": "복사 실패"
   },
+  "btnCopyTable": {
+    "message": "표 번역 복사"
+  },
   "btnClose": {
     "message": "닫기"
   },

@@ -230,6 +230,9 @@
   "btnCopyFailed": {
     "message": "Sao chép thất bại"
   },
+  "btnCopyTable": {
+    "message": "Sao chép bản dịch bảng"
+  },
   "btnClose": {
     "message": "Đóng"
   },

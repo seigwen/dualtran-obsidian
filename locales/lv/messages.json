@@ -230,6 +230,9 @@
   "btnCopyFailed": {
     "message": "Kopēšana neizdevās"
   },
+  "btnCopyTable": {
+    "message": "Kopēt tabulas tulkojumu"
+  },
   "btnClose": {
     "message": "Aizvērt"
   },

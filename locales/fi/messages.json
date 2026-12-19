@@ -230,6 +230,9 @@
   "btnCopyFailed": {
     "message": "Kopiointi epäonnistui"
   },
+  "btnCopyTable": {
+    "message": "Kopioi taulukkokäännös"
+  },
   "btnClose": {
     "message": "Sulje"
   },

@@ -230,6 +230,9 @@
   "btnCopyFailed": {
     "message": "Η αντιγραφή απέτυχε"
   },
+  "btnCopyTable": {
+    "message": "Αντιγραφή μετάφρασης πίνακα"
+  },
   "btnClose": {
     "message": "Κλείσιμο"
   },

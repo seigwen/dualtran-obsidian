@@ -230,6 +230,9 @@
   "btnCopyFailed": {
     "message": "كۆچۈرۈش مەغلۇپ بولدى"
   },
+  "btnCopyTable": {
+    "message": "جەدۋەل تەرجىمىسىنى كۆچۈرۈش"
+  },
   "btnClose": {
     "message": "تاقاش"
   },

@@ -11,6 +11,16 @@ describe("copyButtonPosition", () => {
     ).toEqual({ left: 360 - COPY_BUTTON_SIZE - COPY_BUTTON_INSET, top: 200 + COPY_BUTTON_INSET });
   });
 
+  it("places a table button outside the table's right edge", () => {
+    expect(
+      copyButtonPosition(
+        { left: 100, top: 200, right: 360, bottom: 240, width: 260, height: 40 },
+        { width: 800, height: 600 },
+        "outside-right"
+      )
+    ).toEqual({ left: 360 + COPY_BUTTON_INSET, top: 200 + COPY_BUTTON_INSET });
+  });
+
   it("clamps the button to the viewport", () => {
     expect(
       copyButtonPosition(

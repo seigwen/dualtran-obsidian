@@ -230,6 +230,9 @@
   "btnCopyFailed": {
     "message": "複製失敗"
   },
+  "btnCopyTable": {
+    "message": "複製表格譯文"
+  },
   "btnClose": {
     "message": "關閉"
   },

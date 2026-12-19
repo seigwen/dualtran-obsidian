@@ -230,6 +230,9 @@
   "btnCopyFailed": {
     "message": "Másolás sikertelen"
   },
+  "btnCopyTable": {
+    "message": "Tábla fordításának másolása"
+  },
   "btnClose": {
     "message": "Bezárás"
   },
