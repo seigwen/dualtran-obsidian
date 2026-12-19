@@ -1,6 +1,6 @@
 {
   "name": "dualtran-obsidian",
-  "version": "0.14.0",
+  "version": "0.14.1",
   "private": true,
   "description": "Open-source (MIT; bundled core MPL-2.0) bilingual translation: translate selections and whole notes with Google or your own AI model (BYOK).",
   "scripts": {
