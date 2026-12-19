@@ -152,6 +152,24 @@ function seedVault(base) {
     ].join("\n"),
     "utf8"
   );
+  fs.writeFileSync(
+    path.join(vault, "v08-callout.md"),
+    [
+      "# Callout fixture",
+      "",
+      "> [!note] Summary",
+      "> First callout paragraph.",
+      ">",
+      "> Second callout paragraph.",
+      ">",
+      "> - First callout bullet.",
+      "> - Second callout bullet.",
+      "",
+      "Normal paragraph outside.",
+      "",
+    ].join("\n"),
+    "utf8"
+  );
   fs.writeFileSync(path.join(pluginDir, "main.js"), fs.readFileSync(path.join(ROOT, "main.js")));
   fs.writeFileSync(path.join(pluginDir, "manifest.json"), fs.readFileSync(path.join(ROOT, "manifest.json")));
   // Obsidian loads the plugin's styles.css from its folder; the e2e asserts the
@@ -954,6 +972,43 @@ async function main() {
     assert(incremental.finalCount >= 6, `incremental reading missed paragraphs: ${JSON.stringify(incremental)}`);
     assert(incremental.sourceUnchanged, "incremental reading modified the source note");
     fs.writeFileSync(path.join(ARTIFACTS, "incremental-reading.json"), JSON.stringify(incremental, null, 2));
+
+    // 7d) callout content translation: body paragraphs only; title stays source
+    mock.setAi({ status: 200, delayMs: 0, echoTokens: false });
+    const callout = await page.evaluate(async () => {
+      const plugin = window.app.plugins.plugins["dualtran-translate"];
+      const file = window.app.vault.getAbstractFileByPath("v08-callout.md");
+      const before = await window.app.vault.read(file);
+      const leaf = window.app.workspace.getLeaf(true);
+      await leaf.openFile(file);
+      await leaf.setViewState({ type: "markdown", state: { file: file.path, mode: "preview" } });
+      await new Promise((resolve) => setTimeout(resolve, 800));
+      await window.app.commands.executeCommandById("dualtran-translate:reading-translate");
+      const deadline = Date.now() + 10000;
+      while (Date.now() < deadline && plugin.readingView.isTranslating) {
+        await new Promise((resolve) => setTimeout(resolve, 50));
+      }
+      const content = document.querySelector(".callout-content");
+      const body = content ? Array.from(content.querySelectorAll("p, li")) : [];
+      return {
+        callout: !!document.querySelector(".callout"),
+        content: !!content,
+        body: body.map((el) => ({ text: (el.textContent || "").trim(), tr: el.dataset.dualtranTr || null })),
+        translated: body.filter((el) => !!el.dataset.dualtranTr).length,
+        title: document.querySelector(".callout-title")?.textContent || "",
+        titleTranslated: !!document.querySelector(".callout-title[data-dualtran-tr]"),
+        sourceUnchanged: before === (await window.app.vault.read(file)),
+        active: plugin.readingView.isActive,
+      };
+    });
+    assert(callout.callout && callout.content, `callout fixture missing: ${JSON.stringify(callout)}`);
+    assert(callout.translated >= 2, `callout body was not translated: ${JSON.stringify(callout)}`);
+    assert(callout.body.length >= 4, `callout list is missing: ${JSON.stringify(callout)}`);
+    assert(callout.body.every((item) => item.tr), `callout body has untranslated paragraphs: ${JSON.stringify(callout)}`);
+    assert(callout.title.includes("Summary") && !callout.titleTranslated, `callout title must stay source: ${JSON.stringify(callout)}`);
+    assert(callout.sourceUnchanged, "callout translation modified the source note");
+    fs.writeFileSync(path.join(ARTIFACTS, "callout.json"), JSON.stringify(callout, null, 2));
+    await page.screenshot({ path: path.join(ARTIFACTS, "callout.png") });
 
     // 8) glossary protection reaches the real bridge (AI mock echoes the token)
     mock.setAi({ status: 200, echoTokens: true, delayMs: 0 });
