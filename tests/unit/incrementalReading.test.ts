@@ -107,4 +107,56 @@ describe("ReadingTranslator incremental", () => {
     expect(chunks).toEqual([READING_CHUNK_SIZE, READING_CHUNK_SIZE, 5]);
     expect(result.translated).toBe(45);
   });
+
+  it("keeps translating later chunks when one chunk fails", async () => {
+    const paragraphs = Array.from({ length: 45 }, (_, index) => `Paragraph ${index}.`);
+    const chunks: number[] = [];
+    const translator = translatorFor(async (texts) => {
+      chunks.push(texts.length);
+      if (chunks.length === 1) {
+        return texts.map((text) => ({ ok: false, text, error: "Google translation failed: HTTP 429" }));
+      }
+      return texts.map((text) => ({ ok: true, text: `译:${text}` }));
+    });
+    const result = await translator.translate(paragraphs.join("\n\n"));
+    expect(chunks).toEqual([READING_CHUNK_SIZE, READING_CHUNK_SIZE, 5]);
+    expect(result.translated).toBe(25);
+    expect(result.failed).toBe(20);
+    expect(result.map.has(hashText("Paragraph 0."))).toBe(false);
+    expect(result.map.has(hashText("Paragraph 19."))).toBe(false);
+    expect(result.map.get(hashText("Paragraph 20."))).toBe("译:Paragraph 20.");
+    expect(result.map.get(hashText("Paragraph 44."))).toBe("译:Paragraph 44.");
+  });
+
+  it("stops issuing chunks and ignores late results after abort (no cache write, no partial)", async () => {
+    const paragraphs = Array.from({ length: 45 }, (_, index) => `Paragraph ${index}.`);
+    const controller = new AbortController();
+    const adapter = new MemoryAdapter();
+    const cache = new ReadingCache(adapter, "cache.json");
+    const chunks: number[] = [];
+    const partialDones: number[] = [];
+    const translator = new ReadingTranslator({
+      translateTexts: async (texts, options) => {
+        chunks.push(texts.length);
+        options?.onUnitResult?.(0, { ok: true, text: `译:${texts[0]}` });
+        controller.abort();
+        // A result arriving after the abort must not reach the cache or the DOM.
+        options?.onUnitResult?.(1, { ok: true, text: `译:${texts[1]}` });
+        return texts.map((text) => ({ ok: true, text: `译:${text}` }));
+      },
+      targetLanguage: () => "zh-CN",
+      cache,
+    });
+    const result = await translator.translate(paragraphs.join("\n\n"), {
+      signal: controller.signal,
+      onPartial: (_map, done) => partialDones.push(done),
+    });
+    expect(chunks).toEqual([READING_CHUNK_SIZE]);
+    expect(partialDones).toEqual([0, 1]);
+    expect(cache.get(hashText("zh-CN\nParagraph 0."))).toBe("译:Paragraph 0.");
+    expect(cache.get(hashText("zh-CN\nParagraph 1."))).toBeUndefined();
+    expect(result.map.has(hashText("Paragraph 0."))).toBe(true);
+    expect(result.map.has(hashText("Paragraph 1."))).toBe(false);
+    expect(result.map.has(hashText("Paragraph 20."))).toBe(false);
+  });
 });

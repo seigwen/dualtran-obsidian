@@ -64,6 +64,21 @@ const READING_NOTE = [
   "",
 ].join("\n\n");
 
+const GOOGLE_FALLBACK_NOTE = Array.from(
+  { length: 40 },
+  (_, index) => `Fallback paragraph ${index} has a unique sentence for the rate limit test.`
+).join("\n\n");
+
+const PERF_NOTE = Array.from(
+  { length: 1000 },
+  (_, index) => `Perf paragraph ${index} has a unique sentence for the thousand block reading test.`
+).join("\n\n");
+
+const PERF_CANCEL_NOTE = Array.from(
+  { length: 1000 },
+  (_, index) => `Cancel paragraph ${index} has a unique sentence for the thousand block cancel test.`
+).join("\n\n");
+
 const sleep = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
 
 async function startMock() {
@@ -152,9 +167,7 @@ function seedVault(base) {
     ].join("\n"),
     "utf8"
   );
-  fs.writeFileSync(
-    path.join(vault, "v08-callout.md"),
-    [
+  fs.writeFileSync(path.join(vault, "v08-callout.md"), [
       "# Callout fixture",
       "",
       "> [!note] Summary",
@@ -170,6 +183,29 @@ function seedVault(base) {
     ].join("\n"),
     "utf8"
   );
+  fs.writeFileSync(
+    path.join(vault, "v07-cancel.md"),
+    [
+      "# Cancel fixture",
+      "",
+      "Cancel fixture paragraph one.",
+      "",
+      "Cancel fixture paragraph two.",
+      "",
+      "Cancel fixture paragraph three.",
+      "",
+      "Cancel fixture paragraph four.",
+      "",
+      "Cancel fixture paragraph five.",
+      "",
+      "Cancel fixture paragraph six.",
+      "",
+    ].join("\n"),
+    "utf8"
+  );
+  fs.writeFileSync(path.join(vault, "v09-google-429.md"), GOOGLE_FALLBACK_NOTE, "utf8");
+  fs.writeFileSync(path.join(vault, "v09-perf.md"), PERF_NOTE, "utf8");
+  fs.writeFileSync(path.join(vault, "v09-perf-cancel.md"), PERF_CANCEL_NOTE, "utf8");
   fs.writeFileSync(path.join(pluginDir, "main.js"), fs.readFileSync(path.join(ROOT, "main.js")));
   fs.writeFileSync(path.join(pluginDir, "manifest.json"), fs.readFileSync(path.join(ROOT, "manifest.json")));
   // Obsidian loads the plugin's styles.css from its folder; the e2e asserts the
@@ -298,6 +334,25 @@ async function main() {
       await plugin.saveSettings();
     });
 
+    // Warm up Electron's network stack through the proxy before the timed
+    // assertions: the first proxied requestUrl call can take longer than the
+    // core's 15 s timeout on a cold start (seen on the Linux runner).
+    const warmup = await page.evaluate(async () => {
+      const plugin = window.app.plugins.plugins["dualtran-translate"];
+      const started = Date.now();
+      let outcome = null;
+      try {
+        outcome = await Promise.race([
+          plugin.bridge.translateTexts(["Warmup sentence."]),
+          new Promise((resolve) => setTimeout(() => resolve("TIMEOUT"), 20000)),
+        ]);
+      } catch (error) {
+        outcome = String(error);
+      }
+      return { ms: Date.now() - started, outcome };
+    });
+    fs.writeFileSync(path.join(ARTIFACTS, "warmup.json"), JSON.stringify(warmup, null, 2));
+
     // 1b) the whole-note command opens the v0.5 dialog (wiring smoke)
     const modalProbe = await page.evaluate(async () => {
       const file = window.app.vault.getAbstractFileByPath("v05-note.md");
@@ -351,11 +406,21 @@ async function main() {
       await plugin.saveSettings();
       const leaf = window.app.workspace.getLeaf(true);
       await leaf.openFile(window.app.vault.getAbstractFileByPath("note.md"));
-      // editorCallback commands only fire when a Markdown editor is focused.
+      // editorCallback commands only fire when a Markdown editor is focused;
+      // wait for the workspace to make this leaf the active editor.
       window.app.workspace.setActiveLeaf(leaf, { focus: true });
       const view = leaf.view;
       view.editor.focus();
+      const activeDeadline = Date.now() + 3000;
+      while (
+        Date.now() < activeDeadline &&
+        window.app.workspace.activeEditor?.file?.path !== "note.md"
+      ) {
+        await new Promise((resolve) => setTimeout(resolve, 50));
+      }
+      view.editor.focus();
       view.editor.setSelection({ line: 0, ch: 0 }, { line: 0, ch: 11 });
+      await new Promise((resolve) => setTimeout(resolve, 100));
       await window.app.commands.executeCommandById("dualtran-translate:translate-selection-replace");
       const deadline = Date.now() + 8000;
       while (Date.now() < deadline && !view.editor.getValue().includes("译文")) {
@@ -544,6 +609,9 @@ async function main() {
           .map(([id, command]) => [id, command.name])
       );
       const leaks = names.filter((name) => /^[a-z][A-Za-z]*$/.test(name));
+      const glossaryRow = !!tab.containerEl.querySelector(
+        ".setting-item.dualtran-glossary-setting .dualtran-glossary-input"
+      );
       const debug = {
         settingRows: document.querySelectorAll(".setting-item").length,
         sample: Array.from(document.querySelectorAll(".setting-item")).slice(0, 3).map((node) => ({
@@ -555,7 +623,7 @@ async function main() {
         tabs: Array.from(document.querySelectorAll(".vertical-tab-nav-item")).map((node) => node.textContent.trim()),
         bodyHint: (document.querySelector(".modal-container, .modal") || document.body).className,
       };
-      return { names, descs, commands, leaks, code: plugin.locale, debug };
+      return { names, descs, commands, leaks, code: plugin.locale, glossaryRow, debug };
     });
     assert(i18n.code === "de", `the plugin translator must switch to German, got "${i18n.code}"`);
     if (i18n.names.length === 0) throw new Error(`settings modal empty: ${JSON.stringify(i18n.debug)}`);
@@ -564,6 +632,7 @@ async function main() {
     assert(i18n.names.includes(de.settingTarget.message), `target setting must be German, got ${i18n.names.join(" | ")}`);
     assert(i18n.descs.includes(de.settingEngineDesc.message), `settings description must be German, got ${i18n.descs.join(" | ")}`);
     assert(i18n.leaks.length === 0, `untranslated setting names: ${i18n.leaks.join(", ")}`);
+    assert(i18n.glossaryRow, "glossary setting row must carry the explicit .dualtran-glossary-setting class");
     const replaceName = i18n.commands["dualtran-translate:translate-selection-replace"];
     // Obsidian prefixes the plugin name; the localised part is the suffix.
     assert(
@@ -1009,6 +1078,393 @@ async function main() {
     assert(callout.sourceUnchanged, "callout translation modified the source note");
     fs.writeFileSync(path.join(ARTIFACTS, "callout.json"), JSON.stringify(callout, null, 2));
     await page.screenshot({ path: path.join(ARTIFACTS, "callout.png") });
+
+    // 7e) cancel mid-run: no further partial apply, map growth or DOM scan
+    // after the abort, and reading-restore leaves zero translation attributes.
+    mock.clear();
+    mock.setAi({ status: 200, delayMs: 250, echoTokens: false });
+    const cancel = await page.evaluate(async (origin) => {
+      const plugin = window.app.plugins.plugins["dualtran-translate"];
+      // Leave the callout scenario's active map before opening a new note:
+      // an active view would translate the new blocks on demand and hide the
+      // mid-run state this scenario needs.
+      await window.app.commands.executeCommandById("dualtran-translate:reading-restore");
+      await new Promise((resolve) => setTimeout(resolve, 300));
+      Object.assign(plugin.settings, {
+        engine: "ai",
+        targetLanguage: "zh-CN",
+        aiProvider: "openai",
+        aiApiKey: "test-key",
+        aiModel: "gpt-5",
+        aiBaseUrl: origin + "/v1",
+        aiReasoningDepth: "high",
+        glossary: [],
+      });
+      await plugin.saveSettings();
+      const file = window.app.vault.getAbstractFileByPath("v07-cancel.md");
+      const leaf = window.app.workspace.getLeaf(true);
+      await leaf.openFile(file);
+      await leaf.setViewState({ type: "markdown", state: { file: file.path, mode: "preview" } });
+      await new Promise((resolve) => setTimeout(resolve, 700));
+      const selector = ".workspace-leaf.mod-active .markdown-preview-view .el-p[data-dualtran-tr]";
+      await window.app.commands.executeCommandById("dualtran-translate:reading-translate");
+      const started = Date.now();
+      while (Date.now() - started < 6000 && document.querySelectorAll(selector).length === 0) {
+        await new Promise((resolve) => setTimeout(resolve, 25));
+      }
+      const firstCount = document.querySelectorAll(selector).length;
+      const noticeEl = plugin.loadingNotice?.messageEl || plugin.loadingNotice?.noticeEl || null;
+      const cancelButton = noticeEl ? noticeEl.querySelector(".dualtran-notice-cancel") : null;
+      if (cancelButton) cancelButton.click();
+      const deadline = Date.now() + 6000;
+      while (Date.now() < deadline && plugin.readingView.isTranslating) {
+        await new Promise((resolve) => setTimeout(resolve, 25));
+      }
+      const translatingAtSettle = plugin.readingView.isTranslating;
+      const settledCount = document.querySelectorAll(selector).length;
+      const settledMap = plugin.readingView.mapSize;
+      const statsAtSettle = plugin.readingView.renderStats;
+      await new Promise((resolve) => setTimeout(resolve, 900));
+      const laterCount = document.querySelectorAll(selector).length;
+      const laterMap = plugin.readingView.mapSize;
+      const statsLater = plugin.readingView.renderStats;
+      await window.app.commands.executeCommandById("dualtran-translate:reading-restore");
+      await new Promise((resolve) => setTimeout(resolve, 350));
+      return {
+        firstCount,
+        hadCancelButton: !!cancelButton,
+        translatingAtSettle,
+        settledCount,
+        settledMap,
+        laterCount,
+        laterMap,
+        statsAtSettle,
+        statsLater,
+        restoredCount: document.querySelectorAll("[data-dualtran-tr]").length,
+        activeAfterRestore: plugin.readingView.isActive,
+        mapSizeAfterRestore: plugin.readingView.mapSize,
+      };
+    }, mock.origin);
+    assert(cancel.firstCount > 0, `cancel fixture never showed a first translation: ${JSON.stringify(cancel)}`);
+    assert(cancel.hadCancelButton, `loading notice has no cancel button: ${JSON.stringify(cancel)}`);
+    assert(!cancel.translatingAtSettle, "reading run was still translating after cancel");
+    assert(
+      cancel.laterCount === cancel.settledCount,
+      `cancel applied more translations afterwards: ${JSON.stringify(cancel)}`
+    );
+    assert(cancel.laterMap === cancel.settledMap, `cancel grew the map afterwards: ${JSON.stringify(cancel)}`);
+    assert(
+      cancel.statsLater.domScans === cancel.statsAtSettle.domScans,
+      `cancel triggered another DOM scan afterwards: ${JSON.stringify(cancel)}`
+    );
+    assert(cancel.restoredCount === 0, `restore after cancel left ${cancel.restoredCount} attribute(s)`);
+    assert(
+      !cancel.activeAfterRestore && cancel.mapSizeAfterRestore === 0,
+      "restore after cancel kept state"
+    );
+    fs.writeFileSync(path.join(ARTIFACTS, "reading-cancel.json"), JSON.stringify(cancel, null, 2));
+
+    // 7f) 1,000-block reading fixture: correctness gate + measured baseline
+    // (first block latency, total time, DOM scan count). The slow proxy timing
+    // scenario only runs with DT_PERF=1; CI never asserts frame-rate style
+    // timings.
+    const slowPerf = process.env.DT_PERF === "1";
+    proxy.setBehavior({ delayMs: slowPerf ? 40 : 0, rejectAbove: 0 });
+    const perfLogStart = proxy.log.length;
+    const perf = await page.evaluate(async () => {
+      const plugin = window.app.plugins.plugins["dualtran-translate"];
+      await window.app.commands.executeCommandById("dualtran-translate:reading-restore");
+      await new Promise((resolve) => setTimeout(resolve, 300));
+      Object.assign(plugin.settings, { engine: "google", targetLanguage: "zh-CN", glossary: [] });
+      await plugin.saveSettings();
+      const file = window.app.vault.getAbstractFileByPath("v09-perf.md");
+      const before = await window.app.vault.read(file);
+      const leaf = window.app.workspace.getLeaf(true);
+      await leaf.openFile(file);
+      await leaf.setViewState({ type: "markdown", state: { file: file.path, mode: "preview" } });
+      const renderDeadline = Date.now() + 10000;
+      while (
+        Date.now() < renderDeadline &&
+        document.querySelectorAll(".workspace-leaf.mod-active .markdown-preview-view .el-p[data-dualtran-key]").length === 0
+      ) {
+        await new Promise((resolve) => setTimeout(resolve, 50));
+      }
+      await new Promise((resolve) => setTimeout(resolve, 700));
+      const renderedKeys = document.querySelectorAll(
+        ".workspace-leaf.mod-active .markdown-preview-view .el-p[data-dualtran-key]"
+      ).length;
+      await window.app.commands.executeCommandById("dualtran-translate:reading-translate");
+      const started = Date.now();
+      let firstAt = null;
+      let firstCount = 0;
+      while (Date.now() - started < 20000) {
+        const count = document.querySelectorAll(
+          ".workspace-leaf.mod-active .markdown-preview-view .el-p[data-dualtran-tr]"
+        ).length;
+        if (count > 0) {
+          firstAt = Date.now() - started;
+          firstCount = count;
+          break;
+        }
+        await new Promise((resolve) => setTimeout(resolve, 25));
+      }
+      const deadline = Date.now() + 120000;
+      while (Date.now() < deadline && plugin.readingView.isTranslating) {
+        await new Promise((resolve) => setTimeout(resolve, 50));
+      }
+      const totalMs = Date.now() - started;
+      const mapSize = plugin.readingView.mapSize;
+      const renderStats = plugin.readingView.renderStats;
+      const lastGoogleStats = plugin.bridge.lastGoogleStats;
+      const mountedMissing = Array.from(
+        document.querySelectorAll(".workspace-leaf.mod-active .markdown-preview-view .el-p[data-dualtran-key]")
+      )
+        .filter((el) => !el.dataset.dualtranTr)
+        .map((el) => ({ text: (el.textContent || "").slice(0, 56), key: el.dataset.dualtranKey || null }));
+      const scroller = document.querySelector(".workspace-leaf.mod-active .markdown-preview-view");
+      let lastText = null;
+      let lastTranslated = null;
+      let mapSizeAfterScroll = null;
+      let scrollStats = null;
+      if (scroller) {
+        scroller.scrollTop = scroller.scrollHeight;
+        await new Promise((resolve) => setTimeout(resolve, 1200));
+        const last = Array.from(scroller.querySelectorAll(".el-p")).find((el) =>
+          (el.textContent || "").startsWith("Perf paragraph 999 ")
+        );
+        lastText = last ? (last.textContent || "").slice(0, 48) : null;
+        lastTranslated = last ? last.dataset.dualtranTr || null : null;
+        mapSizeAfterScroll = plugin.readingView.mapSize;
+        scrollStats = plugin.readingView.renderStats;
+      }
+      const sourceUnchanged = before === (await window.app.vault.read(file));
+      await window.app.commands.executeCommandById("dualtran-translate:reading-restore");
+      await new Promise((resolve) => setTimeout(resolve, 350));
+      return {
+        renderedKeys,
+        firstAt,
+        firstCount,
+        totalMs,
+        mapSize,
+        renderStats,
+        lastGoogleStats,
+        mountedMissing,
+        lastText,
+        lastTranslated,
+        mapSizeAfterScroll,
+        scrollStats,
+        sourceUnchanged,
+        restoredCount: document.querySelectorAll("[data-dualtran-tr]").length,
+        active: plugin.readingView.isActive,
+      };
+    });
+    const perfLog = proxy.log.slice(perfLogStart);
+    const perfSummary = { slowPerf, perfLog, ...perf };
+    fs.writeFileSync(path.join(ARTIFACTS, "reading-perf-1000.json"), JSON.stringify(perfSummary, null, 2));
+    assert(perf.firstCount > 0, `1,000-block fixture never rendered a translation: ${JSON.stringify(perf)}`);
+    assert(perf.mapSize === 1000, `1,000-block map is incomplete: ${JSON.stringify(perf)}`);
+    assert(perf.sourceUnchanged, "1,000-block reading translation modified the source note");
+    assert(
+      perf.mountedMissing.length === 0,
+      `1,000-block run left untranslated mounted blocks: ${JSON.stringify(perf.mountedMissing)}`
+    );
+    assert(
+      perf.lastTranslated && perf.lastTranslated.includes("译文"),
+      `last block was not translated after scrolling: ${JSON.stringify({ lastText: perf.lastText, lastTranslated: perf.lastTranslated })}`
+    );
+    assert(
+      perf.renderStats.partialEvents >= 1000,
+      `expected per-unit partial events, got ${JSON.stringify(perf.renderStats)}`
+    );
+    assert(
+      perf.renderStats.domScans < perf.renderStats.partialEvents,
+      `partial updates were not coalesced: ${JSON.stringify(perf.renderStats)}`
+    );
+    assert(
+      perf.renderStats.domScans <= 200,
+      `1,000-block run did too many DOM scans: ${JSON.stringify(perf.renderStats)}`
+    );
+    assert(perf.restoredCount === 0 && !perf.active, "reading-restore left translations on the 1,000-block fixture");
+    if (slowPerf) {
+      assert(
+        perf.firstAt !== null && perf.firstAt < perf.totalMs,
+        `slow 1,000-block run must show the first block before completion: ${JSON.stringify(perf)}`
+      );
+      // Optional slow cancel: restore mid-run on a fresh 1,000-block note.
+      proxy.setBehavior({ delayMs: 40, rejectAbove: 0 });
+      const slowLogStart = proxy.log.length;
+      const slowCancel = await page.evaluate(async () => {
+        const plugin = window.app.plugins.plugins["dualtran-translate"];
+        await window.app.commands.executeCommandById("dualtran-translate:reading-restore");
+        await new Promise((resolve) => setTimeout(resolve, 300));
+        const file = window.app.vault.getAbstractFileByPath("v09-perf-cancel.md");
+        const before = await window.app.vault.read(file);
+        const leaf = window.app.workspace.getLeaf(true);
+        await leaf.openFile(file);
+        await leaf.setViewState({ type: "markdown", state: { file: file.path, mode: "preview" } });
+        const renderDeadline = Date.now() + 10000;
+        while (
+          Date.now() < renderDeadline &&
+          document.querySelectorAll(".workspace-leaf.mod-active .markdown-preview-view .el-p[data-dualtran-key]").length === 0
+        ) {
+          await new Promise((resolve) => setTimeout(resolve, 50));
+        }
+        await new Promise((resolve) => setTimeout(resolve, 700));
+        await window.app.commands.executeCommandById("dualtran-translate:reading-translate");
+        const started = Date.now();
+        while (
+          Date.now() - started < 10000 &&
+          document.querySelectorAll(".workspace-leaf.mod-active .markdown-preview-view .el-p[data-dualtran-tr]").length === 0
+        ) {
+          await new Promise((resolve) => setTimeout(resolve, 25));
+        }
+        const firstCount = document.querySelectorAll(
+          ".workspace-leaf.mod-active .markdown-preview-view .el-p[data-dualtran-tr]"
+        ).length;
+        await window.app.commands.executeCommandById("dualtran-translate:reading-restore");
+        const deadline = Date.now() + 5000;
+        while (Date.now() < deadline && plugin.readingView.isTranslating) {
+          await new Promise((resolve) => setTimeout(resolve, 25));
+        }
+        const settled = {
+          firstCount,
+          isTranslating: plugin.readingView.isTranslating,
+          translations: document.querySelectorAll("[data-dualtran-tr]").length,
+          mapSize: plugin.readingView.mapSize,
+          active: plugin.readingView.isActive,
+          sourceUnchanged: before === (await window.app.vault.read(file)),
+        };
+        await new Promise((resolve) => setTimeout(resolve, 600));
+        return {
+          ...settled,
+          laterTranslations: document.querySelectorAll("[data-dualtran-tr]").length,
+          laterMapSize: plugin.readingView.mapSize,
+        };
+      });
+      const requestsAtSettle = proxy.log.length - slowLogStart;
+      await sleep(400);
+      const requestsAfterWait = proxy.log.length - slowLogStart;
+      const slowSummary = { ...slowCancel, requestsAtSettle, requestsAfterWait };
+      fs.writeFileSync(path.join(ARTIFACTS, "reading-perf-1000-cancel.json"), JSON.stringify(slowSummary, null, 2));
+      assert(
+        slowCancel.firstCount > 0,
+        `slow 1,000-block cancel fixture never translated a block: ${JSON.stringify(slowSummary)}`
+      );
+      assert(slowCancel.isTranslating === false, "slow 1,000-block run stayed in flight after restore");
+      assert(
+        slowCancel.translations === 0 && slowCancel.laterTranslations === 0,
+        `restore left translation attributes: ${JSON.stringify(slowSummary)}`
+      );
+      assert(
+        slowCancel.mapSize === 0 && slowCancel.laterMapSize === 0 && !slowCancel.active,
+        `restore left state: ${JSON.stringify(slowSummary)}`
+      );
+      assert(slowCancel.sourceUnchanged, "slow 1,000-block cancel modified the source note");
+      assert(
+        requestsAtSettle > 0 && requestsAtSettle < 50,
+        `cancel did not stop the 1,000-block run early: ${JSON.stringify(slowSummary)}`
+      );
+      assert(
+        requestsAfterWait === requestsAtSettle,
+        `more Google requests were sent after cancel settled: ${JSON.stringify(slowSummary)}`
+      );
+      proxy.setBehavior({ delayMs: 0, rejectAbove: 0 });
+    }
+
+    // 7g) Google 429 fallback: the proxy rejects payloads over 10 units, so
+    // each 20-unit chunk must back off and retry as 10+10.
+    proxy.setBehavior({ delayMs: 0, rejectAbove: 10 });
+    const fallbackLogStart = proxy.log.length;
+    const fallback = await page.evaluate(async () => {
+      const plugin = window.app.plugins.plugins["dualtran-translate"];
+      await window.app.commands.executeCommandById("dualtran-translate:reading-restore");
+      await new Promise((resolve) => setTimeout(resolve, 300));
+      Object.assign(plugin.settings, { engine: "google", targetLanguage: "zh-CN", glossary: [] });
+      await plugin.saveSettings();
+      const file = window.app.vault.getAbstractFileByPath("v09-google-429.md");
+      const before = await window.app.vault.read(file);
+      const leaf = window.app.workspace.getLeaf(true);
+      await leaf.openFile(file);
+      await leaf.setViewState({ type: "markdown", state: { file: file.path, mode: "preview" } });
+      const renderDeadline = Date.now() + 10000;
+      while (
+        Date.now() < renderDeadline &&
+        document.querySelectorAll(".workspace-leaf.mod-active .markdown-preview-view .el-p[data-dualtran-key]").length === 0
+      ) {
+        await new Promise((resolve) => setTimeout(resolve, 50));
+      }
+      await new Promise((resolve) => setTimeout(resolve, 500));
+      await window.app.commands.executeCommandById("dualtran-translate:reading-translate");
+      const started = Date.now();
+      let firstAt = null;
+      let firstCount = 0;
+      while (Date.now() - started < 15000) {
+        const count = document.querySelectorAll(
+          ".workspace-leaf.mod-active .markdown-preview-view .el-p[data-dualtran-tr]"
+        ).length;
+        if (count > 0) {
+          firstAt = Date.now() - started;
+          firstCount = count;
+          break;
+        }
+        await new Promise((resolve) => setTimeout(resolve, 25));
+      }
+      const deadline = Date.now() + 60000;
+      while (Date.now() < deadline && plugin.readingView.isTranslating) {
+        await new Promise((resolve) => setTimeout(resolve, 50));
+      }
+      const totalMs = Date.now() - started;
+      const mapSize = plugin.readingView.mapSize;
+      const lastGoogleStats = plugin.bridge.lastGoogleStats;
+      const mountedKeys = document.querySelectorAll(
+        ".workspace-leaf.mod-active .markdown-preview-view .el-p[data-dualtran-key]"
+      ).length;
+      const mountedTranslated = document.querySelectorAll(
+        ".workspace-leaf.mod-active .markdown-preview-view .el-p[data-dualtran-tr]"
+      ).length;
+      const sourceUnchanged = before === (await window.app.vault.read(file));
+      await window.app.commands.executeCommandById("dualtran-translate:reading-restore");
+      await new Promise((resolve) => setTimeout(resolve, 350));
+      return {
+        firstAt,
+        firstCount,
+        totalMs,
+        mapSize,
+        lastGoogleStats,
+        mountedKeys,
+        mountedTranslated,
+        sourceUnchanged,
+        restoredCount: document.querySelectorAll("[data-dualtran-tr]").length,
+      };
+    });
+    proxy.setBehavior({ delayMs: 0, rejectAbove: 0 });
+    const fallbackLog = proxy.log.slice(fallbackLogStart);
+    const fallbackSummary = { fallbackLog, ...fallback };
+    fs.writeFileSync(path.join(ARTIFACTS, "google-429-fallback.json"), JSON.stringify(fallbackSummary, null, 2));
+    assert(
+      fallback.firstCount > 0,
+      `Google 429 fallback never showed a translation: ${JSON.stringify(fallbackSummary)}`
+    );
+    assert(
+      fallback.firstAt !== null && fallback.firstAt < fallback.totalMs,
+      `first chunk must appear before completion: ${JSON.stringify(fallbackSummary)}`
+    );
+    assert(fallback.mapSize === 40, `Google 429 fallback map is incomplete: ${JSON.stringify(fallbackSummary)}`);
+    assert(
+      fallback.lastGoogleStats && fallback.lastGoogleStats.retries === 2 && fallback.lastGoogleStats.failedUnits === 0,
+      `Google 429 stats missing: ${JSON.stringify(fallbackSummary)}`
+    );
+    assert(
+      fallback.mountedKeys === fallback.mountedTranslated && fallback.mountedKeys > 0,
+      `Google 429 fallback left untranslated blocks: ${JSON.stringify(fallbackSummary)}`
+    );
+    assert(fallback.sourceUnchanged, "Google 429 fallback modified the source note");
+    assert(fallback.restoredCount === 0, "Google 429 fallback restore left attributes");
+    assert(
+      JSON.stringify(fallbackLog.map((entry) => entry.items)) === JSON.stringify([20, 10, 10, 20, 10, 10]) &&
+        JSON.stringify(fallbackLog.map((entry) => entry.status)) === JSON.stringify([429, 200, 200, 429, 200, 200]),
+      `Google 429 fallback wire pattern changed: ${JSON.stringify(fallbackLog)}`
+    );
 
     // 8) glossary protection reaches the real bridge (AI mock echoes the token)
     mock.setAi({ status: 200, echoTokens: true, delayMs: 0 });

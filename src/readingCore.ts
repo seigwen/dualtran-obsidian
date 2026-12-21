@@ -255,6 +255,7 @@ export class ReadingTranslator {
     emitPartial();
 
     for (let offset = 0; offset < pending.length; offset += READING_CHUNK_SIZE) {
+      if (options.signal?.aborted) break;
       const chunk = pending.slice(offset, offset + READING_CHUNK_SIZE);
       const translated = await this.deps.translateTexts(
         chunk.map((entry) => entry.item.protectedText),
@@ -262,6 +263,9 @@ export class ReadingTranslator {
           preservePlaceholders: true,
           signal: options.signal,
           onUnitResult: (index, result) => {
+            // After a cancel, late unit results must not reach the cache or
+            // the partial map.
+            if (options.signal?.aborted) return;
             const entry = chunk[index];
             if (!entry) return;
             results[entry.index] = result;
@@ -271,6 +275,7 @@ export class ReadingTranslator {
           },
         }
       );
+      if (options.signal?.aborted) break;
       chunk.forEach((entry, index) => {
         if (results[entry.index] !== null) return;
         const result = translated[index] ?? {

@@ -100,6 +100,157 @@ describe("createBridge — google engine", () => {
   });
 });
 
+describe("createBridge — google batch fallback", () => {
+  const blocks = Array.from({ length: 20 }, (_, index) => `Block ${index}.`);
+  const fastRetry = (sleeps: number[]) => ({
+    baseDelayMs: 100,
+    maxDelayMs: 400,
+    sleep: async (ms: number) => {
+      sleeps.push(ms);
+    },
+  });
+
+  it("retries a 429 chunk as 10+10 after backoff and returns every translation", async () => {
+    const calls: string[][] = [];
+    const sleeps: number[] = [];
+    const core = makeCore({
+      translateGoogle: vi.fn(async ({ sourceArray }: any) => {
+        calls.push([...sourceArray]);
+        if (sourceArray.length > 10) throw new Error("Google translation failed: HTTP 429 Too Many Requests");
+        return sourceArray.map((text: string) => `T:${text}`);
+      }),
+    });
+    const fetchImpl = vi.fn();
+    const bridge = createBridge({
+      core,
+      fetchImpl,
+      getSettings: () => googleSettings as any,
+      googleRetry: fastRetry(sleeps),
+    });
+    const results = await bridge.translateTexts(blocks);
+    expect(results.every((result) => result.ok)).toBe(true);
+    expect(results.map((result) => result.text)).toEqual(blocks.map((text) => `T:${text}`));
+    expect(calls.map((call) => call.length)).toEqual([20, 10, 10]);
+    expect(calls[1]).toEqual(blocks.slice(0, 10));
+    expect(calls[2]).toEqual(blocks.slice(10, 20));
+    expect(sleeps).toEqual([100, 100]);
+    expect((core.translateGoogle.mock.calls[1][0] as any).fetchImpl).toBe(fetchImpl);
+    expect(bridge.lastGoogleStats).toEqual({
+      requests: 3,
+      retryableFailures: 1,
+      retries: 2,
+      backoffMs: [100, 100],
+      failedUnits: 0,
+      aborted: false,
+    });
+  });
+
+  it("keeps the source text and fails the chunk when the 429 persists", async () => {
+    const calls: string[][] = [];
+    const sleeps: number[] = [];
+    const core = makeCore({
+      translateGoogle: vi.fn(async ({ sourceArray }: any) => {
+        calls.push([...sourceArray]);
+        throw new Error("Google translation failed: HTTP 429");
+      }),
+    });
+    const bridge = createBridge({
+      core,
+      fetchImpl: null,
+      getSettings: () => googleSettings as any,
+      googleRetry: fastRetry(sleeps),
+    });
+    const results = await bridge.translateTexts(["one", "two"]);
+    expect(results.map((result) => result.ok)).toEqual([false, false]);
+    expect(results.map((result) => result.text)).toEqual(["one", "two"]);
+    expect(results.every((result) => /HTTP 429/.test(result.error || ""))).toBe(true);
+    expect(calls.map((call) => call.length)).toEqual([2, 1, 1]);
+    expect(bridge.lastGoogleStats?.retryableFailures).toBe(3);
+    expect(bridge.lastGoogleStats?.failedUnits).toBe(2);
+    await expect(bridge.translateBlocks(["one", "two"])).rejects.toThrow(/HTTP 429/);
+  });
+
+  it("keeps later chunks working when an earlier chunk fails", async () => {
+    const many = Array.from({ length: 45 }, (_, index) => `Block ${index}.`);
+    const calls: string[][] = [];
+    const sleeps: number[] = [];
+    const core = makeCore({
+      translateGoogle: vi.fn(async ({ sourceArray }: any) => {
+        calls.push([...sourceArray]);
+        if (calls.length <= 3) throw new Error("Google translation failed: HTTP 429");
+        return sourceArray.map((text: string) => `T:${text}`);
+      }),
+    });
+    const bridge = createBridge({
+      core,
+      fetchImpl: null,
+      getSettings: () => googleSettings as any,
+      googleRetry: fastRetry(sleeps),
+    });
+    const results = await bridge.translateTexts(many);
+    expect(calls.map((call) => call.length)).toEqual([20, 10, 10, 20, 5]);
+    expect(results.slice(0, 20).every((result) => !result.ok)).toBe(true);
+    expect(results.slice(20).every((result) => result.ok)).toBe(true);
+    expect(results[20].text).toBe("T:Block 20.");
+    expect(results[44].text).toBe("T:Block 44.");
+    expect(bridge.lastGoogleStats?.failedUnits).toBe(20);
+    expect(bridge.lastGoogleStats?.requests).toBe(5);
+  });
+
+  it("restores glossary tokens from the correct slice after a retry", async () => {
+    const glossary = [{ source: "neural network", target: "神经网络" }];
+    const list = ["A neural network.", ...Array.from({ length: 19 }, (_, index) => `Other ${index}.`)];
+    const core = makeCore({
+      translateGoogle: vi.fn(async ({ sourceArray }: any) => {
+        if (sourceArray.length > 10) throw new Error("Google translation failed: HTTP 503 Service Unavailable");
+        return sourceArray.map((text: string) => `T:${text}`);
+      }),
+    });
+    const bridge = createBridge({
+      core,
+      fetchImpl: null,
+      getSettings: () => ({ ...googleSettings, glossary }) as any,
+      googleRetry: { baseDelayMs: 0, maxDelayMs: 0, sleep: async () => {} },
+    });
+    const results = await bridge.translateTexts(list);
+    expect(results.every((result) => result.ok)).toBe(true);
+    expect(results[0].text).toBe("T:A 神经网络.");
+  });
+
+  it("leaves a short note as one request with no backoff", async () => {
+    const sleeps: number[] = [];
+    const calls: string[][] = [];
+    const core = makeCore({
+      translateGoogle: vi.fn(async ({ sourceArray }: any) => {
+        calls.push([...sourceArray]);
+        return sourceArray.map((text: string) => `T:${text}`);
+      }),
+    });
+    const bridge = createBridge({
+      core,
+      fetchImpl: null,
+      getSettings: () => googleSettings as any,
+      googleRetry: fastRetry(sleeps),
+    });
+    const results = await bridge.translateTexts(["a", "b", "c"]);
+    expect(results.every((result) => result.ok)).toBe(true);
+    expect(calls.map((call) => call.length)).toEqual([3]);
+    expect(sleeps).toEqual([]);
+    expect(bridge.lastGoogleStats?.requests).toBe(1);
+  });
+
+  it("forwards the abort signal and sends no request when already aborted", async () => {
+    const controller = new AbortController();
+    controller.abort();
+    const core = makeCore();
+    const bridge = createBridge({ core, fetchImpl: null, getSettings: () => googleSettings as any });
+    const results = await bridge.translateTexts(["a", "b"], { signal: controller.signal });
+    expect(core.translateGoogle).not.toHaveBeenCalled();
+    expect(results.every((result) => !result.ok && result.error === "Cancelled")).toBe(true);
+    expect(bridge.lastGoogleStats?.aborted).toBe(true);
+  });
+});
+
 describe("createBridge — ai engine", () => {
   const aiSettings = {
     ...googleSettings,

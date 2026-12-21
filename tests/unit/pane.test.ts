@@ -119,4 +119,14 @@ describe("settings pane — empty provider state (SPEC 2.1)", () => {
     expect(MAIN).toMatch(/function noticeError\(text: string\): void \{\s*new Notice\(text, 0\);/);
     expect(MAIN).not.toMatch(/new Notice\(this(?:\.plugin)?\.t\("noticeError"/);
   });
+
+  it("marks the glossary setting row with an explicit class instead of :has", () => {
+    expect(MAIN).toMatch(/glossarySetting\.settingEl\.addClass\(\s*"dualtran-glossary-setting"\s*\)/);
+    const styles = fs.readFileSync(path.join(ROOT, "styles.css"), "utf8");
+    expect(styles).not.toMatch(/:has\(/);
+    expect(styles).toMatch(/\.setting-item\.dualtran-glossary-setting\s*\{/);
+    expect(styles).toMatch(/\.setting-item\.dualtran-glossary-setting\s+\.setting-item-info\s*\{/);
+    expect(styles).toMatch(/\.setting-item\.dualtran-glossary-setting\s+\.setting-item-control\s*\{/);
+    expect(styles).toMatch(/\.setting-item\.dualtran-glossary-setting\s+\.dualtran-glossary-input\s*\{/);
+  });
 });

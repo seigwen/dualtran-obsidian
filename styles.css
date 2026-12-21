@@ -150,18 +150,18 @@ body .markdown-preview-view td[data-dualtran-tr]::after {
   font-family: var(--font-monospace);
 }
 
-.setting-item:has(.dualtran-glossary-input) {
+.setting-item.dualtran-glossary-setting {
   flex-direction: column;
   align-items: stretch;
   gap: 8px;
 }
 
-.setting-item:has(.dualtran-glossary-input) .setting-item-info {
+.setting-item.dualtran-glossary-setting .setting-item-info {
   width: 100%;
   margin-right: 0;
 }
 
-.setting-item:has(.dualtran-glossary-input) .setting-item-control {
+.setting-item.dualtran-glossary-setting .setting-item-control {
   flex: 0 0 auto;
   width: 100%;
   max-width: 100%;
@@ -169,13 +169,13 @@ body .markdown-preview-view td[data-dualtran-tr]::after {
   gap: 8px;
 }
 
-.setting-item:has(.dualtran-glossary-input) .dualtran-glossary-input {
+.setting-item.dualtran-glossary-setting .dualtran-glossary-input {
   flex: 1 1 auto;
   min-width: 0;
 }
 
 @media (max-width: 600px) {
-  .setting-item:has(.dualtran-glossary-input) .setting-item-control {
+  .setting-item.dualtran-glossary-setting .setting-item-control {
     flex-wrap: wrap;
   }
 }

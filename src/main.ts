@@ -182,6 +182,9 @@ export default class DualTranPlugin extends Plugin {
     });
     this.readingView = new ReadingView(this, readingTranslator);
     this.registerMarkdownPostProcessor((el, ctx) => this.readingView.postProcess(el, ctx));
+    // Recycled reading-view blocks keep their cached attributes; re-apply the
+    // active map (coalesced) when the scroller moves.
+    this.registerDomEvent(window, "scroll", () => this.readingView.handleReadingScroll(), true);
     this.applyReadingStyle();
     void this.loadBatchState();
 
@@ -1564,6 +1567,8 @@ class DualTranSettingTab extends PluginSettingTab {
     const glossarySetting = new Setting(containerEl)
       .setName(this.plugin.t("settingGlossary"))
       .setDesc(this.plugin.t("settingGlossaryDesc", { COUNT: settings.glossary.length }));
+    // Explicit row class instead of CSS :has() (community scan CSS LINT).
+    glossarySetting.settingEl.addClass("dualtran-glossary-setting");
     glossarySetting.addTextArea((text) => {
       text.setValue(serializeGlossary(settings.glossary));
       text.inputEl.rows = 8;

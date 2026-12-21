@@ -1,5 +1,6 @@
 import { MarkdownView, type App, type MarkdownPostProcessorContext } from "obsidian";
 import { hashText, normalizePlain, tableCellKey, type ReadingTranslator } from "./readingCore";
+import { PartialCoalescer, type CoalescerStats } from "./readingPerformance";
 
 export { hashText, normalizePlain, plainText, ReadingCache, ReadingTranslator } from "./readingCore";
 export type { CacheAdapter, ReadingResult, ReadingTranslatorDeps } from "./readingCore";
@@ -22,11 +23,35 @@ export class ReadingView {
   private abort: AbortController | null = null;
   private pendingRaw = new Set<string>();
   private generation = 0;
+  private partials: PartialCoalescer<{
+    run: number;
+    progress?: { done: number; total: number };
+  }>;
+  private domScans = 0;
+  private partialEvents = 0;
+  private partialFlushes = 0;
 
   constructor(
     private host: ReadingHost,
     private translator: ReadingTranslator
-  ) {}
+  ) {
+    // Coalesce partial updates to one DOM apply per animation frame. A burst
+    // of 20 unit results from one Google batch must not run 20 full scans.
+    this.partials = new PartialCoalescer((update) => {
+      if (!this.active || update.run !== this.generation) return;
+      if (this.abort?.signal.aborted) return;
+      this.applyToRendered();
+      this.partialFlushes += 1;
+      if (update.progress) {
+        this.host.updateLoading(
+          this.host.t("loadingNoteProgress", {
+            DONE: update.progress.done,
+            TOTAL: update.progress.total,
+          })
+        );
+      }
+    });
+  }
 
   get isActive(): boolean {
     return this.active;
@@ -35,6 +60,37 @@ export class ReadingView {
   /** True while a whole-note run is in flight. */
   get isTranslating(): boolean {
     return !!this.abort;
+  }
+
+  /** Size of the active translation map (final or partial). */
+  get mapSize(): number {
+    return this.map.size;
+  }
+
+  /**
+   * Re-apply the active map when the reading view scrolls recycled blocks in.
+   * Obsidian caches blocks rendered before activation with only `data-dualtran-key`
+   * and does not run the post-processor again when they re-enter the live DOM.
+   * Goes through the coalescer so a fast scroll costs at most one scan per frame.
+   */
+  handleReadingScroll(): void {
+    if (!this.active || this.map.size === 0) return;
+    this.partials.push({ run: this.generation });
+  }
+
+  /** Per-run counters for the performance baseline / e2e assertions. */
+  get renderStats(): {
+    domScans: number;
+    partialEvents: number;
+    partialFlushes: number;
+    coalescer: CoalescerStats;
+  } {
+    return {
+      domScans: this.domScans,
+      partialEvents: this.partialEvents,
+      partialFlushes: this.partialFlushes,
+      coalescer: this.partials.stats,
+    };
   }
 
   postProcess(el: HTMLElement, ctx: MarkdownPostProcessorContext): void {
@@ -131,11 +187,15 @@ export class ReadingView {
   }
 
   /** After the whole-note map settles, try callout blocks whose render key
-   * differs from the Markdown quote segment (notably list items). */
+   * differs from the Markdown quote segment (notably list items). Scope to the
+   * active leaf: stale leaves keep old callout nodes and must not add fallback
+   * entries to this note's map. */
   private refreshCalloutFallbacks(): void {
     if (!this.active) return;
     document
-      .querySelectorAll<HTMLElement>(".callout-content p, .callout-content li, .callout-content h1, .callout-content h2, .callout-content h3, .callout-content h4, .callout-content h5, .callout-content h6")
+      .querySelectorAll<HTMLElement>(
+        ".workspace-leaf.mod-active .callout-content p, .workspace-leaf.mod-active .callout-content li, .workspace-leaf.mod-active .callout-content h1, .workspace-leaf.mod-active .callout-content h2, .workspace-leaf.mod-active .callout-content h3, .workspace-leaf.mod-active .callout-content h4, .workspace-leaf.mod-active .callout-content h5, .workspace-leaf.mod-active .callout-content h6"
+      )
       .forEach((block) => {
         if (!block.dataset.dualtranTr) this.markCalloutBlock(block);
       });
@@ -162,7 +222,7 @@ export class ReadingView {
       const translation = await this.translator.translateRaw(raw, this.abort?.signal);
       if (this.active && translation) {
         this.map.set(key, translation);
-        this.applyToRendered();
+        this.partials.push({ run: this.generation });
         await this.host.saveReadingCache();
       }
     } catch {
@@ -191,50 +251,72 @@ export class ReadingView {
     }
     this.active = true;
     this.map.clear();
-    this.abort = new AbortController();
-    const signal = this.abort.signal;
+    const abort = new AbortController();
+    this.abort = abort;
+    const signal = abort.signal;
+    this.partials.cancel();
+    this.partials.resetStats();
+    this.domScans = 0;
+    this.partialEvents = 0;
+    this.partialFlushes = 0;
+    // A cancel must drop any pending coalesced DOM apply immediately.
+    signal.addEventListener("abort", () => this.partials.cancel(), { once: true });
     this.applyToRendered();
-    this.host.showLoading(this.host.t("loadingReading"), this.abort);
+    this.host.showLoading(this.host.t("loadingReading"), abort);
     try {
       const result = await this.translator.translate(source, {
         signal,
         onProgress: (done, total) =>
           this.host.updateLoading(this.host.t("loadingNoteProgress", { DONE: done, TOTAL: total })),
         onPartial: (partial, done, total) => {
-          if (run !== this.generation || !this.active || this.abort?.signal.aborted) return;
+          if (run !== this.generation || !this.active || abort.signal.aborted) return;
+          // Assign the map reference immediately (cheap); the DOM scan and
+          // loading text are coalesced to at most one apply per frame.
           this.map = partial;
-          this.applyToRendered();
-          this.host.updateLoading(
-            this.host.t("loadingNoteProgress", { DONE: done, TOTAL: total })
-          );
+          this.partialEvents += 1;
+          this.partials.push({ run, progress: { done, total } });
         },
       });
-      if (run !== this.generation || this.abort.signal.aborted) {
+      if (run !== this.generation || abort.signal.aborted) {
+        if (run === this.generation) this.partials.cancel();
         this.host.notice(this.host.t("noticeCancelled"));
         return;
       }
+      this.partials.cancel();
       this.map = result.map;
       this.applyToRendered();
       await this.host.saveReadingCache();
       this.host.notice(this.host.t("noticeReadingDone", { COUNT: result.translated }));
     } catch (error) {
-      this.host.error(
-        this.host.t("noticeError", { ERROR: error instanceof Error ? error.message : String(error) })
-      );
+      if (run === this.generation) {
+        this.partials.cancel();
+        this.host.error(
+          this.host.t("noticeError", { ERROR: error instanceof Error ? error.message : String(error) })
+        );
+      }
     } finally {
-      this.abort = null;
-      this.host.hideLoading();
-      // A cancelled run must not start fallback requests after its abort.
-      if (!signal.aborted) this.refreshCalloutFallbacks();
+      // A superseded run (restore or a new translate command) must not touch
+      // the newer run's loading notice, coalesced partials, or fallbacks.
+      if (run === this.generation) {
+        this.partials.cancel();
+        if (this.abort === abort) {
+          this.abort = null;
+          this.host.hideLoading();
+        }
+        // A cancelled run must not start fallback requests after its abort.
+        if (!signal.aborted && this.active) this.refreshCalloutFallbacks();
+      }
     }
   }
 
   restore(): void {
     this.active = false;
     this.generation += 1;
+    this.partials.cancel();
     this.abort?.abort();
     this.abort = null;
     this.map.clear();
+    this.host.hideLoading();
     this.clearTranslations();
     // Obsidian can recycle a cached reading-view block after the command
     // returns; clear again once the virtual scroller has settled.
@@ -245,6 +327,7 @@ export class ReadingView {
   }
 
   private clearTranslations(): void {
+    this.domScans += 1;
     document.querySelectorAll<HTMLElement>("[data-dualtran-key]").forEach((el) => {
       delete el.dataset.dualtranTr;
     });
@@ -254,6 +337,7 @@ export class ReadingView {
     // A restore can race an in-flight run's final apply; never resurrect
     // translations after the user asked for the original reading view.
     if (!this.active) return;
+    this.domScans += 1;
     document.querySelectorAll<HTMLElement>("[data-dualtran-key]").forEach((el) => {
       const key = el.dataset.dualtranKey;
       if (!key) return;
