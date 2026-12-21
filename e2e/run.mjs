@@ -79,6 +79,11 @@ const PERF_CANCEL_NOTE = Array.from(
   (_, index) => `Cancel paragraph ${index} has a unique sentence for the thousand block cancel test.`
 ).join("\n\n");
 
+const REENTRANT_NOTE = Array.from(
+  { length: 8 },
+  (_, index) => `Reentry paragraph ${index} has a unique sentence for the superseded run test.`
+).join("\n\n");
+
 const sleep = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
 
 async function startMock() {
@@ -206,6 +211,7 @@ function seedVault(base) {
   fs.writeFileSync(path.join(vault, "v09-google-429.md"), GOOGLE_FALLBACK_NOTE, "utf8");
   fs.writeFileSync(path.join(vault, "v09-perf.md"), PERF_NOTE, "utf8");
   fs.writeFileSync(path.join(vault, "v09-perf-cancel.md"), PERF_CANCEL_NOTE, "utf8");
+  fs.writeFileSync(path.join(vault, "v09-reentrant.md"), REENTRANT_NOTE, "utf8");
   fs.writeFileSync(path.join(pluginDir, "main.js"), fs.readFileSync(path.join(ROOT, "main.js")));
   fs.writeFileSync(path.join(pluginDir, "manifest.json"), fs.readFileSync(path.join(ROOT, "manifest.json")));
   // Obsidian loads the plugin's styles.css from its folder; the e2e asserts the
@@ -1163,6 +1169,120 @@ async function main() {
       "restore after cancel kept state"
     );
     fs.writeFileSync(path.join(ARTIFACTS, "reading-cancel.json"), JSON.stringify(cancel, null, 2));
+
+    // 7e2) re-trigger mid-run: the superseded run must stop issuing batches and
+    // never overwrite the new run's loading state; the new run finishes with the
+    // correct map/DOM and restore leaves no attributes.
+    mock.clear();
+    mock.setAi({ status: 200, delayMs: 220, echoTokens: false });
+    const reentry = await page.evaluate(async (origin) => {
+      const plugin = window.app.plugins.plugins["dualtran-translate"];
+      await window.app.commands.executeCommandById("dualtran-translate:reading-restore");
+      await new Promise((resolve) => setTimeout(resolve, 300));
+      Object.assign(plugin.settings, {
+        engine: "ai",
+        targetLanguage: "zh-CN",
+        aiProvider: "openai",
+        aiApiKey: "test-key",
+        aiModel: "gpt-5",
+        aiBaseUrl: origin + "/v1",
+        aiReasoningDepth: "high",
+        glossary: [],
+      });
+      await plugin.saveSettings();
+      const file = window.app.vault.getAbstractFileByPath("v09-reentrant.md");
+      const before = await window.app.vault.read(file);
+      const leaf = window.app.workspace.getLeaf(true);
+      await leaf.openFile(file);
+      await leaf.setViewState({ type: "markdown", state: { file: file.path, mode: "preview" } });
+      await new Promise((resolve) => setTimeout(resolve, 800));
+      const selector = ".workspace-leaf.mod-active .markdown-preview-view .el-p[data-dualtran-tr]";
+      await window.app.commands.executeCommandById("dualtran-translate:reading-translate");
+      const started = Date.now();
+      while (Date.now() - started < 8000 && document.querySelectorAll(selector).length === 0) {
+        await new Promise((resolve) => setTimeout(resolve, 25));
+      }
+      return {
+        firstCount: document.querySelectorAll(selector).length,
+        sourceBefore: before,
+      };
+    }, mock.origin);
+    assert(reentry.firstCount > 0, `re-entry fixture never showed a first translation: ${JSON.stringify(reentry)}`);
+    const reentryRequestsBefore = mock.requests.length;
+    const reentrySecond = await page.evaluate(async () => {
+      const plugin = window.app.plugins.plugins["dualtran-translate"];
+      await window.app.commands.executeCommandById("dualtran-translate:reading-translate");
+      const deadline = Date.now() + 15000;
+      while (Date.now() < deadline && plugin.readingView.isTranslating) {
+        await new Promise((resolve) => setTimeout(resolve, 50));
+      }
+      return { isTranslating: plugin.readingView.isTranslating, mapSize: plugin.readingView.mapSize };
+    });
+    const reentryRequestsAtSettle = mock.requests.length;
+    await sleep(1600);
+    const reentryRequestsAfterWait = mock.requests.length;
+    const reentryFinal = await page.evaluate(async (sourceBefore) => {
+      const plugin = window.app.plugins.plugins["dualtran-translate"];
+      const file = window.app.vault.getAbstractFileByPath("v09-reentrant.md");
+      const blocks = Array.from(
+        document.querySelectorAll(".workspace-leaf.mod-active .markdown-preview-view .el-p[data-dualtran-key]")
+      );
+      const translated = blocks.filter((el) => !!el.dataset.dualtranTr);
+      const notices = Array.from(document.querySelectorAll(".notice")).map((node) => node.textContent || "");
+      const summary = {
+        mapSize: plugin.readingView.mapSize,
+        blocks: blocks.length,
+        translated: translated.length,
+        allTranslated: translated.every((el) => (el.dataset.dualtranTr || "").includes("译文")),
+        loadingNotice: !!plugin.loadingNotice,
+        cancelledNoticeShown: notices.some((text) => text.includes(plugin.t("noticeCancelled"))),
+        sourceUnchanged: sourceBefore === (await window.app.vault.read(file)),
+      };
+      await window.app.commands.executeCommandById("dualtran-translate:reading-restore");
+      await new Promise((resolve) => setTimeout(resolve, 350));
+      return {
+        ...summary,
+        restoredCount: document.querySelectorAll("[data-dualtran-tr]").length,
+        activeAfterRestore: plugin.readingView.isActive,
+        mapSizeAfterRestore: plugin.readingView.mapSize,
+      };
+    }, reentry.sourceBefore);
+    const reentrySummary = {
+      firstCount: reentry.firstCount,
+      ...reentrySecond,
+      ...reentryFinal,
+      requestsBeforeSecond: reentryRequestsBefore,
+      requestsAtSettle: reentryRequestsAtSettle,
+      requestsAfterWait: reentryRequestsAfterWait,
+      requestsAfterSecond: reentryRequestsAtSettle - reentryRequestsBefore,
+    };
+    fs.writeFileSync(path.join(ARTIFACTS, "reading-reentry.json"), JSON.stringify(reentrySummary, null, 2));
+    assert(!reentrySecond.isTranslating, `re-entry run stayed in flight: ${JSON.stringify(reentrySummary)}`);
+    assert(reentrySecond.mapSize === 8, `re-entry map is incomplete: ${JSON.stringify(reentrySummary)}`);
+    assert(
+      reentryFinal.blocks === 8 && reentryFinal.translated === 8 && reentryFinal.allTranslated,
+      `re-entry DOM is incomplete: ${JSON.stringify(reentrySummary)}`
+    );
+    assert(!reentryFinal.loadingNotice, `re-entry left the loading notice visible: ${JSON.stringify(reentrySummary)}`);
+    assert(
+      !reentryFinal.cancelledNoticeShown,
+      `re-entry showed a cancelled notice for the superseded run: ${JSON.stringify(reentrySummary)}`
+    );
+    assert(reentryFinal.sourceUnchanged, "re-entry modified the source note");
+    assert(
+      reentrySummary.requestsAfterSecond <= 8,
+      `superseded run kept issuing requests: ${JSON.stringify(reentrySummary)}`
+    );
+    assert(
+      reentryRequestsAfterWait === reentryRequestsAtSettle,
+      `more requests were sent after the re-entry run settled: ${JSON.stringify(reentrySummary)}`
+    );
+    assert(
+      reentryFinal.restoredCount === 0 &&
+        !reentryFinal.activeAfterRestore &&
+        reentryFinal.mapSizeAfterRestore === 0,
+      `re-entry restore left state: ${JSON.stringify(reentrySummary)}`
+    );
 
     // 7f) 1,000-block reading fixture: correctness gate + measured baseline
     // (first block latency, total time, DOM scan count). The slow proxy timing
