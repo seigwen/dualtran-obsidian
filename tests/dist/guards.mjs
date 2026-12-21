@@ -52,6 +52,10 @@ assert.ok(fs.existsSync(stylesPath), "styles.css missing — the loading spinner
 const styles = fs.readFileSync(stylesPath, "utf8");
 assert.ok(styles.includes(".dualtran-spinner"), "styles.css must style .dualtran-spinner");
 assert.ok(styles.includes("@keyframes dualtran-spin"), "styles.css must define the dualtran-spin animation");
+// The community scan reports `Avoid :has` as a CSS LINT warning; target an
+// explicit row class instead (plan 154 R2).
+assert.ok(!/:has\(/.test(styles), "styles.css must not use :has selectors");
+assert.ok(styles.includes(".dualtran-glossary-setting"), "styles.css must target the explicit glossary row class");
 
 // The directory's manifest scanner rejects a description that names the host app
 // ("Plugin description must not include the word \"Obsidian\"", manifest.json:6).

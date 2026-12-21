@@ -48,29 +48,54 @@ function ensureCert() {
   return { key, cert };
 }
 
-/** Answer any decrypted HTTP request with a gtx-shaped translation. */
-function answer(socket, raw) {
-  const first = raw.split("\r\n")[0] || "";
-  const url = first.split(" ")[1] || "/";
-  const query = new URL(url, `https://${HOST}`).searchParams.get("q") || "";
-  // Echo the protection tokens so the plugin's placeholder validator can
-  // restore links/code exactly as it would with a well-behaved engine.
-  const tokens = (query.match(/⟦DT:\d+⟧/g) || []).join(" ");
-  const translated = tokens ? `译文 ${tokens}` : "译文";
-  const body = JSON.stringify([[[translated, query, null, null, 10]], null, "en"]);
-  const response =
-    "HTTP/1.1 200 OK\r\n" +
-    "content-type: application/json\r\n" +
-    `content-length: ${Buffer.byteLength(body)}\r\n` +
-    "connection: close\r\n\r\n" +
-    body;
-  socket.end(response);
+/** Build a gtx-shaped answer for every logical piece in the request. */
+function buildBody(query, status) {
+  if (status !== 200) {
+    return JSON.stringify({ error: { message: `mock HTTP ${status}` } });
+  }
+  const pieces = query.split("\n\n\n");
+  const translated = pieces.map((piece) => {
+    // Echo the protection tokens so the plugin's placeholder validator can
+    // restore links/code exactly as it would with a well-behaved engine.
+    const tokens = (piece.match(/⟦(?:DT|GT):\d+⟧/g) || []).join(" ");
+    return tokens ? `译文 ${tokens}` : "译文";
+  });
+  // core splits one response's translated text on three newlines (the join in
+  // cbTransformRequest); five newlines are only for concatenated requests.
+  const fullTranslatedText = translated.join("\n\n\n");
+  return JSON.stringify([[[fullTranslatedText, query, null, null, 10]], null, "en"]);
 }
 
 export async function startMitmProxy() {
   const { key, cert } = ensureCert();
   const secureContext = tls.createSecureContext({ key: fs.readFileSync(key), cert: fs.readFileSync(cert) });
   const seen = [];
+  const log = [];
+  let behavior = { delayMs: 0, rejectAbove: 0 };
+
+  const answer = (socket, raw) => {
+    const first = raw.split("\r\n")[0] || "";
+    const url = first.split(" ")[1] || "/";
+    const query = new URL(url, `https://${HOST}`).searchParams.get("q") || "";
+    const pieces = query.split("\n\n\n").length;
+    const status = behavior.rejectAbove > 0 && pieces > behavior.rejectAbove ? 429 : 200;
+    if (url.startsWith("/translate_a/single")) {
+      log.push({ at: Date.now(), items: pieces, status });
+    }
+    const send = () => {
+      const body = buildBody(query, status);
+      const statusLine = status === 200 ? "200 OK" : `${status} Too Many Requests`;
+      const response =
+        `HTTP/1.1 ${statusLine}\r\n` +
+        "content-type: application/json\r\n" +
+        `content-length: ${Buffer.byteLength(body)}\r\n` +
+        "connection: close\r\n\r\n" +
+        body;
+      socket.end(response);
+    };
+    if (behavior.delayMs > 0) setTimeout(send, behavior.delayMs);
+    else send();
+  };
 
   const server = http.createServer((req, res) => {
     // Plain HTTP never happens for Google; keep the proxy honest.
@@ -99,6 +124,10 @@ export async function startMitmProxy() {
   return {
     url: `http://127.0.0.1:${port}`,
     seen,
+    log,
+    setBehavior: (next) => {
+      behavior = { ...behavior, ...next };
+    },
     close: () =>
       new Promise((resolve) => {
         server.closeAllConnections?.();

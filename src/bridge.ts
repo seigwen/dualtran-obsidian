@@ -7,6 +7,11 @@
  */
 import { LOWEST_REASONING, type DualTranSettings } from "./settings";
 import {
+  GOOGLE_BATCH_SIZE,
+  runGoogleBatches,
+  type GoogleBatchStats,
+} from "./googleBatch";
+import {
   glossaryPrompt,
   protectGlossary,
   restoreGlossary,
@@ -154,6 +159,7 @@ export function createBridge({
   aiFetch,
   resolveReasoningDepth,
   providerRequiredError,
+  googleRetry,
 }: {
   core: CoreLike;
   fetchImpl: FetchLike | null;
@@ -170,7 +176,17 @@ export function createBridge({
    * provider or reaches the network.
    */
   providerRequiredError?: () => string;
+  /** Tuning for the Google 429/5xx shrink-retry fallback (tests inject sleep). */
+  googleRetry?: {
+    batchSize?: number;
+    retryBatchSize?: number;
+    baseDelayMs?: number;
+    maxDelayMs?: number;
+    sleep?: (ms: number, signal?: AbortSignal) => Promise<void>;
+  };
 }) {
+  let lastGoogleStats: GoogleBatchStats | null = null;
+
   /** AI path: one streaming chat request per block, per-block failures reported. */
   async function translateTextsAi(
     blocks: string[],
@@ -258,7 +274,7 @@ export function createBridge({
     return results;
   }
 
-  /** Google path: one batched request; a batch failure marks every text failed. */
+  /** Google path: 20-unit batches with a bounded 429/5xx shrink retry. */
   async function translateTextsGoogle(
     blocks: string[],
     settings: DualTranSettings,
@@ -267,33 +283,54 @@ export function createBridge({
     const protectedBlocks = blocks.map((text) =>
       protectGlossary(text, selectGlossaryForText(text, options.glossary ?? []))
     );
-    try {
-      const translated = await core.translateGoogle({
-        sourceArray: protectedBlocks.map((entry) => entry.text),
-        sourceLanguage: settings.sourceLanguage,
-        targetLanguage: settings.targetLanguage,
-        cache: null,
-        fetchImpl,
-      });
-      const results = blocks.map((text, index) => {
-        const result = translated[index];
-        if (!result) {
-          return { ok: false, text, error: "Google returned fewer translations than requested" };
+    lastGoogleStats = null;
+    const outcome = await runGoogleBatches({
+      total: blocks.length,
+      batchSize: googleRetry?.batchSize ?? GOOGLE_BATCH_SIZE,
+      maxRetryBatchSize: googleRetry?.retryBatchSize,
+      baseDelayMs: googleRetry?.baseDelayMs,
+      maxDelayMs: googleRetry?.maxDelayMs,
+      sleep: googleRetry?.sleep,
+      signal: options.signal,
+      translate: async (start, end) => {
+        const slice = protectedBlocks.slice(start, end);
+        try {
+          const translated = await core.translateGoogle({
+            sourceArray: slice.map((entry) => entry.text),
+            sourceLanguage: settings.sourceLanguage,
+            targetLanguage: settings.targetLanguage,
+            cache: null,
+            fetchImpl,
+          });
+          return slice.map((entry, index) => {
+            const result = translated[index];
+            if (!result) {
+              return {
+                ok: false,
+                text: blocks[start + index],
+                error: "Google returned fewer translations than requested",
+              };
+            }
+            const restored = restoreGlossary(result, entry.placeholders);
+            if (!restored.ok) {
+              return { ok: false, text: blocks[start + index], error: "Google dropped a glossary token" };
+            }
+            return { ok: true, text: restored.text };
+          });
+        } catch (error) {
+          const message = error instanceof Error ? error.message : String(error);
+          return slice.map((_entry, index) => ({
+            ok: false,
+            text: blocks[start + index],
+            error: message,
+          }));
         }
-        const restored = restoreGlossary(result, protectedBlocks[index].placeholders);
-        if (!restored.ok) {
-          return { ok: false, text, error: "Google dropped a glossary token" };
-        }
-        return { ok: true, text: restored.text };
-      });
-      results.forEach((result, index) => options.onUnitResult?.(index, result));
-      return results;
-    } catch (error) {
-      const message = error instanceof Error ? error.message : String(error);
-      const results = blocks.map((text) => ({ ok: false, text, error: message }));
-      results.forEach((result, index) => options.onUnitResult?.(index, result));
-      return results;
-    }
+      },
+      onResult: (index, result) => options.onUnitResult?.(index, result),
+      onProgress: (done, total) => options.onProgress?.(done, total),
+    });
+    lastGoogleStats = outcome.stats;
+    return outcome.results;
   }
 
   /** Dispatch to the configured engine; empty input never touches the network. */
@@ -332,6 +369,15 @@ export function createBridge({
     /** Per-text translation for whole notes: one failure keeps the others. */
     async translateTexts(blocks: string[], options: TranslateOptions = {}): Promise<TextTranslation[]> {
       return translateTexts(blocks, options);
+    },
+
+    /**
+     * One aggregated error/retry snapshot from the most recent Google call
+     * (null before the first call or while a call is in flight). Never emitted
+     * per retry or per unit.
+     */
+    get lastGoogleStats(): GoogleBatchStats | null {
+      return lastGoogleStats;
     },
   };
 }
