@@ -245,12 +245,19 @@ export class ReadingView {
       return;
     }
     const source = await this.host.app.vault.read(file);
+    // A new translate command or restore may have superseded this run while
+    // the note was still loading; it must not activate or touch the new run.
+    if (run !== this.generation) return;
     if (!source.trim()) {
       this.host.notice(this.host.t("noticeNoteEmpty"));
       return;
     }
     this.active = true;
     this.map.clear();
+    // A new run supersedes any run still in flight: abort it before taking
+    // over so the old run stops issuing batches, writes no cache entries and
+    // cannot overwrite this run's loading state.
+    this.abort?.abort();
     const abort = new AbortController();
     this.abort = abort;
     const signal = abort.signal;
@@ -266,8 +273,11 @@ export class ReadingView {
     try {
       const result = await this.translator.translate(source, {
         signal,
-        onProgress: (done, total) =>
-          this.host.updateLoading(this.host.t("loadingNoteProgress", { DONE: done, TOTAL: total })),
+        onProgress: (done, total) => {
+          // A superseded run must not overwrite the newer run's loading text.
+          if (run !== this.generation || abort.signal.aborted) return;
+          this.host.updateLoading(this.host.t("loadingNoteProgress", { DONE: done, TOTAL: total }));
+        },
         onPartial: (partial, done, total) => {
           if (run !== this.generation || !this.active || abort.signal.aborted) return;
           // Assign the map reference immediately (cheap); the DOM scan and
@@ -277,8 +287,9 @@ export class ReadingView {
           this.partials.push({ run, progress: { done, total } });
         },
       });
-      if (run !== this.generation || abort.signal.aborted) {
-        if (run === this.generation) this.partials.cancel();
+      if (run !== this.generation) return;
+      if (abort.signal.aborted) {
+        this.partials.cancel();
         this.host.notice(this.host.t("noticeCancelled"));
         return;
       }

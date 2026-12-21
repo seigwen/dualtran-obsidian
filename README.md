@@ -126,7 +126,12 @@ extracted from the [DualTran browser extension](https://github.com/seigwen/DualT
 - **Translate this note (reading view)** — translates the whole note in place,
   paragraph by paragraph (and table cell by table cell), under the original. It
   writes `data-*` attributes and uses CSS `::after`, so it survives reading-view
-  virtual scrolling; the source file is never modified.
+  virtual scrolling; the source file is never modified. Since 0.16, Google
+  batches that hit HTTP 429/5xx back off exponentially and retry once as
+  10-unit batches; units that still fail keep their source text and later
+  batches continue. Partial updates are coalesced to one DOM apply per frame,
+  and blocks recycled by reading-view virtual scrolling re-apply their
+  translations.
 - **Restore original (reading view)** — removes every translation attribute.
 - **Translate folder…** — batch translates up to 20 notes, with a cost preflight,
   skip-existing, failure isolation, and a resumable queue.
