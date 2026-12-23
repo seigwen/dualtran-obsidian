@@ -7,10 +7,14 @@
  */
 import { LOWEST_REASONING, type DualTranSettings } from "./settings";
 import {
+  emptyGoogleBatchStats,
   GOOGLE_BATCH_SIZE,
+  isVerbatimBatch,
+  normalizeForCompare,
   runGoogleBatches,
   type GoogleBatchStats,
 } from "./googleBatch";
+import { isLikelyTargetLanguage } from "./targetLanguage";
 import {
   glossaryPrompt,
   protectGlossary,
@@ -83,6 +87,13 @@ export interface TextTranslation {
   ok: boolean;
   text: string;
   error?: string;
+  /**
+   * The engine returned the source unchanged (the unit is already in the
+   * target language, or Google echoed a whole batch verbatim). Callers must
+   * not treat this as a fresh translation: reading view neither displays nor
+   * caches it.
+   */
+  passthrough?: boolean;
 }
 
 export interface TranslateOptions {
@@ -274,6 +285,68 @@ export function createBridge({
     return results;
   }
 
+  /** Final text for one Google unit; an unchanged reply is a passthrough, not a translation. */
+  function finishGoogleUnit(
+    entry: { text: string; placeholders: Array<{ token: string; target: string }> },
+    translatedText: string,
+    original: string
+  ): TextTranslation {
+    const restored = restoreGlossary(translatedText, entry.placeholders);
+    if (!restored.ok) {
+      return { ok: false, text: original, error: "Google dropped a glossary token" };
+    }
+    if (normalizeForCompare(restored.text) === normalizeForCompare(original)) {
+      // Google echoed the source: the unit is already in the target language
+      // (or the batch auto-detect matched it). Never accept it as a translation.
+      return { ok: true, text: original, passthrough: true };
+    }
+    return { ok: true, text: restored.text };
+  }
+
+  /**
+   * Last-resort fallback for a batch Google echoed verbatim: ask for every
+   * unit on its own so each one gets its own auto-detection.
+   */
+  async function retryGoogleUnitsIndividually(
+    indexes: number[],
+    protectedBlocks: Array<{ text: string; placeholders: Array<{ token: string; target: string }> }>,
+    blocks: string[],
+    settings: DualTranSettings,
+    options: TranslateOptions
+  ): Promise<TextTranslation[]> {
+    const units: TextTranslation[] = [];
+    for (const index of indexes) {
+      const original = blocks[index];
+      if (options.signal?.aborted) {
+        units.push({ ok: false, text: original, error: "Cancelled" });
+        continue;
+      }
+      const entry = protectedBlocks[index];
+      try {
+        const [translated] = await core.translateGoogle({
+          sourceArray: [entry.text],
+          sourceLanguage: settings.sourceLanguage,
+          targetLanguage: settings.targetLanguage,
+          cache: null,
+          fetchImpl,
+        });
+        if (!translated) {
+          units.push({
+            ok: false,
+            text: original,
+            error: "Google returned fewer translations than requested",
+          });
+          continue;
+        }
+        units.push(finishGoogleUnit(entry, translated, original));
+      } catch (error) {
+        const message = error instanceof Error ? error.message : String(error);
+        units.push({ ok: false, text: original, error: message });
+      }
+    }
+    return units;
+  }
+
   /** Google path: 20-unit batches with a bounded 429/5xx shrink retry. */
   async function translateTextsGoogle(
     blocks: string[],
@@ -284,8 +357,40 @@ export function createBridge({
       protectGlossary(text, selectGlossaryForText(text, options.glossary ?? []))
     );
     lastGoogleStats = null;
+
+    // Cancelled before the first request: every unit (including the ones that
+    // would be skipped locally) reports Cancelled, never a success.
+    if (options.signal?.aborted) {
+      const cancelled = blocks.map((text) => ({ ok: false, text, error: "Cancelled" }));
+      cancelled.forEach((result, index) => options.onUnitResult?.(index, result));
+      options.onProgress?.(blocks.length, blocks.length);
+      lastGoogleStats = { ...emptyGoogleBatchStats(), aborted: true };
+      return cancelled;
+    }
+
+    // A unit already in the target language can make Google auto-detect the
+    // whole joined batch as the target language and echo every unit verbatim.
+    // Leave those units out of the request entirely.
+    const results = new Array<TextTranslation>(blocks.length);
+    const pending: number[] = [];
+    blocks.forEach((block, index) => {
+      if (isLikelyTargetLanguage(block, settings.targetLanguage)) {
+        const result: TextTranslation = { ok: true, text: block, passthrough: true };
+        results[index] = result;
+        options.onUnitResult?.(index, result);
+      } else {
+        pending.push(index);
+      }
+    });
+    if (pending.length === 0) {
+      options.onProgress?.(blocks.length, blocks.length);
+      lastGoogleStats = emptyGoogleBatchStats();
+      return results;
+    }
+
+    const prefilled = blocks.length - pending.length;
     const outcome = await runGoogleBatches({
-      total: blocks.length,
+      total: pending.length,
       batchSize: googleRetry?.batchSize ?? GOOGLE_BATCH_SIZE,
       maxRetryBatchSize: googleRetry?.retryBatchSize,
       baseDelayMs: googleRetry?.baseDelayMs,
@@ -293,7 +398,8 @@ export function createBridge({
       sleep: googleRetry?.sleep,
       signal: options.signal,
       translate: async (start, end) => {
-        const slice = protectedBlocks.slice(start, end);
+        const sliceIndexes = pending.slice(start, end);
+        const slice = sliceIndexes.map((index) => protectedBlocks[index]);
         try {
           const translated = await core.translateGoogle({
             sourceArray: slice.map((entry) => entry.text),
@@ -302,35 +408,52 @@ export function createBridge({
             cache: null,
             fetchImpl,
           });
+          // Google detects ONE language for the whole q; a verbatim reply is
+          // not a translation. Retry unit by unit so each unit is detected on
+          // its own (single-unit auto-detection is correct).
+          if (
+            slice.length > 1 &&
+            translated.length === slice.length &&
+            isVerbatimBatch(
+              slice.map((entry) => entry.text),
+              translated
+            )
+          ) {
+            return retryGoogleUnitsIndividually(sliceIndexes, protectedBlocks, blocks, settings, options);
+          }
           return slice.map((entry, index) => {
             const result = translated[index];
+            const original = blocks[sliceIndexes[index]];
             if (!result) {
               return {
                 ok: false,
-                text: blocks[start + index],
+                text: original,
                 error: "Google returned fewer translations than requested",
               };
             }
-            const restored = restoreGlossary(result, entry.placeholders);
-            if (!restored.ok) {
-              return { ok: false, text: blocks[start + index], error: "Google dropped a glossary token" };
-            }
-            return { ok: true, text: restored.text };
+            return finishGoogleUnit(entry, result, original);
           });
         } catch (error) {
           const message = error instanceof Error ? error.message : String(error);
-          return slice.map((_entry, index) => ({
+          return sliceIndexes.map((index) => ({
             ok: false,
-            text: blocks[start + index],
+            text: blocks[index],
             error: message,
           }));
         }
       },
-      onResult: (index, result) => options.onUnitResult?.(index, result),
-      onProgress: (done, total) => options.onProgress?.(done, total),
+      onResult: (index, result) => {
+        const original = pending[index];
+        results[original] = result;
+        options.onUnitResult?.(original, result);
+      },
+      onProgress: (done) => options.onProgress?.(prefilled + done, blocks.length),
     });
     lastGoogleStats = outcome.stats;
-    return outcome.results;
+    pending.forEach((original, index) => {
+      results[original] = outcome.results[index];
+    });
+    return results;
   }
 
   /** Dispatch to the configured engine; empty input never touches the network. */

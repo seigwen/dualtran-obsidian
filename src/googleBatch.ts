@@ -56,6 +56,28 @@ export function isRetryableGoogleError(message: string | undefined | null): bool
   return /\bHTTP\s+(?:429|5\d\d)\b/i.test(message);
 }
 
+/** Whitespace-insensitive comparison used to spot a verbatim "translation". */
+export function normalizeForCompare(text: string): string {
+  return text.replace(/\s+/g, " ").trim();
+}
+
+/**
+ * True when a Google reply is just the request text repeated. The free
+ * endpoint detects ONE language for the joined q and echoes the whole batch
+ * when that detection equals the target language.
+ */
+export function isVerbatimBatch(sources: string[], translated: string[]): boolean {
+  if (sources.length === 0 || sources.length !== translated.length) return false;
+  return sources.every(
+    (source, index) => normalizeForCompare(source) === normalizeForCompare(translated[index] ?? "")
+  );
+}
+
+/** Zeroed stats snapshot (e.g. when every unit was already in the target language). */
+export function emptyGoogleBatchStats(): GoogleBatchStats {
+  return { requests: 0, retryableFailures: 0, retries: 0, backoffMs: [], failedUnits: 0, aborted: false };
+}
+
 /** Abortable sleep used between retryable failures. */
 export function sleepWithSignal(ms: number, signal?: AbortSignal): Promise<void> {
   if (ms <= 0 || signal?.aborted) return Promise.resolve();
@@ -84,14 +106,7 @@ export async function runGoogleBatches(options: GoogleBatchRunOptions): Promise<
   const sleep = options.sleep ?? sleepWithSignal;
   const signal = options.signal;
   const results = new Array<TextTranslation>(total);
-  const stats: GoogleBatchStats = {
-    requests: 0,
-    retryableFailures: 0,
-    retries: 0,
-    backoffMs: [],
-    failedUnits: 0,
-    aborted: false,
-  };
+  const stats: GoogleBatchStats = emptyGoogleBatchStats();
   let done = 0;
 
   const finalize = (start: number, list: TextTranslation[]): void => {

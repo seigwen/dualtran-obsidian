@@ -679,3 +679,168 @@ describe("createBridge — glossary protection", () => {
     expect(system).toContain("neural network => 神经网络");
   });
 });
+
+describe("createBridge — Google verbatim batch guard", () => {
+  const zhSettings = { ...googleSettings, sourceLanguage: "auto", targetLanguage: "zh-CN" };
+
+  it("leaves target-language units out of the batch so Google detects the rest", async () => {
+    const calls: string[][] = [];
+    const core = makeCore({
+      translateGoogle: vi.fn(async ({ sourceArray }: any) => {
+        calls.push([...sourceArray]);
+        return sourceArray.map((text: string) => `译:${text}`);
+      }),
+    });
+    const bridge = createBridge({ core, fetchImpl: null, getSettings: () => zhSettings as any });
+    const blocks = ["DualTran Test", "The quick brown fox jumps over the lazy dog.", "敏捷的棕色狐狸跳过了懒狗。"];
+    const results = await bridge.translateTexts(blocks);
+    expect(calls).toEqual([["DualTran Test", "The quick brown fox jumps over the lazy dog."]]);
+    expect(results.map((result) => result.ok)).toEqual([true, true, true]);
+    expect(results[0].text).toBe("译:DualTran Test");
+    expect(results[1].text).toBe("译:The quick brown fox jumps over the lazy dog.");
+    expect(results[2]).toMatchObject({ text: "敏捷的棕色狐狸跳过了懒狗。", passthrough: true });
+  });
+
+  it("sends no request when every unit is already in the target language", async () => {
+    const core = makeCore();
+    const bridge = createBridge({ core, fetchImpl: null, getSettings: () => zhSettings as any });
+    const results = await bridge.translateTexts(["这是中文段落。", "另一个中文段落。"]);
+    expect(core.translateGoogle).not.toHaveBeenCalled();
+    expect(results.every((result) => result.ok && result.passthrough)).toBe(true);
+    expect(results.map((result) => result.text)).toEqual(["这是中文段落。", "另一个中文段落。"]);
+    expect(bridge.lastGoogleStats?.requests).toBe(0);
+  });
+
+  it("does not skip Japanese text (kanji alone is not Chinese)", async () => {
+    const calls: string[][] = [];
+    const core = makeCore({
+      translateGoogle: vi.fn(async ({ sourceArray }: any) => {
+        calls.push([...sourceArray]);
+        return sourceArray.map((text: string) => `译:${text}`);
+      }),
+    });
+    const bridge = createBridge({ core, fetchImpl: null, getSettings: () => zhSettings as any });
+    const results = await bridge.translateTexts(["これは日本語の文章です。", "東京都の天気予報"]);
+    expect(calls).toEqual([["これは日本語の文章です。", "東京都の天気予報"]]);
+    expect(results.map((result) => result.text)).toEqual(["译:これは日本語の文章です。", "译:東京都の天気予報"]);
+  });
+
+  it("does not skip Simplified text when the target is Traditional Chinese", async () => {
+    const calls: string[][] = [];
+    const core = makeCore({
+      translateGoogle: vi.fn(async ({ sourceArray }: any) => {
+        calls.push([...sourceArray]);
+        return sourceArray.map((text: string) => `译:${text}`);
+      }),
+    });
+    const bridge = createBridge({
+      core,
+      fetchImpl: null,
+      getSettings: () => ({ ...googleSettings, targetLanguage: "zh-TW" }) as any,
+    });
+    await bridge.translateTexts(["这个问题我们会讨论。"]);
+    expect(calls).toEqual([["这个问题我们会讨论。"]]);
+  });
+
+  it("does not accept a verbatim whole-batch reply and retries each unit on its own", async () => {
+    const calls: string[][] = [];
+    const core = makeCore({
+      translateGoogle: vi.fn(async ({ sourceArray }: any) => {
+        calls.push([...sourceArray]);
+        // The real endpoint auto-detects one language for the joined q and
+        // echoes the whole batch when that detection equals the target.
+        if (sourceArray.length > 1) return [...sourceArray];
+        return sourceArray.map((text: string) => `译:${text}`);
+      }),
+    });
+    const bridge = createBridge({
+      core,
+      fetchImpl: null,
+      getSettings: () => ({ ...googleSettings, targetLanguage: "en" }) as any,
+    });
+    const results = await bridge.translateTexts(["Bonjour le monde.", "Hola amigo."]);
+    expect(calls.map((call) => call.length)).toEqual([2, 1, 1]);
+    expect(calls[1]).toEqual(["Bonjour le monde."]);
+    expect(calls[2]).toEqual(["Hola amigo."]);
+    expect(results.map((result) => result.text)).toEqual(["译:Bonjour le monde.", "译:Hola amigo."]);
+    expect(results.every((result) => result.ok && !result.passthrough)).toBe(true);
+  });
+
+  it("marks a unit that is still verbatim after the per-unit retry as passthrough, not a translation", async () => {
+    const core = makeCore({
+      translateGoogle: vi.fn(async ({ sourceArray }: any) => {
+        if (sourceArray.length > 1) return [...sourceArray];
+        return sourceArray.map((text: string) => (text === "Hello world." ? text : `译:${text}`));
+      }),
+    });
+    const bridge = createBridge({
+      core,
+      fetchImpl: null,
+      getSettings: () => ({ ...googleSettings, targetLanguage: "en" }) as any,
+    });
+    const results = await bridge.translateTexts(["Hello world.", "Bonjour le monde."]);
+    expect(results[0]).toMatchObject({ ok: true, text: "Hello world.", passthrough: true });
+    expect(results[1]).toMatchObject({ ok: true, text: "译:Bonjour le monde." });
+    expect(results[1].passthrough).toBeUndefined();
+  });
+
+  it("flags a single-unit verbatim reply as passthrough so it is never stored as a translation", async () => {
+    const core = makeCore({
+      translateGoogle: vi.fn(async ({ sourceArray }: any) => [...sourceArray]),
+    });
+    const bridge = createBridge({
+      core,
+      fetchImpl: null,
+      getSettings: () => ({ ...googleSettings, targetLanguage: "en" }) as any,
+    });
+    const results = await bridge.translateTexts(["Hello world."]);
+    expect(results[0]).toMatchObject({ ok: true, text: "Hello world.", passthrough: true });
+  });
+
+  it("reports per-unit fallback failures instead of accepting the verbatim reply", async () => {
+    const core = makeCore({
+      translateGoogle: vi.fn(async ({ sourceArray }: any) => {
+        if (sourceArray.length > 1) return [...sourceArray];
+        throw new Error("Google translation failed: HTTP 429");
+      }),
+    });
+    const bridge = createBridge({
+      core,
+      fetchImpl: null,
+      getSettings: () => ({ ...googleSettings, targetLanguage: "en" }) as any,
+      googleRetry: { baseDelayMs: 0, maxDelayMs: 0, sleep: async () => {} },
+    });
+    const results = await bridge.translateTexts(["Bonjour le monde.", "Hola amigo."]);
+    expect(results.every((result) => !result.ok)).toBe(true);
+    expect(results.every((result) => /HTTP 429/.test(result.error || ""))).toBe(true);
+  });
+
+  it("translateBlocks (selection / whole note / batch callers) returns the real translations", async () => {
+    const core = makeCore({
+      translateGoogle: vi.fn(async ({ sourceArray }: any) => {
+        if (sourceArray.length > 1) return [...sourceArray];
+        return sourceArray.map((text: string) => `译:${text}`);
+      }),
+    });
+    const bridge = createBridge({
+      core,
+      fetchImpl: null,
+      getSettings: () => ({ ...googleSettings, targetLanguage: "en" }) as any,
+    });
+    expect(await bridge.translateBlocks(["Bonjour le monde.", "Hola amigo."])).toEqual([
+      "译:Bonjour le monde.",
+      "译:Hola amigo.",
+    ]);
+  });
+
+  it("keeps abort semantics for target-language units (never an ok passthrough after cancel)", async () => {
+    const controller = new AbortController();
+    controller.abort();
+    const core = makeCore();
+    const bridge = createBridge({ core, fetchImpl: null, getSettings: () => zhSettings as any });
+    const results = await bridge.translateTexts(["这是中文段落。"], { signal: controller.signal });
+    expect(results.every((result) => !result.ok && result.error === "Cancelled")).toBe(true);
+    expect(core.translateGoogle).not.toHaveBeenCalled();
+    expect(bridge.lastGoogleStats?.aborted).toBe(true);
+  });
+});
