@@ -37,6 +37,18 @@ export function normalizePlain(text: string): string {
   return text.replace(/\s+/g, " ").trim();
 }
 
+/** True when a "translation" is just the source text repeated. */
+export function isVerbatimTranslation(source: string, translated: string): boolean {
+  return normalizePlain(source) === normalizePlain(translated);
+}
+
+/**
+ * Bumped whenever cache entry semantics change. Version 1 could store verbatim
+ * "translations" produced by a mixed-language Google batch, so every older
+ * cache file is discarded wholesale on load.
+ */
+export const READING_CACHE_VERSION = 2;
+
 /**
  * Rendered reading-view blocks expose textContent, not Markdown source. Strip
  * inline syntax so the whole-note map can be keyed by what the DOM actually
@@ -71,8 +83,13 @@ export class ReadingCache {
     try {
       if (!(await this.adapter.exists(this.path))) return;
       const raw = await this.adapter.read(this.path);
-      const data = JSON.parse(raw) as { entries?: Record<string, string> };
-      if (data && data.entries && typeof data.entries === "object") {
+      const data = JSON.parse(raw) as { version?: unknown; entries?: Record<string, string> };
+      if (!data || data.version !== READING_CACHE_VERSION) {
+        // A previous cache version can hold verbatim "translations"; drop it.
+        this.entries.clear();
+        return;
+      }
+      if (data.entries && typeof data.entries === "object") {
         for (const [key, value] of Object.entries(data.entries)) {
           if (typeof value === "string") this.entries.set(key, value);
         }
@@ -103,13 +120,17 @@ export class ReadingCache {
     this.dirty = true;
   }
 
+  delete(key: string): void {
+    if (this.entries.delete(key)) this.dirty = true;
+  }
+
   get size(): number {
     return this.entries.size;
   }
 
   async flush(): Promise<void> {
     if (!this.dirty) return;
-    const payload = JSON.stringify({ version: 1, entries: Object.fromEntries(this.entries) });
+    const payload = JSON.stringify({ version: READING_CACHE_VERSION, entries: Object.fromEntries(this.entries) });
     await this.adapter.write(this.path, payload);
     this.dirty = false;
   }
@@ -194,7 +215,10 @@ export class ReadingTranslator {
         const plain = plainText(text);
         if (!plain) return;
         const display = plainText(translated).trim();
-        if (display) map.set(tableCellKey(normalizePlain(plain)), display);
+        if (!display) return;
+        // A verbatim "translation" is not a translation: show nothing.
+        if (isVerbatimTranslation(plain, display)) return;
+        map.set(tableCellKey(normalizePlain(plain)), display);
       });
       return;
     }
@@ -202,6 +226,7 @@ export class ReadingTranslator {
     const display = translations.join("\n").trim();
     if (!display) return;
     const plain = segment.texts.map((text) => plainText(text)).join(" ");
+    if (isVerbatimTranslation(plain, plainText(display))) return;
     map.set(hashText(normalizePlain(plain)), display);
   }
 
@@ -242,10 +267,12 @@ export class ReadingTranslator {
     plan.items.forEach((item, index) => {
       const key = this.cacheKey(item.original);
       const cached = this.deps.cache.get(key);
-      if (cached !== undefined) {
+      if (cached !== undefined && !isVerbatimTranslation(item.protectedText, cached)) {
         results[index] = { ok: true, text: cached };
         cacheHits += 1;
       } else {
+        // A cached verbatim "translation" is poison from an older run: retranslate.
+        if (cached !== undefined) this.deps.cache.delete(key);
         pending.push({ index, item, key });
       }
     });
@@ -253,6 +280,15 @@ export class ReadingTranslator {
     // Cached segments can show immediately, before any request is made.
     itemsBySegment.forEach((_items, segmentIndex) => refreshSegment(segmentIndex));
     emitPartial();
+
+    const storeResult = (
+      entry: { item: (typeof plan.items)[number]; key: string },
+      result: TextTranslation
+    ): void => {
+      if (!result.ok || result.passthrough) return;
+      if (isVerbatimTranslation(entry.item.protectedText, result.text)) return;
+      this.deps.cache.set(entry.key, result.text);
+    };
 
     for (let offset = 0; offset < pending.length; offset += READING_CHUNK_SIZE) {
       if (options.signal?.aborted) break;
@@ -269,7 +305,7 @@ export class ReadingTranslator {
             const entry = chunk[index];
             if (!entry) return;
             results[entry.index] = result;
-            if (result.ok) this.deps.cache.set(entry.key, result.text);
+            storeResult(entry, result);
             refreshSegment(entry.item.segmentIndex);
             emitPartial();
           },
@@ -284,7 +320,7 @@ export class ReadingTranslator {
           error: "missing result",
         };
         results[entry.index] = result;
-        if (result.ok) this.deps.cache.set(entry.key, result.text);
+        storeResult(entry, result);
         refreshSegment(entry.item.segmentIndex);
       });
       emitPartial();
@@ -332,7 +368,10 @@ export class ReadingTranslator {
       if (!restoredText.ok) return null;
       restored.push(restoredText.text);
     }
-    return restored.join("\n").trim() || null;
+    const display = restored.join("\n").trim();
+    if (!display) return null;
+    // Never surface a verbatim "translation" on a rendered block.
+    if (isVerbatimTranslation(texts.join("\n").trim(), display)) return null;
+    return display;
   }
 }
-
