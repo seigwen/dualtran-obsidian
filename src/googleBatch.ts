@@ -73,7 +73,7 @@ export function isVerbatimBatch(sources: string[], translated: string[]): boolea
   );
 }
 
-/** Zeroed stats snapshot (e.g. when every unit was already in the target language). */
+/** Zeroed stats snapshot (e.g. a call aborted before any request). */
 export function emptyGoogleBatchStats(): GoogleBatchStats {
   return { requests: 0, retryableFailures: 0, retries: 0, backoffMs: [], failedUnits: 0, aborted: false };
 }

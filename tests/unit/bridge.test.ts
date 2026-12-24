@@ -683,32 +683,50 @@ describe("createBridge — glossary protection", () => {
 describe("createBridge — Google verbatim batch guard", () => {
   const zhSettings = { ...googleSettings, sourceLanguage: "auto", targetLanguage: "zh-CN" };
 
-  it("leaves target-language units out of the batch so Google detects the rest", async () => {
+  it("keeps every unit in the batch and still translates the rest after a verbatim reply", async () => {
     const calls: string[][] = [];
     const core = makeCore({
       translateGoogle: vi.fn(async ({ sourceArray }: any) => {
         calls.push([...sourceArray]);
-        return sourceArray.map((text: string) => `译:${text}`);
+        // Multi-unit batches echo verbatim (one detection for the joined q);
+        // single-unit auto-detection is correct: target-language text stays
+        // verbatim, other languages translate.
+        if (sourceArray.length > 1) return [...sourceArray];
+        return sourceArray.map((text: string) =>
+          /[\u4e00-\u9fff]/.test(text) ? text : `译:${text}`
+        );
       }),
     });
     const bridge = createBridge({ core, fetchImpl: null, getSettings: () => zhSettings as any });
     const blocks = ["DualTran Test", "The quick brown fox jumps over the lazy dog.", "敏捷的棕色狐狸跳过了懒狗。"];
     const results = await bridge.translateTexts(blocks);
-    expect(calls).toEqual([["DualTran Test", "The quick brown fox jumps over the lazy dog."]]);
+    expect(calls).toEqual([
+      blocks,
+      ["DualTran Test"],
+      ["The quick brown fox jumps over the lazy dog."],
+      ["敏捷的棕色狐狸跳过了懒狗。"],
+    ]);
     expect(results.map((result) => result.ok)).toEqual([true, true, true]);
     expect(results[0].text).toBe("译:DualTran Test");
     expect(results[1].text).toBe("译:The quick brown fox jumps over the lazy dog.");
     expect(results[2]).toMatchObject({ text: "敏捷的棕色狐狸跳过了懒狗。", passthrough: true });
   });
 
-  it("sends no request when every unit is already in the target language", async () => {
-    const core = makeCore();
+  it("passes through a target-language-only batch without accepting the echo as a translation", async () => {
+    const calls: string[][] = [];
+    const core = makeCore({
+      translateGoogle: vi.fn(async ({ sourceArray }: any) => {
+        calls.push([...sourceArray]);
+        return [...sourceArray];
+      }),
+    });
     const bridge = createBridge({ core, fetchImpl: null, getSettings: () => zhSettings as any });
-    const results = await bridge.translateTexts(["这是中文段落。", "另一个中文段落。"]);
-    expect(core.translateGoogle).not.toHaveBeenCalled();
+    const blocks = ["这是中文段落。", "另一个中文段落。"];
+    const results = await bridge.translateTexts(blocks);
+    expect(calls[0]).toEqual(blocks);
     expect(results.every((result) => result.ok && result.passthrough)).toBe(true);
-    expect(results.map((result) => result.text)).toEqual(["这是中文段落。", "另一个中文段落。"]);
-    expect(bridge.lastGoogleStats?.requests).toBe(0);
+    expect(results.map((result) => result.text)).toEqual(blocks);
+    expect(bridge.lastGoogleStats?.requests).toBeGreaterThan(0);
   });
 
   it("does not skip Japanese text (kanji alone is not Chinese)", async () => {
@@ -842,5 +860,71 @@ describe("createBridge — Google verbatim batch guard", () => {
     expect(results.every((result) => !result.ok && result.error === "Cancelled")).toBe(true);
     expect(core.translateGoogle).not.toHaveBeenCalled();
     expect(bridge.lastGoogleStats?.aborted).toBe(true);
+  });
+
+  it.each([
+    ["zh-TW", ["电话", "我的电话坏了。"]],
+    ["zh-TW", ["电脑", "身体", "医院"]],
+    ["zh-TW", ["飞机", "时间", "头发", "面条"]],
+    ["zh-CN", ["電話", "我的電話壞了。"]],
+    ["zh-CN", ["電腦", "身體", "醫院"]],
+    ["zh-CN", ["飛機", "時間", "頭髮", "麵條"]],
+  ])(
+    "never skips a Simplified/Traditional conversion for %s: %j",
+    async (targetLanguage, blocks) => {
+      const calls: string[][] = [];
+      const core = makeCore({
+        translateGoogle: vi.fn(async ({ sourceArray }: any) => {
+          calls.push([...sourceArray]);
+          return sourceArray.map((text: string) => `译:${text}`);
+        }),
+      });
+      const bridge = createBridge({
+        core,
+        fetchImpl: null,
+        getSettings: () => ({ ...googleSettings, sourceLanguage: "auto", targetLanguage }) as any,
+      });
+      const results = await bridge.translateTexts(blocks);
+      expect(calls).toEqual([blocks]);
+      expect(results.map((result) => result.ok)).toEqual(blocks.map(() => true));
+      expect(results.map((result) => result.text)).toEqual(blocks.map((text) => `译:${text}`));
+      expect(results.some((result) => result.passthrough)).toBe(false);
+    }
+  );
+
+  it("keeps a pure English batch as one request with real translations", async () => {
+    const calls: string[][] = [];
+    const core = makeCore({
+      translateGoogle: vi.fn(async ({ sourceArray }: any) => {
+        calls.push([...sourceArray]);
+        return sourceArray.map((text: string) => `译:${text}`);
+      }),
+    });
+    const bridge = createBridge({ core, fetchImpl: null, getSettings: () => zhSettings as any });
+    const blocks = ["DualTran Test", "The quick brown fox jumps over the lazy dog."];
+    const results = await bridge.translateTexts(blocks);
+    expect(calls).toEqual([blocks]);
+    expect(results.every((result) => result.ok && !result.passthrough)).toBe(true);
+    expect(results.map((result) => result.text)).toEqual(blocks.map((text) => `译:${text}`));
+  });
+
+  it("keeps an English + short Chinese batch translating the English after a verbatim reply", async () => {
+    const calls: string[][] = [];
+    const core = makeCore({
+      translateGoogle: vi.fn(async ({ sourceArray }: any) => {
+        calls.push([...sourceArray]);
+        if (sourceArray.length > 1) return [...sourceArray];
+        return sourceArray.map((text: string) => (text === "你好" ? text : `译:${text}`));
+      }),
+    });
+    const bridge = createBridge({ core, fetchImpl: null, getSettings: () => zhSettings as any });
+    const blocks = ["DualTran Test", "The quick brown fox jumps over the lazy dog.", "你好"];
+    const results = await bridge.translateTexts(blocks);
+    expect(calls).toEqual([blocks, ["DualTran Test"], ["The quick brown fox jumps over the lazy dog."], ["你好"]]);
+    expect(results[0]).toMatchObject({ ok: true, text: "译:DualTran Test" });
+    expect(results[0].passthrough).toBeUndefined();
+    expect(results[1]).toMatchObject({ ok: true, text: "译:The quick brown fox jumps over the lazy dog." });
+    expect(results[1].passthrough).toBeUndefined();
+    expect(results[2]).toMatchObject({ ok: true, text: "你好", passthrough: true });
   });
 });

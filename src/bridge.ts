@@ -14,7 +14,6 @@ import {
   runGoogleBatches,
   type GoogleBatchStats,
 } from "./googleBatch";
-import { isLikelyTargetLanguage } from "./targetLanguage";
 import {
   glossaryPrompt,
   protectGlossary,
@@ -368,29 +367,14 @@ export function createBridge({
       return cancelled;
     }
 
-    // A unit already in the target language can make Google auto-detect the
-    // whole joined batch as the target language and echo every unit verbatim.
-    // Leave those units out of the request entirely.
+    // Every unit goes out in the batch. Local "already target language" text
+    // filtering is deliberately NOT attempted here: a handwritten character
+    // table misses common Simplified/Traditional variants (电/话/壞/電/話 …)
+    // and silently skips conversions Google would perform. Instead, a verbatim
+    // whole-batch reply is caught below and retried unit by unit.
     const results = new Array<TextTranslation>(blocks.length);
-    const pending: number[] = [];
-    blocks.forEach((block, index) => {
-      if (isLikelyTargetLanguage(block, settings.targetLanguage)) {
-        const result: TextTranslation = { ok: true, text: block, passthrough: true };
-        results[index] = result;
-        options.onUnitResult?.(index, result);
-      } else {
-        pending.push(index);
-      }
-    });
-    if (pending.length === 0) {
-      options.onProgress?.(blocks.length, blocks.length);
-      lastGoogleStats = emptyGoogleBatchStats();
-      return results;
-    }
-
-    const prefilled = blocks.length - pending.length;
     const outcome = await runGoogleBatches({
-      total: pending.length,
+      total: blocks.length,
       batchSize: googleRetry?.batchSize ?? GOOGLE_BATCH_SIZE,
       maxRetryBatchSize: googleRetry?.retryBatchSize,
       baseDelayMs: googleRetry?.baseDelayMs,
@@ -398,8 +382,8 @@ export function createBridge({
       sleep: googleRetry?.sleep,
       signal: options.signal,
       translate: async (start, end) => {
-        const sliceIndexes = pending.slice(start, end);
-        const slice = sliceIndexes.map((index) => protectedBlocks[index]);
+        const sliceIndexes = Array.from({ length: end - start }, (_, offset) => start + offset);
+        const slice = protectedBlocks.slice(start, end);
         try {
           const translated = await core.translateGoogle({
             sourceArray: slice.map((entry) => entry.text),
@@ -423,7 +407,7 @@ export function createBridge({
           }
           return slice.map((entry, index) => {
             const result = translated[index];
-            const original = blocks[sliceIndexes[index]];
+            const original = blocks[start + index];
             if (!result) {
               return {
                 ok: false,
@@ -443,15 +427,14 @@ export function createBridge({
         }
       },
       onResult: (index, result) => {
-        const original = pending[index];
-        results[original] = result;
-        options.onUnitResult?.(original, result);
+        results[index] = result;
+        options.onUnitResult?.(index, result);
       },
-      onProgress: (done) => options.onProgress?.(prefilled + done, blocks.length),
+      onProgress: (done) => options.onProgress?.(done, blocks.length),
     });
     lastGoogleStats = outcome.stats;
-    pending.forEach((original, index) => {
-      results[original] = outcome.results[index];
+    outcome.results.forEach((result, index) => {
+      results[index] = result;
     });
     return results;
   }

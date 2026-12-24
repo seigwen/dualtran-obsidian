@@ -51,7 +51,9 @@ function verbatimBatchGoogle() {
   const translateGoogle = vi.fn(async ({ sourceArray }: { sourceArray: string[] }) => {
     calls.push([...sourceArray]);
     if (sourceArray.length > 1) return [...sourceArray];
-    return sourceArray.map((text) => `译:${text}`);
+    // Single-unit auto-detection is correct: target-language Chinese text is
+    // echoed, other languages translate.
+    return sourceArray.map((text) => (/[\u4e00-\u9fff]/.test(text) ? text : `译:${text}`));
   });
   return { calls, translateGoogle };
 }
@@ -79,10 +81,15 @@ describe("Google mixed-language batch regression (DUAA-86)", () => {
 
     const result = await translator.translate(NOTE);
 
-    // The target-language paragraph never enters the batch and never becomes a
-    // map/cache "translation".
-    expect(google.calls[0]).toEqual(["DualTran Test", "The quick brown fox jumps over the lazy dog."]);
-    expect(google.calls.slice(1).map((call) => call.length)).toEqual([1, 1]);
+    // Every unit is in the batch; the whole-batch echo is retried unit by
+    // unit, so the target-language paragraph never becomes a map/cache
+    // "translation" while the other languages still get translated.
+    expect(google.calls[0]).toEqual([
+      "DualTran Test",
+      "The quick brown fox jumps over the lazy dog.",
+      "敏捷的棕色狐狸跳过了懒狗。",
+    ]);
+    expect(google.calls.slice(1).map((call) => call.length)).toEqual([1, 1, 1]);
     expect(result.map.get(hashText("DualTran Test"))).toBe("译:DualTran Test");
     expect(result.map.get(hashText("The quick brown fox jumps over the lazy dog."))).toBe(
       "译:The quick brown fox jumps over the lazy dog."
@@ -145,5 +152,39 @@ describe("Google mixed-language batch regression (DUAA-86)", () => {
     };
     expect(persisted.version).toBe(2);
     expect(Object.values(persisted.entries || {})).not.toContain("The quick brown fox jumps over the lazy dog.");
+  });
+
+  it("a note already in the target language still requests but never caches the echo", async () => {
+    const adapter = new MemoryAdapter();
+    const cache = new ReadingCache(adapter, "cache.json");
+    const calls: string[][] = [];
+    const translateGoogle = vi.fn(async ({ sourceArray }: { sourceArray: string[] }) => {
+      calls.push([...sourceArray]);
+      return [...sourceArray];
+    });
+    const bridge = createBridge({
+      core: {
+        translateGoogle,
+        streamChat: vi.fn(),
+        buildTranslationMessages: vi.fn(),
+        formatAiError: vi.fn(),
+      } as any,
+      fetchImpl: null,
+      getSettings: () => SETTINGS as any,
+    });
+    const translator = new ReadingTranslator({
+      translateTexts: (texts, options) => bridge.translateTexts(texts, options),
+      targetLanguage: () => "zh-CN",
+      cache,
+    });
+
+    const result = await translator.translate("这是中文段落。\n\n另一个中文段落。");
+    expect(calls[0]).toEqual(["这是中文段落。", "另一个中文段落。"]);
+    expect(calls.length).toBeGreaterThan(0);
+    expect(result.map.size).toBe(0);
+    expect(result.translated).toBe(0);
+    await cache.flush();
+    expect(cache.size).toBe(0);
+    expect(adapter.files.has("cache.json")).toBe(false);
   });
 });
