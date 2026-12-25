@@ -439,6 +439,33 @@ export function createBridge({
     return results;
   }
 
+  /**
+   * Blank/whitespace-only units are resolved locally as passthrough: they must
+   * never enter an engine request. Inside a Google batch an empty piece turns
+   * the three-newline join into six newlines, which the core's five-newline
+   * response split reads as a second concatenated request and truncates every
+   * unit after it (DUAA-102). The result array stays index-aligned with the
+   * input so planNote/applyResults pairing is unaffected.
+   */
+  function resolveBlankUnits(
+    blocks: string[],
+    options: TranslateOptions,
+    pending: number[]
+  ): TextTranslation[] {
+    const results = new Array<TextTranslation>(blocks.length);
+    for (let index = 0; index < blocks.length; index += 1) {
+      const block = blocks[index];
+      if (block.trim().length > 0) {
+        pending.push(index);
+        continue;
+      }
+      const local: TextTranslation = { ok: true, text: block, passthrough: true };
+      results[index] = local;
+      options.onUnitResult?.(index, local);
+    }
+    return results;
+  }
+
   /** Dispatch to the configured engine; empty input never touches the network. */
   async function translateTexts(blocks: string[], options: TranslateOptions = {}): Promise<TextTranslation[]> {
     if (blocks.length === 0) return [];
@@ -447,10 +474,46 @@ export function createBridge({
       ...options,
       glossary: options.glossary ?? settings.glossary ?? [],
     };
-    if (settings.engine === "ai") {
-      return translateTextsAi(blocks, settings, effective);
+    // An aborted run reports Cancelled for every unit, never an ok passthrough.
+    if (effective.signal?.aborted) {
+      return settings.engine === "ai"
+        ? translateTextsAi(blocks, settings, effective)
+        : translateTextsGoogle(blocks, settings, effective);
     }
-    return translateTextsGoogle(blocks, settings, effective);
+    const pending: number[] = [];
+    const results = resolveBlankUnits(blocks, effective, pending);
+    if (pending.length === 0) {
+      if (settings.engine !== "ai") lastGoogleStats = { ...emptyGoogleBatchStats() };
+      effective.onProgress?.(blocks.length, blocks.length);
+      return results;
+    }
+    const pendingBlocks = pending.map((index) => blocks[index]);
+    const blankCount = blocks.length - pending.length;
+    const engineOptions: TranslateOptions = {
+      ...effective,
+      onUnitResult: (index, result) => {
+        const originalIndex = pending[index];
+        if (originalIndex === undefined) return;
+        results[originalIndex] = result;
+        effective.onUnitResult?.(originalIndex, result);
+      },
+      onProgress: (done) =>
+        effective.onProgress?.(Math.min(blocks.length, done + blankCount), blocks.length),
+    };
+    const engineResults =
+      settings.engine === "ai"
+        ? await translateTextsAi(pendingBlocks, settings, engineOptions)
+        : await translateTextsGoogle(pendingBlocks, settings, engineOptions);
+    pending.forEach((originalIndex, index) => {
+      if (results[originalIndex] === undefined) {
+        results[originalIndex] = engineResults[index] ?? {
+          ok: false,
+          text: blocks[originalIndex],
+          error: "missing result",
+        };
+      }
+    });
+    return results;
   }
 
   return {

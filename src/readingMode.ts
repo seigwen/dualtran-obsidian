@@ -30,6 +30,7 @@ export class ReadingView {
   private domScans = 0;
   private partialEvents = 0;
   private partialFlushes = 0;
+  private unmatchedRunning = false;
 
   constructor(
     private host: ReadingHost,
@@ -41,6 +42,9 @@ export class ReadingView {
       if (!this.active || update.run !== this.generation) return;
       if (this.abort?.signal.aborted) return;
       this.applyToRendered();
+      // Blocks recycled in by scrolling may not match a map key; retry them
+      // once the run is no longer in flight.
+      if (!this.abort) this.refreshUnmatchedFallbacks();
       this.partialFlushes += 1;
       if (update.progress) {
         this.host.updateLoading(
@@ -201,6 +205,40 @@ export class ReadingView {
       });
   }
 
+  /** After a fully successful run, retry every rendered block that is still
+   * untranslated because its rendered text did not match a map key (inline
+   * math renders as glyphs, callout list items lose the `- ` prefix, footnotes
+   * add a back-reference glyph). Without this the reading view silently leaves
+   * visible source blocks behind even though the provider returned every unit.
+   * Not run after a failed run: that would turn one error into a request storm. */
+  private refreshUnmatchedFallbacks(): void {
+    if (!this.active || this.abort || this.unmatchedRunning) return;
+    const blocks = Array.from(
+      document.querySelectorAll<HTMLElement>(
+        ".workspace-leaf.mod-active .markdown-preview-view [data-dualtran-key]:not([data-dualtran-tr])"
+      )
+    );
+    if (blocks.length === 0) return;
+    this.unmatchedRunning = true;
+    void (async () => {
+      try {
+        // One request at a time: a burst of unmatched blocks must not become a
+        // burst of parallel Google requests (the free endpoint 429s on bursts).
+        for (const block of blocks) {
+          if (!this.active || this.abort) return;
+          if (block.matches("th, td") || block.closest("table")) continue;
+          if (block.closest(".callout-title")) continue;
+          const key = block.dataset.dualtranKey;
+          const raw = normalizePlain(block.textContent || "");
+          if (!key || !raw || raw.length > 5000) continue;
+          await this.ensureRaw(raw, key);
+        }
+      } finally {
+        this.unmatchedRunning = false;
+      }
+    })();
+  }
+
   private shouldSkip(el: HTMLElement): boolean {
     if (el.matches("pre, .el-pre, table, .el-table, .math, .callout")) return true;
     if (el.closest(".metadata-container, .frontmatter")) return true;
@@ -270,6 +308,7 @@ export class ReadingView {
     signal.addEventListener("abort", () => this.partials.cancel(), { once: true });
     this.applyToRendered();
     this.host.showLoading(this.host.t("loadingReading"), abort);
+    let fullyTranslated = false;
     try {
       const result = await this.translator.translate(source, {
         signal,
@@ -297,7 +336,23 @@ export class ReadingView {
       this.map = result.map;
       this.applyToRendered();
       await this.host.saveReadingCache();
-      this.host.notice(this.host.t("noticeReadingDone", { COUNT: result.translated }));
+      const failedUnits = result.failedUnits ?? result.failed;
+      if (failedUnits > 0) {
+        // Never let the success notice hide failures (DUAA-102): show the
+        // engine's own reason so the user can act (e.g. Google 429 → wait or
+        // switch engine), and keep a partial run's kept-source count visible.
+        this.host.error(
+          this.host.t("noticeError", {
+            ERROR: result.firstError || "Translation failed",
+          })
+        );
+        if (result.translated > 0) {
+          this.host.notice(this.host.t("noticePartial", { FAILED: result.failed }));
+        }
+      } else {
+        fullyTranslated = true;
+        this.host.notice(this.host.t("noticeReadingDone", { COUNT: result.translated }));
+      }
     } catch (error) {
       if (run === this.generation) {
         this.partials.cancel();
@@ -315,7 +370,10 @@ export class ReadingView {
           this.host.hideLoading();
         }
         // A cancelled run must not start fallback requests after its abort.
-        if (!signal.aborted && this.active) this.refreshCalloutFallbacks();
+        if (!signal.aborted && this.active) {
+          if (fullyTranslated) this.refreshUnmatchedFallbacks();
+          else this.refreshCalloutFallbacks();
+        }
       }
     }
   }

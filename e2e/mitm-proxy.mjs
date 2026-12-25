@@ -128,6 +128,11 @@ function buildBody(query, status, options = {}) {
   const pieces = query.split("\n\n\n");
   if (!options.verbatim) {
     const translated = pieces.map((piece) => {
+      // Real Google keeps an empty piece empty. Because units are joined with
+      // three newlines, a blank unit turns the gap into six newlines — the reply
+      // shape the core misreads as a concatenated request and truncates at
+      // (DUAA-102). Never invent text for a blank piece: that would hide the bug.
+      if (piece.trim().length === 0) return piece;
       // Echo the protection tokens so the plugin's placeholder validator can
       // restore links/code exactly as it would with a well-behaved engine.
       const tokens = (piece.match(/⟦(?:DT|GT):\d+⟧/g) || []).join(" ");
@@ -146,11 +151,18 @@ function buildBody(query, status, options = {}) {
       ? "zh-CN"
       : "en";
   // Real Google detects ONE language for the joined q: any target-language
-  // piece makes the whole multi-piece batch come back verbatim.
+  // piece makes the whole multi-piece batch come back verbatim. Blank pieces
+  // stay blank (same fidelity as the default path above).
   const translated =
     pieces.length > 1 && hasTargetPiece
       ? pieces
-      : pieces.map((piece) => (isTargetLanguagePiece(piece, tl) ? piece : translatePiece(piece, tl)));
+      : pieces.map((piece) =>
+          piece.trim().length === 0
+            ? piece
+            : isTargetLanguagePiece(piece, tl)
+              ? piece
+              : translatePiece(piece, tl)
+        );
   const fullTranslatedText = translated.join("\n\n\n");
   return JSON.stringify([[[fullTranslatedText, query, null, null, 10]], null, detected]);
 }
@@ -160,7 +172,13 @@ export async function startMitmProxy() {
   const secureContext = tls.createSecureContext({ key: fs.readFileSync(key), cert: fs.readFileSync(cert) });
   const seen = [];
   const log = [];
-  let behavior = { delayMs: 0, rejectAbove: 0, verbatim: false, rejectRequests: [] };
+  let behavior = {
+    delayMs: 0,
+    rejectAbove: 0,
+    rejectAll: false,
+    verbatim: false,
+    rejectRequests: [],
+  };
 
   const answer = (socket, raw) => {
     const first = raw.split("\r\n")[0] || "";
@@ -168,18 +186,20 @@ export async function startMitmProxy() {
     const parsed = new URL(url, `https://${HOST}`);
     const query = parsed.searchParams.get("q") || "";
     const tl = parsed.searchParams.get("tl") || "";
-    const pieces = query.split("\n\n\n").length;
+    const queryPieces = query.split("\n\n\n");
+    const pieces = queryPieces.length;
+    const blanks = queryPieces.filter((piece) => piece.trim().length === 0).length;
     const isTranslate = url.startsWith("/translate_a/single");
     const nextIndex = log.length + 1;
     const rejectedByIndex =
       Array.isArray(behavior.rejectRequests) && behavior.rejectRequests.includes(nextIndex);
     const status = rejectedByIndex
       ? 429
-      : behavior.rejectAbove > 0 && pieces > behavior.rejectAbove
+      : behavior.rejectAll || (behavior.rejectAbove > 0 && pieces > behavior.rejectAbove)
         ? 429
         : 200;
     if (isTranslate) {
-      log.push({ at: Date.now(), items: pieces, status, tl });
+      log.push({ at: Date.now(), items: pieces, blanks, status, tl });
     }
     const send = () => {
       const body = buildBody(query, status, { tl, verbatim: behavior.verbatim });
