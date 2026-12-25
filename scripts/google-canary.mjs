@@ -156,6 +156,7 @@ export function createCurlFetch({
   proxy = "",
   curlBin = process.platform === "win32" ? "curl.exe" : "curl",
   timeoutMs = 45000,
+  ipv4 = false,
 } = {}) {
   return async (url, init) => {
     void init;
@@ -174,6 +175,7 @@ export function createCurlFetch({
         bodyFile,
       ];
       if (proxy) argv.push("-x", proxy);
+      if (ipv4) argv.push("-4");
       argv.push(url);
       const run = spawnSync(curlBin, argv, { encoding: "utf8", maxBuffer: 8 * 1024 * 1024 });
       if (run.error) throw run.error;
@@ -638,12 +640,14 @@ export async function runCanary({
   sleep = sleepDefault,
   now = () => new Date(),
   proxy = "",
+  ipv4 = false,
   commit = "",
   builtAt = "",
+  nodeLabel = NODE_LABEL,
   requestGapMs = DEFAULT_REQUEST_GAP_MS,
   probeGapMs = DEFAULT_PROBE_GAP_MS,
 } = {}) {
-  const liveFetch = fetchImpl || createCurlFetch({ proxy });
+  const liveFetch = fetchImpl || createCurlFetch({ proxy, ipv4 });
   const calls = [];
   const recordingFetch = createRecordingFetch(liveFetch, calls, { requestGapMs, sleep });
   const settings = {
@@ -708,7 +712,7 @@ export async function runCanary({
     kind: "dualtran-google-canary",
     date: beijingDate(fetchedAt),
     fetchedAt: fetchedAt.toISOString(),
-    node: NODE_LABEL,
+    node: nodeLabel,
     hostname: os.hostname(),
     egress: proxy || "direct",
     build: {
@@ -757,12 +761,14 @@ export async function main(argv = process.argv.slice(2)) {
         "--proxy",
         process.env.DUALTRAN_CANARY_PROXY ?? (process.platform === "win32" ? DEFAULT_PROXY : "")
       );
+  const ipv4 = argv.includes("--ipv4") || process.env.DUALTRAN_CANARY_IPV4 === "1";
   const outPath =
     readArg(argv, "--out", "") ||
     (process.env.DUALTRAN_OUT
       ? path.join(process.env.DUALTRAN_OUT, "google-canary.json")
       : path.resolve("google-canary.json"));
   const commit = readArg(argv, "--commit", process.env.DUALTRAN_CANARY_COMMIT || baked.commit || "");
+  const nodeLabel = readArg(argv, "--node-label", process.env.DUALTRAN_CANARY_NODE_LABEL || NODE_LABEL);
   const requestGapMs = Number(
     readArg(argv, "--request-gap", String(process.env.DUALTRAN_CANARY_REQUEST_GAP_MS || DEFAULT_REQUEST_GAP_MS))
   );
@@ -773,8 +779,10 @@ export async function main(argv = process.argv.slice(2)) {
   try {
     doc = await runCanary({
       proxy,
+      ipv4,
       commit,
       builtAt: baked.builtAt || "",
+      nodeLabel,
       requestGapMs,
       probeGapMs,
     });
@@ -785,7 +793,8 @@ export async function main(argv = process.argv.slice(2)) {
       kind: "dualtran-google-canary",
       date: beijingDate(at),
       fetchedAt: at.toISOString(),
-      node: NODE_LABEL,
+      node: nodeLabel,
+      hostname: os.hostname(),
       egress: proxy || "direct",
       build: { pluginVersion: manifest.version, commit, builtAt: baked.builtAt || "", nodeVersion: process.version },
       overall: { passed: false, drift: false, probesPassed: 0, probesTotal: 3 },

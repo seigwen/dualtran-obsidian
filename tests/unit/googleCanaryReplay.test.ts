@@ -8,6 +8,7 @@
  */
 import { describe, expect, it } from "vitest";
 import {
+  NODE_LABEL,
   compareWithContract,
   fixtureExpectation,
   runCanary,
@@ -40,6 +41,7 @@ describe("google canary — recorded contract replay", () => {
     expect(doc.probes.map((probe: { drift: boolean }) => probe.drift)).toEqual([false, false, false]);
     expect(doc.fetchedAt).toBe("2026-12-25T10:00:00.000Z");
     expect(doc.date).toBe("2026-12-25");
+    expect(doc.node).toBe(NODE_LABEL);
     expect(doc.build.commit).toBe("replay");
     expect(doc.contract.drift).toBe(false);
 

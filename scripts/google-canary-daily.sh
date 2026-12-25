@@ -12,13 +12,19 @@
 #      (real bridge + vendored core + recorded contract fixtures, ~212 KB);
 #   2. node-task.sh run <bundle> google-canary on the home node;
 #   3. pull the result JSON into the evidence directory as <YYYY-MM-DD>.json;
-#   4. notify on failure or contract drift (success stays silent).
+#   4. if (and only if) that run hit the 429 circuit breaker on its very first
+#      request — the home-node accelerator exit is rate-limited — run the SAME
+#      bundle ONCE on the VPS with --no-proxy --ipv4 (different IP, same real
+#      endpoint), archive the blocked home-node JSON under history/, and use
+#      the VPS result as the evidence;
+#   5. notify on failure or contract drift (success stays silent).
 #
 # The canary itself never retries. Manual runs / release gates can override:
 #   GOOGLE_CANARY_NAME=release-0.16.1-2026-12-25   (evidence file name)
 #   GOOGLE_CANARY_TAG=google-canary-release-0.16.1
 #   GOOGLE_CANARY_BUNDLE=<prebuilt.cjs> GOOGLE_CANARY_COMMIT=<sha>   (skip build)
 #   GOOGLE_CANARY_EVIDENCE_DIR=/path/to/dir
+#   GOOGLE_CANARY_NO_FALLBACK=1                     (never use the VPS fallback)
 set -uo pipefail
 
 REPO="${GOOGLE_CANARY_REPO:-/root/DualTran-hosts/dualtran-obsidian}"
@@ -68,9 +74,11 @@ with open(dest, "w", encoding="utf-8") as fh:
 PY
 }
 
-# Read the verdict from the evidence JSON and send one notify.sh message for
-# fail or drift. Success stays silent. Sets $VERDICT (fail|drift|ok).
-notify_from_evidence() {
+# Read the verdict from the evidence JSON: ok | drift | fail | rate-limited.
+# rate-limited = the 429 circuit breaker let exactly one request leave (the
+# home-node accelerator exit is blocked). It is the only case that may use the
+# VPS direct fallback below.
+verdict_of() {
   VERDICT="$(python3 - "$dest" <<'PY'
 import json, sys
 try:
@@ -79,8 +87,16 @@ except Exception:
     print("fail")
     raise SystemExit(0)
 o = d.get("overall") or {}
+probes = d.get("probes") or []
+calls = [c for p in probes for c in (p.get("calls") or [])]
+live = [c for c in calls if not c.get("shortCircuited")]
+rate_limited = (
+    len(calls) > 0
+    and len(live) == 1
+    and all(c.get("status") == 429 for c in calls)
+)
 if not o.get("passed"):
-    print("fail")
+    print("rate-limited" if rate_limited else "fail")
 elif o.get("drift") or (d.get("contract") or {}).get("drift"):
     print("drift")
 else:
@@ -88,6 +104,38 @@ else:
 PY
 )"
   echo "[canary-daily] $(stamp) verdict=$VERDICT evidence=$dest"
+}
+
+# One VPS direct fallback for a 429-blocked home-node exit. The home node
+# reaches Google only through the user's local accelerator (a shared exit IP);
+# a 429 there says nothing about the endpoint or the plugin. The VPS has a
+# different IP and reaches translate.googleapis.com directly, so the same
+# bundle runs ONCE with --no-proxy. Only the rate-limited signature triggers
+# it — assertion failures, drift and missing evidence never do. The blocked
+# home-node evidence stays under history/.
+run_vps_fallback() {
+  local archive="$EVIDENCE_DIR/history/$name-home-node-429.json"
+  mkdir -p "$EVIDENCE_DIR/history"
+  mv -f "$dest" "$archive"
+  echo "[canary-daily] $(stamp) home-node exit rate-limited (HTTP 429); archived -> $archive; running one VPS direct fallback"
+  local vps_out="$work/vps-google-canary.json"
+  local vps_label="VPS $(hostname) (direct egress fallback; home-node proxy exit returned HTTP 429)"
+  DUALTRAN_CANARY_COMMIT="$sha" "$NODE_BIN" "$bundle" --no-proxy --ipv4 --out "$vps_out" --node-label "$vps_label" 2>&1 | tee -a "$node_log"
+  local rc=${PIPESTATUS[0]}
+  echo "[canary-daily] $(stamp) vps fallback exit=$rc"
+  if [ -s "$vps_out" ]; then
+    mv -f "$vps_out" "$dest"
+    echo "[canary-daily] $(stamp) evidence=$dest (VPS direct fallback)"
+  else
+    echo "[canary-daily] $(stamp) VPS fallback produced no JSON; restoring the home-node evidence"
+    mv -f "$archive" "$dest"
+  fi
+}
+
+# Read the verdict from the evidence JSON and send one notify.sh message for
+# fail / rate-limited / drift. Success stays silent.
+notify_from_evidence() {
+  verdict_of
   if [ "$VERDICT" = "ok" ]; then
     return 0
   fi
@@ -103,7 +151,7 @@ except Exception as exc:
     raise SystemExit(0)
 o = d.get("overall") or {}
 b = d.get("build") or {}
-head = "失败" if verdict == "fail" else "契约漂移"
+head = "契约漂移" if verdict == "drift" else "失败"
 lines = [
     f"DualTran Google 真实 canary — {head}（{d.get('date', '?')}）",
     f"证据: {shown}",
@@ -126,7 +174,7 @@ for p in d.get("probes") or []:
 lines.append("处置: 失败不重试；核对证据后按 scripts/google-canary.README.md 处理（契约漂移 = 重新录制 + 人工审核 + 更新断言）。")
 print("\n".join(lines))
 PY
-  if [ "$VERDICT" = "fail" ]; then
+  if [ "$VERDICT" = "fail" ] || [ "$VERDICT" = "rate-limited" ]; then
     "$NOTIFY" "$(cat "$body_file")" "Google canary 失败" "❌ 告警"
     notify_rc=$?
     echo "[canary-daily] $(stamp) notify exit=$notify_rc title=❌ 告警-Google canary 失败"
@@ -191,9 +239,18 @@ else
   write_failure_evidence "no result JSON from home node (node-task exit $run_rc)"
 fi
 
-notify_from_evidence
+# A 429-blocked home-node exit gets one VPS direct run (see run_vps_fallback).
+# The fallback verdict replaces the alert decision; success stays silent.
+verdict_of
+if [ "$VERDICT" = "rate-limited" ] && [ -z "${GOOGLE_CANARY_NO_FALLBACK:-}" ]; then
+  run_vps_fallback
+  verdict_of
+fi
+if [ "$VERDICT" != "ok" ]; then
+  notify_from_evidence
+fi
 
-if [ "$VERDICT" = "fail" ]; then
+if [ "$VERDICT" = "fail" ] || [ "$VERDICT" = "rate-limited" ]; then
   exit 1
 fi
 exit 0
