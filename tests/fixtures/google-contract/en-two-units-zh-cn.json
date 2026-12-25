@@ -1,0 +1,35 @@
+{
+  "formatVersion": 1,
+  "id": "en-two-units-zh-cn",
+  "category": "english-normal",
+  "description": "Pure English 2 units -> zh-CN (ordinary translation).",
+  "request": {
+    "method": "GET",
+    "url": "https://translate.googleapis.com/translate_a/single",
+    "params": {
+      "client": "gtx",
+      "sl": "auto",
+      "tl": "zh-CN",
+      "dt": "t"
+    },
+    "units": [
+      "The quick brown fox jumps over the lazy dog.",
+      "Hello world from the contract recorder."
+    ],
+    "q": "The quick brown fox jumps over the lazy dog.\n\n\nHello world from the contract recorder."
+  },
+  "response": {
+    "status": 200,
+    "statusText": "OK",
+    "headers": {
+      "content-type": "application/json; charset=utf-8"
+    },
+    "body": "[[[\"敏捷的棕色狐狸跳过了那只懒狗。\\n\\n\\n\",\"The quick brown fox jumps over the lazy dog.\\n\\n\\n\",null,null,3,null,null,[[]],[[[\"6ffafab0da7e640be86ac09d0d5e539c\",\"en_zh_2023q1.md\"],true]]],[\"来自合同记录器的你好世界。\",\"Hello world from the contract recorder.\",null,null,3,null,null,[[]],[[[\"6ffafab0da7e640be86ac09d0d5e539c\",\"en_zh_2023q1.md\"]]]]],null,\"en\",null,null,null,1,[],[[\"en\"],null,[1],[\"en\"]]]"
+  },
+  "captured": {
+    "at": "2026-12-25T09:25:57.414Z",
+    "node": "WIN-V2O520NNITN (Windows 10, ssh dual-home)",
+    "egress": "http://127.0.0.1:7892",
+    "note": "Pure English 2 units -> zh-CN (ordinary translation)."
+  }
+}

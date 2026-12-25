@@ -84,6 +84,15 @@ const REENTRANT_NOTE = Array.from(
   (_, index) => `Reentry paragraph ${index} has a unique sentence for the superseded run test.`
 ).join("\n\n");
 
+// DUAA-86 mixed-language fixture: two English paragraphs plus one zh-CN
+// paragraph. A real Google batch detects the whole q as zh-CN and echoes it.
+const MIXED_SOURCES = [
+  "DualTran Test",
+  "The quick brown fox jumps over the lazy dog.",
+  "敏捷的棕色狐狸跳过了懒狗。",
+];
+const MIXED_NOTE = `${MIXED_SOURCES.join("\n\n")}\n`;
+
 const sleep = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
 
 async function startMock() {
@@ -221,6 +230,7 @@ function seedVault(base) {
   fs.writeFileSync(path.join(vault, "v09-perf.md"), PERF_NOTE, "utf8");
   fs.writeFileSync(path.join(vault, "v09-perf-cancel.md"), PERF_CANCEL_NOTE, "utf8");
   fs.writeFileSync(path.join(vault, "v09-reentrant.md"), REENTRANT_NOTE, "utf8");
+  fs.writeFileSync(path.join(vault, "v10-mixed.md"), MIXED_NOTE, "utf8");
   fs.writeFileSync(path.join(pluginDir, "main.js"), fs.readFileSync(path.join(ROOT, "main.js")));
   fs.writeFileSync(path.join(pluginDir, "manifest.json"), fs.readFileSync(path.join(ROOT, "manifest.json")));
   // Obsidian loads the plugin's styles.css from its folder; the e2e asserts the
@@ -1359,6 +1369,125 @@ async function main() {
       "restore after cancel kept state"
     );
     fs.writeFileSync(path.join(ARTIFACTS, "reading-cancel.json"), JSON.stringify(cancel, null, 2));
+
+    // 7h) mixed-language Google batch: the proxy now models Google's verbatim
+    // batch echo (DUAA-86). Every mounted translation must differ from its
+    // source, the Chinese paragraph must pass through (not cached), and the
+    // persisted cache must stay v2 with no verbatim value.
+    proxy.setBehavior({ delayMs: 0, rejectAbove: 0, verbatim: true, rejectRequests: [] });
+    const mixedLogStart = proxy.log.length;
+    const mixedRun = await page.evaluate(async () => {
+      const plugin = window.app.plugins.plugins["dualtran-translate"];
+      await window.app.commands.executeCommandById("dualtran-translate:reading-restore");
+      await new Promise((resolve) => setTimeout(resolve, 300));
+      Object.assign(plugin.settings, {
+        engine: "google",
+        sourceLanguage: "auto",
+        targetLanguage: "zh-CN",
+        glossary: [],
+      });
+      await plugin.saveSettings();
+      const file = window.app.vault.getAbstractFileByPath("v10-mixed.md");
+      const sourceBefore = await window.app.vault.read(file);
+      const leaf = window.app.workspace.getLeaf(true);
+      await leaf.openFile(file);
+      await leaf.setViewState({ type: "markdown", state: { file: file.path, mode: "preview" } });
+      const renderDeadline = Date.now() + 10000;
+      while (
+        Date.now() < renderDeadline &&
+        document.querySelectorAll(".workspace-leaf.mod-active .markdown-preview-view .el-p[data-dualtran-key]").length === 0
+      ) {
+        await new Promise((resolve) => setTimeout(resolve, 50));
+      }
+      await new Promise((resolve) => setTimeout(resolve, 500));
+      await window.app.commands.executeCommandById("dualtran-translate:reading-translate");
+      const startWait = Date.now() + 2500;
+      while (
+        Date.now() < startWait &&
+        !plugin.readingView.isTranslating &&
+        plugin.readingView.mapSize === 0 &&
+        document.querySelectorAll(".workspace-leaf.mod-active .markdown-preview-view [data-dualtran-tr]").length === 0
+      ) {
+        await new Promise((resolve) => setTimeout(resolve, 20));
+      }
+      const deadline = Date.now() + 20000;
+      while (Date.now() < deadline && plugin.readingView.isTranslating) {
+        await new Promise((resolve) => setTimeout(resolve, 50));
+      }
+      await new Promise((resolve) => setTimeout(resolve, 100));
+      const blocks = Array.from(
+        document.querySelectorAll(".workspace-leaf.mod-active .markdown-preview-view .el-p[data-dualtran-key]")
+      ).map((el) => ({
+        source: el.textContent || "",
+        translated: el.dataset.dualtranTr || null,
+      }));
+      const mapSize = plugin.readingView.mapSize;
+      const cachePath = `${window.app.vault.configDir}/plugins/dualtran-translate/cache.json`;
+      let cache = null;
+      try {
+        cache = JSON.parse(await window.app.vault.adapter.read(cachePath));
+      } catch {
+        cache = null;
+      }
+      const sourceUnchanged = sourceBefore === (await window.app.vault.read(file));
+      await window.app.commands.executeCommandById("dualtran-translate:reading-restore");
+      await new Promise((resolve) => setTimeout(resolve, 350));
+      return {
+        blocks,
+        mapSize,
+        cache,
+        sourceUnchanged,
+        restoredCount: document.querySelectorAll("[data-dualtran-tr]").length,
+      };
+    });
+    proxy.setBehavior({ delayMs: 0, rejectAbove: 0, verbatim: false, rejectRequests: [] });
+    const mixedLog = proxy.log.slice(mixedLogStart);
+    const mixedSummary = { mixedLog, ...mixedRun, cache: undefined };
+    fs.writeFileSync(path.join(ARTIFACTS, "google-mixed-verbatim.json"), JSON.stringify({ mixedLog, ...mixedRun }, null, 2));
+    const normalize = (value) => String(value || "").replace(/\s+/g, " ").trim();
+    const translatedBlocks = mixedRun.blocks.filter((block) => block.translated !== null);
+    assert(
+      translatedBlocks.length >= 2,
+      `mixed-language run did not translate the English blocks: ${JSON.stringify(mixedSummary)}`
+    );
+    for (const block of translatedBlocks) {
+      assert(
+        normalize(block.translated) !== normalize(block.source),
+        `semantic oracle: mounted translation repeats its source verbatim: ${JSON.stringify(block)}`
+      );
+    }
+    assert(
+      !mixedRun.blocks.some(
+        (block) => block.translated !== null && normalize(block.translated) === normalize(MIXED_SOURCES[2])
+      ),
+      `mixed-language run surfaced the Chinese source as a translation: ${JSON.stringify(mixedSummary)}`
+    );
+    assert(
+      mixedRun.mapSize === 2,
+      `mixed-language map should contain only the two English translations: ${JSON.stringify(mixedSummary)}`
+    );
+    assert(mixedRun.sourceUnchanged, "mixed-language reading run modified the source note");
+    assert(mixedRun.restoredCount === 0, "mixed-language restore left translation attributes");
+    assert(
+      mixedRun.cache && mixedRun.cache.version === 2,
+      `mixed-language run did not keep the reading cache at v2: ${JSON.stringify(mixedRun.cache)}`
+    );
+    for (const [key, value] of Object.entries(mixedRun.cache.entries || {})) {
+      for (const source of MIXED_SOURCES) {
+        assert(
+          normalize(value) !== normalize(source),
+          `mixed-language cache entry ${key} holds a verbatim source value: ${JSON.stringify(value)}`
+        );
+      }
+    }
+    assert(
+      mixedLog.length >= 4 && mixedLog[0].items === 3 && mixedLog[0].status === 200,
+      `mixed-language wire pattern did not start with the verbatim 3-unit batch: ${JSON.stringify(mixedLog)}`
+    );
+    assert(
+      mixedLog.slice(1).every((entry) => entry.items === 1),
+      `mixed-language fallback was not unit by unit: ${JSON.stringify(mixedLog)}`
+    );
 
     // 7e2) re-trigger mid-run: the superseded run must stop issuing batches and
     // never overwrite the new run's loading state; the new run finishes with the

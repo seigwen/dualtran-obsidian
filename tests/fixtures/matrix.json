@@ -1,0 +1,160 @@
+{
+  "version": 1,
+  "source": "DualTran-manage/170-obsidian-test-system-postmortem-and-plan.md §3 W3 (10 core cells)",
+  "runner": "node e2e/matrix.mjs (npm run e2e:matrix); quick subset: npm run e2e (3 cells)",
+  "quick": [
+    "google-reading-zhcn-mixed-clean",
+    "google-reading-zhtw-variant",
+    "google-reading-en-mixed"
+  ],
+  "cells": [
+    {
+      "id": "google-reading-zhcn-mixed-clean",
+      "row": 1,
+      "engine": "google",
+      "path": "reading",
+      "target": "zh-CN",
+      "input": "B-mixed",
+      "state": "clean",
+      "behavior": "verbatim-batch",
+      "assertions": [
+        "English paragraphs translated (DOM attribute != source)",
+        "Chinese paragraph passthrough: absent from map and DOM",
+        "reading cache v2 has no verbatim entries"
+      ]
+    },
+    {
+      "id": "google-whole-zhcn-bilingual-loopback",
+      "row": 2,
+      "engine": "google",
+      "path": "whole-note",
+      "target": "zh-CN",
+      "input": "D-bilingual-loopback",
+      "state": "clean",
+      "behavior": "verbatim-batch",
+      "assertions": [
+        "English segment translated in the new bilingual file",
+        "Chinese segment unchanged",
+        "source untouched, output file exists and is well formed"
+      ]
+    },
+    {
+      "id": "google-reading-zhtw-variant",
+      "row": 3,
+      "engine": "google",
+      "path": "reading",
+      "target": "zh-TW",
+      "input": "E-variant-zh-TW",
+      "state": "clean",
+      "behavior": "variant-conversion",
+      "assertions": [
+        "a request really went to the endpoint",
+        "电话 -> 電話 and 我的电话坏了。 -> 我的電話壞了。 in the reading map"
+      ]
+    },
+    {
+      "id": "google-reading-zhcn-mixed-poisoned-v1",
+      "row": 4,
+      "engine": "google",
+      "path": "reading",
+      "target": "zh-CN",
+      "input": "B-mixed",
+      "state": "v1-poisoned-cache",
+      "behavior": "verbatim-batch",
+      "assertions": [
+        "v1 cache discarded wholesale on load (size 0)",
+        "English translated again, Chinese passthrough",
+        "no verbatim value persisted in v2 cache"
+      ]
+    },
+    {
+      "id": "google-reading-en-mixed",
+      "row": 5,
+      "engine": "google",
+      "path": "reading",
+      "target": "en",
+      "input": "B-mixed-zh-en",
+      "state": "clean",
+      "behavior": "verbatim-batch",
+      "assertions": [
+        "Chinese paragraph translated (DOM attribute != source)",
+        "English paragraph passthrough (absent from map and DOM)",
+        "no verbatim cache entries"
+      ]
+    },
+    {
+      "id": "google-batch-zhcn-folder-mixed-bilingual",
+      "row": 6,
+      "engine": "google",
+      "path": "batch",
+      "target": "zh-CN",
+      "input": "folder-with-B-and-D-plus-sampled",
+      "state": "clean",
+      "behavior": "verbatim-batch",
+      "assertions": [
+        "every note in the folder produced its bilingual output",
+        "mixed and bilingual notes translated correctly",
+        "sources untouched, batch state cleared (failure isolation unchanged)"
+      ]
+    },
+    {
+      "id": "google-selection-replace-zhcn-mixed",
+      "row": 7,
+      "engine": "google",
+      "path": "selection-replace",
+      "target": "zh-CN",
+      "input": "B-mixed-selection",
+      "state": "clean",
+      "behavior": "verbatim-batch",
+      "assertions": [
+        "replaced text differs from the selected English source",
+        "all other lines in the note are unchanged"
+      ]
+    },
+    {
+      "id": "google-reading-zhcn-mixed-verbatim-429",
+      "row": 8,
+      "engine": "google",
+      "path": "reading",
+      "target": "zh-CN",
+      "input": "B-mixed-long",
+      "state": "verbatim-batch + injected-429",
+      "behavior": "verbatim-batch-then-429-shrink",
+      "assertions": [
+        "batch echo retried unit by unit",
+        "injected 429 chunk shrinks and still completes",
+        "no verbatim values in the v2 cache"
+      ]
+    },
+    {
+      "id": "ai-reading-zhcn-mixed",
+      "row": 9,
+      "engine": "ai-mock",
+      "path": "reading",
+      "target": "zh-CN",
+      "input": "B-mixed",
+      "state": "clean",
+      "behavior": "ai-per-block",
+      "assertions": [
+        "AI path sends one request per block (no batch fallback)",
+        "all blocks rendered and differ from source",
+        "no verbatim cache entries"
+      ]
+    },
+    {
+      "id": "google-copy-zhcn-mixed",
+      "row": 10,
+      "engine": "google",
+      "path": "copy",
+      "target": "zh-CN",
+      "input": "B-mixed",
+      "state": "clean",
+      "behavior": "verbatim-batch",
+      "assertions": [
+        "copied translation != source text",
+        "copied text equals the block data-dualtran-tr attribute",
+        "copy sent no extra request"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,35 @@
+{
+  "formatVersion": 1,
+  "id": "zh-cn-two-units-zh-cn",
+  "category": "target-language-echo",
+  "description": "Pure zh-CN 2 units -> zh-CN (target-language batch echoed verbatim).",
+  "request": {
+    "method": "GET",
+    "url": "https://translate.googleapis.com/translate_a/single",
+    "params": {
+      "client": "gtx",
+      "sl": "auto",
+      "tl": "zh-CN",
+      "dt": "t"
+    },
+    "units": [
+      "敏捷的棕色狐狸跳过了懒狗。",
+      "今天的天气很好。"
+    ],
+    "q": "敏捷的棕色狐狸跳过了懒狗。\n\n\n今天的天气很好。"
+  },
+  "response": {
+    "status": 200,
+    "statusText": "OK",
+    "headers": {
+      "content-type": "application/json; charset=utf-8"
+    },
+    "body": "[[[\"敏捷的棕色狐狸跳过了懒狗。\\n\\n\\n今天的天气很好。\",\"敏捷的棕色狐狸跳过了懒狗。\\n\\n\\n今天的天气很好。\",null,null,5]],null,\"zh-CN\",null,null,null,1,[],[[\"zh-CN\"],null,[1],[\"zh-CN\"]]]"
+  },
+  "captured": {
+    "at": "2026-12-25T09:26:08.129Z",
+    "node": "WIN-V2O520NNITN (Windows 10, ssh dual-home)",
+    "egress": "http://127.0.0.1:7892",
+    "note": "Pure zh-CN 2 units -> zh-CN (target-language batch echoed verbatim)."
+  }
+}
