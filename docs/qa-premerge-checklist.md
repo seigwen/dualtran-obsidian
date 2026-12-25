@@ -17,10 +17,20 @@ Offline replay first (CI runs it too):
 npx vitest run tests/integration/googleContract.test.ts
 ```
 
-Every real-endpoint probe runs on the home node `WIN-V2O520NNITN`
-(`ssh dual-home`, residential egress) — never in CI. Space calls out (≥5 s
-apart); bursts trip the endpoint's 429 rate limiter and poison the next
-probe. Record date, node and the evidence file in the verdict comment.
+Every manual real-endpoint probe runs on the home node `WIN-V2O520NNITN`
+(`ssh dual-home`; its Google egress is a local accelerator proxy with a shared
+exit IP) — never in CI. Space calls out (≥5 s apart); bursts trip the
+endpoint's 429 rate limiter and poison the next probe. Record date, node and
+the evidence file in the verdict comment.
+
+Sole exception — the automated canary driver (`scripts/google-canary-daily.sh`).
+When the home-node exit answers HTTP 429, the driver archives the blocked
+home-node evidence to `history/<name>-home-node-429.json` and runs the **same
+bundle once** on the VPS with direct egress (`--no-proxy --ipv4`); that evidence
+names the VPS in `node`/`hostname` and records `egress: "direct"`. Only the 429
+circuit-breaker signature triggers this — assertion failures, drift and missing
+evidence never do. Manual QA probes still prefer the home node. Details:
+`scripts/google-canary.README.md`.
 
 <a id="check-1-mixed-3-units"></a>
 ## 1. Mixed-language 3-unit real-machine probe
@@ -56,7 +66,15 @@ Evidence:
 - Real machine: bundle the branch's `src/bridge.ts` (as the DUAA-90 gate probe
   did) and call `translateTexts` on the 3 units from the home node; save the
   request log, per-unit results and cache verdict to the task's evidence
-  directory. Automated canary: `pending (DUAA-99)`.
+  directory. Automated canary: `scripts/google-canary.mjs` (built by
+  `scripts/build-google-canary.mjs`, driven by `scripts/google-canary-daily.sh`;
+  see `scripts/google-canary.README.md`) runs the same probes through
+  `ReadingTranslator` + `ReadingCache` daily via cron `17 1 * * *` (01:17 UTC /
+  09:17 Asia/Shanghai) against `origin/main`, writing
+  `/root/DualTran-manage/evidence/google-canary/<YYYY-MM-DD>.json`. Cite the
+  daily evidence in the verdict comment; for a release gate (or an independent QA
+  check) run the driver manually per the README's *Manual run* section and cite
+  that evidence file too.
 
 <a id="check-2-poisoned-v1-cache"></a>
 ## 2. v1 poisoned cache — 3 entries
