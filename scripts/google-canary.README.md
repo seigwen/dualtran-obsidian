@@ -78,12 +78,14 @@ and `overall.drift=true` (with probes passing) into
 Installed in root's crontab (`crontab -l`):
 
 ```
-17 1 * * * /usr/bin/env bash -c 'cd /root/DualTran-hosts/dualtran-obsidian && git fetch origin -q && git show origin/main:scripts/google-canary-daily.sh | bash -s' >> /root/DualTran-manage/evidence/google-canary/cron.log 2>&1
+17 1 * * * /usr/bin/env bash -c 'cd /root/DualTran-hosts/dualtran-obsidian && git fetch origin -q && bash <(git show origin/main:scripts/google-canary-daily.sh)' >> /root/DualTran-manage/evidence/google-canary/cron.log 2>&1
 ```
 
 - Runs daily at **01:17 UTC = 09:17 Asia/Shanghai**, against `origin/main`
   (never a working branch). The script reads itself from the git object, so no
-  checkout is disturbed.
+  checkout is disturbed. Process substitution (not `| bash -s`) is required:
+  `node-task.sh`'s ssh/scp would otherwise consume the rest of the script from
+  stdin and the pull/alert steps would silently never run.
 - It exports `origin/main` to a throwaway tree, symlinks `node_modules` from
   `/root/DualTran-hosts/dualtran-obsidian`, builds the bundle, runs
   `node-task.sh run` (lock-held, `NODE_TASK_WAIT=300`), pulls the JSON to
@@ -100,7 +102,7 @@ evidence next to the daily file:
 cd /root/DualTran-hosts/dualtran-obsidian
 GOOGLE_CANARY_NAME="release-0.16.1-$(TZ=Asia/Shanghai date +%F)" \
 GOOGLE_CANARY_TAG="google-canary-release-0.16.1" \
-  bash -c 'git fetch origin -q && git show origin/main:scripts/google-canary-daily.sh | bash -s'
+  bash -c 'git fetch origin -q && bash <(git show origin/main:scripts/google-canary-daily.sh)'
 ```
 
 Override `GOOGLE_CANARY_EVIDENCE_DIR` to write somewhere else. Do not re-run on
