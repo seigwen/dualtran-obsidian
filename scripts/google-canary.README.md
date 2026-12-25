@@ -14,8 +14,9 @@ home node first. That box reaches Google only through a local accelerator proxy
 (`127.0.0.1:7892`, a shared exit IP). When that exit answers HTTP 429, the
 driver archives the blocked home-node evidence to
 `history/<name>-home-node-429.json` and runs the **same bundle ONCE** on the VPS
-with `--no-proxy` (different IP, same real endpoint). The evidence then names
-the VPS in `node`/`hostname` and records `egress: "direct"`. Only the
+with `--no-proxy --ipv4` (different IP, same real endpoint; the VPS IPv4
+address is its own Google quota bucket). The evidence then names the VPS in
+`node`/`hostname` and records `egress: "direct"`. Only the
 429-circuit-breaker signature triggers this (`overall.networkRequests === 1` and
 every recorded call `status: 429`); assertion failures, drift and missing
 evidence never do. Set `GOOGLE_CANARY_NO_FALLBACK=1` to disable it. This also

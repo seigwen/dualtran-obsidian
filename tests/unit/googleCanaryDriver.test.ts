@@ -247,9 +247,10 @@ describe("google canary — daily driver egress fallback", () => {
     expect(run.archived.node).toBe("WIN-V2O520NNITN (Windows 10, ssh dual-home)");
     expect(run.archived.overall.passed).toBe(false);
 
-    // The fallback really ran the bundle once, with --no-proxy and an honest label.
+    // The fallback really ran the bundle once, with --no-proxy/--ipv4 and an honest label.
     expect(run.marker).not.toBeNull();
     expect(run.marker.noProxy).toBe(true);
+    expect(run.marker.argv).toContain("--ipv4");
     expect(run.marker.label).toContain("VPS");
     expect(run.marker.argv).toContain("--out");
 

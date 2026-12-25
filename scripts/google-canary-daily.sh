@@ -14,7 +14,7 @@
 #   3. pull the result JSON into the evidence directory as <YYYY-MM-DD>.json;
 #   4. if (and only if) that run hit the 429 circuit breaker on its very first
 #      request — the home-node accelerator exit is rate-limited — run the SAME
-#      bundle ONCE on the VPS with --no-proxy (different IP, same real
+#      bundle ONCE on the VPS with --no-proxy --ipv4 (different IP, same real
 #      endpoint), archive the blocked home-node JSON under history/, and use
 #      the VPS result as the evidence;
 #   5. notify on failure or contract drift (success stays silent).
@@ -120,7 +120,7 @@ run_vps_fallback() {
   echo "[canary-daily] $(stamp) home-node exit rate-limited (HTTP 429); archived -> $archive; running one VPS direct fallback"
   local vps_out="$work/vps-google-canary.json"
   local vps_label="VPS $(hostname) (direct egress fallback; home-node proxy exit returned HTTP 429)"
-  DUALTRAN_CANARY_COMMIT="$sha" "$NODE_BIN" "$bundle" --no-proxy --out "$vps_out" --node-label "$vps_label" 2>&1 | tee -a "$node_log"
+  DUALTRAN_CANARY_COMMIT="$sha" "$NODE_BIN" "$bundle" --no-proxy --ipv4 --out "$vps_out" --node-label "$vps_label" 2>&1 | tee -a "$node_log"
   local rc=${PIPESTATUS[0]}
   echo "[canary-daily] $(stamp) vps fallback exit=$rc"
   if [ -s "$vps_out" ]; then
