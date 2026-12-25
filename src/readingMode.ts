@@ -31,6 +31,8 @@ export class ReadingView {
   private partialEvents = 0;
   private partialFlushes = 0;
   private unmatchedRunning = false;
+  /** True after a failed/cancelled run: suppress per-block fallback requests. */
+  private fallbacksBlocked = false;
 
   constructor(
     private host: ReadingHost,
@@ -190,21 +192,6 @@ export class ReadingView {
     }
   }
 
-  /** After the whole-note map settles, try callout blocks whose render key
-   * differs from the Markdown quote segment (notably list items). Scope to the
-   * active leaf: stale leaves keep old callout nodes and must not add fallback
-   * entries to this note's map. */
-  private refreshCalloutFallbacks(): void {
-    if (!this.active) return;
-    document
-      .querySelectorAll<HTMLElement>(
-        ".workspace-leaf.mod-active .callout-content p, .workspace-leaf.mod-active .callout-content li, .workspace-leaf.mod-active .callout-content h1, .workspace-leaf.mod-active .callout-content h2, .workspace-leaf.mod-active .callout-content h3, .workspace-leaf.mod-active .callout-content h4, .workspace-leaf.mod-active .callout-content h5, .workspace-leaf.mod-active .callout-content h6"
-      )
-      .forEach((block) => {
-        if (!block.dataset.dualtranTr) this.markCalloutBlock(block);
-      });
-  }
-
   /** After a fully successful run, retry every rendered block that is still
    * untranslated because its rendered text did not match a map key (inline
    * math renders as glyphs, callout list items lose the `- ` prefix, footnotes
@@ -212,7 +199,7 @@ export class ReadingView {
    * visible source blocks behind even though the provider returned every unit.
    * Not run after a failed run: that would turn one error into a request storm. */
   private refreshUnmatchedFallbacks(): void {
-    if (!this.active || this.abort || this.unmatchedRunning) return;
+    if (!this.active || this.abort || this.fallbacksBlocked || this.unmatchedRunning) return;
     const blocks = Array.from(
       document.querySelectorAll<HTMLElement>(
         ".workspace-leaf.mod-active .markdown-preview-view [data-dualtran-key]:not([data-dualtran-tr])"
@@ -225,7 +212,7 @@ export class ReadingView {
         // One request at a time: a burst of unmatched blocks must not become a
         // burst of parallel Google requests (the free endpoint 429s on bursts).
         for (const block of blocks) {
-          if (!this.active || this.abort) return;
+          if (!this.active || this.abort || this.fallbacksBlocked) return;
           if (block.matches("th, td") || block.closest("table")) continue;
           if (block.closest(".callout-title")) continue;
           const key = block.dataset.dualtranKey;
@@ -254,7 +241,7 @@ export class ReadingView {
   }
 
   private async ensureRaw(raw: string, key: string): Promise<void> {
-    if (!this.active || this.map.has(key) || this.pendingRaw.has(key)) return;
+    if (!this.active || this.fallbacksBlocked || this.map.has(key) || this.pendingRaw.has(key)) return;
     this.pendingRaw.add(key);
     try {
       const translation = await this.translator.translateRaw(raw, this.abort?.signal);
@@ -292,6 +279,7 @@ export class ReadingView {
     }
     this.active = true;
     this.map.clear();
+    this.fallbacksBlocked = false;
     // A new run supersedes any run still in flight: abort it before taking
     // over so the old run stops issuing batches, writes no cache entries and
     // cannot overwrite this run's loading state.
@@ -336,7 +324,13 @@ export class ReadingView {
       this.map = result.map;
       this.applyToRendered();
       await this.host.saveReadingCache();
+      if (run !== this.generation) return;
       const failedUnits = result.failedUnits ?? result.failed;
+      // A failed run (any failed unit, or nothing translated at all) must not
+      // start per-block fallback requests: the provider is already failing, and
+      // one error would otherwise snowball into a request storm.
+      const runFailed = failedUnits > 0 || result.translated === 0;
+      this.fallbacksBlocked = runFailed;
       if (failedUnits > 0) {
         // Never let the success notice hide failures (DUAA-102): show the
         // engine's own reason so the user can act (e.g. Google 429 → wait or
@@ -350,12 +344,13 @@ export class ReadingView {
           this.host.notice(this.host.t("noticePartial", { FAILED: result.failed }));
         }
       } else {
-        fullyTranslated = true;
+        fullyTranslated = !runFailed;
         this.host.notice(this.host.t("noticeReadingDone", { COUNT: result.translated }));
       }
     } catch (error) {
       if (run === this.generation) {
         this.partials.cancel();
+        this.fallbacksBlocked = true;
         this.host.error(
           this.host.t("noticeError", { ERROR: error instanceof Error ? error.message : String(error) })
         );
@@ -369,10 +364,12 @@ export class ReadingView {
           this.abort = null;
           this.host.hideLoading();
         }
-        // A cancelled run must not start fallback requests after its abort.
-        if (!signal.aborted && this.active) {
-          if (fullyTranslated) this.refreshUnmatchedFallbacks();
-          else this.refreshCalloutFallbacks();
+        // A failed or cancelled run must not start (or let a later scroll
+        // start) per-block fallback requests.
+        if (!signal.aborted && this.active && fullyTranslated) {
+          this.refreshUnmatchedFallbacks();
+        } else if (this.active) {
+          this.fallbacksBlocked = true;
         }
       }
     }
@@ -384,6 +381,7 @@ export class ReadingView {
     this.partials.cancel();
     this.abort?.abort();
     this.abort = null;
+    this.fallbacksBlocked = false;
     this.map.clear();
     this.host.hideLoading();
     this.clearTranslations();

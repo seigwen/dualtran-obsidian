@@ -39,10 +39,12 @@ type FakeElement = {
 };
 
 let elements: FakeElement[] = [];
+let calloutElements: FakeElement[] = [];
 
 beforeAll(() => {
   (globalThis as unknown as { document: unknown }).document = {
     querySelectorAll(selector: string) {
+      if (selector.includes(".callout-content")) return calloutElements;
       if (selector === "[data-dualtran-key]") return elements;
       if (selector.includes(":not([data-dualtran-tr])")) {
         return elements.filter((element) => !element.dataset.dualtranTr);
@@ -53,6 +55,11 @@ beforeAll(() => {
 });
 
 const SOURCE = "Alpha paragraph.\n\nBeta paragraph.";
+const CALLOUT_SOURCE = [
+  "> [!note] Summary",
+  "> First callout paragraph.",
+  "> - Bullet inside callout is here.",
+].join("\n");
 
 function makeElement(text: string, key: string): FakeElement {
   return {
@@ -177,5 +184,100 @@ describe("DUAA-102 — unmatched rendered blocks are retried after a successful 
     expect(elements[0].dataset.dualtranTr).toBeUndefined();
     expect(errors).toHaveLength(1);
     expect(errors[0]).toContain("HTTP 429");
+  });
+
+  it("does not start per-block callout fallback requests when the run failed", async () => {
+    const calloutBlocks = [
+      makeElement("First callout paragraph.", hashText(normalizePlain("First callout paragraph."))),
+      makeElement("Bullet inside callout is here.", hashText(normalizePlain("Bullet inside callout is here."))),
+    ];
+    elements = calloutBlocks;
+    calloutElements = calloutBlocks;
+    const requested: string[][] = [];
+    const translator = new ReadingTranslator({
+      translateTexts: async (texts) => {
+        requested.push([...texts]);
+        return texts.map((text) => ({
+          ok: false,
+          text,
+          error: "Google translation failed: HTTP 429 Too Many Requests",
+        }));
+      },
+      targetLanguage: () => "zh-CN",
+      cache: new ReadingCache(new MemoryAdapter(), "cache.json"),
+    });
+    const notices: string[] = [];
+    const errors: string[] = [];
+    const view = new ReadingView(makeHost({ source: CALLOUT_SOURCE, notices, errors }), translator);
+
+    await view.translateCurrentNote();
+    await new Promise((resolve) => setTimeout(resolve, 150));
+
+    expect(requested).toEqual([["First callout paragraph.", "- Bullet inside callout is here."]]);
+    expect(requested).toHaveLength(1);
+    expect(calloutBlocks.every((block) => block.dataset.dualtranTr === undefined)).toBe(true);
+    expect(errors).toHaveLength(1);
+    expect(errors[0]).toContain("HTTP 429");
+  });
+
+  it("does not start unmatched fallback requests when a partially failed run scrolls", async () => {
+    elements = [
+      makeElement("Alpha paragraph.", hashText(normalizePlain("Alpha paragraph."))),
+      makeElement("Beta paragraph.", hashText(normalizePlain("Beta paragraph."))),
+    ];
+    calloutElements = [];
+    const requested: string[][] = [];
+    const translator = new ReadingTranslator({
+      translateTexts: async (texts) => {
+        requested.push([...texts]);
+        return texts.map((text, index) =>
+          index === 0
+            ? { ok: true, text: `译:${text}` }
+            : { ok: false, text, error: "Google translation failed: HTTP 429 Too Many Requests" }
+        );
+      },
+      targetLanguage: () => "zh-CN",
+      cache: new ReadingCache(new MemoryAdapter(), "cache.json"),
+    });
+    const notices: string[] = [];
+    const errors: string[] = [];
+    const view = new ReadingView(makeHost({ source: SOURCE, notices, errors }), translator);
+
+    await view.translateCurrentNote();
+    await new Promise((resolve) => setTimeout(resolve, 50));
+    view.handleReadingScroll();
+    await new Promise((resolve) => setTimeout(resolve, 200));
+
+    expect(requested).toHaveLength(1);
+    expect(elements[0].dataset.dualtranTr).toBe("译:Alpha paragraph.");
+    expect(elements[1].dataset.dualtranTr).toBeUndefined();
+  });
+
+  it("does not start fallback requests when nothing was translated (all verbatim)", async () => {
+    const calloutBlocks = [
+      makeElement("First callout paragraph.", hashText(normalizePlain("First callout paragraph."))),
+      makeElement("Bullet inside callout is here.", hashText(normalizePlain("Bullet inside callout is here."))),
+    ];
+    elements = calloutBlocks;
+    calloutElements = calloutBlocks;
+    const requested: string[][] = [];
+    const translator = new ReadingTranslator({
+      translateTexts: async (texts) => {
+        requested.push([...texts]);
+        return texts.map((text) => ({ ok: true, text }));
+      },
+      targetLanguage: () => "zh-CN",
+      cache: new ReadingCache(new MemoryAdapter(), "cache.json"),
+    });
+    const notices: string[] = [];
+    const errors: string[] = [];
+    const view = new ReadingView(makeHost({ source: CALLOUT_SOURCE, notices, errors }), translator);
+
+    await view.translateCurrentNote();
+    await new Promise((resolve) => setTimeout(resolve, 150));
+
+    expect(requested).toHaveLength(1);
+    expect(view.mapSize).toBe(0);
+    expect(calloutBlocks.every((block) => block.dataset.dualtranTr === undefined)).toBe(true);
   });
 });
