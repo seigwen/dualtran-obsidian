@@ -49,6 +49,53 @@ const entry = `import { main } from "./scripts/google-canary.mjs";
 main();
 `;
 
+/**
+ * The vendored core imports every AI SDK provider at module load, but the
+ * canary only calls translateGoogle(). Bundling those packages (ai + zod +
+ * 13 @ai-sdk providers) made the artifact 3.4 MB — and the home-node uplink is
+ * ~9 KB/s (a 6-minute upload per run). Stubbing them keeps the real Google
+ * path byte-identical and shrinks the bundle to a few hundred KB. A future
+ * core import of a new AI SDK symbol fails the esbuild build loudly.
+ */
+const AI_SDK_STUBS = {
+  "@ai-sdk/openai": ["createOpenAI"],
+  "@ai-sdk/anthropic": ["createAnthropic"],
+  "@ai-sdk/google": ["createGoogleGenerativeAI"],
+  "@ai-sdk/deepseek": ["createDeepSeek"],
+  "@ai-sdk/xai": ["createXai"],
+  "@ai-sdk/azure": ["createAzure"],
+  "@ai-sdk/mistral": ["createMistral"],
+  "@ai-sdk/cohere": ["createCohere"],
+  "@ai-sdk/togetherai": ["createTogetherAI"],
+  "@ai-sdk/groq": ["createGroq"],
+  "@ai-sdk/perplexity": ["createPerplexity"],
+  "@ai-sdk/deepinfra": ["createDeepInfra"],
+  "@ai-sdk/openai-compatible": ["createOpenAICompatible"],
+  ai: ["streamText"],
+  "common-tags": ["oneLine"],
+};
+const aiSdkStubPlugin = {
+  name: "ai-sdk-stub",
+  setup(build) {
+    build.onResolve({ filter: /^(@ai-sdk\/[a-z-]+|ai|common-tags)$/ }, (args) => {
+      if (!(args.path in AI_SDK_STUBS)) return null;
+      return { path: args.path, namespace: "ai-sdk-stub" };
+    });
+    build.onLoad({ filter: /.*/, namespace: "ai-sdk-stub" }, (args) => {
+      const names = AI_SDK_STUBS[args.path];
+      const contents = names
+        .map(
+          (name) =>
+            `export function ${name}() { throw new Error(${JSON.stringify(
+              `DualTran Google canary: the AI path (${args.path}) is not bundled`
+            )}); }`
+        )
+        .join("\n");
+      return { contents, loader: "js" };
+    });
+  },
+};
+
 const result = await esbuild.build({
   stdin: {
     contents: entry,
@@ -60,14 +107,29 @@ const result = await esbuild.build({
   platform: "node",
   format: "cjs",
   target: "node20",
+  minify: true,
   outfile: out,
   banner: { js: banner },
+  plugins: [aiSdkStubPlugin],
   logLevel: "warning",
   metafile: true,
 });
 
 if (result.errors.length > 0) {
   for (const error of result.errors) console.error(error);
+  process.exit(1);
+}
+
+// The AI SDK must not be bundled: the canary never calls it and the home-node
+// uplink is too slow for a multi-MB upload.
+const inputs = Object.keys(result.metafile.inputs);
+const leaked = inputs.filter(
+  (name) =>
+    !name.startsWith("ai-sdk-stub:") &&
+    /(@ai-sdk\/|node_modules\/(ai|zod)\/)/.test(name.replace(/\\/g, "/"))
+);
+if (leaked.length > 0) {
+  console.error(`[canary-build] AI SDK code leaked into the bundle: ${leaked.slice(0, 5).join(", ")}`);
   process.exit(1);
 }
 

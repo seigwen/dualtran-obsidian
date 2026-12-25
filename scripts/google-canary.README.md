@@ -15,7 +15,7 @@ only talks to `translate.googleapis.com` and writes one JSON file.
 | file | role |
 |---|---|
 | `scripts/google-canary.mjs` | The 3 probes + assertions + drift check + evidence writer. Imports the real `src/bridge.ts`, `src/coreAdapter.ts` (vendored core), `ReadingTranslator`/`ReadingCache` and the recorded fixtures. |
-| `scripts/build-google-canary.mjs` | esbuild bundler: inlines the above into one self-contained CJS file (`node scripts/build-google-canary.mjs --out <file> --commit <sha>`). |
+| `scripts/build-google-canary.mjs` | esbuild bundler: inlines the above into one self-contained CJS file (`node scripts/build-google-canary.mjs --out <file> --commit <sha>`). Stubs the AI SDK providers that the vendored core imports at load (the canary only calls `translateGoogle`), keeping the bundle ~212 KB instead of 3.4 MB — the home-node uplink is ~9 KB/s, so size is run time. |
 | `scripts/google-canary-daily.sh` | VPS driver used by cron and manual/release runs: archive `origin/main` → build → `node-task.sh run` → pull JSON → notify on fail/drift. |
 | `tests/unit/googleCanaryReplay.test.ts` | Offline replay of the recorded fixtures through the same code (3/3 pass, 4+2+1 requests, zero drift). |
 | `tests/unit/googleCanaryDrift.test.ts` | Offline proof that a changed contract is flagged (`drift`), and a changed mixed batch fails probe 1. |
