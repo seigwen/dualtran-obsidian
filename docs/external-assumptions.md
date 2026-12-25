@@ -43,7 +43,8 @@ edited.
   `scripts/google-canary.mjs` (+ `scripts/build-google-canary.mjs`,
   `scripts/google-canary-daily.sh`, `scripts/google-canary.README.md`). It
   replays these fixture expectations against live `translate_a/single` from the
-  home node and writes evidence to
+  home node (and, when the home-node accelerator exit answers HTTP 429, once
+  from the VPS with direct egress — both files are kept) and writes evidence to
   `/root/DualTran-manage/evidence/google-canary/<YYYY-MM-DD>.json`; any live
   response that differs from the recordings above is flagged as `drift`. From
   0.16.1 the release record must cite the release-date canary result and state

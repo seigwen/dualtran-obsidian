@@ -1,14 +1,27 @@
 # Google real-service canary (170 W4 / DUAA-99)
 
 A lightweight daily probe of the **real** Google `translate_a/single` endpoint
-through the plugin's own translation path. The VPS cannot be trusted to reach
-Google, so the live run executes on the home node `WIN-V2O520NNITN`
-(residential egress, `ssh dual-home`) via
-`/root/DualTran-manage/scripts/home-node/node-task.sh`. The VPS builds the
+through the plugin's own translation path. The live run executes on the home node
+`WIN-V2O520NNITN` (`ssh dual-home`) via
+`/root/DualTran-manage/scripts/home-node/node-task.sh`; the VPS builds the
 bundle, ships one `.cjs`, pulls the result JSON, and alerts on failure.
 
 The canary never touches the user's vault (`DualTran-Empty` or any other): it
 only talks to `translate.googleapis.com` and writes one JSON file.
+
+**Egress — home node first, one VPS fallback on 429.** The daily run goes to the
+home node first. That box reaches Google only through a local accelerator proxy
+(`127.0.0.1:7892`, a shared exit IP). When that exit answers HTTP 429, the
+driver archives the blocked home-node evidence to
+`history/<name>-home-node-429.json` and runs the **same bundle ONCE** on the VPS
+with `--no-proxy` (different IP, same real endpoint). The evidence then names
+the VPS in `node`/`hostname` and records `egress: "direct"`. Only the
+429-circuit-breaker signature triggers this (`overall.networkRequests === 1` and
+every recorded call `status: 429`); assertion failures, drift and missing
+evidence never do. Set `GOOGLE_CANARY_NO_FALLBACK=1` to disable it. This also
+corrects the plan's assumption that the VPS cannot reach Google: it can (verified
+2026-12-25), and the home-node residential path is in practice the accelerator's
+shared exit, not a residential IP.
 
 ## Files
 
@@ -16,9 +29,11 @@ only talks to `translate.googleapis.com` and writes one JSON file.
 |---|---|
 | `scripts/google-canary.mjs` | The 3 probes + assertions + drift check + evidence writer. Imports the real `src/bridge.ts`, `src/coreAdapter.ts` (vendored core), `ReadingTranslator`/`ReadingCache` and the recorded fixtures. |
 | `scripts/build-google-canary.mjs` | esbuild bundler: inlines the above into one self-contained CJS file (`node scripts/build-google-canary.mjs --out <file> --commit <sha>`). Stubs the AI SDK providers that the vendored core imports at load (the canary only calls `translateGoogle`), keeping the bundle ~212 KB instead of 3.4 MB — the home-node uplink is ~9 KB/s, so size is run time. |
-| `scripts/google-canary-daily.sh` | VPS driver used by cron and manual/release runs: archive `origin/main` → build → `node-task.sh run` → pull JSON → notify on fail/drift. |
+| `scripts/google-canary-daily.sh` | VPS driver used by cron and manual/release runs: archive `origin/main` → build → `node-task.sh run` → pull JSON → one VPS direct fallback if the home-node exit is HTTP 429 → notify on fail/drift. |
 | `tests/unit/googleCanaryReplay.test.ts` | Offline replay of the recorded fixtures through the same code (3/3 pass, 4+2+1 requests, zero drift). |
 | `tests/unit/googleCanaryDrift.test.ts` | Offline proof that a changed contract is flagged (`drift`), and a changed mixed batch fails probe 1. |
+| `tests/unit/googleCanaryDriver.test.ts` | Offline harness for the driver: fake node-task / bundle / notify prove the 429 fallback runs once, archives the blocked evidence and never triggers on a genuine failure. |
+| `tests/unit/googleCanaryNodeLabel.test.ts` | The evidence `node` label comes from the runner (`--node-label`); `hostname` is never faked. |
 
 ## Probes (170 §3 W4)
 
@@ -49,7 +64,10 @@ There are **no retries**: a failed probe is recorded and reported, not re-run.
 Daily evidence: `/root/DualTran-manage/evidence/google-canary/<YYYY-MM-DD>.json`
 (date in Asia/Shanghai; `fetchedAt` is UTC ISO). Shape:
 
-- `node`, `hostname`, `egress`, `fetchedAt`, `date`, `totalDurationMs`
+- `node`, `hostname`, `egress`, `fetchedAt`, `date`, `totalDurationMs` — `node` is
+  the runner label (default home node; the VPS fallback passes an explicit
+  `--node-label` naming the VPS and the 429), `hostname` is always the real OS
+  hostname, `egress` is the proxy URL or `direct`.
 - `build`: `{ pluginVersion, commit, builtAt, nodeVersion }`
 - `contract`: `{ dir, fixtures[], recordedAt, recordedThrough, drift }`
 - `config`: `{ requestGapMs, probeGapMs, serial: true, retries: 0, circuitBreakerOn429: true }`
@@ -59,13 +77,17 @@ Daily evidence: `/root/DualTran-manage/evidence/google-canary/<YYYY-MM-DD>.json`
   units, status, detected, verbatim, outputs, bodyBytes, bodyPreview?,
   shortCircuited?, error? }], outcome }`
 - `run-*.log` / `<date>.node.log`: stdout of the node-task run.
+- `history/<name>-home-node-429.json`: the blocked home-node evidence when the
+  driver took the VPS direct fallback.
 
 **429 circuit breaker.** The first HTTP 429 trips a run-wide breaker: every
 later request is recorded with `shortCircuited: true` and never sent, so the
 bridge's own bounded 429 shrink-retry cannot turn a rate-limited day into a
 burst. A blocked run therefore costs exactly **one** real request
 (`overall.networkRequests: 1`) and fails all 3 probes with `status 429` in the
-evidence. The breaker resets by process — i.e. the next day's run.
+evidence. The breaker resets by process — i.e. the next day's run. When that is
+the verdict, the driver makes one VPS direct run (see **Egress** above) rather
+than alerting on a rate-limited accelerator exit.
 
 Exit code of the bundle: `0` when all 3 probes pass, `1` otherwise. The VPS
 driver turns `overall.passed=false` into a `notify.sh` alert titled
@@ -106,7 +128,10 @@ GOOGLE_CANARY_TAG="google-canary-release-0.16.1" \
 ```
 
 Override `GOOGLE_CANARY_EVIDENCE_DIR` to write somewhere else. Do not re-run on
-failure — investigate first (the endpoint rate-limits fast); no auto-retry.
+failure — investigate first (the endpoint rate-limits fast); no auto-retry. If
+the home-node exit is HTTP 429 the driver takes its single VPS direct fallback
+automatically; set `GOOGLE_CANARY_NO_FALLBACK=1` to see the raw home-node
+verdict instead.
 
 ## Contract drift rule (explicit, never silent)
 
@@ -143,7 +168,9 @@ state, with hard facts:
 1. **Real Google probe on the release date** — the canary evidence path and
    result, e.g.
    `/root/DualTran-manage/evidence/google-canary/2026-12-25.json` — 3/3 pass,
-   drift=false, commit `<sha>`.
+   drift=false, commit `<sha>`, plus the egress actually used
+   (`node`/`hostname`/`egress`). If the VPS fallback ran, also cite the archived
+   `history/<name>-home-node-429.json`.
 2. **Recorded contract status** — updated or not, with the latest capture date
    (`tests/fixtures/google-contract/README.md` / `captured.at`), and whether the
    canary reported drift since the last recording.

@@ -640,6 +640,7 @@ export async function runCanary({
   proxy = "",
   commit = "",
   builtAt = "",
+  nodeLabel = NODE_LABEL,
   requestGapMs = DEFAULT_REQUEST_GAP_MS,
   probeGapMs = DEFAULT_PROBE_GAP_MS,
 } = {}) {
@@ -708,7 +709,7 @@ export async function runCanary({
     kind: "dualtran-google-canary",
     date: beijingDate(fetchedAt),
     fetchedAt: fetchedAt.toISOString(),
-    node: NODE_LABEL,
+    node: nodeLabel,
     hostname: os.hostname(),
     egress: proxy || "direct",
     build: {
@@ -763,6 +764,7 @@ export async function main(argv = process.argv.slice(2)) {
       ? path.join(process.env.DUALTRAN_OUT, "google-canary.json")
       : path.resolve("google-canary.json"));
   const commit = readArg(argv, "--commit", process.env.DUALTRAN_CANARY_COMMIT || baked.commit || "");
+  const nodeLabel = readArg(argv, "--node-label", process.env.DUALTRAN_CANARY_NODE_LABEL || NODE_LABEL);
   const requestGapMs = Number(
     readArg(argv, "--request-gap", String(process.env.DUALTRAN_CANARY_REQUEST_GAP_MS || DEFAULT_REQUEST_GAP_MS))
   );
@@ -775,6 +777,7 @@ export async function main(argv = process.argv.slice(2)) {
       proxy,
       commit,
       builtAt: baked.builtAt || "",
+      nodeLabel,
       requestGapMs,
       probeGapMs,
     });
@@ -785,7 +788,8 @@ export async function main(argv = process.argv.slice(2)) {
       kind: "dualtran-google-canary",
       date: beijingDate(at),
       fetchedAt: at.toISOString(),
-      node: NODE_LABEL,
+      node: nodeLabel,
+      hostname: os.hostname(),
       egress: proxy || "direct",
       build: { pluginVersion: manifest.version, commit, builtAt: baked.builtAt || "", nodeVersion: process.version },
       overall: { passed: false, drift: false, probesPassed: 0, probesTotal: 3 },
