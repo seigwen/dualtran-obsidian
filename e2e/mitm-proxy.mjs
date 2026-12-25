@@ -48,22 +48,111 @@ function ensureCert() {
   return { key, cert };
 }
 
-/** Build a gtx-shaped answer for every logical piece in the request. */
-function buildBody(query, status) {
+// Small fixture-scoped variant table for the mock engine only (never product
+// code). It lets a zh-TW/zh-CN request exercise real variant conversion without
+// shipping a character table in the plugin (DUAA-87 removed that).
+const SIMPLIFIED_TO_TRADITIONAL = {
+  电: "電",
+  话: "話",
+  坏: "壞",
+  脑: "腦",
+  体: "體",
+  医: "醫",
+  飞: "飛",
+  机: "機",
+  时: "時",
+  间: "間",
+  头: "頭",
+  条: "條",
+  这: "這",
+  个: "個",
+  问: "問",
+  题: "題",
+  们: "們",
+  会: "會",
+  讨: "討",
+  论: "論",
+};
+const TRADITIONAL_TO_SIMPLIFIED = Object.fromEntries(
+  Object.entries(SIMPLIFIED_TO_TRADITIONAL).map(([simplified, traditional]) => [traditional, simplified])
+);
+
+/**
+ * Which side of the language pair does this mocked Google consider the target
+ * language? Only used when behavior.verbatim is on (matrix / semantic e2e).
+ */
+function isTargetLanguagePiece(piece, tl) {
+  const lower = String(tl || "").toLowerCase();
+  if (!lower) return false;
+  const hasCjk = /[\u4e00-\u9fff]/.test(piece);
+  const hasLatin = /[A-Za-z]/.test(piece);
+  if (lower.startsWith("zh")) {
+    if (!hasCjk || hasLatin) return false;
+    const hasSimplified = [...piece].some((char) => SIMPLIFIED_TO_TRADITIONAL[char]);
+    const hasTraditional = [...piece].some((char) => TRADITIONAL_TO_SIMPLIFIED[char]);
+    if (lower === "zh-tw") return hasTraditional || !hasSimplified;
+    return !hasTraditional;
+  }
+  if (lower.startsWith("en")) return hasLatin && !hasCjk;
+  return false;
+}
+
+/** Mock translation of a non-target piece (keeps ⟦DT/GT⟧ tokens in place). */
+function translatePiece(piece, tl) {
+  const tokens = (piece.match(/⟦(?:DT|GT):\d+⟧/g) || []).join(" ");
+  const lower = String(tl || "").toLowerCase();
+  if (lower.startsWith("zh")) {
+    const table = lower === "zh-tw" ? SIMPLIFIED_TO_TRADITIONAL : TRADITIONAL_TO_SIMPLIFIED;
+    const converted = [...piece].map((char) => table[char] ?? char).join("");
+    if (converted !== piece) return tokens ? `${converted} ${tokens}` : converted;
+    return tokens ? `译文 ${tokens}` : "译文";
+  }
+  return tokens ? `Translated ${tokens}` : "Translated";
+}
+
+/**
+ * Build a gtx-shaped answer for every logical piece in the request.
+ *
+ * Default behavior (verbatim=false) keeps the original constant `译文` mock.
+ * With verbatim=true it models the real DUAA-86 endpoint shape:
+ *   • a multi-piece batch that contains a target-language unit echoes the
+ *     WHOLE batch verbatim (HTTP 200);
+ *   • a single-piece request echoes a target-language unit and translates
+ *     any other unit;
+ *   • zh-TW / zh-CN requests convert the fixture variant characters.
+ */
+function buildBody(query, status, options = {}) {
   if (status !== 200) {
     return JSON.stringify({ error: { message: `mock HTTP ${status}` } });
   }
   const pieces = query.split("\n\n\n");
-  const translated = pieces.map((piece) => {
-    // Echo the protection tokens so the plugin's placeholder validator can
-    // restore links/code exactly as it would with a well-behaved engine.
-    const tokens = (piece.match(/⟦(?:DT|GT):\d+⟧/g) || []).join(" ");
-    return tokens ? `译文 ${tokens}` : "译文";
-  });
-  // core splits one response's translated text on three newlines (the join in
-  // cbTransformRequest); five newlines are only for concatenated requests.
+  if (!options.verbatim) {
+    const translated = pieces.map((piece) => {
+      // Echo the protection tokens so the plugin's placeholder validator can
+      // restore links/code exactly as it would with a well-behaved engine.
+      const tokens = (piece.match(/⟦(?:DT|GT):\d+⟧/g) || []).join(" ");
+      return tokens ? `译文 ${tokens}` : "译文";
+    });
+    // core splits one response's translated text on three newlines (the join in
+    // cbTransformRequest); five newlines are only for concatenated requests.
+    const fullTranslatedText = translated.join("\n\n\n");
+    return JSON.stringify([[[fullTranslatedText, query, null, null, 10]], null, "en"]);
+  }
+  const tl = options.tl || "";
+  const hasTargetPiece = pieces.some((piece) => isTargetLanguagePiece(piece, tl));
+  const detected = hasTargetPiece
+    ? tl
+    : pieces.some((piece) => /[\u4e00-\u9fff]/.test(piece))
+      ? "zh-CN"
+      : "en";
+  // Real Google detects ONE language for the joined q: any target-language
+  // piece makes the whole multi-piece batch come back verbatim.
+  const translated =
+    pieces.length > 1 && hasTargetPiece
+      ? pieces
+      : pieces.map((piece) => (isTargetLanguagePiece(piece, tl) ? piece : translatePiece(piece, tl)));
   const fullTranslatedText = translated.join("\n\n\n");
-  return JSON.stringify([[[fullTranslatedText, query, null, null, 10]], null, "en"]);
+  return JSON.stringify([[[fullTranslatedText, query, null, null, 10]], null, detected]);
 }
 
 export async function startMitmProxy() {
@@ -71,20 +160,35 @@ export async function startMitmProxy() {
   const secureContext = tls.createSecureContext({ key: fs.readFileSync(key), cert: fs.readFileSync(cert) });
   const seen = [];
   const log = [];
-  let behavior = { delayMs: 0, rejectAbove: 0 };
+  let behavior = { delayMs: 0, rejectAbove: 0, verbatim: false, rejectRequests: [] };
 
   const answer = (socket, raw) => {
     const first = raw.split("\r\n")[0] || "";
     const url = first.split(" ")[1] || "/";
-    const query = new URL(url, `https://${HOST}`).searchParams.get("q") || "";
+    const parsed = new URL(url, `https://${HOST}`);
+    const query = parsed.searchParams.get("q") || "";
+    const tl = parsed.searchParams.get("tl") || "";
     const pieces = query.split("\n\n\n").length;
-    const status = behavior.rejectAbove > 0 && pieces > behavior.rejectAbove ? 429 : 200;
-    if (url.startsWith("/translate_a/single")) {
-      log.push({ at: Date.now(), items: pieces, status });
+    const isTranslate = url.startsWith("/translate_a/single");
+    const nextIndex = log.length + 1;
+    const rejectedByIndex =
+      Array.isArray(behavior.rejectRequests) && behavior.rejectRequests.includes(nextIndex);
+    const status = rejectedByIndex
+      ? 429
+      : behavior.rejectAbove > 0 && pieces > behavior.rejectAbove
+        ? 429
+        : 200;
+    if (isTranslate) {
+      log.push({ at: Date.now(), items: pieces, status, tl });
     }
     const send = () => {
-      const body = buildBody(query, status);
-      const statusLine = status === 200 ? "200 OK" : `${status} Too Many Requests`;
+      const body = buildBody(query, status, { tl, verbatim: behavior.verbatim });
+      const statusLine =
+        status === 200
+          ? "200 OK"
+          : status === 429
+            ? "429 Too Many Requests"
+            : `${status} Error`;
       const response =
         `HTTP/1.1 ${statusLine}\r\n` +
         "content-type: application/json\r\n" +

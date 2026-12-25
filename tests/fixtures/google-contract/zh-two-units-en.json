@@ -1,0 +1,35 @@
+{
+  "formatVersion": 1,
+  "id": "zh-two-units-en",
+  "category": "direction-symmetry",
+  "description": "Pure zh-CN 2 units -> en (direction symmetry).",
+  "request": {
+    "method": "GET",
+    "url": "https://translate.googleapis.com/translate_a/single",
+    "params": {
+      "client": "gtx",
+      "sl": "auto",
+      "tl": "en",
+      "dt": "t"
+    },
+    "units": [
+      "今天的天气很好。",
+      "请关闭窗户。"
+    ],
+    "q": "今天的天气很好。\n\n\n请关闭窗户。"
+  },
+  "response": {
+    "status": 200,
+    "statusText": "OK",
+    "headers": {
+      "content-type": "application/json; charset=utf-8"
+    },
+    "body": "[[[\"The weather is very good today.\\n\\n\\n\",\"今天的天气很好。\\n\\n\\n\",null,null,3,null,null,[[]],[[[\"af64405095a399ceb1e05c7abb7cda66\",\"zh_en_2023q1.md\"],true]]],[\"Please close the windows.\",\"请关闭窗户。\",null,null,3,null,null,[[]],[[[\"af64405095a399ceb1e05c7abb7cda66\",\"zh_en_2023q1.md\"]]]]],null,\"zh-CN\",null,null,null,1,[],[[\"zh-CN\"],null,[1],[\"zh-CN\"]]]"
+  },
+  "captured": {
+    "at": "2026-12-25T09:26:31.198Z",
+    "node": "WIN-V2O520NNITN (Windows 10, ssh dual-home)",
+    "egress": "http://127.0.0.1:7892",
+    "note": "Pure zh-CN 2 units -> en (direction symmetry)."
+  }
+}

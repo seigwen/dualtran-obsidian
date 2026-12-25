@@ -1,0 +1,37 @@
+{
+  "formatVersion": 1,
+  "id": "loopback-four-units-zh-cn",
+  "category": "mixed-verbatim-batch",
+  "description": "Plugin-produced bilingual loopback: 4 units (EN source, EN translation, ZH source x2) -> zh-CN (whole batch echoed verbatim).",
+  "request": {
+    "method": "GET",
+    "url": "https://translate.googleapis.com/translate_a/single",
+    "params": {
+      "client": "gtx",
+      "sl": "auto",
+      "tl": "zh-CN",
+      "dt": "t"
+    },
+    "units": [
+      "The quick brown fox jumps over the lazy dog.",
+      "敏捷的棕色狐狸跳过了那只懒狗。",
+      "敏捷的棕色狐狸跳过了懒狗。",
+      "敏捷的棕色狐狸跳过了懒狗。"
+    ],
+    "q": "The quick brown fox jumps over the lazy dog.\n\n\n敏捷的棕色狐狸跳过了那只懒狗。\n\n\n敏捷的棕色狐狸跳过了懒狗。\n\n\n敏捷的棕色狐狸跳过了懒狗。"
+  },
+  "response": {
+    "status": 200,
+    "statusText": "OK",
+    "headers": {
+      "content-type": "application/json; charset=utf-8"
+    },
+    "body": "[[[\"The quick brown fox jumps over the lazy dog.\\n\\n\\n敏捷的棕色狐狸跳过了那只懒狗。\\n\\n\\n敏捷的棕色狐狸跳过了懒狗。\\n\\n\\n敏捷的棕色狐狸跳过了懒狗。\",\"The quick brown fox jumps over the lazy dog.\\n\\n\\n敏捷的棕色狐狸跳过了那只懒狗。\\n\\n\\n敏捷的棕色狐狸跳过了懒狗。\\n\\n\\n敏捷的棕色狐狸跳过了懒狗。\",null,null,5]],null,\"zh-CN\",null,null,null,1,[],[[\"zh-CN\"],null,[1],[\"zh-CN\"]]]"
+  },
+  "captured": {
+    "at": "2026-12-25T09:24:48.065Z",
+    "node": "WIN-V2O520NNITN (Windows 10, ssh dual-home)",
+    "egress": "http://127.0.0.1:7892",
+    "note": "Plugin-produced bilingual loopback: 4 units (EN source, EN translation, ZH source x2) -> zh-CN (whole batch echoed verbatim)."
+  }
+}

@@ -1,0 +1,35 @@
+{
+  "formatVersion": 1,
+  "id": "variant-simplified-to-zh-tw",
+  "category": "variant-conversion",
+  "description": "Simplified 电话 / 我的电话坏了。 -> zh-TW (variant conversion; DUAA-87 regression sample).",
+  "request": {
+    "method": "GET",
+    "url": "https://translate.googleapis.com/translate_a/single",
+    "params": {
+      "client": "gtx",
+      "sl": "auto",
+      "tl": "zh-TW",
+      "dt": "t"
+    },
+    "units": [
+      "电话",
+      "我的电话坏了。"
+    ],
+    "q": "电话\n\n\n我的电话坏了。"
+  },
+  "response": {
+    "status": 200,
+    "statusText": "OK",
+    "headers": {
+      "content-type": "application/json; charset=utf-8"
+    },
+    "body": "[[[\"電話\\n\\n\\n\",\"电话\\n\\n\\n\",null,null,3,null,null,[[]],[[[\"84b1db8c3c94d5ff25f228b8bdffe536\",\"zh_zh-hant_2023q3.md\"],true]]],[\"我的電話壞了。\",\"我的电话坏了。\",null,null,3,null,null,[[]],[[[\"84b1db8c3c94d5ff25f228b8bdffe536\",\"zh_zh-hant_2023q3.md\"]]]]],null,\"zh-CN\",null,null,null,1,[],[[\"zh-CN\"],null,[1],[\"zh-CN\"]]]"
+  },
+  "captured": {
+    "at": "2026-12-25T09:26:13.932Z",
+    "node": "WIN-V2O520NNITN (Windows 10, ssh dual-home)",
+    "egress": "http://127.0.0.1:7892",
+    "note": "Simplified 电话 / 我的电话坏了。 -> zh-TW (variant conversion; DUAA-87 regression sample)."
+  }
+}
