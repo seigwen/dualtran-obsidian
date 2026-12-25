@@ -64,6 +64,7 @@ tag_raw="${GOOGLE_CANARY_TAG:-google-canary-$name}"
 # out directory — mirror that here so the pull path always matches.
 tag="$(printf '%s' "$tag_raw" | tr -c 'A-Za-z0-9._-' '-' | cut -c1-32)"
 node_log="$EVIDENCE_DIR/$name.node.log"
+echo "[canary-daily] $(stamp) starting node-task (tag=$tag)"
 DUALTRAN_TASK="$tag" NODE_TASK_WAIT="${NODE_TASK_WAIT:-300}" "$NODE_TASK" run "$bundle" google-canary 2>&1 | tee "$node_log"
 run_rc=${PIPESTATUS[0]}
 echo "[canary-daily] $(stamp) node-task exit=$run_rc tag=$tag"

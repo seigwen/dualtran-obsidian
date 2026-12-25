@@ -28,7 +28,8 @@ describe("google canary — recorded contract replay", () => {
       now: () => new Date("2026-12-25T10:00:00.000Z"),
     });
 
-    expect(doc.overall).toEqual({ passed: true, drift: false, probesPassed: 3, probesTotal: 3 });
+    expect(doc.overall).toEqual({ passed: true, drift: false, probesPassed: 3, probesTotal: 3, networkRequests: 7 });
+    expect(doc.config).toEqual({ requestGapMs: 0, probeGapMs: 0, serial: true, retries: 0, circuitBreakerOn429: true });
     expect(doc.probes.map((probe: { id: string }) => probe.id)).toEqual([
       "mixed-three-units-zh-cn",
       "variant-conversion",
