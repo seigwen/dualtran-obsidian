@@ -1,0 +1,35 @@
+{
+  "formatVersion": 1,
+  "id": "variant-traditional-to-zh-cn",
+  "category": "variant-conversion",
+  "description": "Traditional 電話 / 我的電話壞了。 -> zh-CN (variant conversion; DUAA-87 regression sample).",
+  "request": {
+    "method": "GET",
+    "url": "https://translate.googleapis.com/translate_a/single",
+    "params": {
+      "client": "gtx",
+      "sl": "auto",
+      "tl": "zh-CN",
+      "dt": "t"
+    },
+    "units": [
+      "電話",
+      "我的電話壞了。"
+    ],
+    "q": "電話\n\n\n我的電話壞了。"
+  },
+  "response": {
+    "status": 200,
+    "statusText": "OK",
+    "headers": {
+      "content-type": "application/json; charset=utf-8"
+    },
+    "body": "[[[\"电话\\n\\n\\n我的电话坏了。\",\"電話\\n\\n\\n我的電話壞了。\",null,null,7]],null,\"en\",null,null,null,1,[],[[\"en\"],null,[1],[\"en\"]]]"
+  },
+  "captured": {
+    "at": "2026-12-25T09:26:19.220Z",
+    "node": "WIN-V2O520NNITN (Windows 10, ssh dual-home)",
+    "egress": "http://127.0.0.1:7892",
+    "note": "Traditional 電話 / 我的電話壞了。 -> zh-CN (variant conversion; DUAA-87 regression sample)."
+  }
+}

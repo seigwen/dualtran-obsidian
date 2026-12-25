@@ -12,7 +12,8 @@
     "test:dist": "node tests/dist/guards.mjs",
     "lint": "eslint src",
     "verify": "npm run lint && npm run test && npm run build && npm run test:dist && npm run i18n:check && npm run feedback && npm run conformance",
-    "e2e": "npm run build && node e2e/run.mjs",
+    "e2e": "npm run build && node e2e/run.mjs && node e2e/matrix.mjs --quick",
+    "e2e:matrix": "npm run build && node e2e/matrix.mjs",
     "i18n:sync": "node scripts/locale-kit.mjs",
     "i18n:check": "node scripts/locale-kit.mjs --check",
     "feedback": "vitest run tests/unit/feedback.test.ts"

@@ -1,0 +1,14 @@
+{
+  "source": "DUAA-86 home-node probe: real v1 cache.json entries written before the verbatim-batch fix (see DualTran-manage evidence duaa87-google-verbatim/poisoned-v1-cache-case-d.json)",
+  "node": "WIN-V2O520NNITN (Windows 10, ssh dual-home)",
+  "capturedAt": "2026-12-23T09:16:00.000Z",
+  "description": "Three real v1 reading-cache entries whose values repeat the English/Chinese source text. ReadingCache.load() must discard the whole v1 file, and a new run must persist v2 with no verbatim value.",
+  "payload": {
+    "version": 1,
+    "entries": {
+      "j-n90f0s": "DualTran Test",
+      "1e-1da2w8": "The quick brown fox jumps over the lazy dog.",
+      "j-b3uhfv": "敏捷的棕色狐狸跳过了懒狗。"
+    }
+  }
+}

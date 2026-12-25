@@ -1,0 +1,60 @@
+{
+  "source": "C:/Users/Administrator/Documents/DualTran-Empty/MultiLang-100",
+  "node": "WIN-V2O520NNITN (Windows 10, ssh dual-home)",
+  "access": "read-only",
+  "corpusFileCount": 101,
+  "corpusListSha256": "1bb8cca1fdd48a8080e5e8ed8b2bb34e77d0c3e07f6656b4ed883cbc2d34b4bd",
+  "seed": "duaa96-170-p0-2",
+  "method": "Rank every corpus filename by sha256('<seed>:<name>') ascending; take the first five. The corpus's only mixed/bilingual note is added as the targeted mixed loopback sample.",
+  "capturedAt": "2026-12-25T09:36:00.000Z",
+  "files": [
+    {
+      "name": "52-pl-terms.md",
+      "bytes": 520,
+      "sha256": "c58e5bdd527e7108f58be37cc8dfcdb33fce65e8de2688d51f76203e526d3717",
+      "role": "seed-sample",
+      "selection": "rank #1",
+      "seedRank": "03d2974319c6b6d7024a1a1d7fb86864532674810c1a687246e9c826bca1c60b"
+    },
+    {
+      "name": "30-fr-medium.md",
+      "bytes": 1406,
+      "sha256": "4b213d7e8dea5a8b27ce1c5c396ebac8eb3a37f2f3b56fb19f0ca68bf6b96e7a",
+      "role": "seed-sample",
+      "selection": "rank #2",
+      "seedRank": "05dbfc8841fa21e1d56433d5213d745ea3d069ff497562999d612d80ce9a7f0c"
+    },
+    {
+      "name": "78-fa-medium.md",
+      "bytes": 2161,
+      "sha256": "64e5c37d21820b5cd35e77ac5aa04e356a10ebbdc64368313015c7126f56f22c",
+      "role": "seed-sample",
+      "selection": "rank #3",
+      "seedRank": "066cc9fda7b0f17ba642771f646caf965f3221edc7fe02773b26cc592a2f717c"
+    },
+    {
+      "name": "49-pl-short.md",
+      "bytes": 629,
+      "sha256": "ae35d4f0d7b47593585377b2b378fd43fad4df3d06c0302f9bcc4c86fd67a297",
+      "role": "seed-sample",
+      "selection": "rank #4",
+      "seedRank": "0766b491d0b769a7b3bed9fd6f70b45093a3316ed03c60fa981b9554d6618cf3"
+    },
+    {
+      "name": "09-zh-TW-short.md",
+      "bytes": 544,
+      "sha256": "b65ca4094b77fcb554fc2ae69e41e8f9b8715c302aa6de72f5d768e3fa4ce584",
+      "role": "seed-sample-variant",
+      "selection": "rank #5 (Traditional Chinese variant note)",
+      "seedRank": "081ec52abd0459cdd955bc6b1235deb4911705433e4682f29b676feaebda353b"
+    },
+    {
+      "name": "季度报告摘要.bilingual.md",
+      "bytes": 1012,
+      "sha256": "d0075f1423234bcb50fe0d4b889da9d9df18319e4ee0ef7d6656fb1a56d02987",
+      "role": "targeted-mixed",
+      "selection": "mixed/bilingual loopback note (only mixed note in the 101-file corpus)",
+      "seedRank": "11c237b90a1fd7aa28f18a1b753154da9a19c2dbec3e8712608535b9679bdf5a"
+    }
+  ]
+}
