@@ -39,8 +39,15 @@ edited.
   `translate_a/single` response; core only reads `status` / `statusText`. It is
   not counted in the G-06 `Last verified` date. Replace it with a live capture
   when a real 503 is observed (canary, DUAA-99).
-- **Canary records (W4)** are P1 under DUAA-99 and are not in this repository
-  yet — `pending (DUAA-99)`.
+- **Canary records (W4).** The daily real-service canary lives in
+  `scripts/google-canary.mjs` (+ `scripts/build-google-canary.mjs`,
+  `scripts/google-canary-daily.sh`, `scripts/google-canary.README.md`). It
+  replays these fixture expectations against live `translate_a/single` from the
+  home node and writes evidence to
+  `/root/DualTran-manage/evidence/google-canary/<YYYY-MM-DD>.json`; any live
+  response that differs from the recordings above is flagged as `drift`. From
+  0.16.1 the release record must cite the release-date canary result and state
+  whether these recordings were updated.
 
 ### Capture timestamps (UTC, from each fixture's `captured.at`)
 
