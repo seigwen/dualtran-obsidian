@@ -215,23 +215,62 @@ export function createCurlFetch({
  * summary. Requests are serial and spaced by `requestGapMs` (the plugin itself
  * fires them back to back; the canary is deliberately gentler on the free
  * endpoint's rate limiter).
+ *
+ * Rate-limit circuit breaker: on the first HTTP 429 the breaker trips and every
+ * later request of the run is short-circuited locally (recorded with
+ * `shortCircuited: true`, never sent). The bridge's own bounded 429 shrink-retry
+ * would otherwise turn one rate-limited probe into 3 hits; a blocked day then
+ * costs exactly one real request ("失败不重试轰炸"). Clear the breaker only by
+ * starting a new process on another day.
  */
-export function createRecordingFetch(innerFetch, calls, { requestGapMs = 0, sleep = sleepDefault } = {}) {
+export function createRecordingFetch(
+  innerFetch,
+  calls,
+  { requestGapMs = 0, sleep = sleepDefault, circuitBreaker = true } = {}
+) {
+  let trippedAt = null;
   return async (url, init) => {
-    if (calls.length > 0 && requestGapMs > 0) await sleep(requestGapMs);
     const summary = parseRequestSummary(url);
+    const baseEntry = {
+      seq: calls.length + 1,
+      tl: summary.tl,
+      sl: summary.sl,
+      unitCount: summary.units.length,
+      units: summary.units,
+      qLength: summary.q.length,
+    };
+    if (circuitBreaker && trippedAt !== null) {
+      calls.push({
+        ...baseEntry,
+        status: 429,
+        ok: false,
+        durationMs: 0,
+        parsed: false,
+        detected: null,
+        verbatim: false,
+        outputs: [],
+        bodyBytes: 0,
+        shortCircuited: true,
+        error: `canary circuit breaker: HTTP 429 at request ${trippedAt}; request not sent`,
+      });
+      return {
+        ok: false,
+        status: 429,
+        statusText: "Too Many Requests",
+        text: async () => "",
+        json: async () => {
+          throw new Error("canary circuit breaker: no response body");
+        },
+      };
+    }
+    if (calls.length > 0 && requestGapMs > 0) await sleep(requestGapMs);
     const started = Date.now();
     let response;
     try {
       response = await innerFetch(url, init);
     } catch (error) {
       calls.push({
-        seq: calls.length + 1,
-        tl: summary.tl,
-        sl: summary.sl,
-        unitCount: summary.units.length,
-        units: summary.units,
-        qLength: summary.q.length,
+        ...baseEntry,
         status: 0,
         ok: false,
         durationMs: Date.now() - started,
@@ -244,6 +283,9 @@ export function createRecordingFetch(innerFetch, calls, { requestGapMs = 0, slee
       });
       throw error;
     }
+    if (circuitBreaker && response.status === 429 && trippedAt === null) {
+      trippedAt = calls.length + 1;
+    }
     const body = await response.text();
     const gtx = summarizeGtxResponse(body);
     const verbatim =
@@ -251,12 +293,7 @@ export function createRecordingFetch(innerFetch, calls, { requestGapMs = 0, slee
       gtx.units.length === summary.units.length &&
       summary.units.every((unit, index) => normalizePlain(unit) === normalizePlain(gtx.units[index]));
     calls.push({
-      seq: calls.length + 1,
-      tl: summary.tl,
-      sl: summary.sl,
-      unitCount: summary.units.length,
-      units: summary.units,
-      qLength: summary.q.length,
+      ...baseEntry,
       status: response.status,
       ok: response.ok,
       durationMs: Date.now() - started,
@@ -657,6 +694,9 @@ export async function runCanary({
   probes.push(await runProbe(probeVariant));
   await sleep(probeGapMs);
   probes.push(await runProbe(probeEnglish));
+  for (const probe of probes) {
+    probe.networkRequests = probe.calls.filter((call) => !call.shortCircuited).length;
+  }
   const totalDurationMs = Date.now() - startedAt;
 
   const passed = probes.every((probe) => probe.passed === true);
@@ -684,12 +724,13 @@ export async function runCanary({
       recordedThrough: recordedDates.length > 0 ? recordedDates[recordedDates.length - 1] : null,
       drift,
     },
-    config: { requestGapMs, probeGapMs, serial: true, retries: 0 },
+    config: { requestGapMs, probeGapMs, serial: true, retries: 0, circuitBreakerOn429: true },
     overall: {
       passed,
       drift,
       probesPassed: probes.filter((probe) => probe.passed).length,
       probesTotal: probes.length,
+      networkRequests: calls.filter((call) => !call.shortCircuited).length,
     },
     totalDurationMs,
     probes,

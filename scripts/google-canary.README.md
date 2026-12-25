@@ -52,12 +52,20 @@ Daily evidence: `/root/DualTran-manage/evidence/google-canary/<YYYY-MM-DD>.json`
 - `node`, `hostname`, `egress`, `fetchedAt`, `date`, `totalDurationMs`
 - `build`: `{ pluginVersion, commit, builtAt, nodeVersion }`
 - `contract`: `{ dir, fixtures[], recordedAt, recordedThrough, drift }`
-- `config`: `{ requestGapMs, probeGapMs, serial: true, retries: 0 }`
-- `overall`: `{ passed, drift, probesPassed, probesTotal }`
-- `probes[]`: `{ id, passed, drift, driftDetails[], requests, durationMs,
-  assertions[{ name, ok, detail }], calls[{ seq, tl, sl, unitCount, units,
-  status, detected, verbatim, outputs, bodyBytes, bodyPreview? }], outcome }`
+- `config`: `{ requestGapMs, probeGapMs, serial: true, retries: 0, circuitBreakerOn429: true }`
+- `overall`: `{ passed, drift, probesPassed, probesTotal, networkRequests }`
+- `probes[]`: `{ id, passed, drift, driftDetails[], requests, networkRequests,
+  durationMs, assertions[{ name, ok, detail }], calls[{ seq, tl, sl, unitCount,
+  units, status, detected, verbatim, outputs, bodyBytes, bodyPreview?,
+  shortCircuited?, error? }], outcome }`
 - `run-*.log` / `<date>.node.log`: stdout of the node-task run.
+
+**429 circuit breaker.** The first HTTP 429 trips a run-wide breaker: every
+later request is recorded with `shortCircuited: true` and never sent, so the
+bridge's own bounded 429 shrink-retry cannot turn a rate-limited day into a
+burst. A blocked run therefore costs exactly **one** real request
+(`overall.networkRequests: 1`) and fails all 3 probes with `status 429` in the
+evidence. The breaker resets by process — i.e. the next day's run.
 
 Exit code of the bundle: `0` when all 3 probes pass, `1` otherwise. The VPS
 driver turns `overall.passed=false` into a `notify.sh` alert titled
