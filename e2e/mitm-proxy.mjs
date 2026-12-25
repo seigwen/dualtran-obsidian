@@ -55,6 +55,11 @@ function buildBody(query, status) {
   }
   const pieces = query.split("\n\n\n");
   const translated = pieces.map((piece) => {
+    // Real Google keeps an empty piece empty. Because units are joined with
+    // three newlines, a blank unit turns the gap into six newlines — the reply
+    // shape the core misreads as a concatenated request and truncates at
+    // (DUAA-102). Never invent text for a blank piece: that would hide the bug.
+    if (piece.trim().length === 0) return piece;
     // Echo the protection tokens so the plugin's placeholder validator can
     // restore links/code exactly as it would with a well-behaved engine.
     const tokens = (piece.match(/⟦(?:DT|GT):\d+⟧/g) || []).join(" ");
@@ -71,16 +76,19 @@ export async function startMitmProxy() {
   const secureContext = tls.createSecureContext({ key: fs.readFileSync(key), cert: fs.readFileSync(cert) });
   const seen = [];
   const log = [];
-  let behavior = { delayMs: 0, rejectAbove: 0 };
+  let behavior = { delayMs: 0, rejectAbove: 0, rejectAll: false };
 
   const answer = (socket, raw) => {
     const first = raw.split("\r\n")[0] || "";
     const url = first.split(" ")[1] || "/";
     const query = new URL(url, `https://${HOST}`).searchParams.get("q") || "";
-    const pieces = query.split("\n\n\n").length;
-    const status = behavior.rejectAbove > 0 && pieces > behavior.rejectAbove ? 429 : 200;
+    const queryPieces = query.split("\n\n\n");
+    const pieces = queryPieces.length;
+    const blanks = queryPieces.filter((piece) => piece.trim().length === 0).length;
+    const status =
+      behavior.rejectAll || (behavior.rejectAbove > 0 && pieces > behavior.rejectAbove) ? 429 : 200;
     if (url.startsWith("/translate_a/single")) {
-      log.push({ at: Date.now(), items: pieces, status });
+      log.push({ at: Date.now(), items: pieces, blanks, status });
     }
     const send = () => {
       const body = buildBody(query, status);

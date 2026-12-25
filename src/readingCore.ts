@@ -156,6 +156,10 @@ export interface ReadingResult {
   failed: number;
   cacheHits: number;
   total: number;
+  /** Units whose final result failed (one failed unit voids its segment). */
+  failedUnits?: number;
+  /** First engine error message among the failed units, when one was recorded. */
+  firstError?: string;
 }
 
 const SKIP_KINDS = new Set<Segment["kind"]>([
@@ -335,11 +339,14 @@ export class ReadingTranslator {
       const translations = applied.translations[index];
       if (translations) this.appendSegmentMap(map, plan, index, translations);
     });
+    const firstFailure = complete.find((result) => !result.ok);
 
     return {
       map,
       translated: map.size,
       failed: applied.failedSegments,
+      failedUnits: applied.failedTexts,
+      firstError: firstFailure?.error,
       cacheHits,
       total,
     };

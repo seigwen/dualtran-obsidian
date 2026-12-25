@@ -188,6 +188,14 @@ function seedVault(base) {
     ].join("\n"),
     "utf8"
   );
+  fs.writeFileSync(path.join(vault, "v08-formula.md"), [
+      "# Formula fixture",
+      "",
+      "The inline formula $E = mc^2$ lives inside a sentence and must still be translated.",
+      "",
+      "Normal closing paragraph.",
+      "",
+    ].join("\n"), "utf8");
   fs.writeFileSync(
     path.join(vault, "v07-cancel.md"),
     [
@@ -209,6 +217,7 @@ function seedVault(base) {
     "utf8"
   );
   fs.writeFileSync(path.join(vault, "v09-google-429.md"), GOOGLE_FALLBACK_NOTE, "utf8");
+  fs.writeFileSync(path.join(vault, "v09-google-fail.md"), "Failure fixture paragraph one.\n", "utf8");
   fs.writeFileSync(path.join(vault, "v09-perf.md"), PERF_NOTE, "utf8");
   fs.writeFileSync(path.join(vault, "v09-perf-cancel.md"), PERF_CANCEL_NOTE, "utf8");
   fs.writeFileSync(path.join(vault, "v09-reentrant.md"), REENTRANT_NOTE, "utf8");
@@ -1085,6 +1094,187 @@ async function main() {
     fs.writeFileSync(path.join(ARTIFACTS, "callout.json"), JSON.stringify(callout, null, 2));
     await page.screenshot({ path: path.join(ARTIFACTS, "callout.png") });
 
+    // 7d2) Google callout batch with blank `>` lines (DUAA-102): the blank
+    // quote lines of v08-callout.md must never enter the Google batch. The
+    // proxy now keeps blank pieces blank like real Google, so an unfiltered
+    // batch would truncate at the first blank line and drop every later block.
+    proxy.setBehavior({ delayMs: 0, rejectAbove: 0 });
+    const calloutGoogleLogStart = proxy.log.length;
+    const calloutGoogle = await page.evaluate(async () => {
+      const plugin = window.app.plugins.plugins["dualtran-translate"];
+      // 7d cached these units under the same target language; clear the cache
+      // so this Google run really hits the proxy.
+      plugin.readingCache.entries.clear();
+      await window.app.commands.executeCommandById("dualtran-translate:reading-restore");
+      await new Promise((resolve) => setTimeout(resolve, 300));
+      Object.assign(plugin.settings, {
+        engine: "google",
+        sourceLanguage: "auto",
+        targetLanguage: "zh-CN",
+        glossary: [],
+      });
+      await plugin.saveSettings();
+      const file = window.app.vault.getAbstractFileByPath("v08-callout.md");
+      const before = await window.app.vault.read(file);
+      const leaf = window.app.workspace.getLeaf(true);
+      await leaf.openFile(file);
+      await leaf.setViewState({ type: "markdown", state: { file: file.path, mode: "preview" } });
+      const renderDeadline = Date.now() + 10000;
+      while (
+        Date.now() < renderDeadline &&
+        document.querySelectorAll(".workspace-leaf.mod-active .callout-content li").length === 0
+      ) {
+        await new Promise((resolve) => setTimeout(resolve, 50));
+      }
+      await new Promise((resolve) => setTimeout(resolve, 300));
+      await window.app.commands.executeCommandById("dualtran-translate:reading-translate");
+      const deadline = Date.now() + 20000;
+      while (Date.now() < deadline && plugin.readingView.isTranslating) {
+        await new Promise((resolve) => setTimeout(resolve, 50));
+      }
+      const readState = () => {
+        const content = document.querySelector(".workspace-leaf.mod-active .callout-content");
+        const body = content ? Array.from(content.querySelectorAll("p, li")) : [];
+        const outside = Array.from(
+          document.querySelectorAll(".workspace-leaf.mod-active .markdown-preview-view .el-p")
+        ).find((el) => (el.textContent || "").includes("Normal paragraph outside."));
+        return {
+          body: body.map((el) => ({ text: (el.textContent || "").trim(), tr: el.dataset.dualtranTr || null })),
+          outside: outside
+            ? { text: (outside.textContent || "").trim(), tr: outside.dataset.dualtranTr || null }
+            : null,
+          mapSize: plugin.readingView.mapSize,
+        };
+      };
+      // Callout list items are filled by the on-demand fallback after the map settles.
+      const settleDeadline = Date.now() + 5000;
+      let snapshot = readState();
+      while (
+        Date.now() < settleDeadline &&
+        (snapshot.body.some((item) => !item.tr) || !snapshot.outside || !snapshot.outside.tr)
+      ) {
+        await new Promise((resolve) => setTimeout(resolve, 50));
+        snapshot = readState();
+      }
+      const sourceUnchanged = before === (await window.app.vault.read(file));
+      await window.app.commands.executeCommandById("dualtran-translate:reading-restore");
+      await new Promise((resolve) => setTimeout(resolve, 350));
+      return {
+        ...snapshot,
+        sourceUnchanged,
+        restoredCount: document.querySelectorAll("[data-dualtran-tr]").length,
+        active: plugin.readingView.isActive,
+      };
+    });
+    const calloutGoogleLog = proxy.log.slice(calloutGoogleLogStart);
+    const calloutGoogleSummary = { calloutGoogleLog, ...calloutGoogle };
+    fs.writeFileSync(
+      path.join(ARTIFACTS, "callout-google.json"),
+      JSON.stringify(calloutGoogleSummary, null, 2)
+    );
+    assert(
+      calloutGoogle.body.length >= 4 && calloutGoogle.outside,
+      `Google callout fixture missing blocks: ${JSON.stringify(calloutGoogleSummary)}`
+    );
+    for (const block of [...calloutGoogle.body, calloutGoogle.outside]) {
+      assert(
+        block.tr,
+        `Google callout run left a block after the blank line untranslated: ${JSON.stringify(calloutGoogleSummary)}`
+      );
+      assert(
+        block.tr !== block.text,
+        `Google callout run surfaced the source as a translation: ${JSON.stringify(block)}`
+      );
+    }
+    assert(
+      calloutGoogleLog.length > 0 && calloutGoogleLog.every((entry) => entry.blanks === 0),
+      `a blank unit entered a Google batch: ${JSON.stringify(calloutGoogleSummary)}`
+    );
+    assert(
+      calloutGoogleLog[0].items === 6,
+      `Google callout batch must carry only the 6 non-blank units: ${JSON.stringify(calloutGoogleSummary)}`
+    );
+    assert(calloutGoogle.sourceUnchanged, "Google callout translation modified the source note");
+    assert(calloutGoogle.restoredCount === 0, "Google callout restore left translation attributes");
+
+    // 7d3) inline math paragraph (DUAA-102): Obsidian renders $E = mc^2$ as
+    // MathJax glyphs, so the rendered text no longer matches the whole-note map
+    // key. After a successful run the block must still get its translation via
+    // the on-demand fallback instead of staying in the source language.
+    proxy.setBehavior({ delayMs: 0, rejectAbove: 0 });
+    const formulaLogStart = proxy.log.length;
+    const formula = await page.evaluate(async () => {
+      const plugin = window.app.plugins.plugins["dualtran-translate"];
+      await window.app.commands.executeCommandById("dualtran-translate:reading-restore");
+      await new Promise((resolve) => setTimeout(resolve, 300));
+      Object.assign(plugin.settings, {
+        engine: "google",
+        sourceLanguage: "auto",
+        targetLanguage: "zh-CN",
+        glossary: [],
+      });
+      await plugin.saveSettings();
+      const file = window.app.vault.getAbstractFileByPath("v08-formula.md");
+      const before = await window.app.vault.read(file);
+      const leaf = window.app.workspace.getLeaf(true);
+      await leaf.openFile(file);
+      await leaf.setViewState({ type: "markdown", state: { file: file.path, mode: "preview" } });
+      const renderDeadline = Date.now() + 10000;
+      while (
+        Date.now() < renderDeadline &&
+        document.querySelectorAll(".workspace-leaf.mod-active .markdown-preview-view .el-p").length < 2
+      ) {
+        await new Promise((resolve) => setTimeout(resolve, 50));
+      }
+      await new Promise((resolve) => setTimeout(resolve, 300));
+      await window.app.commands.executeCommandById("dualtran-translate:reading-translate");
+      const deadline = Date.now() + 15000;
+      let sawTranslating = false;
+      while (Date.now() < deadline) {
+        if (plugin.readingView.isTranslating) sawTranslating = true;
+        else if (sawTranslating) break;
+        await new Promise((resolve) => setTimeout(resolve, 50));
+      }
+      const readFormula = () =>
+        Array.from(document.querySelectorAll(".workspace-leaf.mod-active .markdown-preview-view .el-p")).find(
+          (el) => (el.textContent || "").includes("lives inside a sentence")
+        );
+      const settleDeadline = Date.now() + 5000;
+      while (Date.now() < settleDeadline && !(readFormula() || {}).dataset?.dualtranTr) {
+        await new Promise((resolve) => setTimeout(resolve, 50));
+      }
+      const paragraph = readFormula();
+      const result = {
+        found: !!paragraph,
+        text: paragraph ? (paragraph.textContent || "").trim() : null,
+        tr: paragraph ? paragraph.dataset.dualtranTr || null : null,
+        mapSize: plugin.readingView.mapSize,
+        sourceUnchanged: before === (await window.app.vault.read(file)),
+      };
+      await window.app.commands.executeCommandById("dualtran-translate:reading-restore");
+      await new Promise((resolve) => setTimeout(resolve, 350));
+      return {
+        ...result,
+        restoredCount: document.querySelectorAll("[data-dualtran-tr]").length,
+      };
+    });
+    const formulaLog = proxy.log.slice(formulaLogStart);
+    const formulaSummary = { formulaLog, ...formula };
+    fs.writeFileSync(path.join(ARTIFACTS, "formula-inline-math.json"), JSON.stringify(formulaSummary, null, 2));
+    assert(formula.found, `inline math fixture did not render: ${JSON.stringify(formulaSummary)}`);
+    assert(
+      formula.tr && formula.tr !== formula.text,
+      `inline math paragraph stayed untranslated after a successful run: ${JSON.stringify(formulaSummary)}`
+    );
+    // 3 plan segments + the rendered-key entry added by the on-demand fallback.
+    assert(formula.mapSize === 4, `inline math map is incomplete: ${JSON.stringify(formulaSummary)}`);
+    assert(
+      formulaLog.length === 2 && formulaLog[0].items === 3 && formulaLog[1].items === 1,
+      `inline math wire pattern changed: ${JSON.stringify(formulaSummary)}`
+    );
+    assert(formula.sourceUnchanged, "inline math translation modified the source note");
+    assert(formula.restoredCount === 0, "inline math restore left attributes");
+
     // 7e) cancel mid-run: no further partial apply, map growth or DOM scan
     // after the abort, and reading-restore leaves zero translation attributes.
     mock.clear();
@@ -1585,6 +1775,87 @@ async function main() {
         JSON.stringify(fallbackLog.map((entry) => entry.status)) === JSON.stringify([429, 200, 200, 429, 200, 200]),
       `Google 429 fallback wire pattern changed: ${JSON.stringify(fallbackLog)}`
     );
+
+    // 7g2) Google all-failed batch (DUAA-102 D2): when every unit gets a 429 the
+    // reading view must surface the engine error instead of a successful
+    // "translated 0 paragraphs" notice.
+    proxy.setBehavior({ delayMs: 0, rejectAbove: 0, rejectAll: true });
+    const failLogStart = proxy.log.length;
+    const failureRun = await page.evaluate(async () => {
+      const plugin = window.app.plugins.plugins["dualtran-translate"];
+      await window.app.commands.executeCommandById("dualtran-translate:reading-restore");
+      await new Promise((resolve) => setTimeout(resolve, 300));
+      Object.assign(plugin.settings, { engine: "google", targetLanguage: "zh-CN", glossary: [] });
+      await plugin.saveSettings();
+      const file = window.app.vault.getAbstractFileByPath("v09-google-fail.md");
+      const leaf = window.app.workspace.getLeaf(true);
+      await leaf.openFile(file);
+      await leaf.setViewState({ type: "markdown", state: { file: file.path, mode: "preview" } });
+      const renderDeadline = Date.now() + 10000;
+      while (
+        Date.now() < renderDeadline &&
+        document.querySelectorAll(
+          ".workspace-leaf.mod-active .markdown-preview-view .el-p[data-dualtran-key]"
+        ).length === 0
+      ) {
+        await new Promise((resolve) => setTimeout(resolve, 50));
+      }
+      await new Promise((resolve) => setTimeout(resolve, 300));
+      await window.app.commands.executeCommandById("dualtran-translate:reading-translate");
+      // executeCommandById does not await the async handler: wait until the run
+      // has been observed in flight and then settles (it sleeps ~1 s on 429).
+      const deadline = Date.now() + 30000;
+      let sawTranslating = false;
+      while (Date.now() < deadline) {
+        if (plugin.readingView.isTranslating) sawTranslating = true;
+        else if (sawTranslating) break;
+        await new Promise((resolve) => setTimeout(resolve, 50));
+      }
+      await new Promise((resolve) => setTimeout(resolve, 200));
+      // Obsidian attaches Notice elements to activeWindow.document, which is
+      // not always the page's `document` under the headless xvfb run.
+      const noticeDocument =
+        typeof activeWindow !== "undefined" && activeWindow.document ? activeWindow.document : document;
+      const notices = Array.from(noticeDocument.querySelectorAll(".notice")).map(
+        (node) => node.textContent || ""
+      );
+      const summary = {
+        notices,
+        mapSize: plugin.readingView.mapSize,
+        lastGoogleStats: plugin.bridge.lastGoogleStats,
+        doneNotice: plugin.t("noticeReadingDone", { COUNT: 0 }),
+      };
+      await window.app.commands.executeCommandById("dualtran-translate:reading-restore");
+      await new Promise((resolve) => setTimeout(resolve, 350));
+      return {
+        ...summary,
+        restoredCount: document.querySelectorAll("[data-dualtran-tr]").length,
+      };
+    });
+    proxy.setBehavior({ delayMs: 0, rejectAbove: 0, rejectAll: false });
+    const failLog = proxy.log.slice(failLogStart);
+    const failureSummary = { failLog, ...failureRun };
+    fs.writeFileSync(
+      path.join(ARTIFACTS, "google-all-failed.json"),
+      JSON.stringify(failureSummary, null, 2)
+    );
+    assert(
+      failureRun.notices.some((text) => text.includes("HTTP 429")),
+      `all-failed Google run hid the engine error: ${JSON.stringify(failureSummary)}`
+    );
+    assert(
+      !failureRun.notices.some((text) => text.includes(failureRun.doneNotice)),
+      `all-failed Google run still showed the success notice: ${JSON.stringify(failureSummary)}`
+    );
+    assert(
+      failureRun.mapSize === 0,
+      `all-failed Google run put entries in the map: ${JSON.stringify(failureSummary)}`
+    );
+    assert(
+      failLog.length === 2 && failLog.every((entry) => entry.status === 429 && entry.items === 1),
+      `all-failed Google wire pattern changed: ${JSON.stringify(failureSummary)}`
+    );
+    assert(failureRun.restoredCount === 0, "all-failed Google restore left attributes");
 
     // 8) glossary protection reaches the real bridge (AI mock echoes the token)
     mock.setAi({ status: 200, echoTokens: true, delayMs: 0 });
