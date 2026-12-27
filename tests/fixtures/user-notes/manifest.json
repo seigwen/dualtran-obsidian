@@ -1,0 +1,56 @@
+{
+  "version": 1,
+  "source": "/root/DualTran-manage/scripts/obsidian-guide-content/staging/GuideTest",
+  "note": "Frozen user-guide corpus for 171 W7 / DUAA-107. Files are copied byte-for-byte from the GuideTest staging folder (never regenerate or edit them; tests verify every sha256). 01-table-callout.md is the DUAA-101/DUAA-102 incident note with one blank `>` line inside a callout (33 plan units, one blank unit).",
+  "files": [
+    {
+      "path": "GuideTest/01-table-callout.md",
+      "source": "GuideTest/01-table-callout.md",
+      "sha256": "6b3af138e851c31b7ea7fc3f7f9b5260f06a38b8ab91697fb1465f50dc8dae69",
+      "bytes": 2939,
+      "role": "duaa-101 incident note: table (15 cells) + callout with blank `>` line + math + footnote + task list"
+    },
+    {
+      "path": "GuideTest/02-frontmatter.md",
+      "source": "GuideTest/02-frontmatter.md",
+      "sha256": "a0be0273cce9d7e9911fee8785c4d89fc79b2befe0811c152ab15da69fc03511",
+      "bytes": 1410,
+      "role": "frontmatter + backlink + wikilink structure"
+    },
+    {
+      "path": "GuideTest/03-glossary-terms.md",
+      "source": "GuideTest/03-glossary-terms.md",
+      "sha256": "5a485fc26fdf133bd5d6d1ddf008164a12b364d9951dd172ea91e32b80a8f1f8",
+      "bytes": 2128,
+      "role": "glossary terms in ordinary prose"
+    },
+    {
+      "path": "GuideTest/04-long-200.md",
+      "source": "GuideTest/04-long-200.md",
+      "sha256": "fc02c48f8b391fd728bf2672ce8958871db778cbb4547f247737cca7e462f807",
+      "bytes": 82551,
+      "role": "long 200-paragraph reading note"
+    },
+    {
+      "path": "GuideTest/BatchTest/01-morning-notes.md",
+      "source": "GuideTest/BatchTest/01-morning-notes.md",
+      "sha256": "cd4005428727ae0d1e725b2b4dd97c9e1629cd749cb99f036e403e5f45e8faba",
+      "bytes": 413,
+      "role": "batch folder sample 1"
+    },
+    {
+      "path": "GuideTest/BatchTest/02-recipe-card.md",
+      "source": "GuideTest/BatchTest/02-recipe-card.md",
+      "sha256": "14ea5972a8aef88f6d54e730cbbf5fa7e0a847a619d261da26d6fea3664468e1",
+      "bytes": 420,
+      "role": "batch folder sample 2"
+    },
+    {
+      "path": "GuideTest/BatchTest/03-travel-checklist.md",
+      "source": "GuideTest/BatchTest/03-travel-checklist.md",
+      "sha256": "8d6b052019222175701f62f6e05574690c585d55b270409cb762ecf0cac3374b",
+      "bytes": 435,
+      "role": "batch folder sample 3"
+    }
+  ]
+}

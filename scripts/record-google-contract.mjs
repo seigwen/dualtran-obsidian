@@ -12,15 +12,28 @@
  * Flags:
  *   --out <dir>       default: $DUALTRAN_OUT or tests/fixtures/google-contract
  *   --proxy <url>     default: http://127.0.0.1:7892 on the home node
- *   --gap <ms>        delay between normal requests (default 5000)
+ *   --gap <ms>        delay between normal requests (default 5000, minimum 5000)
  *   --only <id>       record a single normal fixture (no error probes)
- *   --with-error-probes  opt-in: burst-probe the HTTP 429/503 error shapes.
- *                     Off by default so normal recordings never provoke the
- *                     endpoint's rate limiter (see README.md for the error
- *                     fixtures captured separately).
- *   --error-burst <n> max burst requests per error status (default 24)
+ *   --with-error-probes  opt-in: probe the HTTP 429/503 error shapes. Off by
+ *                     default; requires an explicit --maintenance-window. The
+ *                     script refuses to run with a non-zero exit when the flag
+ *                     is given without --maintenance-window (egress governance,
+ *                     171 W11).
+ *   --error-burst <n> max burst attempts per error status (default 1; > 1
+ *                     requires --maintenance-window)
+ *   --maintenance-window  explicit approval for error probes / bursts
+ *   --dry-run         print the planned request budget (≤ 12), the gap (≥ 5 s)
+ *                     and the burst/lock state; send nothing
+ *   --lock-file <p>   egress lock file (default
+ *                     /root/DualTran-manage/evidence/google-egress-lock.json)
+ *   --holder <name>   operator name for the lock check (default contract-recorder)
+ *   --max-requests <n> global request cap (default and hard cap 12)
  *
- * The response body is stored raw (byte-for-byte as the endpoint returned it).
+ * Egress governance (171 W11 / DUAA-107): a run checks the shared
+ * google-egress-lock.json first, sends at most 12 requests, keeps a ≥5 s gap,
+ * never bursts unless --maintenance-window was passed explicitly, and stops on
+ * the first HTTP 429 recording `blocked`.
+ *
  * The script never touches the user's vault.
  *
  * NOTE: node-task.sh run copies the script as `<stem>-<tag>.js` (CommonJS), so
@@ -30,6 +43,9 @@
  */
 const ENDPOINT = "https://translate.googleapis.com/translate_a/single";
 const NODE_LABEL = "WIN-V2O520NNITN (Windows 10, ssh dual-home)";
+const DEFAULT_LOCK_FILE = "/root/DualTran-manage/evidence/google-egress-lock.json";
+const MAX_REQUESTS_HARD_CAP = 12;
+const MIN_GAP_MS = 5000;
 
 let fs;
 let os;
@@ -42,6 +58,12 @@ let gapMs;
 let only;
 let withErrorProbes;
 let errorBurst;
+let maintenanceWindow;
+let dryRun;
+let maxRequests;
+let lockFile;
+let holder;
+let requestsSent;
 
 const NORMAL_CASES = [
   {
@@ -258,8 +280,42 @@ function makeFixture(id, category, description, tl, units, response, note) {
   };
 }
 
+function recordBlocked(info) {
+  const file = path.join(outDir, "record-blocked.json");
+  const payload = {
+    blocked: true,
+    at: new Date().toISOString(),
+    node: NODE_LABEL,
+    egress: proxy || "direct",
+    requestsSent,
+    ...info,
+  };
+  fs.mkdirSync(outDir, { recursive: true });
+  fs.writeFileSync(file, `${JSON.stringify(payload, null, 2)}\n`, "utf8");
+  console.log(
+    `[contract] blocked: ${info.reason || `HTTP ${info.status}`} — stopped, no retry/burst (recorded ${file})`
+  );
+}
+
+function egressLockStatus() {
+  const lockPath = path.resolve(lockFile);
+  try {
+    const lock = JSON.parse(fs.readFileSync(lockPath, "utf8"));
+    const expires = Date.parse(String(lock.expiresAt || ""));
+    const active = Number.isFinite(expires) && expires > Date.now();
+    return { path: lockPath, exists: true, active, lock };
+  } catch {
+    return { path: lockPath, exists: false, active: false, lock: null };
+  }
+}
+
 async function captureErrorProbe(probe, startAt) {
   for (let attempt = 1; attempt <= errorBurst; attempt += 1) {
+    if (requestsSent >= maxRequests) {
+      console.log(`[contract] request cap ${maxRequests} reached before error probe ${probe.status}`);
+      return { captured: false, blocked: false, capped: true };
+    }
+    requestsSent += 1;
     const q = `${probe.q.replace(/\.$/, "")} ${startAt}-${attempt}.`;
     const response = curlGet(buildUrl(probe.tl, q), proxy);
     if (response.status === probe.status) {
@@ -271,13 +327,29 @@ async function captureErrorProbe(probe, startAt) {
           probe.tl,
           [q],
           response,
-          `Captured on burst attempt ${attempt}.`
+          `Captured on error probe attempt ${attempt}.`
         )
       );
-      return response;
+      if (response.status === 429) {
+        recordBlocked({
+          status: 429,
+          probe: probe.id,
+          reason: `HTTP 429 captured by error probe ${probe.id}`,
+        });
+        return { captured: true, blocked: true };
+      }
+      return { captured: true, blocked: false };
+    }
+    if (response.status === 429) {
+      recordBlocked({
+        status: 429,
+        probe: probe.id,
+        reason: `unexpected HTTP 429 while probing HTTP ${probe.status}`,
+      });
+      return { captured: false, blocked: true };
     }
     console.log(`[contract] error probe ${probe.status} attempt ${attempt}: HTTP ${response.status}`);
-    await sleep(150);
+    if (attempt < errorBurst) await sleep(150);
   }
   throw new Error(`could not capture a real HTTP ${probe.status} response within ${errorBurst} attempts`);
 }
@@ -290,36 +362,130 @@ async function main() {
   curlBin = process.platform === "win32" ? "curl.exe" : "curl";
   outDir = path.resolve(arg("--out", process.env.DUALTRAN_OUT || "tests/fixtures/google-contract"));
   proxy = arg("--proxy", process.platform === "win32" ? "http://127.0.0.1:7892" : "");
-  gapMs = Number(arg("--gap", "5000"));
   only = arg("--only", "");
   withErrorProbes = process.argv.includes("--with-error-probes");
-  errorBurst = Number(arg("--error-burst", "24"));
+  maintenanceWindow = process.argv.includes("--maintenance-window");
+  dryRun = process.argv.includes("--dry-run");
+  errorBurst = Number(arg("--error-burst", "1"));
+  if (!Number.isFinite(errorBurst) || errorBurst < 1) errorBurst = 1;
+  errorBurst = Math.min(MAX_REQUESTS_HARD_CAP, Math.floor(errorBurst));
+  maxRequests = Number(arg("--max-requests", String(MAX_REQUESTS_HARD_CAP)));
+  if (!Number.isFinite(maxRequests) || maxRequests < 1) maxRequests = MAX_REQUESTS_HARD_CAP;
+  maxRequests = Math.min(MAX_REQUESTS_HARD_CAP, Math.floor(maxRequests));
+  gapMs = Number(arg("--gap", "5000"));
+  if (!Number.isFinite(gapMs)) gapMs = 5000;
+  gapMs = Math.max(MIN_GAP_MS, gapMs);
+  lockFile = arg("--lock-file", process.env.DUALTRAN_EGRESS_LOCK || DEFAULT_LOCK_FILE);
+  holder = arg("--holder", "contract-recorder");
+
+  // Egress governance (171 W11): burst / error probes need an explicit
+  // maintenance window. Refuse with a non-zero exit — even for --dry-run.
+  if ((withErrorProbes || errorBurst > 1) && !maintenanceWindow) {
+    console.error(
+      "[contract] refused: --with-error-probes / --error-burst > 1 require an explicit --maintenance-window (egress governance, 171 W11). No request was sent."
+    );
+    process.exit(2);
+  }
+
+  const normalCases = NORMAL_CASES.filter((item) => !only || item.id === only);
+  if (only && normalCases.length === 0) {
+    console.error(`[contract] unknown --only id: ${only}`);
+    process.exit(2);
+  }
+  const probeBudget = !only && withErrorProbes && maintenanceWindow ? ERROR_PROBES.length * errorBurst : 0;
+  const plannedNormal = Math.min(normalCases.length, maxRequests);
+  const plannedTotal = Math.min(maxRequests, plannedNormal + probeBudget);
 
   console.log(`[contract] out=${outDir} node=${NODE_LABEL} proxy=${proxy || "(direct)"} gap=${gapMs}ms`);
+  if (dryRun) {
+    console.log(`[contract] dry-run: will send at most ${plannedTotal} request(s) (global cap ${maxRequests}, hard cap ${MAX_REQUESTS_HARD_CAP}), gap ${gapMs} ms (>= ${MIN_GAP_MS} ms)`);
+    console.log(
+      `[contract] dry-run: normal cases ${normalCases.length} -> ${plannedNormal} planned, ${normalCases.length - plannedNormal} skipped by the request cap`
+    );
+    console.log(
+      `[contract] dry-run: burst probes ${probeBudget > 0 ? "ENABLED via --maintenance-window" : "disabled (default --error-burst 1); --with-error-probes requires --maintenance-window"}`
+    );
+    const lockStatus = egressLockStatus();
+    console.log(
+      `[contract] dry-run: egress lock ${
+        lockStatus.exists
+          ? lockStatus.active
+            ? `HELD by ${lockStatus.lock.holder} until ${lockStatus.lock.expiresAt}`
+            : "present but expired/free"
+          : "absent (free)"
+      } (${lockStatus.path}); no request sent`
+    );
+    return;
+  }
+
+  const lockStatus = egressLockStatus();
+  if (lockStatus.exists && lockStatus.active && lockStatus.lock.holder !== holder) {
+    console.error(
+      `[contract] refused: egress lock is held by ${lockStatus.lock.holder} until ${lockStatus.lock.expiresAt} (${lockStatus.path}). Wait for release (scripts/google-egress-lock.mjs); no request was sent.`
+    );
+    process.exit(2);
+  }
+  console.log(
+    `[contract] egress lock ${
+      lockStatus.exists ? (lockStatus.active ? `active (${lockStatus.lock.holder})` : "expired/free") : "absent (free)"
+    } path=${lockStatus.path} holder=${holder}`
+  );
+
+  requestsSent = 0;
+  let blocked = false;
   const capturedAt = new Date().toISOString();
-  for (const item of NORMAL_CASES) {
-    if (only && item.id !== only) continue;
+  for (let caseIndex = 0; caseIndex < normalCases.length; caseIndex += 1) {
+    const item = normalCases[caseIndex];
+    if (requestsSent >= maxRequests) {
+      console.log(
+        `[contract] request cap ${maxRequests} reached; skipped ${normalCases.length - caseIndex} normal case(s)`
+      );
+      break;
+    }
+    requestsSent += 1;
     const response = curlGet(buildUrl(item.tl, item.units.join("\n\n\n")), proxy);
+    if (response.status === 429) {
+      recordBlocked({
+        status: 429,
+        case: item.id,
+        reason: `HTTP 429 on normal fixture ${item.id}`,
+      });
+      blocked = true;
+      break;
+    }
     if (response.status !== 200) {
       throw new Error(`normal fixture ${item.id} returned HTTP ${response.status} — aborting`);
     }
     writeFixture(makeFixture(item.id, item.category, item.description, item.tl, item.units, response, item.description));
-    await sleep(gapMs);
+    if (caseIndex < normalCases.length - 1 && requestsSent < maxRequests) await sleep(gapMs);
   }
-  if (only || !withErrorProbes) {
-    console.log("[contract] done (normal fixtures only)");
+  if (blocked) {
+    console.log("[contract] stopped on the first HTTP 429 (no retry, no burst)");
+    process.exit(1);
+  }
+  if (only || !withErrorProbes || !maintenanceWindow) {
+    console.log(`[contract] done (normal fixtures only; ${requestsSent} request(s), cap ${maxRequests})`);
     return;
   }
   // Error shapes last: these probes deliberately wait for the endpoint's own
   // rate limiter. Normal fixtures above are already written before this phase.
+  let stopProbes = false;
   for (const probe of ERROR_PROBES) {
+    if (stopProbes) break;
+    if (requestsSent >= maxRequests) {
+      console.log(`[contract] request cap ${maxRequests} reached; skipped remaining error probe(s)`);
+      break;
+    }
     try {
-      await captureErrorProbe(probe, capturedAt);
+      const outcome = await captureErrorProbe(probe, capturedAt);
+      if (outcome.blocked) stopProbes = true;
+      if (outcome.capped) break;
     } catch (error) {
       console.error(`[contract] ${error instanceof Error ? error.message : String(error)}`);
     }
-    await sleep(5000);
+    if (!stopProbes && requestsSent < maxRequests) await sleep(5000);
   }
+  console.log(`[contract] done (${requestsSent} request(s), cap ${maxRequests})`);
 }
 
 main().catch((error) => {

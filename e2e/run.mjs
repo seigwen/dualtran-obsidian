@@ -227,6 +227,29 @@ function seedVault(base) {
   );
   fs.writeFileSync(path.join(vault, "v09-google-429.md"), GOOGLE_FALLBACK_NOTE, "utf8");
   fs.writeFileSync(path.join(vault, "v09-google-fail.md"), "Failure fixture paragraph one.\n", "utf8");
+  fs.writeFileSync(
+    path.join(vault, "v11-partial-fail.md"),
+    "Partial failure paragraph one.\n\nPartial failure paragraph two.\n",
+    "utf8"
+  );
+  fs.writeFileSync(
+    path.join(vault, "v11-structured-fail.md"),
+    [
+      "# Structured failure fixture",
+      "",
+      "> [!note] Summary",
+      "> Structured failure paragraph one.",
+      ">",
+      "> Structured failure paragraph two.",
+      ">",
+      "> - Structured failure bullet one.",
+      "> - Structured failure bullet two.",
+      "",
+      "Structured failure outside paragraph.",
+      "",
+    ].join("\n"),
+    "utf8"
+  );
   fs.writeFileSync(path.join(vault, "v09-perf.md"), PERF_NOTE, "utf8");
   fs.writeFileSync(path.join(vault, "v09-perf-cancel.md"), PERF_CANCEL_NOTE, "utf8");
   fs.writeFileSync(path.join(vault, "v09-reentrant.md"), REENTRANT_NOTE, "utf8");
@@ -1035,6 +1058,9 @@ async function main() {
       await leaf.setViewState({ type: "markdown", state: { file: file.path, mode: "preview" } });
       await new Promise((resolve) => setTimeout(resolve, 700));
       const selector = ".workspace-leaf.mod-active .markdown-preview-view .el-p[data-dualtran-tr]";
+      const priorNoticeDocument =
+        typeof activeWindow !== "undefined" && activeWindow.document ? activeWindow.document : document;
+      priorNoticeDocument.querySelectorAll(".notice").forEach((node) => node.remove());
       await window.app.commands.executeCommandById("dualtran-translate:reading-translate");
       const started = Date.now();
       let firstCount = 0;
@@ -1308,11 +1334,21 @@ async function main() {
       });
       await plugin.saveSettings();
       const file = window.app.vault.getAbstractFileByPath("v07-cancel.md");
+      const cachePath = `${window.app.vault.configDir}/plugins/dualtran-translate/cache.json`;
+      let cacheBeforeRun = null;
+      try {
+        cacheBeforeRun = await window.app.vault.adapter.read(cachePath);
+      } catch {
+        cacheBeforeRun = null;
+      }
       const leaf = window.app.workspace.getLeaf(true);
       await leaf.openFile(file);
       await leaf.setViewState({ type: "markdown", state: { file: file.path, mode: "preview" } });
       await new Promise((resolve) => setTimeout(resolve, 700));
       const selector = ".workspace-leaf.mod-active .markdown-preview-view .el-p[data-dualtran-tr]";
+      const priorNoticeDocument =
+        typeof activeWindow !== "undefined" && activeWindow.document ? activeWindow.document : document;
+      priorNoticeDocument.querySelectorAll(".notice").forEach((node) => node.remove());
       await window.app.commands.executeCommandById("dualtran-translate:reading-translate");
       const started = Date.now();
       while (Date.now() - started < 6000 && document.querySelectorAll(selector).length === 0) {
@@ -1334,6 +1370,17 @@ async function main() {
       const laterCount = document.querySelectorAll(selector).length;
       const laterMap = plugin.readingView.mapSize;
       const statsLater = plugin.readingView.renderStats;
+      const noticeDocument =
+        typeof activeWindow !== "undefined" && activeWindow.document ? activeWindow.document : document;
+      const notices = Array.from(noticeDocument.querySelectorAll(".notice")).map((node) => node.textContent || "");
+      const cancelledNotice = plugin.t("noticeCancelled");
+      const doneNotice = plugin.t("noticeReadingDone", { COUNT: 0 });
+      let cacheAfterRun = null;
+      try {
+        cacheAfterRun = await window.app.vault.adapter.read(cachePath);
+      } catch {
+        cacheAfterRun = null;
+      }
       await window.app.commands.executeCommandById("dualtran-translate:reading-restore");
       await new Promise((resolve) => setTimeout(resolve, 350));
       return {
@@ -1346,6 +1393,11 @@ async function main() {
         laterMap,
         statsAtSettle,
         statsLater,
+        notices,
+        cancelledNotice,
+        doneNotice,
+        cacheBeforeRun,
+        cacheAfterRun,
         restoredCount: document.querySelectorAll("[data-dualtran-tr]").length,
         activeAfterRestore: plugin.readingView.isActive,
         mapSizeAfterRestore: plugin.readingView.mapSize,
@@ -1362,6 +1414,18 @@ async function main() {
     assert(
       cancel.statsLater.domScans === cancel.statsAtSettle.domScans,
       `cancel triggered another DOM scan afterwards: ${JSON.stringify(cancel)}`
+    );
+    assert(
+      cancel.notices.some((text) => text.includes(cancel.cancelledNotice)),
+      `cancel did not show noticeCancelled: ${JSON.stringify(cancel)}`
+    );
+    assert(
+      !cancel.notices.some((text) => text.includes(cancel.doneNotice)),
+      `cancel still showed the success notice: ${JSON.stringify(cancel)}`
+    );
+    assert(
+      cancel.cacheAfterRun === cancel.cacheBeforeRun,
+      `cancel wrote a partial cache update: ${JSON.stringify({ before: cancel.cacheBeforeRun, after: cancel.cacheAfterRun })}`
     );
     assert(cancel.restoredCount === 0, `restore after cancel left ${cancel.restoredCount} attribute(s)`);
     assert(
@@ -1985,6 +2049,352 @@ async function main() {
       `all-failed Google wire pattern changed: ${JSON.stringify(failureSummary)}`
     );
     assert(failureRun.restoredCount === 0, "all-failed Google restore left attributes");
+
+    // 7g3) Structured all-failed note (171 W8 / DUAA-107): a callout note with
+    // a blank `>` line under rejectAll must surface HTTP 429, suppress the
+    // success notice, leave the map/cache empty and block per-block fallbacks.
+    proxy.setBehavior({ delayMs: 0, rejectAbove: 0, rejectAll: true, rejectConnect: false, verbatim: false });
+    const structuredFailLogStart = proxy.log.length;
+    const structuredFail = await page.evaluate(async () => {
+      const sleep = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
+      const plugin = window.app.plugins.plugins["dualtran-translate"];
+      await window.app.commands.executeCommandById("dualtran-translate:reading-restore");
+      await sleep(300);
+      Object.assign(plugin.settings, { engine: "google", sourceLanguage: "auto", targetLanguage: "zh-CN", glossary: [] });
+      await plugin.saveSettings();
+      const cachePath = `${window.app.vault.configDir}/plugins/dualtran-translate/cache.json`;
+      await window.app.vault.adapter.write(cachePath, JSON.stringify({ version: 2, entries: {} }));
+      plugin.readingCache.entries.clear();
+      plugin.readingCache.dirty = false;
+      await plugin.readingCache.load();
+      const file = window.app.vault.getAbstractFileByPath("v11-structured-fail.md");
+      const before = await window.app.vault.read(file);
+      const leaf = window.app.workspace.getLeaf(true);
+      await leaf.openFile(file);
+      await leaf.setViewState({ type: "markdown", state: { file: file.path, mode: "preview" } });
+      const renderDeadline = Date.now() + 10000;
+      while (
+        Date.now() < renderDeadline &&
+        document.querySelectorAll(".workspace-leaf.mod-active .callout-content li").length === 0
+      ) {
+        await sleep(50);
+      }
+      await sleep(250);
+      const priorNoticeDocument =
+        typeof activeWindow !== "undefined" && activeWindow.document ? activeWindow.document : document;
+      priorNoticeDocument.querySelectorAll(".notice").forEach((node) => node.remove());
+      await window.app.commands.executeCommandById("dualtran-translate:reading-translate");
+      const deadline = Date.now() + 30000;
+      let sawTranslating = false;
+      while (Date.now() < deadline) {
+        if (plugin.readingView.isTranslating) sawTranslating = true;
+        else if (sawTranslating) break;
+        await sleep(50);
+      }
+      await sleep(250);
+      const noticeDocument =
+        typeof activeWindow !== "undefined" && activeWindow.document ? activeWindow.document : document;
+      const notices = Array.from(noticeDocument.querySelectorAll(".notice")).map((node) => node.textContent || "");
+      let cache = null;
+      try {
+        cache = JSON.parse(await window.app.vault.adapter.read(cachePath));
+      } catch {
+        cache = null;
+      }
+      const summary = {
+        notices,
+        doneNotice: plugin.t("noticeReadingDone", { COUNT: 0 }),
+        mapSize: plugin.readingView.mapSize,
+        fallbacksBlocked: plugin.readingView.fallbacksBlocked === true,
+        cacheDirty: plugin.readingCache.dirty === true,
+        cache,
+        sourceUnchanged: before === (await window.app.vault.read(file)),
+      };
+      await window.app.commands.executeCommandById("dualtran-translate:reading-restore");
+      await sleep(350);
+      return { ...summary, restoredCount: document.querySelectorAll("[data-dualtran-tr]").length };
+    });
+    const structuredLogAtSettle = proxy.log.length;
+    await sleep(1200);
+    assert(
+      proxy.log.length === structuredLogAtSettle,
+      `structured all-failed run issued ${proxy.log.length - structuredLogAtSettle} per-block request(s) after settle`
+    );
+    const structuredFailLog = proxy.log.slice(structuredFailLogStart);
+    proxy.setBehavior({ delayMs: 0, rejectAbove: 0, rejectAll: false, rejectConnect: false });
+    const structuredFailSummary = { structuredFailLog, ...structuredFail };
+    fs.writeFileSync(
+      path.join(ARTIFACTS, "google-structured-all-failed.json"),
+      JSON.stringify(structuredFailSummary, null, 2)
+    );
+    assert(
+      structuredFailLog.length > 0 &&
+        structuredFailLog.every((entry) => entry.blanks === 0 && entry.status === 429),
+      `structured all-failed wire pattern changed: ${JSON.stringify(structuredFailSummary)}`
+    );
+    assert(
+      structuredFail.notices.some((text) => text.includes("HTTP 429")),
+      `structured all-failed hid HTTP 429: ${JSON.stringify(structuredFailSummary)}`
+    );
+    assert(
+      !structuredFail.notices.some((text) => text.includes(structuredFail.doneNotice)),
+      `structured all-failed showed the success notice: ${JSON.stringify(structuredFailSummary)}`
+    );
+    assert(structuredFail.mapSize === 0, `structured all-failed left map entries: ${JSON.stringify(structuredFailSummary)}`);
+    assert(
+      structuredFail.fallbacksBlocked === true,
+      `structured all-failed did not block fallbacks: ${JSON.stringify(structuredFailSummary)}`
+    );
+    assert(
+      structuredFail.cacheDirty === false,
+      `structured all-failed dirtied the reading cache: ${JSON.stringify(structuredFailSummary)}`
+    );
+    assert(
+      !structuredFail.cache || Object.keys(structuredFail.cache.entries || {}).length === 0,
+      `structured all-failed persisted cache entries: ${JSON.stringify(structuredFailSummary)}`
+    );
+    assert(
+      structuredFail.sourceUnchanged && structuredFail.restoredCount === 0,
+      `structured all-failed left state behind: ${JSON.stringify(structuredFailSummary)}`
+    );
+
+    // 7g4) Network-down all-failed (171 W9): the proxy refuses the CONNECT
+    // tunnel; the same I9 oracle applies (error notice with the reason, no
+    // success notice, map 0, no cache write, no per-block fallbacks).
+    proxy.setBehavior({ delayMs: 0, rejectAbove: 0, rejectAll: false, rejectConnect: true, verbatim: false });
+    const netFailLogStart = proxy.log.length;
+    const netFail = await page.evaluate(async () => {
+      const sleep = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
+      const plugin = window.app.plugins.plugins["dualtran-translate"];
+      await window.app.commands.executeCommandById("dualtran-translate:reading-restore");
+      await sleep(300);
+      Object.assign(plugin.settings, { engine: "google", sourceLanguage: "auto", targetLanguage: "zh-CN", glossary: [] });
+      await plugin.saveSettings();
+      const cachePath = `${window.app.vault.configDir}/plugins/dualtran-translate/cache.json`;
+      await window.app.vault.adapter.write(cachePath, JSON.stringify({ version: 2, entries: {} }));
+      plugin.readingCache.entries.clear();
+      plugin.readingCache.dirty = false;
+      await plugin.readingCache.load();
+      const file = window.app.vault.getAbstractFileByPath("v09-google-fail.md");
+      const before = await window.app.vault.read(file);
+      const leaf = window.app.workspace.getLeaf(true);
+      await leaf.openFile(file);
+      await leaf.setViewState({ type: "markdown", state: { file: file.path, mode: "preview" } });
+      const renderDeadline = Date.now() + 10000;
+      while (
+        Date.now() < renderDeadline &&
+        document.querySelectorAll(".workspace-leaf.mod-active .markdown-preview-view .el-p[data-dualtran-key]").length === 0
+      ) {
+        await sleep(50);
+      }
+      await sleep(250);
+      const priorNoticeDocument =
+        typeof activeWindow !== "undefined" && activeWindow.document ? activeWindow.document : document;
+      priorNoticeDocument.querySelectorAll(".notice").forEach((node) => node.remove());
+      await window.app.commands.executeCommandById("dualtran-translate:reading-translate");
+      const deadline = Date.now() + 25000;
+      let sawTranslating = false;
+      while (Date.now() < deadline) {
+        if (plugin.readingView.isTranslating) sawTranslating = true;
+        else if (sawTranslating) break;
+        await sleep(50);
+      }
+      await sleep(250);
+      const noticeDocument =
+        typeof activeWindow !== "undefined" && activeWindow.document ? activeWindow.document : document;
+      const notices = Array.from(noticeDocument.querySelectorAll(".notice")).map((node) => node.textContent || "");
+      let cache = null;
+      try {
+        cache = JSON.parse(await window.app.vault.adapter.read(cachePath));
+      } catch {
+        cache = null;
+      }
+      const summary = {
+        notices,
+        doneNotice: plugin.t("noticeReadingDone", { COUNT: 0 }),
+        cancelledNotice: plugin.t("noticeCancelled"),
+        mapSize: plugin.readingView.mapSize,
+        fallbacksBlocked: plugin.readingView.fallbacksBlocked === true,
+        cacheDirty: plugin.readingCache.dirty === true,
+        cache,
+        sourceUnchanged: before === (await window.app.vault.read(file)),
+      };
+      await window.app.commands.executeCommandById("dualtran-translate:reading-restore");
+      await sleep(350);
+      return { ...summary, restoredCount: document.querySelectorAll("[data-dualtran-tr]").length };
+    });
+    const netLogAtSettle = proxy.log.length;
+    await sleep(800);
+    assert(
+      proxy.log.length === netLogAtSettle,
+      `network-down run issued ${proxy.log.length - netLogAtSettle} per-block request(s) after settle`
+    );
+    proxy.setBehavior({ delayMs: 0, rejectAbove: 0, rejectAll: false, rejectConnect: false });
+    const netFailLog = proxy.log.slice(netFailLogStart);
+    const netFailSummary = { netFailLog, ...netFail };
+    fs.writeFileSync(path.join(ARTIFACTS, "google-network-down.json"), JSON.stringify(netFailSummary, null, 2));
+    const netErrorNotices = netFail.notices.filter(
+      (text) => text && !text.includes(netFail.cancelledNotice) && !text.includes(netFail.doneNotice)
+    );
+    assert(netErrorNotices.length >= 1, `network-down run showed no error notice: ${JSON.stringify(netFailSummary)}`);
+    assert(
+      !netFail.notices.some((text) => text.includes(netFail.doneNotice)),
+      `network-down run showed the success notice: ${JSON.stringify(netFailSummary)}`
+    );
+    assert(netFail.mapSize === 0, `network-down run left map entries: ${JSON.stringify(netFailSummary)}`);
+    assert(netFail.fallbacksBlocked === true, `network-down run did not block fallbacks: ${JSON.stringify(netFailSummary)}`);
+    assert(netFail.cacheDirty === false, `network-down run dirtied the cache: ${JSON.stringify(netFailSummary)}`);
+    assert(
+      !netFail.cache || Object.keys(netFail.cache.entries || {}).length === 0,
+      `network-down run persisted cache entries: ${JSON.stringify(netFailSummary)}`
+    );
+    assert(
+      netFailLog.every((entry) => entry.blanks === 0),
+      `network-down wire log carried a blank unit: ${JSON.stringify(netFailSummary)}`
+    );
+    assert(
+      netFail.sourceUnchanged && netFail.restoredCount === 0,
+      `network-down run left state behind: ${JSON.stringify(netFailSummary)}`
+    );
+
+    // 7g5) Partial failure (171 W8 I10): one unit translates, the other gets a
+    // 429 -> noticeError + noticePartial with the failed count, translated
+    // block != source, clean cache, no per-block fallbacks.
+    {
+      const partialLogStart = proxy.log.length;
+      proxy.setBehavior({
+        delayMs: 0,
+        rejectAbove: 0,
+        rejectAll: false,
+        rejectConnect: false,
+        verbatim: false,
+        // request 1 = 2-unit batch -> 429; retry sub-batch 2 succeeds; retry
+        // sub-batch 3 -> 429.
+        rejectRequests: [partialLogStart + 1, partialLogStart + 3],
+      });
+      const partialFail = await page.evaluate(async () => {
+        const sleep = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
+        const plugin = window.app.plugins.plugins["dualtran-translate"];
+        await window.app.commands.executeCommandById("dualtran-translate:reading-restore");
+        await sleep(300);
+        Object.assign(plugin.settings, { engine: "google", sourceLanguage: "auto", targetLanguage: "zh-CN", glossary: [] });
+        await plugin.saveSettings();
+        const cachePath = `${window.app.vault.configDir}/plugins/dualtran-translate/cache.json`;
+        await window.app.vault.adapter.write(cachePath, JSON.stringify({ version: 2, entries: {} }));
+        plugin.readingCache.entries.clear();
+        plugin.readingCache.dirty = false;
+        await plugin.readingCache.load();
+        const file = window.app.vault.getAbstractFileByPath("v11-partial-fail.md");
+        const before = await window.app.vault.read(file);
+        const leaf = window.app.workspace.getLeaf(true);
+        await leaf.openFile(file);
+        await leaf.setViewState({ type: "markdown", state: { file: file.path, mode: "preview" } });
+        const renderDeadline = Date.now() + 10000;
+        while (
+          Date.now() < renderDeadline &&
+          document.querySelectorAll(
+            ".workspace-leaf.mod-active .markdown-preview-view .el-p[data-dualtran-key]"
+          ).length < 2
+        ) {
+          await sleep(50);
+        }
+        await sleep(250);
+        const priorNoticeDocument =
+          typeof activeWindow !== "undefined" && activeWindow.document ? activeWindow.document : document;
+        priorNoticeDocument.querySelectorAll(".notice").forEach((node) => node.remove());
+        await window.app.commands.executeCommandById("dualtran-translate:reading-translate");
+        const deadline = Date.now() + 25000;
+        let sawTranslating = false;
+        while (Date.now() < deadline) {
+          if (plugin.readingView.isTranslating) sawTranslating = true;
+          else if (sawTranslating) break;
+          await sleep(50);
+        }
+        await sleep(250);
+        const noticeDocument =
+          typeof activeWindow !== "undefined" && activeWindow.document ? activeWindow.document : document;
+        const notices = Array.from(noticeDocument.querySelectorAll(".notice")).map((node) => node.textContent || "");
+        const blocks = Array.from(
+          document.querySelectorAll(".workspace-leaf.mod-active .markdown-preview-view .el-p[data-dualtran-key]")
+        ).map((el) => ({ source: (el.textContent || "").trim(), translated: el.dataset.dualtranTr || null }));
+        let cache = null;
+        try {
+          cache = JSON.parse(await window.app.vault.adapter.read(cachePath));
+        } catch {
+          cache = null;
+        }
+        const summary = {
+          notices,
+          doneNotice: plugin.t("noticeReadingDone", { COUNT: 0 }),
+          partialNotice: plugin.t("noticePartial", { FAILED: 1 }),
+          mapSize: plugin.readingView.mapSize,
+          fallbacksBlocked: plugin.readingView.fallbacksBlocked === true,
+          cacheDirty: plugin.readingCache.dirty === true,
+          cache,
+          blocks,
+          sourceUnchanged: before === (await window.app.vault.read(file)),
+        };
+        await window.app.commands.executeCommandById("dualtran-translate:reading-restore");
+        await sleep(350);
+        return { ...summary, restoredCount: document.querySelectorAll("[data-dualtran-tr]").length };
+      });
+      const partialLogAtSettle = proxy.log.length;
+      await sleep(1000);
+      assert(
+        proxy.log.length === partialLogAtSettle,
+        `partial-failure run issued ${proxy.log.length - partialLogAtSettle} per-block request(s) after settle`
+      );
+      const partialLog = proxy.log.slice(partialLogStart);
+      proxy.setBehavior({ delayMs: 0, rejectAbove: 0, rejectAll: false, rejectConnect: false, rejectRequests: [] });
+      const partialSummary = { partialLog, ...partialFail };
+      fs.writeFileSync(path.join(ARTIFACTS, "google-partial-failure.json"), JSON.stringify(partialSummary, null, 2));
+      assert(
+        JSON.stringify(partialLog.map((entry) => [entry.items, entry.status])) ===
+          JSON.stringify([[2, 429], [1, 200], [1, 429]]),
+        `partial-failure wire pattern changed: ${JSON.stringify(partialSummary)}`
+      );
+      assert(
+        partialLog.every((entry) => entry.blanks === 0),
+        `partial-failure wire log carried a blank unit: ${JSON.stringify(partialSummary)}`
+      );
+      assert(
+        partialFail.notices.some((text) => text.includes("HTTP 429")),
+        `partial failure hid the engine error: ${JSON.stringify(partialSummary)}`
+      );
+      assert(
+        partialFail.notices.some((text) => text.includes(partialFail.partialNotice)),
+        `partial failure missed noticePartial with FAILED=1: ${JSON.stringify(partialSummary)}`
+      );
+      assert(
+        !partialFail.notices.some((text) => text.includes(partialFail.doneNotice)),
+        `partial failure showed the plain success notice: ${JSON.stringify(partialSummary)}`
+      );
+      assert(partialFail.mapSize === 1, `partial-failure map should hold 1 translation: ${JSON.stringify(partialSummary)}`);
+      const translatedBlocks = partialFail.blocks.filter((block) => block.translated !== null);
+      assert(translatedBlocks.length === 1, `partial failure translated wrong block count: ${JSON.stringify(partialSummary)}`);
+      assert(
+        translatedBlocks[0].translated !== translatedBlocks[0].source,
+        `partial failure surfaced a verbatim translation: ${JSON.stringify(partialSummary)}`
+      );
+      const partialSources = partialFail.blocks.map((block) => block.source);
+      const cachedValues = partialFail.cache?.entries ? Object.values(partialFail.cache.entries) : [];
+      assert(
+        !cachedValues.some((value) => partialSources.some((source) => source && value === source)),
+        `partial-failure cache holds a verbatim source: ${JSON.stringify(partialSummary)}`
+      );
+      assert(
+        partialFail.fallbacksBlocked === true,
+        `partial-failure run did not block fallbacks: ${JSON.stringify(partialSummary)}`
+      );
+      assert(
+        partialFail.cacheDirty === false,
+        `partial-failure run left the cache dirty: ${JSON.stringify(partialSummary)}`
+      );
+      assert(
+        partialFail.sourceUnchanged && partialFail.restoredCount === 0,
+        `partial-failure run left state behind: ${JSON.stringify(partialSummary)}`
+      );
+    }
 
     // 8) glossary protection reaches the real bridge (AI mock echoes the token)
     mock.setAi({ status: 200, echoTokens: true, delayMs: 0 });

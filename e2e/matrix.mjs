@@ -8,6 +8,7 @@
  *
  * Linux needs a display: `xvfb-run -a npm run e2e:matrix`.
  */
+import crypto from "node:crypto";
 import fs from "node:fs";
 import http from "node:http";
 import os from "node:os";
@@ -17,6 +18,7 @@ import { fileURLToPath } from "node:url";
 import { chromium } from "playwright";
 import { ensureObsidian } from "./install.mjs";
 import { startMitmProxy } from "./mitm-proxy.mjs";
+import { calloutBlankNote, blankQuoteNote, inlineMathNote } from "../tests/helpers/noteGenerator.mjs";
 
 const HERE = path.dirname(fileURLToPath(import.meta.url));
 const ROOT = path.join(HERE, "..");
@@ -24,6 +26,16 @@ const ARTIFACTS = path.join(ROOT, "e2e-artifacts", "matrix");
 const MATRIX_PATH = path.join(ROOT, "tests", "fixtures", "matrix.json");
 const SAMPLE_DIR = path.join(ROOT, "tests", "fixtures", "multilang-sample");
 const POISONED_CACHE = path.join(ROOT, "tests", "fixtures", "poisoned-v1-cache.json");
+const GUIDE_01_PATH = path.join(ROOT, "tests", "fixtures", "user-notes", "GuideTest", "01-table-callout.md");
+const GUIDE_01_SHA256 = "6b3af138e851c31b7ea7fc3f7f9b5260f06a38b8ab91697fb1465f50dc8dae69";
+const CALLOUT_BLANK_NOTE = calloutBlankNote();
+// Unique text variants for the all-failed cells: the vendored core memoizes
+// completed request hashes process-wide, so reusing the exact clean-cell note
+// would return memoized (non-network) results instead of hitting rejectAll.
+const CALLOUT_BLANK_ALL_FAILED_NOTE = CALLOUT_BLANK_NOTE.replace(/e/g, "ė");
+const GUIDE_01_ALL_FAILED_NOTE = fs.readFileSync(GUIDE_01_PATH, "utf8").replace(/e/g, "ė");
+const BLANK_QUOTE_NOTE = blankQuoteNote();
+const INLINE_MATH_NOTE = inlineMathNote();
 const PLUGIN_ID = "dualtran-translate";
 const DEBUG_PORT = Number(process.env.DT_MATRIX_PORT || process.env.DT_OBSIDIAN_PORT || 9334);
 
@@ -79,6 +91,56 @@ function cacheHasVerbatim(cache, sources) {
   if (!cache || !cache.entries) return false;
   const normalized = sources.map(normalize);
   return Object.values(cache.entries).some((value) => normalized.includes(normalize(value)));
+}
+
+function cacheEntryCount(cache) {
+  return cache && cache.entries ? Object.keys(cache.entries).length : 0;
+}
+
+/** Every rendered keyed block must carry a non-verbatim translation. */
+function assertEveryKeyedBlockTranslated(run, label) {
+  assert(run.keyedBlocks.length > 0, `${label}: no keyed blocks rendered`);
+  for (const block of run.keyedBlocks) {
+    assert(
+      block.translated,
+      `${label}: untranslated block ${JSON.stringify(block)}`
+    );
+    assert(
+      normalize(block.translated) !== normalize(block.source),
+      `${label}: translation repeats source ${JSON.stringify(block)}`
+    );
+  }
+}
+
+/** Success path must stay quiet: no engine error / partial notice. */
+function assertQuietNotices(run, label) {
+  assert(
+    !run.notices.some((text) => /HTTP \d|failed|error|Translation failed/i.test(text)),
+    `${label}: success path raised an error notice: ${JSON.stringify(run.notices)}`
+  );
+  assert(
+    !run.notices.some((text) => run.noticePartialMarker && text.includes(run.noticePartialMarker)),
+    `${label}: success path raised a partial notice: ${JSON.stringify(run.notices)}`
+  );
+}
+
+/** All-failed oracle shared by the structure all-failed cells. */
+async function assertAllFailedRun(run, log, proxy, label) {
+  assert(
+    run.notices.some((text) => text.includes("HTTP 429")),
+    `${label}: error notice missing HTTP 429: ${JSON.stringify(run.notices)}`
+  );
+  assert(
+    !run.notices.some((text) => run.doneNotice && text.includes(run.doneNotice)),
+    `${label}: success notice appeared on an all-failed run: ${JSON.stringify(run.notices)}`
+  );
+  assert(run.mapSize === 0, `${label}: map is not empty (${run.mapSize})`);
+  assert(run.fallbacksBlocked === true, `${label}: fallbacksBlocked is not true`);
+  assert(log.length > 0 && log.every((entry) => entry.blanks === 0), `${label}: blank unit entered a request: ${JSON.stringify(log)}`);
+  assert(
+    log.every((entry) => entry.status === 429),
+    `${label}: non-429 response in an all-failed run: ${JSON.stringify(log)}`
+  );
 }
 
 async function startAiMock() {
@@ -155,6 +217,12 @@ function seedVault(base) {
   write("matrix-loopback.md", LOOPBACK_NOTE);
   write("matrix-selection.md", SELECTION_NOTE);
   write("matrix-mixed-long.md", LONG_NOTE);
+  write("matrix-callout-blank.md", CALLOUT_BLANK_NOTE);
+  write("matrix-callout-blank-all-failed.md", CALLOUT_BLANK_ALL_FAILED_NOTE);
+  write("matrix-blank-quote.md", BLANK_QUOTE_NOTE);
+  write("matrix-inline-math.md", INLINE_MATH_NOTE);
+  write("guide-01.md", fs.readFileSync(GUIDE_01_PATH, "utf8"));
+  write("guide-01-fail.md", GUIDE_01_ALL_FAILED_NOTE);
   write("matrix-folder/mixed.md", FOLDER_MIXED_NOTE);
   write("matrix-folder/bilingual.md", FOLDER_BILINGUAL_NOTE);
   for (const sample of readSampleFiles()) {
@@ -273,6 +341,9 @@ async function translateReadingInPage(input) {
     await sleep(50);
   }
   await sleep(450);
+  const priorNoticeDocument =
+    typeof activeWindow !== "undefined" && activeWindow.document ? activeWindow.document : document;
+  priorNoticeDocument.querySelectorAll(".notice").forEach((node) => node.remove());
   await window.app.commands.executeCommandById("dualtran-translate:reading-translate");
   // executeCommandById does not always await the editorCallback promise: wait
   // until the run has started (isTranslating) or already produced a map entry.
@@ -289,6 +360,19 @@ async function translateReadingInPage(input) {
   while (Date.now() < deadline && plugin.readingView.isTranslating) {
     await sleep(50);
   }
+  if (input.settleAllTranslated) {
+    // Success cells: the on-demand fallback fills rendered blocks whose text
+    // differs from the plan key (callout list items, inline math, footnotes).
+    const settleDeadline = Date.now() + 5000;
+    while (
+      Date.now() < settleDeadline &&
+      document.querySelectorAll(
+        ".workspace-leaf.mod-active .markdown-preview-view [data-dualtran-key]:not([data-dualtran-tr])"
+      ).length > 0
+    ) {
+      await sleep(50);
+    }
+  }
   await sleep(150);
   const blocks = Array.from(
     document.querySelectorAll(".workspace-leaf.mod-active .markdown-preview-view .el-p[data-dualtran-key]")
@@ -296,9 +380,37 @@ async function translateReadingInPage(input) {
     source: el.textContent || "",
     translated: el.dataset.dualtranTr || null,
   }));
+  const keyedBlocks = Array.from(
+    document.querySelectorAll(".workspace-leaf.mod-active .markdown-preview-view [data-dualtran-key]")
+  ).map((el) => ({
+    tag: el.tagName.toLowerCase(),
+    className: typeof el.className === "string" ? el.className : "",
+    source: el.textContent || "",
+    translated: el.dataset.dualtranTr || null,
+  }));
+  const tableCells = Array.from(
+    document.querySelectorAll(
+      ".workspace-leaf.mod-active .markdown-preview-view th[data-dualtran-key], .workspace-leaf.mod-active .markdown-preview-view td[data-dualtran-key]"
+    )
+  ).map((el) => ({
+    tag: el.tagName.toLowerCase(),
+    source: el.textContent || "",
+    translated: el.dataset.dualtranTr || null,
+  }));
+  const calloutBlocks = Array.from(
+    document.querySelectorAll(
+      ".workspace-leaf.mod-active .markdown-preview-view .callout-content p[data-dualtran-key], .workspace-leaf.mod-active .markdown-preview-view .callout-content li[data-dualtran-key]"
+    )
+  ).map((el) => ({
+    tag: el.tagName.toLowerCase(),
+    source: el.textContent || "",
+    translated: el.dataset.dualtranTr || null,
+  }));
   const mapEntries = Array.from(plugin.readingView.map.entries()).map(([key, value]) => ({ key, value }));
   const mapSize = plugin.readingView.mapSize;
   const lastGoogleStats = plugin.bridge.lastGoogleStats ? { ...plugin.bridge.lastGoogleStats } : null;
+  const fallbacksBlocked = plugin.readingView.fallbacksBlocked === true;
+  const cacheDirty = plugin.readingCache.dirty === true;
   let cache = null;
   try {
     cache = JSON.parse(await window.app.vault.adapter.read(cachePath));
@@ -307,7 +419,12 @@ async function translateReadingInPage(input) {
   }
   const sourceUnchanged = sourceBefore === (await window.app.vault.read(file));
   const viewMode = leaf.view.getMode ? leaf.view.getMode() : null;
-  const notices = Array.from(document.querySelectorAll(".notice")).map((node) => node.textContent || "");
+  const noticeDocument =
+    typeof activeWindow !== "undefined" && activeWindow.document ? activeWindow.document : document;
+  const notices = Array.from(noticeDocument.querySelectorAll(".notice")).map((node) => node.textContent || "");
+  const doneNotice = plugin.t("noticeReadingDone", { COUNT: 987654 }).replace("987654", "");
+  const noticeErrorMarker = plugin.t("noticeError", { ERROR: "__NEVER__" }).split("__NEVER__")[0].trim();
+  const noticePartialMarker = plugin.t("noticePartial", { FAILED: 987654 }).replace("987654", "");
   let restoredCount = 0;
   if (!input.keepActive) {
     await window.app.commands.executeCommandById("dualtran-translate:reading-restore");
@@ -316,24 +433,39 @@ async function translateReadingInPage(input) {
   }
   return {
     blocks,
+    keyedBlocks,
+    tableCells,
+    calloutBlocks,
     mapEntries,
     mapSize,
     lastGoogleStats,
+    fallbacksBlocked,
+    cacheDirty,
     cache,
     sourceUnchanged,
     restoredCount,
     cacheSizeAfterReset,
     viewMode,
     notices,
+    doneNotice,
+    noticeErrorMarker,
+    noticePartialMarker,
   };
 }
 
 async function runMatrix() {
   const spec = JSON.parse(fs.readFileSync(MATRIX_PATH, "utf8"));
-  assert(Array.isArray(spec.cells) && spec.cells.length === 10, "matrix.json must define 10 cells");
-  assert(spec.cells.map((cell) => cell.row).join(",") === "1,2,3,4,5,6,7,8,9,10", "matrix cells must be rows 1..10");
+  assert(Array.isArray(spec.cells) && spec.cells.length === 16, "matrix.json must define 16 cells");
+  assert(
+    spec.cells.map((cell) => cell.row).join(",") ===
+      Array.from({ length: 16 }, (_value, index) => index + 1).join(","),
+    "matrix cells must be rows 1..16"
+  );
+  for (const cell of spec.cells) {
+    assert(typeof cell.structure === "string" && cell.structure.length > 0, `matrix cell missing structure: ${cell.id}`);
+  }
   const matrixIds = new Set(spec.cells.map((cell) => cell.id));
-  assert(Array.isArray(spec.quick) && spec.quick.length === 3, "matrix.json must declare a 3-cell quick subset");
+  assert(Array.isArray(spec.quick) && spec.quick.length === 4, "matrix.json must declare a 4-cell quick subset");
   for (const id of spec.quick) assert(matrixIds.has(id), `quick subset references unknown cell ${id}`);
 
   const args = process.argv.slice(2);
@@ -421,7 +553,14 @@ async function runMatrix() {
     const results = [];
     for (const cell of selected) {
       const started = Date.now();
-      proxy.setBehavior({ delayMs: 0, rejectAbove: 0, verbatim: false, rejectRequests: [] });
+      proxy.setBehavior({
+        delayMs: 0,
+        rejectAbove: 0,
+        rejectAll: false,
+        rejectConnect: false,
+        verbatim: false,
+        rejectRequests: [],
+      });
       try {
         const evidence = await CELLS[cell.id](ctx);
         const result = { id: cell.id, row: cell.row, ok: true, ms: Date.now() - started, ...evidence };
@@ -977,6 +1116,234 @@ const CELLS = {
       requestsDuringCopy: proxy.log.length - requestsAfterReading,
       readingRequests: requestsAfterReading - logStart,
     };
+  },
+
+  // 11. Structure × reading × zh-CN × clean: callout with blank `>` and `>   ` lines.
+  async "google-reading-callout-blank-zhcn-clean"({ page, proxy }) {
+    proxy.setBehavior({ verbatim: true, rejectAbove: 0, rejectRequests: [], rejectAll: false, rejectConnect: false });
+    const logStart = proxy.log.length;
+    const run = await page.evaluate(translateReadingInPage, {
+      note: "matrix-callout-blank.md",
+      target: "zh-CN",
+      engine: "google",
+      resetCache: true,
+      settleAllTranslated: true,
+    });
+    const log = proxy.log.slice(logStart);
+    assert(log.length > 0, "callout-blank cell sent no request");
+    assert(log.every((entry) => entry.blanks === 0), `a blank unit entered a request: ${JSON.stringify(log)}`);
+    assert(
+      log[0].items === 6 && log[0].status === 200 && log[0].tl === "zh-CN",
+      `callout-blank first request must carry the 6 non-blank units: ${JSON.stringify(log)}`
+    );
+    assert(run.mapSize >= 6, `callout-blank map is incomplete: ${run.mapSize}`);
+    assert(run.calloutBlocks.length >= 4, `callout-blank callout body missing: ${JSON.stringify(run.calloutBlocks)}`);
+    for (const block of run.calloutBlocks) {
+      assert(block.translated, `callout body block untranslated: ${JSON.stringify(block)}`);
+      assert(
+        normalize(block.translated) !== normalize(block.source),
+        `callout body translation repeats source: ${JSON.stringify(block)}`
+      );
+    }
+    assertEveryKeyedBlockTranslated(run, "callout-blank");
+    assert(run.sourceUnchanged, "callout-blank modified the source note");
+    assert(run.restoredCount === 0, "callout-blank restore left attributes");
+    assert(run.cache && run.cache.version === 2, "callout-blank cache version is not 2");
+    assertQuietNotices(run, "callout-blank");
+    return { log, mapSize: run.mapSize, calloutBlocks: run.calloutBlocks, keyedBlocks: run.keyedBlocks };
+  },
+
+  // 12. Structure × reading × zh-CN × all-failed (rejectAll 429): DUAA-102 D2 / DUAA-103.
+  async "google-reading-callout-blank-zhcn-all-failed"({ page, proxy }) {
+    proxy.setBehavior({ verbatim: false, rejectAbove: 0, rejectRequests: [], rejectAll: true, rejectConnect: false });
+    const logStart = proxy.log.length;
+    const run = await page.evaluate(translateReadingInPage, {
+      note: "matrix-callout-blank-all-failed.md",
+      target: "zh-CN",
+      engine: "google",
+      resetCache: true,
+    });
+    const settleLogLength = proxy.log.length;
+    await sleep(1200);
+    assert(
+      proxy.log.length === settleLogLength,
+      `callout-blank all-failed issued ${proxy.log.length - settleLogLength} per-block request(s) after settle`
+    );
+    const log = proxy.log.slice(logStart);
+    await assertAllFailedRun(run, log, proxy, "callout-blank all-failed");
+    assert(run.cacheDirty === false, "all-failed run dirtied the reading cache");
+    assert(cacheEntryCount(run.cache) === 0, `all-failed run persisted cache entries: ${JSON.stringify(run.cache)}`);
+    assert(run.sourceUnchanged, "all-failed run modified the source note");
+    assert(run.restoredCount === 0, "all-failed restore left attributes");
+    return { log, mapSize: run.mapSize, notices: run.notices, fallbacksBlocked: run.fallbacksBlocked, cache: run.cache };
+  },
+
+  // 13. Frozen user note GuideTest/01-table-callout.md × reading × deterministic mock.
+  async "google-reading-guide-01-mock"({ page, proxy }) {
+    const sha = crypto.createHash("sha256").update(fs.readFileSync(GUIDE_01_PATH)).digest("hex");
+    assert(sha === GUIDE_01_SHA256, `frozen guide-01 sha drifted: ${sha}`);
+    proxy.setBehavior({ verbatim: true, rejectAbove: 0, rejectRequests: [], rejectAll: false, rejectConnect: false });
+    const logStart = proxy.log.length;
+    const run = await page.evaluate(translateReadingInPage, {
+      note: "guide-01.md",
+      target: "zh-CN",
+      engine: "google",
+      resetCache: true,
+      settleAllTranslated: true,
+    });
+    const log = proxy.log.slice(logStart);
+    assert(log.length >= 2, `guide-01 sent too few requests: ${JSON.stringify(log)}`);
+    assert(log.every((entry) => entry.blanks === 0), `guide-01 blank unit entered a request: ${JSON.stringify(log)}`);
+    assert(
+      log.some((entry) => entry.items === 20 && entry.status === 200),
+      `guide-01 chunk 1 must carry 20 non-blank units: ${JSON.stringify(log)}`
+    );
+    assert(
+      log.some((entry) => entry.items === 12 && entry.status === 200),
+      `guide-01 chunk 2 must carry 12 non-blank units (one blank filtered): ${JSON.stringify(log)}`
+    );
+    assert(run.tableCells.length === 15, `guide-01 rendered ${run.tableCells.length} keyed table cells, expected 15`);
+    for (const cell of run.tableCells) {
+      assert(cell.translated, `guide-01 table cell untranslated: ${JSON.stringify(cell)}`);
+      assert(
+        normalize(cell.translated) !== normalize(cell.source),
+        `guide-01 table cell translation repeats source: ${JSON.stringify(cell)}`
+      );
+    }
+    assert(run.calloutBlocks.length >= 4, `guide-01 callout blocks missing: ${JSON.stringify(run.calloutBlocks)}`);
+    for (const block of run.calloutBlocks) {
+      assert(block.translated, `guide-01 callout block untranslated: ${JSON.stringify(block)}`);
+    }
+    assertEveryKeyedBlockTranslated(run, "guide-01");
+    assert(run.sourceUnchanged, "guide-01 modified the source note");
+    assert(run.restoredCount === 0, "guide-01 restore left attributes");
+    assert(run.cache && run.cache.version === 2, "guide-01 cache version is not 2");
+    assert(
+      !cacheHasVerbatim(run.cache, run.keyedBlocks.map((block) => block.source)),
+      `guide-01 cache holds a verbatim value: ${JSON.stringify(run.cache)}`
+    );
+    assertQuietNotices(run, "guide-01");
+    return { log, mapSize: run.mapSize, tableCells: run.tableCells, calloutBlocks: run.calloutBlocks, blocks: run.blocks };
+  },
+
+  // 14. Frozen GuideTest/01 × reading × all-failed (rejectAll 429).
+  async "google-reading-guide-01-all-failed"({ page, proxy }) {
+    proxy.setBehavior({ verbatim: false, rejectAbove: 0, rejectRequests: [], rejectAll: true, rejectConnect: false });
+    const logStart = proxy.log.length;
+    const run = await page.evaluate(translateReadingInPage, {
+      note: "guide-01-fail.md",
+      target: "zh-CN",
+      engine: "google",
+      resetCache: true,
+    });
+    const settleLogLength = proxy.log.length;
+    await sleep(1200);
+    assert(
+      proxy.log.length === settleLogLength,
+      `guide-01 all-failed issued ${proxy.log.length - settleLogLength} per-block request(s) after settle`
+    );
+    const log = proxy.log.slice(logStart);
+    await assertAllFailedRun(run, log, proxy, "guide-01 all-failed");
+    assert(run.cacheDirty === false, "guide-01 all-failed dirtied the reading cache");
+    assert(cacheEntryCount(run.cache) === 0, `guide-01 all-failed persisted cache entries: ${JSON.stringify(run.cache)}`);
+    assert(run.sourceUnchanged, "guide-01 all-failed modified the source note");
+    assert(run.restoredCount === 0, "guide-01 all-failed restore left attributes");
+    return { log, mapSize: run.mapSize, notices: run.notices, fallbacksBlocked: run.fallbacksBlocked, cache: run.cache };
+  },
+
+  // 15. Structure × reading × zh-CN: inline math paragraph + display math block.
+  async "google-reading-inline-math-zhcn"({ page, proxy }) {
+    proxy.setBehavior({ verbatim: true, rejectAbove: 0, rejectRequests: [], rejectAll: false, rejectConnect: false });
+    const logStart = proxy.log.length;
+    const run = await page.evaluate(translateReadingInPage, {
+      note: "matrix-inline-math.md",
+      target: "zh-CN",
+      engine: "google",
+      resetCache: true,
+      settleAllTranslated: true,
+    });
+    const log = proxy.log.slice(logStart);
+    assert(log.length >= 1 && log.every((entry) => entry.blanks === 0), `inline-math wire log unexpected: ${JSON.stringify(log)}`);
+    assert(
+      log[0].items === 3 && log[0].status === 200 && log[0].tl === "zh-CN",
+      `inline-math first request must carry the 3 plan units: ${JSON.stringify(log)}`
+    );
+    const inlineBlock = run.blocks.find((block) => block.source.includes("lives inside a sentence"));
+    assert(inlineBlock && inlineBlock.translated, `inline-math paragraph untranslated: ${JSON.stringify(run.blocks)}`);
+    assert(
+      normalize(inlineBlock.translated) !== normalize(inlineBlock.source),
+      `inline-math translation repeats source: ${JSON.stringify(inlineBlock)}`
+    );
+    const closingBlock = run.blocks.find((block) => block.source.includes("Normal closing paragraph"));
+    assert(closingBlock && closingBlock.translated, `inline-math closing paragraph untranslated: ${JSON.stringify(run.blocks)}`);
+    assertEveryKeyedBlockTranslated(run, "inline-math");
+    assert(run.mapSize >= 3, `inline-math map is incomplete: ${run.mapSize}`);
+    assert(run.sourceUnchanged, "inline-math modified the source note");
+    assert(run.restoredCount === 0, "inline-math restore left attributes");
+    assertQuietNotices(run, "inline-math");
+    return { log, mapSize: run.mapSize, blocks: run.blocks };
+  },
+
+  // 16. Structure × whole-note × zh-CN: blank `>` line inside a blockquote.
+  async "google-whole-blank-quote-zhcn"({ page, proxy }) {
+    proxy.setBehavior({ verbatim: true, rejectAbove: 0, rejectRequests: [], rejectAll: false, rejectConnect: false });
+    const logStart = proxy.log.length;
+    const run = await page.evaluate(async () => {
+      const sleep = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
+      const plugin = window.app.plugins.plugins["dualtran-translate"];
+      await window.app.commands.executeCommandById("dualtran-translate:reading-restore");
+      await sleep(250);
+      Object.assign(plugin.settings, {
+        engine: "google",
+        sourceLanguage: "auto",
+        targetLanguage: "zh-CN",
+        glossary: [],
+        outputFolder: "",
+        addBacklink: false,
+      });
+      await plugin.saveSettings();
+      const sourceFile = window.app.vault.getAbstractFileByPath("matrix-blank-quote.md");
+      const sourceBefore = await window.app.vault.read(sourceFile);
+      await plugin.translateNoteToCopy(sourceBefore, sourceFile, {
+        mode: "bilingual",
+        targetLanguage: "zh-CN",
+        translateFileName: false,
+        addBacklink: false,
+      });
+      const outFile = window.app.vault.getAbstractFileByPath("matrix-blank-quote.bilingual.md");
+      const content = outFile ? await window.app.vault.read(outFile) : null;
+      const sourceAfter = await window.app.vault.read(sourceFile);
+      let cache = null;
+      try {
+        cache = JSON.parse(
+          await window.app.vault.adapter.read(
+            `${window.app.vault.configDir}/plugins/dualtran-translate/cache.json`
+          )
+        );
+      } catch {
+        cache = null;
+      }
+      return {
+        exists: !!outFile,
+        content,
+        sourceUnchanged: sourceBefore === sourceAfter,
+        cache,
+      };
+    });
+    const log = proxy.log.slice(logStart);
+    assert(run.exists && typeof run.content === "string", "blank-quote whole-note output missing");
+    assert(run.sourceUnchanged, "blank-quote whole-note modified the source file");
+    assert(log.length >= 1, "blank-quote whole-note sent no request");
+    assert(log.every((entry) => entry.blanks === 0), `blank-quote blank unit entered a request: ${JSON.stringify(log)}`);
+    assert(
+      log[0].items === 5 && log[0].status === 200 && log[0].tl === "zh-CN",
+      `blank-quote whole-note must send the 5 non-blank units: ${JSON.stringify(log)}`
+    );
+    const translationCount = (run.content.match(/译文/g) || []).length;
+    assert(translationCount >= 5, `blank-quote output has ${translationCount} translations, expected >=5`);
+    const blankQuoteLines = run.content.split("\n").filter((line) => line.trim() === ">").length;
+    assert(blankQuoteLines === 1, `blank-quote output fabricated a translation for the empty '>' line (${blankQuoteLines} blank quote lines)`);
+    return { log, translationCount, blankQuoteLines, content: run.content.slice(0, 600) };
   },
 };
 
