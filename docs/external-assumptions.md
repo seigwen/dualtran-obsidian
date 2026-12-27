@@ -24,6 +24,8 @@ edited.
 | G-04 | Payloads above 10 units return HTTP 429 (e2e observation); the plugin must back off and split a 20-unit chunk into 10+10. | `tests/fixtures/google-contract/http-429-probe.json` (real 429 body); e2e scenario 7g in `e2e/run.mjs` (`rejectAbove: 10`, artifact `e2e-artifacts/google-429-fallback.json`); `tests/integration/googleContract.test.ts` (`http-429-probe replays as a retryable failure, never a success`) | 2026-12-25 | `src/googleBatch.ts` (backoff / split); `src/bridge.ts` |
 | G-05 | Protection tokens `⟦DT:n⟧` / `⟦GT:n⟧` survive the endpoint unchanged inside translated text. | `tests/fixtures/google-contract/markers-single-zh-cn.json`; `tests/integration/googleContract.test.ts` (`preserves ⟦DT:n⟧ / ⟦GT:n⟧ protection tokens verbatim`); e2e glossary protection scenario 8 in `e2e/run.mjs` | 2026-12-25 | `src/markdown.ts`; `src/glossary.ts`; `src/bridge.ts` |
 | G-06 | The response shape is the gtx JSON array `[[[...]]]` consumed by `@dualtran/core`; HTTP errors travel as `status` / `statusText` with opaque HTML bodies (429 / 503). | Normal fixtures `tests/fixtures/google-contract/en-two-units-zh-cn.json`, `tests/fixtures/google-contract/long-single-zh-cn.json`, `tests/fixtures/google-contract/en-two-units-zh-tw.json`, `tests/fixtures/google-contract/zh-two-units-en.json`; `tests/integration/googleContract.test.ts` (fixture set, `tests/fixtures/google-contract/http-429-probe.json` / `tests/fixtures/google-contract/http-503-probe.json`); `tests/integration/googleVerbatimCore.test.ts` | 2026-12-25 | `vendor/dualtran-core.tgz` (Google request/response parser) via `src/coreAdapter.ts`; `src/bridge.ts` |
+| G-07 | A blank `>` line inside a callout parses to an empty translation unit. Google echoes a blank piece as blank, so a batch whose joined `q` carries a blank unit returns a 6-newline gap and core's `cbParseResponse` splits on 5 newlines — every unit after the blank fails (`Google returned fewer translations than requested`). `translateTexts` must resolve blank / whitespace-only units locally (`{ok:true, text:"", passthrough:true}`), never send them to the endpoint and keep result indices aligned. | `tests/unit/blankUnits.test.ts`; `tests/unit/mockFidelity.test.ts`; e2e 7d2 / 7d3 in `e2e/run.mjs` (`blanks === 0`); real probe 2026-12-25T10:31:51Z on `GuideTest/01-table-callout.md` (sha256 `6b3af138e851c31b7ea7fc3f7f9b5260f06a38b8ab91697fb1465f50dc8dae69`), `/root/DualTran-manage/evidence/duaa101-qa-recheck/real-google-01.json`; a recorded 6-newline echo fixture is planned by 171 T6 (`callout-blank-unit-zh-cn.json`) | 2026-12-25 | `src/bridge.ts` `translateTexts`; `src/markdown.ts` quote parser; `src/readingMode.ts` |
+| G-08 | Whole-batch / total failure shape and error semantics: HTTP 429 (or timeout / network failure) on every unit is a retryable failure. A run with any failed unit must not present a success notice — the reading view surfaces the reason (`HTTP 429`), keeps `map.size === 0`, writes no cache and blocks per-block fallback requests (`fallbacksBlocked`); a partial failure shows `noticePartial`. | `tests/fixtures/google-contract/http-429-probe.json` (real 429, captured 2026-12-25T09:33:14.715Z); e2e 7g / 7g2 in `e2e/run.mjs` (artifacts `google-429-fallback.json`, `google-all-failed.json`); `tests/unit/readingFailureNotice.test.ts`; `tests/unit/readingUnmatchedFallback.test.ts` | 2026-12-25 | `src/readingMode.ts` `ReadingView`; `src/bridge.ts` `lastGoogleStats`; `src/googleBatch.ts` |
 
 ### Notes
 
@@ -49,6 +51,21 @@ edited.
   response that differs from the recordings above is flagged as `drift`. From
   0.16.1 the release record must cite the release-date canary result and state
   whether these recordings were updated.
+- **G-07 provenance (171 W7–W9).** Found by the DUAA-101 real-Google probe
+  (2026-12-25): on the user's `GuideTest/01-table-callout.md` the blank `>` line
+  in the warning callout produced an empty unit, the 6-newline echo was split on
+  five newlines by core, and every unit after it in that batch failed. The
+  bridge now resolves blank / whitespace-only units locally and keeps result
+  indices aligned. The raw 6-newline response is not recorded yet (171 T6 will
+  record `callout-blank-unit-zh-cn.json`); until then the live probe,
+  `tests/unit/blankUnits.test.ts` (stub models the 5-newline split) and the e2e
+  blank-unit assertions are the evidence.
+- **G-08 provenance (171 W8).** The all-failed path is covered by the real 429
+  fixture plus e2e 7g2; a 429 or timeout is an environment signal, never a
+  PASS — see the egress governance rules in
+  [`docs/qa-premerge-checklist.md`](qa-premerge-checklist.md#egress-governance)
+  (one operator at a time via the egress lock, no bursts, HTTP 429 / timeout =
+  inconclusive).
 
 ### Capture timestamps (UTC, from each fixture's `captured.at`)
 
@@ -66,6 +83,11 @@ edited.
 - **G-06**: `long-single-zh-cn` 09:24:10.582Z, `en-two-units-zh-cn`
   09:25:57.414Z, `en-two-units-zh-tw` 09:26:25.920Z, `zh-two-units-en`
   09:26:31.198Z.
+- **G-07**: real probe `real-google-01.json` started 2026-12-25T10:31:51.555Z
+  (VPS direct egress, Obsidian 1.14.5, `01-table-callout.md`); fixture pending
+  171 T6.
+- **G-08**: `http-429-probe` 09:33:14.715Z; e2e 7g2 artifact
+  `e2e-artifacts/google-all-failed.json` (no capture timestamp — test run).
 
 ## Rule — keeping the register honest
 
@@ -74,9 +96,12 @@ edited.
   record is sent back by the QA pre-merge gate.**
 - Re-record only on the home node:
   `node scripts/record-google-contract.mjs` (residential egress, serial
-  requests, ≥5 s gap; `--with-error-probes` is opt-in and must never run in
-  parallel with other real-Google probes). Never hand-edit `response.body`;
-  fixtures are raw responses.
+  requests, ≥5 s gap, one request by default; `--with-error-probes` /
+  `--error-burst` require `--maintenance-window`, stop on the first 429 and
+  check the egress lock at
+  `/root/DualTran-manage/evidence/google-egress-lock.json`). Never run error
+  probes in a user test window or in parallel with other real-Google probes.
+  Never hand-edit `response.body`; fixtures are raw responses.
 - Replay stays offline in CI (`npx vitest run
   tests/integration/googleContract.test.ts`); an unrecorded signature fails as
   `contract gap: <signature>`. Do not replace a missing fixture with a
@@ -84,7 +109,8 @@ edited.
 - Update `Last verified` only when the fixture (or canary record) is actually
   re-captured, using its `captured.at` UTC date. Update the fixture path in the
   same commit if a fixture is renamed.
-- The QA pre-merge gate applies the three questions in
+- The QA pre-merge gate applies the five questions in
   [`tests/README.md#qa-three-questions`](../tests/README.md#qa-three-questions)
-  and the fixed Google-batch checks in
+  (Q4 failure-presentation oracle, Q5 structure / real input) and the fixed
+  Google-batch checks plus egress governance rules in
   [`docs/qa-premerge-checklist.md`](qa-premerge-checklist.md).
