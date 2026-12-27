@@ -1,8 +1,8 @@
 # QA pre-merge checklist — Obsidian Google batch
 
 Fixed checks the QA gate runs before merging a PR that touches the Google
-translation path, and before a release that ships such a change. The three
-gate questions are in
+translation path, and before a release that ships such a change. The five gate
+questions are in
 [`tests/README.md#qa-three-questions`](../tests/README.md#qa-three-questions);
 this page is the repeated, Obsidian-specific part of the gate.
 
@@ -31,6 +31,28 @@ names the VPS in `node`/`hostname` and records `egress: "direct"`. Only the 429
 circuit-breaker signature triggers this — assertion failures, drift and missing
 evidence never do. Manual QA probes still prefer the home node. Details:
 `scripts/google-canary.README.md`.
+
+<a id="egress-governance"></a>
+## 0. Egress governance — real Google is a shared scarce resource (171 W11)
+
+Every real-Google participant — QA manual probes, Engineer probes, the contract
+recorder, the canary and a user's manual test window — shares the same exit IP
+and must follow these rules:
+
+- **One operator at a time.** Check
+  `/root/DualTran-manage/evidence/google-egress-lock.json` (`holder`,
+  `startedAt`, `expiresAt`; TTL 30 min) before any real request. Acquire it
+  with `scripts/google-egress-lock.mjs` (or write the same fields), release it
+  when done, and never start while another holder's lock is unexpired.
+- **No bursts.** Manual calls ≥10 s apart. The contract recorder defaults to
+  one request; `--with-error-probes` / `--error-burst` stay disabled unless an
+  explicit `--maintenance-window` is passed. Never run error probes during a
+  user test window or while the user is testing the GuideTest vault.
+- **HTTP 429 / timeout = inconclusive, never PASS.** Do not loop-retry and do
+  not read a rate-limited run as a product result; stop on the first 429,
+  record `inconclusive` plus the reschedule, and rerun after the exit cools
+  down. Every evidence file names the date, node and whether the exit was
+  rate-limited.
 
 <a id="check-1-mixed-3-units"></a>
 ## 1. Mixed-language 3-unit real-machine probe
@@ -121,6 +143,37 @@ Evidence: `tests/fixtures/google-contract/variant-simplified-to-zh-tw.json`,
 `google-reading-zhtw-variant` (`e2e/matrix.mjs`, asserts a request was sent and
 `mapSize === 2`).
 
+<a id="check-4-blank-units"></a>
+## 4. Blank / empty units and structure notes (DUAA-101 / 171 W7–W9)
+
+Input: the frozen user note `tests/fixtures/user-notes/01-table-callout.md`
+(sha256 `6b3af138e851c31b7ea7fc3f7f9b5260f06a38b8ab91697fb1465f50dc8dae69`,
+33 units, one blank `>` line inside a callout) — never a developer prose
+fixture.
+
+Required assertions:
+
+- every request log entry has `blanks === 0` (a blank or whitespace-only unit is
+  resolved locally as explicit passthrough, never sent to the endpoint);
+- every visible non-empty block is translated or carried by a translated
+  container; all 15 table cells receive `data-dualtran-tr`; translated text ≠
+  source (passthrough explicit); `restore` leaves zero `data-dualtran-tr`
+  attributes;
+- all-failed run on the same note (proxy `rejectAll: true` / real HTTP 429):
+  the error notice contains `HTTP 429`, **no** success notice
+  (`translated 0 paragraphs`), `mapSize === 0`, no cache write, and **zero**
+  per-block fallback requests after the run (`fallbacksBlocked === true`).
+
+Evidence: `tests/unit/blankUnits.test.ts`,
+`tests/unit/readingFailureNotice.test.ts`,
+`tests/unit/readingUnmatchedFallback.test.ts`,
+`tests/unit/mockFidelity.test.ts`; e2e scenarios 7d2 / 7d3 / 7g2 in
+`e2e/run.mjs`; matrix cells `google-reading-callout-blank-zhcn-clean`,
+`google-reading-callout-blank-zhcn-all-failed`, `google-reading-guide-01-mock`,
+`google-reading-guide-01-all-failed`, `google-reading-inline-math-zhcn`,
+`google-whole-blank-quote-zhcn` (`e2e/matrix.mjs`, added by 171 T1); real probe
+2026-12-25 (`/root/DualTran-manage/evidence/duaa101-qa-recheck/`).
+
 <a id="verdict-record"></a>
 ## Verdict record
 
@@ -129,5 +182,7 @@ PR: #<n> head <sha> — <verdict>
 1. Mixed-language 3-unit probe: <pass/fail> — evidence <file> (date, node)
 2. v1 poisoned cache (3 entries): <pass/fail> — evidence <file>
 3. Hans/Hant variant conversion: <pass/fail> — evidence <file>
-Three questions (tests/README.md#qa-three-questions): answered above
+4. Blank / empty units + structure note: <pass/fail/inconclusive> — evidence <file>
+Five questions (tests/README.md#qa-three-questions): answered above
+Egress: lock <holder|none>; 429 observed <yes|no>; inconclusive rule applied <yes|no|n-a>
 ```
