@@ -1,11 +1,12 @@
 {
   "version": 1,
-  "source": "DualTran-manage/170-obsidian-test-system-postmortem-and-plan.md §3 W3 (10 core cells)",
-  "runner": "node e2e/matrix.mjs (npm run e2e:matrix); quick subset: npm run e2e (3 cells)",
+  "source": "DualTran-manage/170-obsidian-test-system-postmortem-and-plan.md §3 W3 (10 core cells) + 171 W7/DUAA-107 (6 structure cells: callout-blank, guide-01, inline-math, blank-quote)",
+  "runner": "node e2e/matrix.mjs (npm run e2e:matrix); quick subset: npm run e2e (4 cells)",
   "quick": [
     "google-reading-zhcn-mixed-clean",
     "google-reading-zhtw-variant",
-    "google-reading-en-mixed"
+    "google-reading-en-mixed",
+    "google-reading-callout-blank-zhcn-clean"
   ],
   "cells": [
     {
@@ -15,6 +16,7 @@
       "path": "reading",
       "target": "zh-CN",
       "input": "B-mixed",
+      "structure": "prose",
       "state": "clean",
       "behavior": "verbatim-batch",
       "assertions": [
@@ -30,6 +32,7 @@
       "path": "whole-note",
       "target": "zh-CN",
       "input": "D-bilingual-loopback",
+      "structure": "prose",
       "state": "clean",
       "behavior": "verbatim-batch",
       "assertions": [
@@ -45,6 +48,7 @@
       "path": "reading",
       "target": "zh-TW",
       "input": "E-variant-zh-TW",
+      "structure": "prose",
       "state": "clean",
       "behavior": "variant-conversion",
       "assertions": [
@@ -59,6 +63,7 @@
       "path": "reading",
       "target": "zh-CN",
       "input": "B-mixed",
+      "structure": "prose",
       "state": "v1-poisoned-cache",
       "behavior": "verbatim-batch",
       "assertions": [
@@ -74,6 +79,7 @@
       "path": "reading",
       "target": "en",
       "input": "B-mixed-zh-en",
+      "structure": "prose",
       "state": "clean",
       "behavior": "verbatim-batch",
       "assertions": [
@@ -89,6 +95,7 @@
       "path": "batch",
       "target": "zh-CN",
       "input": "folder-with-B-and-D-plus-sampled",
+      "structure": "prose",
       "state": "clean",
       "behavior": "verbatim-batch",
       "assertions": [
@@ -104,6 +111,7 @@
       "path": "selection-replace",
       "target": "zh-CN",
       "input": "B-mixed-selection",
+      "structure": "prose",
       "state": "clean",
       "behavior": "verbatim-batch",
       "assertions": [
@@ -118,6 +126,7 @@
       "path": "reading",
       "target": "zh-CN",
       "input": "B-mixed-long",
+      "structure": "prose",
       "state": "verbatim-batch + injected-429",
       "behavior": "verbatim-batch-then-429-shrink",
       "assertions": [
@@ -133,6 +142,7 @@
       "path": "reading",
       "target": "zh-CN",
       "input": "B-mixed",
+      "structure": "prose",
       "state": "clean",
       "behavior": "ai-per-block",
       "assertions": [
@@ -148,12 +158,115 @@
       "path": "copy",
       "target": "zh-CN",
       "input": "B-mixed",
+      "structure": "prose",
       "state": "clean",
       "behavior": "verbatim-batch",
       "assertions": [
         "copied translation != source text",
         "copied text equals the block data-dualtran-tr attribute",
         "copy sent no extra request"
+      ]
+    },
+    {
+      "id": "google-reading-callout-blank-zhcn-clean",
+      "row": 11,
+      "engine": "google",
+      "path": "reading",
+      "target": "zh-CN",
+      "input": "structure:callout-blank",
+      "structure": "callout-blank",
+      "state": "clean",
+      "behavior": "verbatim-batch",
+      "assertions": [
+        "every visible non-empty block (callout paragraphs, list items, outside paragraph) has a translation or is carried by a translated container",
+        "translated text != source (passthrough explicit)",
+        "request log blanks === 0; first request carries only the 6 non-blank units",
+        "restore leaves 0 data-dualtran-tr attributes; source unchanged"
+      ]
+    },
+    {
+      "id": "google-reading-callout-blank-zhcn-all-failed",
+      "row": 12,
+      "engine": "google",
+      "path": "reading",
+      "target": "zh-CN",
+      "input": "structure:callout-blank",
+      "structure": "callout-blank",
+      "state": "all-429",
+      "behavior": "reject-all",
+      "assertions": [
+        "error notice contains HTTP 429 and no success notice (translated 0 paragraphs) appears",
+        "mapSize === 0, no cache entries written, fallbacksBlocked === true",
+        "zero per-block fallback requests after the failed run",
+        "request log blanks === 0; restore leaves 0 attributes; source unchanged"
+      ]
+    },
+    {
+      "id": "google-reading-guide-01-mock",
+      "row": 13,
+      "engine": "google",
+      "path": "reading",
+      "target": "zh-CN",
+      "input": "user-notes:GuideTest/01-table-callout.md",
+      "structure": "guide-01",
+      "state": "clean",
+      "behavior": "verbatim-batch",
+      "assertions": [
+        "frozen 01-table-callout.md (sha256 6b3af138e851c31b7ea7fc3f7f9b5260f06a38b8ab91697fb1465f50dc8dae69) translates all 15/15 table cells",
+        "every visible non-empty block after the blank `>` line is translated or carried by a translated container",
+        "translated text != source (passthrough explicit); request log blanks === 0",
+        "restore leaves 0 attributes; source unchanged; cache v2 holds no verbatim value"
+      ]
+    },
+    {
+      "id": "google-reading-guide-01-all-failed",
+      "row": 14,
+      "engine": "google",
+      "path": "reading",
+      "target": "zh-CN",
+      "input": "user-notes:GuideTest/01-table-callout.md",
+      "structure": "guide-01",
+      "state": "all-429",
+      "behavior": "reject-all",
+      "assertions": [
+        "error notice contains HTTP 429 and no success notice appears",
+        "mapSize === 0, no cache entries written, fallbacksBlocked === true",
+        "zero per-block fallback requests after the failed run",
+        "request log blanks === 0; restore leaves 0 attributes; source unchanged"
+      ]
+    },
+    {
+      "id": "google-reading-inline-math-zhcn",
+      "row": 15,
+      "engine": "google",
+      "path": "reading",
+      "target": "zh-CN",
+      "input": "structure:inline-math",
+      "structure": "inline-math",
+      "state": "clean",
+      "behavior": "verbatim-batch",
+      "assertions": [
+        "inline-math paragraph and closing paragraph receive a translation (inline math is protected, display math is skipped)",
+        "translated text != source (passthrough explicit)",
+        "request log blanks === 0",
+        "restore leaves 0 data-dualtran-tr attributes; source unchanged"
+      ]
+    },
+    {
+      "id": "google-whole-blank-quote-zhcn",
+      "row": 16,
+      "engine": "google",
+      "path": "whole-note",
+      "target": "zh-CN",
+      "input": "structure:blank-quote",
+      "structure": "blockquote-blank",
+      "state": "clean",
+      "behavior": "verbatim-batch",
+      "assertions": [
+        "whole-note bilingual output translates every non-empty block around the blank `>` line",
+        "blank quote line stays blank (no fabricated translation line); translated text != source",
+        "request log blanks === 0; first request carries only the 5 non-blank units",
+        "source unchanged; output file exists and is well formed"
       ]
     }
   ]
