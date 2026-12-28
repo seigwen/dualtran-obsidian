@@ -175,8 +175,11 @@ async function clickModalButton(browser, labelRegex) {
         const re = new RegExp(source, "i");
         const modals = Array.from(document.querySelectorAll(".modal, .modal-container"));
         for (const modal of modals) {
-          const button = Array.from(modal.querySelectorAll("button")).find((node) =>
-            re.test((node.textContent || "").trim())
+          const button = Array.from(modal.querySelectorAll("button")).find(
+            (node) =>
+              re.test((node.textContent || "").trim()) &&
+              !node.disabled &&
+              !node.classList.contains("mod-loading")
           );
           if (button) {
             button.click();
@@ -191,6 +194,37 @@ async function clickModalButton(browser, labelRegex) {
   return null;
 }
 
+/**
+ * Obsidian 1.16 vault-trust prompt ("你是否信任这个仓库的作者？").
+ *
+ * Clicking its enable button starts `plugins.setEnable(true)` and the button
+ * gets `mod-loading` until plugin loading finishes. Clicking it again re-runs
+ * the handler (which opens Settings), so callers wait while `loading` is true.
+ */
+async function trustDialogState(browser) {
+  for (const page of await allPages(browser)) {
+    const state = await page
+      .evaluate(() => {
+        const modal = Array.from(document.querySelectorAll(".modal")).find(
+          (node) =>
+            node.classList.contains("mod-trust-folder") ||
+            /信任仓库作者|Trust author/i.test(node.innerText || "")
+        );
+        if (!modal) return null;
+        const button = Array.from(modal.querySelectorAll("button")).find((node) =>
+          /信任仓库作者|信任并启用|Trust author|enable plugins|启用插件/i.test((node.textContent || "").trim())
+        );
+        return {
+          label: button ? (button.textContent || "").trim() : null,
+          loading: !button || button.disabled || button.classList.contains("mod-loading"),
+        };
+      })
+      .catch(() => null);
+    if (state) return state;
+  }
+  return null;
+}
+
 /** Close any stray modal that is not a first-run prompt (what's-new, release notes…). */
 async function dismissStrayModals(browser) {
   for (const page of await allPages(browser)) {
@@ -198,8 +232,12 @@ async function dismissStrayModals(browser) {
       .evaluate(() => {
         const modals = Array.from(document.querySelectorAll(".modal"));
         for (const modal of modals) {
-          if (modal.classList.contains("dualtran-first-run") || modal.querySelector(".dualtran-first-run")) continue;
-          if (/先选一下翻译方向|翻译成/.test(modal.innerText || "")) continue;
+          // Structural guard: the first-run prompt owns DOM markers, so this
+          // check does not depend on the host/UI copy or on load timing.
+          if (
+            modal.classList.contains("dualtran-first-run") ||
+            modal.querySelector(".dualtran-first-run, .dualtran-first-run-later")
+          ) continue;
           const close = modal.querySelector(".modal-close-button");
           if (close) close.click();
         }
@@ -241,6 +279,16 @@ async function ensurePluginEnabled(browser, mainPage) {
   let safeClicks = 0;
   let settingsClicks = 0;
   let rowToggles = 0;
+  // Obsidian 1.16 finishes plugin startup (and shows the vault-trust dialog)
+  // asynchronously after `window.app` exists. Opening Settings before that
+  // dialog appears creates a focused popout window; the plugin's first-run
+  // modal (opened from onLayoutReady) then attaches to the popout and is
+  // destroyed when closeSettingsWindows() closes it (DUAA-120). Wait for the
+  // vault's own prompt before falling back to Settings.
+  const vaultHasCommunityPlugins = await mainPage
+    .evaluate(() => window.app.vault.adapter.exists(".obsidian/community-plugins.json"))
+    .catch(() => false);
+  const trustWaitUntil = vaultHasCommunityPlugins ? Date.now() + 15000 : 0;
   while (Date.now() < deadline) {
     if (await pluginLoaded(browser)) return true;
     // 1) Obsidian 1.16 trust dialog vs. safe-mode prompt.
@@ -249,16 +297,29 @@ async function ensurePluginEnabled(browser, mainPage) {
     // FIRST, otherwise the safe-mode regex clicks the wrong button and the
     // plugin never loads. A safe-mode-only prompt (no trust button) still falls
     // through to the second match.
-    const trust = await clickModalButton(browser, /信任仓库作者|信任并启用|Trust author|信任|enable plugins|启用插件/i);
+    const trust = await trustDialogState(browser);
     if (trust) {
-      trustClicks += 1;
-      await sleep(1800);
+      if (!trust.loading) {
+        const clicked = await clickModalButton(browser, /信任仓库作者|信任并启用|Trust author|enable plugins|启用插件/i);
+        if (clicked) trustClicks += 1;
+      }
+      await sleep(600);
       continue;
     }
     const safe = await clickModalButton(browser, /在安全模式中打开|Open vault in safe mode/i);
     if (safe) {
       safeClicks += 1;
       await sleep(1500);
+      continue;
+    }
+    if (Date.now() < trustWaitUntil && !(await settingsPage(browser))) {
+      await sleep(300);
+      continue;
+    }
+    const generic = await clickModalButton(browser, /信任仓库作者|Trust author|信任|enable plugins|启用插件/i);
+    if (generic) {
+      trustClicks += 1;
+      await sleep(1200);
       continue;
     }
     await dismissStrayModals(browser);
