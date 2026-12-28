@@ -182,8 +182,8 @@
     <div class="badges">
       <span class="badge strong">适用版本 0.16.0</span>
       <span class="badge">插件 id：dualtran-translate</span>
-      <span class="badge">家用电脑：Obsidian 1.16.2 · Vault：DualTran-Empty</span>
-      <span class="badge">2026-12-23 核对</span>
+      <span class="badge">家用电脑：Obsidian 1.16.2 · 手动 Vault：DualTran-Empty · UJ 验收 Vault：DualTran-Acceptance</span>
+      <span class="badge">2026-12-28 核对</span>
     </div>
   </div>
 </header>
@@ -214,7 +214,7 @@
       <li>Obsidian 里的<b>双语对照翻译插件</b>：选中一段文字即可把译文插在原文下面，原文不丢，随时对照。</li>
       <li><b>Google 引擎</b>零配置、免费、无需账号；<b>AI 引擎（BYOK）</b>用你自己的服务商 API Key（内置 20+ 服务商 + models.dev 目录 200+ 服务商，也可接任意 OpenAI 兼容端点）。</li>
       <li>开源：插件代码 MIT，内置 <code>@dualtran/core</code> 为 MPL-2.0。无账号、无统计、无遥测。</li>
-      <li>插件 id 固定为 <code>dualtran-translate</code>；本指南的全部命令名、设置项与行为均按 <b>0.16.0</b> 仓库逐条核对（核对来源见页脚）。</li>
+      <li>插件 id 固定为 <code>dualtran-translate</code>；本指南的全部命令名、设置项与行为均按 <b>0.16.0</b> 仓库逐条核对（核对来源见页脚）。当前修订对应 <b>0.16.1</b> 候选基线 <code>origin/main d0be235</code>；0.16.1 尚未发布，发布时会同步更新版本号。</li>
     </ul>
   </div>
 
@@ -224,7 +224,7 @@
       <dt>系统 / 应用</dt>
       <dd>Windows 家用电脑 · Obsidian <b>1.16.2</b></dd>
       <dt>Vault</dt>
-      <dd><code>DualTran-Empty</code>（<code>C:\Users\Administrator\Documents\DualTran-Empty</code>）</dd>
+      <dd>手动测试：<code>DualTran-Empty</code>（<code>C:\Users\Administrator\Documents\DualTran-Empty</code>）。<b>自动化 UJ / 验收一律使用独立的 <code>DualTran-Acceptance</code></b>，<b>禁止</b>在 <code>DualTran-Empty</code> 执行第 4 节生成脚本、批量测试或重置操作。</dd>
       <dt>已装插件</dt>
       <dd><b>DualTran Dev</b>（id <code>dualtran-translate</code>，版本 <b>0.16.0</b>，dev 构建）；以及辅助插件 <b>DualTran Dev Reloader</b>（id <code>dualtran-dev-reloader</code>，负责自动热重载，<b>请勿停用它</b>）。</dd>
       <dt>自动同步</dt>
@@ -239,7 +239,7 @@
     <ol>
       <li>打开 Obsidian 设置（快捷键 <code>Ctrl+,</code>）。</li>
       <li>进入 <b>第三方插件</b>，在已安装列表里找到 <b>DualTran Dev</b>，确认显示版本 <b>0.16.0</b>（点开插件条目也能看到版本信息）。</li>
-      <li>辅助确认：打开一篇 Markdown 笔记后按 <code>Ctrl+P</code> 打开命令面板，输入插件名 DualTran 或关键词（翻译 / 阅读模式 / 批量 / 检查），应能数出 10 条插件命令（清单见附录）。</li>
+      <li>辅助确认：打开一篇 Markdown 笔记并在<b>编辑视图</b>里先点一下正文（让编辑器聚焦），按 <code>Ctrl+P</code> 打开命令面板，输入插件名 DualTran（或从主窗口 ribbon 的「文A」图标菜单直接打开）；编辑视图聚焦时搜索 <code>DualTran</code> 应能数出 10 条插件命令（清单见附录）。若当前是<b>阅读视图</b>或编辑器未聚焦，只会列出 6 条非编辑器命令——这正常，不代表插件没加载。</li>
       <li>如果版本不是 0.16.0：<b>等待最多 5 分钟</b>让它自动同步（出现 <span class="pill">DualTran Dev reloaded</span> 即已重载），然后用第 2 步再确认一次。仍不是 0.16.0 或长时间没有同步，请按第 5 节记录下来反馈；<b>不要手动改动插件目录里的文件</b>（<code>main.js</code>、<code>manifest.json</code>、<code>styles.css</code>、<code>data.*</code>）。</li>
     </ol>
     <div class="callout warn">
@@ -259,10 +259,11 @@
     <h3 class="item-title">设置入口在哪里</h3>
     <ul>
       <li>Obsidian 设置（<code>Ctrl+,</code>）→ 在设置窗口左侧的插件分组中找到 <b>DualTran Dev</b> 标签页（同一插件在商店正式版里的名字是 <b>DualTran</b>，家用电脑是 dev 构建所以显示 DualTran Dev）。</li>
-      <li>或者：点<b>主窗口最左侧竖排功能区（ribbon）最上方的「文A」图标</b>（图标名 <b>languages</b>；悬停提示「DualTran：翻译」）→ 菜单最底部 <b>设置</b>，会直接打开该标签页。</li>
+      <li>或者：点<b>主窗口最左侧竖排功能区（ribbon）里的「文A」图标</b>（图标名 <b>languages</b>；悬停提示「DualTran：翻译」）→ 菜单最底部 <b>设置</b>，会直接打开该标签页。图标在功能区中的位置由 Obsidian 与已安装插件决定，<b>不保证排在首位或固定位置</b>；请按「文A」外形或悬停提示找，不要按固定位置找。</li>
       <li>注意：这里的「左侧」指<b>主窗口</b>的功能区，不是设置窗口（设置窗口左侧只有设置分类，没有 languages 图标）。若整条竖栏看不到（Obsidian 1.15.1+ 新建库默认隐藏功能区）→ 设置 → 界面 → 显示功能区（Show ribbon），或命令面板运行 <b>Toggle ribbon</b>。</li>
       <li>设置项会实时保存，不需要「保存」按钮；改完即可生效。</li>
     </ul>
+    <p id="ribbon-menu-contract"><b>ribbon（「文A」）菜单不是全部 10 条命令的镜像：</b>默认依次是 <b>阅读模式：翻译本篇</b>、<b>批量翻译文件夹…</b>、<b>检查术语一致性</b>、<b>检查译文过期</b>、<b>整篇翻译为副本…</b>、<b>翻译选中并查看</b>、<b>翻译选区（插入到下方）</b>，最后是 <b>设置</b>；<b>阅读翻译处于激活状态（已运行「阅读模式：翻译本篇」且译文仍显示）时</b>在「阅读模式：翻译本篇」后多出 <b>阅读模式：还原本篇</b>；存在<b>未完成批量</b>（<code>DualTran/batch-state.json</code>）时在「批量翻译文件夹…」后多出 <b>继续上次批量</b>。<b>翻译选区（替换原文）只在命令面板</b>中，不在 ribbon 菜单里；其余命令请用 <code>Ctrl+P</code> 搜索。</p>
   </div>
 
   <div class="card">
@@ -327,7 +328,7 @@
         <ol>
           <li>打开 vault 里的 <code>DualTran-Test.md</code>（或任意英文笔记），确认在<b>编辑模式</b>（实时预览或源码模式）。</li>
           <li>用鼠标选中一句英文。</li>
-          <li>按 <code>Ctrl+P</code> 打开命令面板，运行 <b>翻译选区（插入到下方）</b>（也可从主窗口最左侧竖排功能区（ribbon）最上方的「文A」图标菜单里选同名项）。</li>
+          <li>按 <code>Ctrl+P</code> 打开命令面板，运行 <b>翻译选区（插入到下方）</b>（也可从主窗口 ribbon 里的「文A」图标菜单里选同名项；图标位置不固定，按悬停提示「DualTran：翻译」找）。</li>
         </ol>
       </dd>
       <dt>预期</dt>
@@ -460,7 +461,7 @@
           <li>上下对照：原文每段下方是译文；仅译文：只有译文；并排分屏：生成译文文件并右侧分屏打开。</li>
           <li>重复运行不覆盖：第二个文件自动编号 <code> (2)</code>，再跑是 <code> (3)</code>……</li>
           <li>结构保护：frontmatter、代码块、公式、双链、嵌入、链接、标签、表格分隔行不被翻译或破坏。</li>
-          <li>负向：没有打开任何 Markdown 笔记时，从主窗口最左侧功能区（ribbon）最上方的「文A」图标（languages）菜单点「整篇翻译为副本…」→ 提示「DualTran：请先打开一篇 Markdown 笔记。」；空笔记 → 「DualTran：这篇笔记是空的。」。</li>
+          <li>负向：没有打开任何 Markdown 笔记时，从主窗口 ribbon 里的「文A」图标（languages，悬停提示「DualTran：翻译」）菜单点「整篇翻译为副本…」→ 提示「DualTran：请先打开一篇 Markdown 笔记。」；空笔记 → 「DualTran：这篇笔记是空的。」。</li>
         </ul>
       </dd>
     </dl>
@@ -482,7 +483,7 @@
         <ol>
           <li>打开一篇多段英文笔记（可新建，或见第 4 节的测试样本）。</li>
           <li>切到<b>阅读视图</b>（<code>Ctrl+E</code>）。</li>
-          <li>运行 <b>阅读模式：翻译本篇</b>（也可以点阅读视图右下角的浮动按钮「DualTran：翻译本篇」，或从主窗口最左侧功能区（ribbon）最上方的「文A」图标菜单进入）。</li>
+          <li>运行 <b>阅读模式：翻译本篇</b>（也可以点阅读视图右下角的浮动按钮「DualTran：翻译本篇」，或从主窗口 ribbon 里的「文A」图标菜单进入）。</li>
           <li>保持页面不动，观察译文是否一段段出现；然后向下滚动到还没显示译文的段落，看是否自动补上。</li>
           <li>完成后运行 <b>阅读模式：还原本篇</b>。</li>
           <li>负向：在编辑模式运行该命令，观察提示。</li>
@@ -628,7 +629,7 @@
           <li>完成提示「DualTran：批量完成：X 成功，Y 跳过，Z 失败。」；单篇失败不影响其他篇（失败隔离）。</li>
           <li>已有译文的笔记被跳过（不覆盖、不产生 <code>(2)</code> 副本）。</li>
           <li>「继续上次批量」恢复未完成队列（状态文件 <code>DualTran/batch-state.json</code>）；没有未完成任务时提示「DualTran：没有未完成的批量任务。」。</li>
-          <li>超限负向：文件夹超过每批篇数上限时，提示「找到 N 篇，本次上限 20 篇；请分批。」（或「DualTran：这个文件夹超过 20 篇，请分批。」）；空文件夹 → 「DualTran：这个文件夹里没有 Markdown 笔记。」。</li>
+          <li><b>空 / 超限负向（前置禁用，不弹通知）</b>：选择<b>空文件夹</b>（没有 Markdown 笔记，如 <code>NoMarkdown</code>）→ 对话框内联显示「<b>共 0 篇 · 0 字符 · 费用未知</b>」（费用一项随引擎变化：Google 引擎显示「免费」，AI 引擎无价格时显示「费用未知」；篇数、字符数与禁用行为不变），「<b>开始翻译</b>」按钮为<b>禁用</b>状态；点击它<b>不会产生通知</b>，也不会生成文件。文件夹<b>超过每批篇数上限</b>（如 21 篇）→ 内联显示「<b>找到 21 篇，本次上限 20 篇；请分批。</b>」，「开始翻译」同样<b>禁用</b>，点击<b>不产生通知</b>。以按钮 disabled 状态与内联文案为准（不要用按钮颜色深浅判断）。</li>
         </ul>
       </dd>
     </dl>
@@ -910,15 +911,16 @@ vault=仓库</code></pre>
   <h2><span class="num">4</span>长文（约 1,000 段）测试准备</h2>
 
   <h4>方法 A：用 PowerShell 一步生成（推荐）</h4>
-  <p>在 Windows 上打开 PowerShell，运行下面这段（只在 vault 根目录新建一篇测试笔记 <code>LongTest-1000.md</code>，不碰设置、插件或其他笔记）。它生成 1,000 个<b>内容各不相同</b>的英文段落（带编号，便于确认位置）：</p>
-  <pre><code>$p = 'C:\Users\Administrator\Documents\DualTran-Empty\LongTest-1000.md'
+  <p>在 Windows 上打开 PowerShell，运行下面这段（只在 <code>$vault</code> 根目录新建一篇测试笔记 <code>LongTest-1000.md</code>，不碰设置、插件或其他笔记）。它生成 1,000 个<b>内容各不相同</b>的英文段落（带编号，便于确认位置）。<b>执行前先把 <code>$vault</code> 改成你要用的 vault：手动测试用 <code>DualTran-Empty</code>；UJ / 自动化验收必须用独立的 <code>DualTran-Acceptance</code>，禁止在用户 <code>DualTran-Empty</code> 上执行本脚本。</b></p>
+  <pre><code>$vault = 'C:\Users\Administrator\Documents\DualTran-Empty'   # 手动测试；UJ 自动化改为 ...\Documents\DualTran-Acceptance
+$p = Join-Path $vault 'LongTest-1000.md'
 $lines = @('# Long Note 1000', '')
 0..999 | ForEach-Object {
   $lines += "Paragraph $_ of the long-note test explains why bilingual reading stays useful when a document contains many detailed sections, tables, callouts and footnotes."
   $lines += ''
 }
 [System.IO.File]::WriteAllText($p, ($lines -join "`n"), (New-Object System.Text.UTF8Encoding($false)))</code></pre>
-  <p class="small muted">用完可在 Obsidian 里删除该测试笔记；它是普通笔记，不属于双链副本，不会影响 0.16 的过期检查记录。</p>
+  <p class="small muted">UJ / 自动化验收时请把 <code>$vault</code> 替换为专用验收 vault（<code>C:\Users\Administrator\Documents\DualTran-Acceptance</code>，或由 <code>e2e/uj/vault-factory.mjs</code> 生成的同名 vault）；<b>不得</b>在用户 <code>DualTran-Empty</code> 执行第 4 节脚本或批量/重置操作。用完可在 Obsidian 里删除该测试笔记；它是普通笔记，不属于双链副本，不会影响 0.16 的过期检查记录。</p>
 
   <h4>方法 B：用已有的长英文笔记</h4>
   <p>任何几十段以上的英文笔记都可以先用 T9（取消）与 T14 的滚动检查；想验证「1,000 段」级别的性能，请用方法 A。</p>
@@ -987,12 +989,12 @@ Second paragraph about glossary terms, batch translation and stale translation c
       <li><b>移动端未在真机验证</b>：R1 移动端（0.15.0）因没有真实 Android / iOS 设备标记为 BLOCKED，未在真机验证；<b>不能用桌面或模拟器的结论替代移动端真机结论</b>。划词浮标、复制译文按钮都只在桌面端提供；浮动按钮在移动端更方便但本次未真机验证。</li>
       <li><b>callout 标题不翻译</b>：按产品决定，只翻译 callout 的正文（段落与列表项），标题、图标、颜色保持原文。看到标题没变不是 bug。</li>
       <li><b>Google 免费端点会限流（HTTP 429）</b>：同一 IP 高频测试会被限流；0.16 已自动退避并缩批重试，仍失败会保留原文继续后续批次。短时间反复遇到 429 <b>不是回归</b>，隔几分钟再试或切 AI 引擎。</li>
-      <li><b>「未找到命令」不代表插件没装</b>：DualTran 的设置是 Obsidian 设置窗口里的 <b>标签页</b>，不是命令；命令面板里搜不到「DualTran 设置」属正常。设置入口：<code>Ctrl+,</code> → 第三方插件分组里的 DualTran Dev 标签页（正式版名 DualTran），或主窗口最左侧功能区（ribbon）最上方的「文A」图标（languages，悬停提示「DualTran：翻译」）菜单 → 设置。</li>
-      <li><b>找不到 languages 图标（功能区图标定位）</b>：它在<b>主窗口</b>最左侧竖排功能区（ribbon）最上方，外观像「文A」的图标（图标名 <code>languages</code>；悬停提示「DualTran：翻译」）。设置窗口左侧只有设置分类，没有这个图标。若整条竖栏看不到（Obsidian 1.15.1+ 新建库默认隐藏功能区）→ 设置 → 界面 → 显示功能区（Show ribbon），或命令面板运行 <b>Toggle ribbon</b>。</li>
-      <li><b>命令面板空输入只显示最近使用过的命令</b>：<code>Ctrl+P</code> 空输入时只列出<b>最近使用过的命令</b>（实测 13 条，其中 3 条是 DualTran 命令）；输入 <code>DualTran</code> 才会按插件名列出该插件的全部 10 条命令（见<a href="#s7">7.1 命令表</a>）。其中 4 条编辑器命令（翻译选区×3 + 整篇翻译为副本…）只在 Markdown <b>编辑视图</b>有活动编辑器时出现，<b>阅读视图</b>只有 6 条——这不代表插件没装好。</li>
+      <li><b>「未找到命令」不代表插件没装</b>：DualTran 的设置是 Obsidian 设置窗口里的 <b>标签页</b>，不是命令；命令面板里搜不到「DualTran 设置」属正常。设置入口：<code>Ctrl+,</code> → 第三方插件分组里的 DualTran Dev 标签页（正式版名 DualTran），或主窗口 ribbon 里的「文A」图标（languages，悬停提示「DualTran：翻译」）菜单 → 设置。</li>
+      <li><b>找不到 languages 图标（功能区图标定位）</b>：它在<b>主窗口</b>最左侧竖排功能区（ribbon）里，外观像「文A」的图标（图标名 <code>languages</code>；悬停提示「DualTran：翻译」）。它<b>不保证排在首位或固定位置</b>——实际位置由 Obsidian 与已安装插件决定（本轮干净环境里它是现有 ribbon 图标的最后一项）；请按图标外形或悬停提示找。设置窗口左侧只有设置分类，没有这个图标。若整条竖栏看不到（Obsidian 1.15.1+ 新建库默认隐藏功能区）→ 设置 → 界面 → 显示功能区（Show ribbon），或命令面板运行 <b>Toggle ribbon</b>。</li>
+      <li><b>命令面板空输入只显示宿主默认/最近使用的命令</b>：<code>Ctrl+P</code> 空输入时列出的是宿主自己的默认或最近使用命令，条数与其中是否包含插件命令取决于宿主状态/历史（不同机器、不同次运行都会不同），<b>不能用固定的空输入条数判断插件是否加载</b>。输入 <code>DualTran</code> 才会按插件名过滤：在 Markdown <b>编辑视图</b>里先点一下正文让编辑器聚焦时，列出全部 10 条插件命令（见<a href="#s7">7.1 命令表</a>）；在<b>阅读视图</b>或编辑器未聚焦时，只列出 6 条不含编辑器的命令（选区×3 与整篇翻译为副本…不出现）——这不代表插件没装好。</li>
       <li><b>中文界面首次运行的弹窗</b>：目标语言仍是默认 <code>en</code> 时，会出现「先选一下翻译方向」询问是否改成简体中文；选「稍后再说」最多再提醒 1 次。若你选了「保持英文」，翻英文笔记会看起来「没效果」——先确认目标语言。</li>
       <li><b>API Key 存本机</b>：明文存在 vault 的 <code>.obsidian/plugins/dualtran-translate/data.json</code>；vault 若开启云同步（Obsidian Sync / iCloud），<code>data.json</code> 会一起上传。介意请用单独 Key 或自建端点。</li>
-      <li><b>目录 / 商店版本为 0.16.0</b>：社区目录页 https://community.obsidian.md/plugins/dualtran-translate 当前版本 0.16.0（2026-12-21 上架）。家用电脑跑的是同版本号的 dev 构建（名称显示 DualTran Dev，manifest 版本 0.16.0，commit <code>6f737f9</code>，含 0.16.0 发布内容与随后的一个阅读模式修复）；行为以本指南为准。</li>
+      <li><b>目录 / 商店版本为 0.16.0，目标下一版 0.16.1（尚未发布）</b>：社区目录页 https://community.obsidian.md/plugins/dualtran-translate 当前版本 0.16.0（2026-12-21 上架）。家用电脑跑的是 0.16.0 的 dev 构建（名称显示 DualTran Dev，manifest 版本 0.16.0，commit <code>d0be235</code>，含 0.16.0 发布内容与之后并入 main 的修复）；0.16.1 发布时会同步更新本指南的版本号与 commit。行为以本指南为准。</li>
       <li><b>阅读模式的译文是渲染出来的</b>（伪元素），不能直接选中、复制或被屏幕阅读器读取；请用段落/表格复制按钮（T8）或「整篇翻译为副本」生成可编辑文件。译文只在当前视图内存属性里，不写入笔记；关闭/还原后消失。</li>
       <li><b>整篇翻译的部分失败</b>：少量段落失败时会照常生成文件并提示「DualTran：N 段保留原文。」；失败段落比例超过 30% 时不生成文件并提示「DualTran：失败段落过多（X/Y），未生成文件。」。重试即可。</li>
       <li><b>评价提示</b>：成功翻译累计满 10 次后，可能会弹一次「DualTran 帮你读完过外文笔记吗？」提示（间隔 90 天，可选「不再提示」）。这是纯本地提醒，不联网、不上传数据。</li>
@@ -1072,7 +1074,7 @@ Second paragraph about glossary terms, batch translation and stale translation c
 </section>
 
 <footer class="foot">
-  <p><b>核对来源（2026-12-23，dualtran-obsidian 仓库 0.16.0，家用节点 commit 6f737f9）</b>：<code>README.md</code>、<code>manifest.json</code>、<code>package.json</code>、<code>feedback.json</code>、<code>src/i18n.ts</code> / <code>src/i18n.generated.ts</code> 与 <code>locales/zh_CN/messages.json</code>、<code>locales/en/messages.json</code>、<code>src/settings.ts</code>、<code>src/main.ts</code>（命令注册、设置页、ribbon 菜单、反馈行）、<code>src/noteOutput.ts</code>、<code>src/readingMode.ts</code>、<code>src/review.ts</code>、<code>src/ui/noteModal.ts</code> / <code>firstRunModal.ts</code>、<code>src/feedback.ts</code>；发布记录 <code>159-obsidian-v0.16.0-release-record.md</code>；家用节点状态 <code>164-obsidian-home-node-dev-auto-install.md</code>。</p>
+  <p><b>核对来源（2026-12-28，dualtran-obsidian 仓库 0.16.0，origin/main commit d0be235）</b>：<code>README.md</code>、<code>manifest.json</code>、<code>package.json</code>、<code>feedback.json</code>、<code>src/i18n.ts</code> / <code>src/i18n.generated.ts</code> 与 <code>locales/zh_CN/messages.json</code>、<code>locales/en/messages.json</code>、<code>src/settings.ts</code>、<code>src/main.ts</code>（命令注册、设置页、ribbon 菜单、反馈行）、<code>src/noteOutput.ts</code>、<code>src/readingMode.ts</code>、<code>src/review.ts</code>、<code>src/ui/noteModal.ts</code> / <code>firstRunModal.ts</code>、<code>src/feedback.ts</code>；发布记录 <code>159-obsidian-v0.16.0-release-record.md</code>；家用节点状态 <code>164-obsidian-home-node-dev-auto-install.md</code>。</p>
   <p>本文件为单文件离线 HTML：内联 CSS、无外部字体/脚本/图片/网络请求。可直接用 Windows 上的 Chrome / Edge 双击打开，也可打印为 A4 手动测试清单。</p>
 </footer>
 
