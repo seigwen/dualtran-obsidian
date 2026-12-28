@@ -325,6 +325,16 @@ export const J0 = {
   async phaseB(ctx) {
     const locale = await pluginLocale(ctx);
     const tz = makeT(locale);
+    if (locale === "zh_CN") {
+      // maybeShowFirstRun() runs from onLayoutReady after the plugin is enabled
+      // through the 1.16 safe-mode/trust dialogs, so the modal can trail the
+      // pluginLoaded flag; wait for it instead of snapshotting once.
+      await waitFor(() => ctx.page.evaluate(() => document.querySelectorAll(".modal").length > 0), {
+        timeout: 10000,
+        interval: 250,
+        label: "first-run modal",
+      }).catch(() => {});
+    }
     const state = await ctx.page.evaluate((id) => {
       const plugin = window.app.plugins.plugins[id];
       return {

@@ -145,7 +145,8 @@ async function waitFor(fn, { timeout = 30000, interval = 300, label = "condition
   }
 }
 
-async function allPages(browser) {
+/** Sync on purpose: ctx.pages() in the shared engine iterates the result. */
+function allPages(browser) {
   return browser.contexts().flatMap((context) => context.pages());
 }
 
