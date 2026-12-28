@@ -1,0 +1,1083 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>DualTran for Obsidian 使用指南（0.16.0）</title>
+<style>
+  :root {
+    --bg: #f4f6f8;
+    --card: #ffffff;
+    --ink: #1f2328;
+    --muted: #5b6470;
+    --line: #e2e6ea;
+    --accent: #2563eb;
+    --accent-soft: #eff4ff;
+    --ok: #15803d;
+    --ok-soft: #ecfdf3;
+    --warn: #b45309;
+    --warn-soft: #fff7e8;
+    --bad: #b42318;
+    --bad-soft: #fef1f0;
+    --code-bg: #f2f4f7;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: -apple-system, "Segoe UI", "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", "Hiragino Sans GB", sans-serif;
+    font-size: 15px;
+    line-height: 1.75;
+  }
+  .wrap { max-width: 980px; margin: 0 auto; padding: 0 18px 64px; }
+  header.hero {
+    background: #0f172a;
+    color: #f8fafc;
+    padding: 36px 18px 30px;
+    border-bottom: 4px solid var(--accent);
+  }
+  header.hero .inner { max-width: 980px; margin: 0 auto; }
+  header.hero h1 { margin: 0 0 8px; font-size: 28px; line-height: 1.3; letter-spacing: .3px; }
+  header.hero p.sub { margin: 0 0 16px; color: #cbd5e1; font-size: 15px; }
+  .badges { display: flex; flex-wrap: wrap; gap: 8px; }
+  .badge {
+    display: inline-block; padding: 3px 10px; border-radius: 999px;
+    background: rgba(255,255,255,.10); border: 1px solid rgba(255,255,255,.25);
+    color: #e2e8f0; font-size: 12.5px; white-space: nowrap;
+  }
+  .badge.strong { background: #2563eb; border-color: #2563eb; color: #fff; }
+
+  nav.toc {
+    background: var(--card); border: 1px solid var(--line); border-radius: 12px;
+    padding: 16px 20px; margin: 22px 0 26px;
+  }
+  nav.toc h2 { margin: 0 0 8px; font-size: 16px; }
+  nav.toc ol { margin: 0; padding-left: 22px; columns: 2; column-gap: 30px; }
+  nav.toc li { margin: 3px 0; break-inside: avoid; }
+  nav.toc a { color: var(--accent); text-decoration: none; }
+  nav.toc a:hover { text-decoration: underline; }
+
+  section.sec { margin: 30px 0 0; }
+  .sec > h2 {
+    display: flex; align-items: center; gap: 10px;
+    font-size: 21px; margin: 0 0 12px; padding-bottom: 8px;
+    border-bottom: 2px solid var(--line);
+  }
+  .sec > h2 .num {
+    display: inline-flex; align-items: center; justify-content: center;
+    min-width: 30px; height: 30px; border-radius: 8px;
+    background: var(--accent); color: #fff; font-size: 15px; font-weight: 700;
+  }
+  h3.item-title { font-size: 16.5px; margin: 0 0 6px; line-height: 1.45; }
+  h3.item-title .tid {
+    display: inline-block; margin-right: 8px; padding: 1px 8px; border-radius: 6px;
+    background: var(--accent-soft); color: var(--accent); font-weight: 700; font-size: 13.5px;
+    vertical-align: 1px;
+  }
+  h4 { font-size: 15px; margin: 18px 0 6px; }
+  p { margin: 8px 0; }
+  ul, ol { margin: 6px 0; padding-left: 22px; }
+  li { margin: 3px 0; }
+  a { color: var(--accent); }
+  code {
+    font-family: Consolas, "Cascadia Mono", "Courier New", monospace;
+    background: var(--code-bg); padding: 1px 5px; border-radius: 4px; font-size: 13px;
+    word-break: break-word;
+  }
+  pre {
+    background: var(--code-bg); border: 1px solid var(--line); border-radius: 8px;
+    padding: 12px 14px; overflow-x: auto; font-size: 13px; line-height: 1.6;
+  }
+  pre code { background: transparent; padding: 0; }
+
+  .callout {
+    border-radius: 10px; padding: 12px 16px; margin: 12px 0;
+    border: 1px solid var(--line); background: var(--card);
+  }
+  .callout.tip { background: var(--accent-soft); border-color: #c7d7fe; }
+  .callout.ok { background: var(--ok-soft); border-color: #b7ebc9; }
+  .callout.warn { background: var(--warn-soft); border-color: #f3d9a4; }
+  .callout.bad { background: var(--bad-soft); border-color: #f5c2bd; }
+  .callout .ct { font-weight: 700; margin-bottom: 4px; display: block; }
+  .callout.tip .ct { color: var(--accent); }
+  .callout.ok .ct { color: var(--ok); }
+  .callout.warn .ct { color: var(--warn); }
+  .callout.bad .ct { color: var(--bad); }
+
+  .card { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 16px 20px; margin: 12px 0; }
+  .facts { display: grid; grid-template-columns: 150px 1fr; gap: 6px 14px; margin: 8px 0; }
+  .facts dt { font-weight: 700; color: var(--muted); }
+  .facts dd { margin: 0; }
+
+  .test {
+    background: var(--card); border: 1px solid var(--line); border-left: 5px solid var(--accent);
+    border-radius: 10px; padding: 14px 18px 12px; margin: 16px 0;
+    break-inside: avoid;
+  }
+  .test.regr { border-left-color: #7c3aed; }
+  .test h3.item-title .tid { background: #f1ecff; color: #6d28d9; }
+  .test dl { display: grid; grid-template-columns: 78px 1fr; gap: 4px 12px; margin: 8px 0 6px; }
+  .test dt { font-weight: 700; color: var(--muted); }
+  .test dd { margin: 0; }
+  .test dd ul, .test dd ol { margin: 2px 0; }
+  .result {
+    display: flex; flex-wrap: wrap; align-items: center; gap: 10px 18px;
+    margin-top: 10px; padding-top: 9px; border-top: 1px dashed var(--line);
+    font-size: 14px; color: var(--muted);
+  }
+  .result .rlabel { font-weight: 700; color: var(--ink); }
+  .result label { display: inline-flex; align-items: center; gap: 5px; cursor: pointer; color: var(--ink); }
+  .result input[type="checkbox"] { width: 16px; height: 16px; accent-color: var(--accent); }
+  .result .memo { flex: 1 1 240px; display: flex; align-items: center; gap: 6px; }
+  .result .memo .line { flex: 1; border-bottom: 1px solid #c9d0d8; height: 18px; }
+
+  table { border-collapse: collapse; width: 100%; margin: 10px 0; background: var(--card); font-size: 14px; }
+  th, td { border: 1px solid var(--line); padding: 7px 9px; text-align: left; vertical-align: top; }
+  th { background: #f1f4f8; font-weight: 700; }
+  tbody tr:nth-child(even) td { background: #fafbfc; }
+
+  .backtop { display: inline-block; margin: 10px 0 0; font-size: 13px; color: var(--muted); text-decoration: none; }
+  .backtop:hover { color: var(--accent); }
+
+  .pill { display: inline-block; padding: 0 7px; border-radius: 5px; font-size: 12.5px; background: var(--code-bg); border: 1px solid var(--line); }
+  .muted { color: var(--muted); }
+  .small { font-size: 13px; }
+  .nowrap { white-space: nowrap; }
+
+  footer.foot {
+    margin-top: 36px; padding-top: 14px; border-top: 1px solid var(--line);
+    color: var(--muted); font-size: 12.5px;
+  }
+
+  @media (max-width: 680px) {
+    header.hero h1 { font-size: 23px; }
+    nav.toc ol { columns: 1; }
+    .facts { grid-template-columns: 1fr; gap: 0; }
+    .facts dt { margin-top: 6px; }
+    .test dl { grid-template-columns: 1fr; gap: 0; }
+    .test dt { margin-top: 6px; }
+  }
+  @media print {
+    body { background: #fff; font-size: 12px; }
+    header.hero { background: #fff; color: #000; border-bottom: 2px solid #000; padding: 12px 0; }
+    header.hero p.sub, .badge { color: #333; }
+    .badge { border-color: #999; background: #fff; }
+    .badge.strong { background: #fff; color: #000; border-color: #000; }
+    nav.toc { border: 1px solid #999; }
+    .test, .card, .callout { box-shadow: none; page-break-inside: avoid; }
+    .backtop { display: none; }
+    a { color: #000; text-decoration: underline; }
+    pre { white-space: pre-wrap; }
+  }
+</style>
+</head>
+<body>
+<header class="hero">
+  <div class="inner">
+    <h1>DualTran for Obsidian 使用指南</h1>
+    <p class="sub">双语对照翻译插件 · 家用电脑手动测试手册（单文件离线 HTML，可直接双击打开）</p>
+    <div class="badges">
+      <span class="badge strong">适用版本 0.16.0</span>
+      <span class="badge">插件 id：dualtran-translate</span>
+      <span class="badge">家用电脑：Obsidian 1.16.2 · 手动 Vault：DualTran-Empty · UJ 验收 Vault：DualTran-Acceptance</span>
+      <span class="badge">2026-12-28 核对</span>
+    </div>
+  </div>
+</header>
+
+<div class="wrap">
+
+<nav class="toc" id="toc">
+  <h2>目录</h2>
+  <ol>
+    <li><a href="#s0">必读：这是什么 / 环境 / 版本确认</a></li>
+    <li><a href="#s1">快速上手与设置</a></li>
+    <li><a href="#s2">功能走查 + 手动测试清单（T1–T14）</a></li>
+    <li><a href="#s3">0.16.0 回归重点（R1–R7）</a></li>
+    <li><a href="#s4">长文（约 1,000 段）测试准备</a></li>
+    <li><a href="#s5">问题记录与反馈</a></li>
+    <li><a href="#s6">已知限制与别误判的现象</a></li>
+    <li><a href="#s7">附录：命令表 / 设置表 / 链接</a></li>
+  </ol>
+</nav>
+
+<!-- ============================================================ -->
+<section class="sec" id="s0">
+  <h2><span class="num">0</span>必读：这是什么 / 环境 / 版本确认</h2>
+
+  <div class="card">
+    <h3 class="item-title">DualTran for Obsidian 是什么</h3>
+    <ul>
+      <li>Obsidian 里的<b>双语对照翻译插件</b>：选中一段文字即可把译文插在原文下面，原文不丢，随时对照。</li>
+      <li><b>Google 引擎</b>零配置、免费、无需账号；<b>AI 引擎（BYOK）</b>用你自己的服务商 API Key（内置 20+ 服务商 + models.dev 目录 200+ 服务商，也可接任意 OpenAI 兼容端点）。</li>
+      <li>开源：插件代码 MIT，内置 <code>@dualtran/core</code> 为 MPL-2.0。无账号、无统计、无遥测。</li>
+      <li>插件 id 固定为 <code>dualtran-translate</code>；本指南的全部命令名、设置项与行为均按 <b>0.16.0</b> 仓库逐条核对（核对来源见页脚）。当前修订对应 <b>0.16.1</b> 候选基线 <code>origin/main d0be235</code>；0.16.1 尚未发布，发布时会同步更新版本号。</li>
+    </ul>
+  </div>
+
+  <div class="card">
+    <h3 class="item-title">家用电脑环境（你手上这台）</h3>
+    <dl class="facts">
+      <dt>系统 / 应用</dt>
+      <dd>Windows 家用电脑 · Obsidian <b>1.16.2</b></dd>
+      <dt>Vault</dt>
+      <dd>手动测试：<code>DualTran-Empty</code>（<code>C:\Users\Administrator\Documents\DualTran-Empty</code>）。<b>自动化 UJ / 验收一律使用独立的 <code>DualTran-Acceptance</code></b>，<b>禁止</b>在 <code>DualTran-Empty</code> 执行第 4 节生成脚本、批量测试或重置操作。</dd>
+      <dt>已装插件</dt>
+      <dd><b>DualTran Dev</b>（id <code>dualtran-translate</code>，版本 <b>0.16.0</b>，dev 构建）；以及辅助插件 <b>DualTran Dev Reloader</b>（id <code>dualtran-dev-reloader</code>，负责自动热重载，<b>请勿停用它</b>）。</dd>
+      <dt>自动同步</dt>
+      <dd>后台每 5 分钟从 <code>origin/main</code> 构建最新 dev 版并同步到这台电脑；同步完成后会自动重载插件（可能看到通知 <span class="pill">DualTran Dev reloaded</span>，无需重启 Obsidian）。</dd>
+      <dt>你的设置</dt>
+      <dd>插件会保留你已有的 <code>data.json</code>（引擎、API Key、目标语言等），自动同步不会覆盖或删除它。</dd>
+    </dl>
+  </div>
+
+  <div class="card">
+    <h3 class="item-title">第一步：确认当前版本是 0.16.0</h3>
+    <ol>
+      <li>打开 Obsidian 设置（快捷键 <code>Ctrl+,</code>）。</li>
+      <li>进入 <b>第三方插件</b>，在已安装列表里找到 <b>DualTran Dev</b>，确认显示版本 <b>0.16.0</b>（点开插件条目也能看到版本信息）。</li>
+      <li>辅助确认：打开一篇 Markdown 笔记并在<b>编辑视图</b>里先点一下正文（让编辑器聚焦），按 <code>Ctrl+P</code> 打开命令面板，输入插件名 DualTran（或从主窗口 ribbon 的「文A」图标菜单直接打开）；编辑视图聚焦时搜索 <code>DualTran</code> 应能数出 10 条插件命令（清单见附录）。若当前是<b>阅读视图</b>或编辑器未聚焦，只会列出 6 条非编辑器命令——这正常，不代表插件没加载。</li>
+      <li>如果版本不是 0.16.0：<b>等待最多 5 分钟</b>让它自动同步（出现 <span class="pill">DualTran Dev reloaded</span> 即已重载），然后用第 2 步再确认一次。仍不是 0.16.0 或长时间没有同步，请按第 5 节记录下来反馈；<b>不要手动改动插件目录里的文件</b>（<code>main.js</code>、<code>manifest.json</code>、<code>styles.css</code>、<code>data.*</code>）。</li>
+    </ol>
+    <div class="callout warn">
+      <span class="ct">别踩这个坑</span>
+      DualTran 的设置是 Obsidian 设置窗口里的一个<b>标签页</b>，<b>没有</b>「DualTran: settings」这类命令；在命令面板里搜「设置」找不到它，不代表插件没装好。
+    </div>
+  </div>
+
+  <a class="backtop" href="#toc">↑ 回到目录</a>
+</section>
+
+<!-- ============================================================ -->
+<section class="sec" id="s1">
+  <h2><span class="num">1</span>快速上手与设置</h2>
+
+  <div class="card">
+    <h3 class="item-title">设置入口在哪里</h3>
+    <ul>
+      <li>Obsidian 设置（<code>Ctrl+,</code>）→ 在设置窗口左侧的插件分组中找到 <b>DualTran Dev</b> 标签页（同一插件在商店正式版里的名字是 <b>DualTran</b>，家用电脑是 dev 构建所以显示 DualTran Dev）。</li>
+      <li>或者：点<b>主窗口最左侧竖排功能区（ribbon）里的「文A」图标</b>（图标名 <b>languages</b>；悬停提示「DualTran：翻译」）→ 菜单最底部 <b>设置</b>，会直接打开该标签页。图标在功能区中的位置由 Obsidian 与已安装插件决定，<b>不保证排在首位或固定位置</b>；请按「文A」外形或悬停提示找，不要按固定位置找。</li>
+      <li>注意：这里的「左侧」指<b>主窗口</b>的功能区，不是设置窗口（设置窗口左侧只有设置分类，没有 languages 图标）。若整条竖栏看不到（Obsidian 1.15.1+ 新建库默认隐藏功能区）→ 设置 → 界面 → 显示功能区（Show ribbon），或命令面板运行 <b>Toggle ribbon</b>。</li>
+      <li>设置项会实时保存，不需要「保存」按钮；改完即可生效。</li>
+    </ul>
+    <p id="ribbon-menu-contract"><b>ribbon（「文A」）菜单不是全部 10 条命令的镜像：</b>默认依次是 <b>阅读模式：翻译本篇</b>、<b>批量翻译文件夹…</b>、<b>检查术语一致性</b>、<b>检查译文过期</b>、<b>整篇翻译为副本…</b>、<b>翻译选中并查看</b>、<b>翻译选区（插入到下方）</b>，最后是 <b>设置</b>；<b>阅读翻译处于激活状态（已运行「阅读模式：翻译本篇」且译文仍显示）时</b>在「阅读模式：翻译本篇」后多出 <b>阅读模式：还原本篇</b>；存在<b>未完成批量</b>（<code>DualTran/batch-state.json</code>）时在「批量翻译文件夹…」后多出 <b>继续上次批量</b>。<b>翻译选区（替换原文）只在命令面板</b>中，不在 ribbon 菜单里；其余命令请用 <code>Ctrl+P</code> 搜索。</p>
+  </div>
+
+  <div class="card">
+    <h3 class="item-title">首次启用会看到什么</h3>
+    <p>如果你的 Obsidian 界面语言是中文，且目标语言仍是默认的 <code>en</code>，首次启用插件时会弹出「<b>先选一下翻译方向</b>」：</p>
+    <ul>
+      <li>正文：「你的 Obsidian 界面是中文。要把外文笔记翻译成简体中文吗？之后可以在「设置 → DualTran」里修改。」</li>
+      <li>按钮：<b>翻译成简体中文（推荐）</b> / <b>保持英文</b> / <b>稍后再说</b>（选「稍后再说」最多再提醒 1 次）。</li>
+      <li>无论选哪个，之后都可在设置里修改目标语言。若你当时选了「保持英文」，翻英文笔记时看起来会「没效果」——请先把目标语言改成 <code>zh-CN</code>。</li>
+    </ul>
+  </div>
+
+  <div class="card">
+    <h3 class="item-title">核心设置一览（中文界面 → 英文界面叫法）</h3>
+    <ul>
+      <li><b>界面语言</b> / <span class="muted">Interface language</span>：默认「跟随 Obsidian」，也可指定 38 种界面语言（只影响插件自己的文案与命令名，不影响翻译方向）。</li>
+      <li><b>引擎</b> / <span class="muted">Engine</span>：<b>Google</b>（免费、零配置，默认）或 <b>AI（BYOK）</b>。</li>
+      <li><b>源语言</b> / <span class="muted">Source language</span>：默认 <code>auto</code>（自动识别）。</li>
+      <li><b>目标语言</b> / <span class="muted">Target language</span>：默认 <code>en</code>；要把英文翻成简体中文请选 <code>zh-CN</code>。</li>
+      <li><b>AI 服务商</b> / <span class="muted">AI provider</span>：先列内置服务商，再接 models.dev 目录的全部服务商（单一字母序列表，末尾是「自定义提供商」）。首次为空时显示「请选择 AI 提供商」。选好服务商会自动挑一个合适的模型，并把默认端点写入 AI base URL。</li>
+      <li><b>AI API Key</b>：只保存在本机；输入框是密码样式。</li>
+      <li><b>AI 模型</b> / <span class="muted">AI model</span>：列出该服务商的目录模型，最后一项是「自定义…」。没选服务商时该下拉禁用并显示「请先选择提供商」。</li>
+      <li><b>自定义模型 id</b> / <span class="muted">Custom model id</span>：只在模型选「自定义…」时出现，原样传给服务商（占位符 <code>model-id</code>）。</li>
+      <li><b>AI 推理强度</b> / <span class="muted">AI reasoning effort</span>：默认「最低（默认）」（模型允许的最低档，翻译更快）；另有「服务商默认」（不下发推理参数）。<b>只有模型声明了多个推理档位时才会出现更多选项</b>；模型不支持推理时该项无效，描述会显示「该模型未声明推理档位，此项对它无效。」</li>
+      <li><b>AI base URL（可选）</b> / <span class="muted">AI base URL (optional)</span>：选服务商后自动填入端点；留空（占位符 <code>https://</code>）表示用服务商默认端点；你自己输入过的值不会被覆盖。</li>
+      <li><b>服务商与模型列表</b> / <span class="muted">Provider &amp; model list</span>：显示「来自 models.dev 的 N 个服务商 · M 个模型」（离线时显示「models.dev 不可用 —— 只显示内置服务商。」）；右侧 <b>刷新</b> / <span class="muted">Refresh</span> 按钮可立即拉最新目录（目录默认每天自动刷新一次，缓存在本机）。</li>
+      <li><b>测试翻译</b> / <span class="muted">Test translation</span> → <b>立即翻译</b> / <span class="muted">Translate now</span>：用当前设置翻译一句示例文本并弹提示。</li>
+      <li><b>术语表</b> / <span class="muted">Glossary</span>：每行一条 <code>原文=译文</code>，支持 <b>导入…</b> / <b>导出</b> <code>.txt</code>；AI 会按术语表提示翻译，Google 等机翻走精确术语保护。</li>
+      <li><b>批量翻译</b> / <span class="muted">Batch translation</span>：<b>每批篇数</b>（1–20，默认 20）、<b>并行篇数</b>（1–3，默认 2）、<b>跳过已有译文</b>（默认开）。</li>
+      <li><b>阅读模式</b> / <span class="muted">Reading view</span>：<b>译文样式</b>（左侧强调线 / 引用块 / 弱化 / 虚线下划线）、<b>浮动按钮</b>（默认开）、<b>复制译文按钮</b>（默认开，仅桌面）、<b>划词浮标</b>（默认关，仅桌面）。</li>
+      <li><b>整篇翻译</b> / <span class="muted">Whole-note translation</span>：<b>默认输出</b>（上下对照（原文+译文，推荐） / 仅译文副本 / 并排分屏）、<b>翻译文件名</b>（默认开）、<b>添加原文回链</b>（默认开）、<b>译文目录</b>（与原文同目录 / <code>译文/</code> 子目录）。</li>
+      <li><b>测试连接</b> / <span class="muted">Test connection</span>（在「整篇翻译」分组下方）：用当前设置发送一次短请求，成功提示「连接正常（模型名，N ms）」，失败弹出红色错误提示（不会自动消失）。</li>
+      <li>设置页最底部还有 <b>反馈问题</b> / <span class="muted">Report a problem</span>：两个按钮分别打开预填信息的 GitHub issue 和预填邮件（详见第 5 节）。</li>
+    </ul>
+  </div>
+
+  <div class="callout warn">
+    <span class="ct">API Key 安全提醒</span>
+    API Key 只存在本机，明文写在 vault 的 <code>.obsidian/plugins/dualtran-translate/data.json</code> 里。如果你的 vault 用 Obsidian Sync / iCloud 等云同步，<code>data.json</code> 会一起同步上去。介意的话请用单独的 Key（便于随时吊销），或把服务商换成自建端点。反馈问题时<b>不要贴 API Key</b>，截图请打码。
+  </div>
+
+  <div class="callout tip">
+    <span class="ct">翻译中的提示</span>
+    整篇翻译、阅读模式翻译、批量翻译进行时，屏幕右上角会出现一个常驻提示（带转圈图标和进度文字，例如「DualTran：正在翻译 120/1000」），并带一个 <b>取消</b> 按钮；完成后提示自动消失。
+  </div>
+
+  <a class="backtop" href="#toc">↑ 回到目录</a>
+</section>
+
+<!-- ============================================================ -->
+<section class="sec" id="s2">
+  <h2><span class="num">2</span>功能走查 + 手动测试清单（T1–T14）</h2>
+  <p class="muted">建议按编号顺序做。每项完成后勾选「□ 通过」或「□ 有问题」；有问题时记下测试编号（如 T6）并按第 5 节模板反馈。文中「中文命令名 / 英文命令名」均为 0.16.0 界面真实文案；命令面板（<code>Ctrl+P</code>）里输入中文命令名即可执行，英文界面下显示英文名。</p>
+
+  <!-- T1 -->
+  <div class="test" id="t1">
+    <h3 class="item-title"><span class="tid">T1</span>翻译选区（插入到下方）<span class="small muted">/ Translate selection (insert below)</span></h3>
+    <dl>
+      <dt>用途</dt><dd>保留原文，把译文插入选区下方（双语对照，最推荐）。</dd>
+      <dt>操作</dt>
+      <dd>
+        <ol>
+          <li>打开 vault 里的 <code>DualTran-Test.md</code>（或任意英文笔记），确认在<b>编辑模式</b>（实时预览或源码模式）。</li>
+          <li>用鼠标选中一句英文。</li>
+          <li>按 <code>Ctrl+P</code> 打开命令面板，运行 <b>翻译选区（插入到下方）</b>（也可从主窗口 ribbon 里的「文A」图标菜单里选同名项；图标位置不固定，按悬停提示「DualTran：翻译」找）。</li>
+        </ol>
+      </dd>
+      <dt>预期</dt>
+      <dd>
+        <ul>
+          <li>选区下方新起一段显示译文，原文仍在；右上角短暂出现「DualTran：翻译中…」。</li>
+          <li>没有选中内容就运行命令 → 提示「DualTran：没有选中内容。」（负向检查）。</li>
+          <li><code>Ctrl+Z</code> 可撤销本次插入。</li>
+        </ul>
+      </dd>
+    </dl>
+    <div class="result">
+      <span class="rlabel">结果：</span>
+      <label><input type="checkbox"> 通过</label>
+      <label><input type="checkbox"> 有问题</label>
+      <span class="memo">备注：<span class="line"></span></span>
+    </div>
+  </div>
+
+  <!-- T2 -->
+  <div class="test" id="t2">
+    <h3 class="item-title"><span class="tid">T2</span>翻译选区（替换原文）<span class="small muted">/ Translate selection (replace)</span></h3>
+    <dl>
+      <dt>用途</dt><dd>选中一段，直接替换成译文（不留原文）。</dd>
+      <dt>操作</dt>
+      <dd>
+        <ol>
+          <li>在编辑模式选中另一句英文（或先 <code>Ctrl+Z</code> 撤销 T1 的插入）。</li>
+          <li>命令面板 → <b>翻译选区（替换原文）</b>。</li>
+        </ol>
+      </dd>
+      <dt>预期</dt>
+      <dd>
+        <ul>
+          <li>选区文本被译文直接替换，原文不再保留；<code>Ctrl+Z</code> 可撤销。</li>
+          <li>无选中内容时提示「DualTran：没有选中内容。」。</li>
+        </ul>
+      </dd>
+    </dl>
+    <div class="result">
+      <span class="rlabel">结果：</span>
+      <label><input type="checkbox"> 通过</label>
+      <label><input type="checkbox"> 有问题</label>
+      <span class="memo">备注：<span class="line"></span></span>
+    </div>
+  </div>
+
+  <!-- T3 -->
+  <div class="test" id="t3">
+    <h3 class="item-title"><span class="tid">T3</span>翻译选中并查看<span class="small muted">/ Translate selection (view only)</span></h3>
+    <dl>
+      <dt>用途</dt><dd>弹窗查看译文，<b>不改文档</b>。</dd>
+      <dt>操作</dt>
+      <dd>
+        <ol>
+          <li>选中一段英文。</li>
+          <li>命令面板 → <b>翻译选中并查看</b>。</li>
+          <li>在弹窗里点「复制」，再点「关闭」。</li>
+        </ol>
+      </dd>
+      <dt>预期</dt>
+      <dd>
+        <ul>
+          <li>弹出标题为「译文」的窗口，显示译文，带「复制」/「关闭」按钮。</li>
+          <li>关闭后笔记内容完全没变（一个字都没改）。</li>
+        </ul>
+      </dd>
+    </dl>
+    <div class="result">
+      <span class="rlabel">结果：</span>
+      <label><input type="checkbox"> 通过</label>
+      <label><input type="checkbox"> 有问题</label>
+      <span class="memo">备注：<span class="line"></span></span>
+    </div>
+  </div>
+
+  <!-- T4 -->
+  <div class="test" id="t4">
+    <h3 class="item-title"><span class="tid">T4</span>划词浮标（阅读模式 · 桌面 · 默认关）<span class="small muted">/ Selection bubble</span></h3>
+    <dl>
+      <dt>用途</dt><dd>阅读视图里选中文字后，弹出一个小按钮，点一下即可查看/复制译文，不离开笔记。</dd>
+      <dt>操作</dt>
+      <dd>
+        <ol>
+          <li>设置 → DualTran Dev → <b>阅读模式</b> → 打开 <b>划词浮标</b>（默认关闭；仅桌面端提供）。</li>
+          <li>打开任意英文笔记，切到<b>阅读视图</b>（<code>Ctrl+E</code> 或右上角阅读视图按钮）。</li>
+          <li>用鼠标选中一个英文词或句子，停住约 0.25 秒。</li>
+          <li>点击出现的小按钮 <b>翻译选中</b>，看完后点「关闭」。</li>
+        </ol>
+      </dd>
+      <dt>预期</dt>
+      <dd>
+        <ul>
+          <li>选区旁出现「翻译选中」按钮；点击后面板先显示「正在翻译…」，随后显示译文，带 <b>复制译文</b> / <b>关闭</b>。</li>
+          <li>不修改笔记文件；关闭面板后选区仍可用。</li>
+          <li>测完可把开关恢复为关闭（默认状态）。</li>
+        </ul>
+      </dd>
+    </dl>
+    <div class="result">
+      <span class="rlabel">结果：</span>
+      <label><input type="checkbox"> 通过</label>
+      <label><input type="checkbox"> 有问题</label>
+      <span class="memo">备注：<span class="line"></span></span>
+    </div>
+  </div>
+
+  <!-- T5 -->
+  <div class="test" id="t5">
+    <h3 class="item-title"><span class="tid">T5</span>整篇翻译为副本<span class="small muted">/ Translate note to a copy…</span></h3>
+    <dl>
+      <dt>用途</dt><dd>把整篇笔记翻译成一份<b>新文件</b>：上下对照 / 仅译文 / 并排分屏；<b>源文件一个字不改</b>，同名自动编号、永不覆盖。</dd>
+      <dt>操作</dt>
+      <dd>
+        <ol>
+          <li>打开一篇英文笔记（如 <code>DualTran-Test.md</code>，或新建一篇英文笔记）。</li>
+          <li>命令面板 → <b>整篇翻译为副本…</b>（标题为「整篇翻译为副本」的对话框会弹出）。</li>
+          <li>在对话框里依次检查/测试：<b>输出</b>下拉（上下对照（原文+译文，推荐） / 仅译文副本 / 并排分屏）、<b>目标语言</b>、<b>翻译文件名</b> 开关、<b>添加原文回链</b> 开关、底部<b>字符数与费用</b>（Google 显示「免费」；AI 显示「≈ $金额」或「费用未知」）。</li>
+          <li>点 <b>开始翻译</b>。对三种输出各跑一遍（并排分屏会另开一个分屏打开译文文件）。</li>
+          <li>再对同一篇笔记跑第二次，观察文件命名。</li>
+          <li>对一篇带 YAML frontmatter（<code>---</code> 开头）的英文笔记也跑一遍，检查回链位置。</li>
+        </ol>
+      </dd>
+      <dt>预期</dt>
+      <dd>
+        <ul>
+          <li>生成副本并提示「DualTran：已写入 &lt;路径&gt;」；源文件内容、大小、行数均不变。</li>
+          <li>文件命名：双语 → <code>&lt;标题&gt;.bilingual.md</code>；仅译文 / 并排 → <code>&lt;标题&gt;.&lt;目标语言&gt;.md</code>（如 <code>.zh-CN.md</code>）；开启「翻译文件名」时标题取译文里的一级标题，否则用源文件名。</li>
+          <li>回链行 <code>&gt; 原文：[[源笔记名|源笔记名]]</code> 位于正文最上方；若笔记有 frontmatter，回链在 frontmatter 结束的 <code>---</code> <b>之后</b>（保证属性仍被 Obsidian 识别）。关闭开关则没有回链。</li>
+          <li>上下对照：原文每段下方是译文；仅译文：只有译文；并排分屏：生成译文文件并右侧分屏打开。</li>
+          <li>重复运行不覆盖：第二个文件自动编号 <code> (2)</code>，再跑是 <code> (3)</code>……</li>
+          <li>结构保护：frontmatter、代码块、公式、双链、嵌入、链接、标签、表格分隔行不被翻译或破坏。</li>
+          <li>负向：没有打开任何 Markdown 笔记时，从主窗口 ribbon 里的「文A」图标（languages，悬停提示「DualTran：翻译」）菜单点「整篇翻译为副本…」→ 提示「DualTran：请先打开一篇 Markdown 笔记。」；空笔记 → 「DualTran：这篇笔记是空的。」。</li>
+        </ul>
+      </dd>
+    </dl>
+    <div class="result">
+      <span class="rlabel">结果：</span>
+      <label><input type="checkbox"> 通过</label>
+      <label><input type="checkbox"> 有问题</label>
+      <span class="memo">备注：<span class="line"></span></span>
+    </div>
+  </div>
+
+  <!-- T6 -->
+  <div class="test" id="t6">
+    <h3 class="item-title"><span class="tid">T6</span>阅读模式：翻译本篇 + 还原本篇（含增量显示、滚动补译）<span class="small muted">/ Translate this note (reading view) · Restore original (reading view)</span></h3>
+    <dl>
+      <dt>用途</dt><dd>在阅读视图里把整篇译文<b>逐段显示在原文下方</b>（不改文件）；表格与 callout 见 T7；可一键还原。</dd>
+      <dt>操作</dt>
+      <dd>
+        <ol>
+          <li>打开一篇多段英文笔记（可新建，或见第 4 节的测试样本）。</li>
+          <li>切到<b>阅读视图</b>（<code>Ctrl+E</code>）。</li>
+          <li>运行 <b>阅读模式：翻译本篇</b>（也可以点阅读视图右下角的浮动按钮「DualTran：翻译本篇」，或从主窗口 ribbon 里的「文A」图标菜单进入）。</li>
+          <li>保持页面不动，观察译文是否一段段出现；然后向下滚动到还没显示译文的段落，看是否自动补上。</li>
+          <li>完成后运行 <b>阅读模式：还原本篇</b>。</li>
+          <li>负向：在编辑模式运行该命令，观察提示。</li>
+        </ol>
+      </dd>
+      <dt>预期</dt>
+      <dd>
+        <ul>
+          <li>译文显示在原文每段<b>下方</b>，默认样式「左侧强调线」（可在设置换 引用块 / 弱化 / 虚线下划线）；<b>源文件不被修改</b>。</li>
+          <li><b>增量显示</b>：AI 引擎逐段完成即显示；Google 引擎每 20 个文本单元一批，第一批完成就开始显示（页面不会整篇卡住不动）。</li>
+          <li>滚动到新段落时，译文自动补上（阅读视图虚拟滚动回收后也会重新应用）。</li>
+          <li>加载提示显示进度「DualTran：正在翻译 已/总」；完成提示「DualTran：已翻译 N 段。」。</li>
+          <li>还原后提示「DualTran：阅读视图已还原。」，所有译文消失、回到原文（无残留）；源文件未变。</li>
+          <li>再运行一次同样的翻译命令：命中本机缓存，明显更快（第二次几乎不再发请求）。</li>
+          <li>负向：编辑模式运行 → 「DualTran：请先切换到阅读视图。」。</li>
+        </ul>
+      </dd>
+    </dl>
+    <div class="result">
+      <span class="rlabel">结果：</span>
+      <label><input type="checkbox"> 通过</label>
+      <label><input type="checkbox"> 有问题</label>
+      <span class="memo">备注：<span class="line"></span></span>
+    </div>
+  </div>
+
+  <!-- T7 -->
+  <div class="test" id="t7">
+    <h3 class="item-title"><span class="tid">T7</span>阅读模式：表格按单元格 + callout 正文</h3>
+    <dl>
+      <dt>用途</dt><dd>验证表格每个单元格有译文、callout 正文被翻译（标题保持原文）。</dd>
+      <dt>操作</dt>
+      <dd>
+        <ol>
+          <li>新建一篇英文笔记，内容包含一个 Markdown 表格和一个 callout（样本见第 4 节，可直接复制）。</li>
+          <li>切到阅读视图，运行 <b>阅读模式：翻译本篇</b>。</li>
+          <li>等「已翻译 N 段」完成提示后，检查表格与 callout。</li>
+        </ol>
+      </dd>
+      <dt>预期</dt>
+      <dd>
+        <ul>
+          <li>表格：<b>每个表头单元格（th）与数据单元格（td）</b>都在原单元格下方显示译文，表格结构、列数不变（不能只翻了一部分）。</li>
+          <li>callout：正文里的段落与列表项被翻译；<b>callout 标题、图标、颜色保持原文</b>（这是产品决定，不是 bug）。</li>
+          <li>代码块与公式不翻译。</li>
+        </ul>
+      </dd>
+    </dl>
+    <div class="result">
+      <span class="rlabel">结果：</span>
+      <label><input type="checkbox"> 通过</label>
+      <label><input type="checkbox"> 有问题</label>
+      <span class="memo">备注：<span class="line"></span></span>
+    </div>
+  </div>
+
+  <!-- T8 -->
+  <div class="test" id="t8">
+    <h3 class="item-title"><span class="tid">T8</span>段落 / 表格复制按钮（默认开，不重新请求）<span class="small muted">/ Copy translation · Copy table translation</span></h3>
+    <dl>
+      <dt>用途</dt><dd>阅读模式的译文是渲染出来的（不可直接选中复制），用复制按钮把整段 / 整张表格译文复制走，<b>不会重新翻译</b>。</dd>
+      <dt>操作</dt>
+      <dd>
+        <ol>
+          <li>保持 T6 / T7 的阅读模式译文（未还原）。</li>
+          <li>鼠标悬停在一个已翻译段落上，旁边出现小复制按钮后点击它，在任意文本编辑器里粘贴。</li>
+          <li>鼠标悬停到已翻译的表格上，出现 <b>复制表格译文</b> 按钮后点击，粘贴查看。</li>
+          <li>到 设置 → 阅读模式 → 关闭 <b>复制译文按钮</b>，再重复悬停操作；最后重新打开。</li>
+        </ol>
+      </dd>
+      <dt>预期</dt>
+      <dd>
+        <ul>
+          <li>段落按钮复制该段的译文文本（与页面显示的译文一致）；按钮提示「已复制」（失败显示「复制失败」）。</li>
+          <li>表格按钮复制整张 Markdown 表格译文（含表头、分隔行、每行译文）；超过 10 万字符或带合并单元格（colspan/rowspan）的表格会提示「复制失败」并跳过。</li>
+          <li>点击复制<b>不会触发新的翻译请求</b>（无「翻译中」提示，无新译文闪烁）。</li>
+          <li>关闭设置开关后，段落与表格都不再出现复制按钮；重新打开后恢复。</li>
+          <li>仅桌面端提供；选中文本、滚动或还原时按钮会自动隐藏。</li>
+        </ul>
+      </dd>
+    </dl>
+    <div class="result">
+      <span class="rlabel">结果：</span>
+      <label><input type="checkbox"> 通过</label>
+      <label><input type="checkbox"> 有问题</label>
+      <span class="memo">备注：<span class="line"></span></span>
+    </div>
+  </div>
+
+  <!-- T9 -->
+  <div class="test" id="t9">
+    <h3 class="item-title"><span class="tid">T9</span>取消翻译（0.16）</h3>
+    <dl>
+      <dt>用途</dt><dd>翻译到一半点「取消」，应立刻停止，不再发后续请求，不残留状态。</dd>
+      <dt>操作</dt>
+      <dd>
+        <ol>
+          <li>打开一篇较长英文笔记（至少几十段；第 4 节有 1,000 段生成方法，取消测试用几十到几百段即可）。</li>
+          <li>切到阅读视图，运行 <b>阅读模式：翻译本篇</b>（用 Google 或较慢的 AI 模型，让你来得及点取消）。</li>
+          <li>在译文还在陆续出现时，点右上角进行中提示上的 <b>取消</b> 按钮。</li>
+          <li>等待至少 2 秒，观察页面；然后运行 <b>阅读模式：还原本篇</b>。</li>
+          <li>再测一次「整篇翻译为副本…」：开始翻译后点提示上的 <b>取消</b>，检查是否生成文件。</li>
+        </ol>
+      </dd>
+      <dt>预期</dt>
+      <dd>
+        <ul>
+          <li>点取消后立即停止：加载提示消失并提示「DualTran：已取消。」。</li>
+          <li><b>后续批次不再发出</b>：等待 2 秒以上，页面上的译文数量不再增加，进度提示也不再出现。</li>
+          <li>已显示的译文保持静止不动；执行「还原本篇」后页面<b>零残留</b>（没有任何译文），回到原文；源文件未变。</li>
+          <li>整篇翻译取消：提示「DualTran：已取消。」，不生成副本文件。</li>
+          <li>批量翻译取消：提示「DualTran：批量已取消，已完成的笔记已保存。」。</li>
+        </ul>
+      </dd>
+    </dl>
+    <div class="result">
+      <span class="rlabel">结果：</span>
+      <label><input type="checkbox"> 通过</label>
+      <label><input type="checkbox"> 有问题</label>
+      <span class="memo">备注：<span class="line"></span></span>
+    </div>
+  </div>
+
+  <!-- T10 -->
+  <div class="test" id="t10">
+    <h3 class="item-title"><span class="tid">T10</span>批量翻译文件夹 + 继续上次批量<span class="small muted">/ Translate folder… · Resume last batch</span></h3>
+    <dl>
+      <dt>用途</dt><dd>一次处理一个文件夹里的多篇笔记（最多 20 篇、并发 1–3、跳过已有译文、可中断续跑）。</dd>
+      <dt>操作</dt>
+      <dd>
+        <ol>
+          <li>准备一个测试子文件夹（例如 <code>BatchTest/</code>），放入 2–3 篇英文 <code>.md</code> 笔记。</li>
+          <li>先看设置 → <b>批量翻译</b>：每批篇数（上限 20）、并行篇数（1–3）、跳过已有译文（默认开）。</li>
+          <li>命令面板 → <b>批量翻译文件夹…</b>，在「批量翻译」对话框里选择 <code>BatchTest</code>（可选「库根目录」、勾选「包含子文件夹」），查看「共 N 篇 · 字符 · 费用」，点 <b>开始翻译</b>。</li>
+          <li>等完成后，再运行一次同一个文件夹（验证跳过已有译文）。</li>
+          <li>断点续跑：再挑 2 篇新笔记开始批量，进行中直接把 Obsidian 关掉（或等提示出现暂停），重开 Obsidian 后运行 <b>继续上次批量</b>。</li>
+        </ol>
+      </dd>
+      <dt>预期</dt>
+      <dd>
+        <ul>
+          <li>每个源笔记生成一份副本，源文件不变；进度提示「DualTran：已完成 X/Y 篇」。</li>
+          <li>完成提示「DualTran：批量完成：X 成功，Y 跳过，Z 失败。」；单篇失败不影响其他篇（失败隔离）。</li>
+          <li>已有译文的笔记被跳过（不覆盖、不产生 <code>(2)</code> 副本）。</li>
+          <li>「继续上次批量」恢复未完成队列（状态文件 <code>DualTran/batch-state.json</code>）；没有未完成任务时提示「DualTran：没有未完成的批量任务。」。</li>
+          <li><b>空 / 超限负向（前置禁用，不弹通知）</b>：选择<b>空文件夹</b>（没有 Markdown 笔记，如 <code>NoMarkdown</code>）→ 对话框内联显示「<b>共 0 篇 · 0 字符 · 费用未知</b>」（费用一项随引擎变化：Google 引擎显示「免费」，AI 引擎无价格时显示「费用未知」；篇数、字符数与禁用行为不变），「<b>开始翻译</b>」按钮为<b>禁用</b>状态；点击它<b>不会产生通知</b>，也不会生成文件。文件夹<b>超过每批篇数上限</b>（如 21 篇）→ 内联显示「<b>找到 21 篇，本次上限 20 篇；请分批。</b>」，「开始翻译」同样<b>禁用</b>，点击<b>不产生通知</b>。以按钮 disabled 状态与内联文案为准（不要用按钮颜色深浅判断）。</li>
+        </ul>
+      </dd>
+    </dl>
+    <div class="result">
+      <span class="rlabel">结果：</span>
+      <label><input type="checkbox"> 通过</label>
+      <label><input type="checkbox"> 有问题</label>
+      <span class="memo">备注：<span class="line"></span></span>
+    </div>
+  </div>
+
+  <!-- T11 -->
+  <div class="test" id="t11">
+    <h3 class="item-title"><span class="tid">T11</span>术语表（导入 / 导出 / 强制译法 / 术语一致性检查）<span class="small muted">/ Glossary · Check glossary consistency</span></h3>
+    <dl>
+      <dt>用途</dt><dd>指定术语的固定译法，AI 与 Google 都按术语表翻译；并可检查双语副本里是否都用上了。</dd>
+      <dt>操作</dt>
+      <dd>
+        <ol>
+          <li>设置 → <b>术语表</b>，输入两行，例如：
+            <pre><code>Obsidian=Obsidian
+vault=仓库</code></pre>
+            观察描述里显示的条数（共 N 条）。</li>
+          <li>点 <b>导出</b>，提示「DualTran：术语表已导出到 DualTran/glossary.txt。」；清空文本框后点 <b>导入…</b> 选择该文件，提示「DualTran：已导入 N 条术语。」。</li>
+          <li>用 Google 引擎翻译一段包含术语的英文（选区插入或阅读模式）；再把引擎切到 AI（BYOK）重复一次。</li>
+          <li>打开一篇由 T5 生成的 <code>.bilingual.md</code> 双语副本，命令面板 → <b>检查术语一致性</b>。</li>
+          <li>负向：在普通（非双语）笔记上运行该命令；以及把术语表清空后再运行一次。</li>
+        </ol>
+      </dd>
+      <dt>预期</dt>
+      <dd>
+        <ul>
+          <li>术语按 <code>原文=译文</code> 生效：<code>vault</code> 被译为「仓库」而不是别的词（AI 与 Google 两种引擎都如此；术语受保护，不会被机翻改掉）。</li>
+          <li>一致性检查：一致时提示「DualTran：所有术语都一致。」；不一致时提示「DualTran：发现 N 处术语不一致。」并列出段落；检查<b>不会自动修改文件</b>。</li>
+          <li>不在双语副本上运行 → 「DualTran：请打开 `.bilingual.md` 双语副本（或先生成本篇的双语副本）再检查术语。」；空术语表 → 「DualTran：请先添加至少一条术语。」。</li>
+          <li>检查范围：跳过表格、代码块与 frontmatter。</li>
+        </ul>
+      </dd>
+    </dl>
+    <div class="result">
+      <span class="rlabel">结果：</span>
+      <label><input type="checkbox"> 通过</label>
+      <label><input type="checkbox"> 有问题</label>
+      <span class="memo">备注：<span class="line"></span></span>
+    </div>
+  </div>
+
+  <!-- T12 -->
+  <div class="test" id="t12">
+    <h3 class="item-title"><span class="tid">T12</span>译文过期检查<span class="small muted">/ Check stale translations</span></h3>
+    <dl>
+      <dt>用途</dt><dd>源笔记改过之后，提醒你之前的译文副本已过期；命令可列出所有过期 / 输出缺失条目。</dd>
+      <dt>操作</dt>
+      <dd>
+        <ol>
+          <li>对一篇英文笔记运行 T5，生成一份 <code>.bilingual.md</code> 副本。</li>
+          <li>回到<b>源笔记</b>，改一个单词并保存。</li>
+          <li>关闭该源笔记再重新打开它，观察是否有提示。</li>
+          <li>命令面板 → <b>检查译文过期</b>。</li>
+          <li>负向：在一篇从未翻译过的新笔记上运行该命令。</li>
+        </ol>
+      </dd>
+      <dt>预期</dt>
+      <dd>
+        <ul>
+          <li>重新打开被修改的源笔记时出现提示「DualTran：这篇笔记的译文已过期——源笔记在翻译后有修改。」。</li>
+          <li><b>检查译文过期</b> 列出过期条目（标记「已过期」）与输出被删掉的条目（标记「输出缺失」），并提示「DualTran：发现 N 个过期译文。」；源文件不可读时标记「源文件不可读」。</li>
+          <li>没有任何记录时 → 「DualTran：还没有记录任何译文。」；全部最新时 → 「DualTran：所有译文都是最新的。」。</li>
+          <li>该命令只读，不会自动改写任何文件；生成的 <code>.bilingual.md</code> 与 <code> (N).md</code> 文件本身不会被检查。</li>
+        </ul>
+      </dd>
+    </dl>
+    <div class="result">
+      <span class="rlabel">结果：</span>
+      <label><input type="checkbox"> 通过</label>
+      <label><input type="checkbox"> 有问题</label>
+      <span class="memo">备注：<span class="line"></span></span>
+    </div>
+  </div>
+
+  <!-- T13 -->
+  <div class="test" id="t13">
+    <h3 class="item-title"><span class="tid">T13</span>服务商 / 模型下拉与主要设置项</h3>
+    <dl>
+      <dt>用途</dt><dd>验证 AI BYOK 的设置链路、目录刷新、推理强度、测试连接/测试翻译与界面语言。</dd>
+      <dt>操作</dt>
+      <dd>
+        <ol>
+          <li>设置 → DualTran Dev → <b>界面语言</b>：切到 English，命令面板里的命令名与设置项应变成英文（如 <i>Translate note to a copy…</i>）；再切回「跟随 Obsidian」。</li>
+          <li><b>AI 服务商</b>下拉：确认列表为「内置服务商 + models.dev 目录」的单一字母序列表（无分组分隔线），末尾是「自定义提供商」；首次为空时顶部有禁用的「请选择 AI 提供商」占位行。</li>
+          <li>选一个服务商（例如 DeepSeek / OpenAI 等）：观察 <b>AI 模型</b>下拉自动出现该服务商的模型并选中一个默认模型；<b>AI base URL</b> 自动写入该服务商端点。</li>
+          <li>把 <b>AI 模型</b> 选为「自定义…」：下方出现 <b>自定义模型 id</b> 输入框；填一个任意 id 后切回目录模型。</li>
+          <li>看 <b>AI 推理强度</b>：默认「最低（默认）」；换不同模型，确认只有声明了多档推理能力的模型才出现更多档位；不支持推理的模型显示「该模型未声明推理档位，此项对它无效。」。</li>
+          <li>点 <b>服务商与模型列表</b> 右侧的 <b>刷新</b>：按钮短暂变「刷新中…」，随后描述显示「来自 models.dev 的 N 个服务商 · M 个模型。」（离线时显示「models.dev 不可用 —— 只显示内置服务商。」）。</li>
+          <li><b>测试连接</b>（在「整篇翻译」分组下方）：点按钮 → 成功提示「连接正常（模型名，N ms）」；失败会出现红色常驻错误提示（如 Key 错误）。</li>
+          <li><b>测试翻译</b> → <b>立即翻译</b>：弹出「DualTran：…」示例译文提示。</li>
+          <li>负向：引擎切到 AI 但服务商仍为空时运行任一翻译命令 → 提示「翻译前请先在设置中选择 AI 提供商。」。</li>
+        </ol>
+      </dd>
+      <dt>预期</dt>
+      <dd>
+        <ul>
+          <li>以上全部按步骤表现；切换服务商后模型列表与端点自动更新，你手动输入过的 base URL 不会被覆盖。</li>
+          <li>目录刷新后条数正常显示；重启 Obsidian 后设置保持不变。</li>
+          <li>把 API Key 清空或填错时，测试连接与 AI 翻译给出持久错误提示（不会静默失败）。</li>
+        </ul>
+      </dd>
+    </dl>
+    <div class="result">
+      <span class="rlabel">结果：</span>
+      <label><input type="checkbox"> 通过</label>
+      <label><input type="checkbox"> 有问题</label>
+      <span class="memo">备注：<span class="line"></span></span>
+    </div>
+  </div>
+
+  <!-- T14 -->
+  <div class="test" id="t14">
+    <h3 class="item-title"><span class="tid">T14</span>长文（约 1,000 段）阅读模式翻译 + 滚动到底部</h3>
+    <dl>
+      <dt>用途</dt><dd>0.16 的重点：长笔记增量刷新合并不卡顿、滚动补译、最终全部有译文、还原干净。</dd>
+      <dt>操作</dt>
+      <dd>
+        <ol>
+          <li>按第 4 节生成 <code>LongTest-1000.md</code>（约 1,000 个不同段落）。</li>
+          <li>打开它，切阅读视图，运行 <b>阅读模式：翻译本篇</b>（建议先用 Google 引擎，零配置）。</li>
+          <li>观察顶部译文是否一段段出现；同时向下滚动到底部（中间可以来回滚动），看滚动是否顺滑、新段落是否自动补上。</li>
+          <li>等「DualTran：已翻译 1000 段。」完成后，滚动到底部确认最后一段有译文，再滚回顶部。</li>
+          <li>运行 <b>阅读模式：还原本篇</b>，检查是否还有译文残留。</li>
+          <li>（可选）重复一次，但翻译中途点 <b>取消</b>，然后还原。</li>
+        </ol>
+      </dd>
+      <dt>预期</dt>
+      <dd>
+        <ul>
+          <li>译文<b>持续补齐</b>，不需要等整篇翻译完才开始显示。</li>
+          <li>滚动<b>顺滑不卡顿</b>（0.16 把增量刷新合并为每帧最多一次 DOM 刷新）；最终 1,000 段<b>全部有译文</b>，滚到底部最后一段也有。</li>
+          <li>加载提示进度走到全部条目完成（约 1,000/1,001，含标题行）；完成提示「DualTran：已翻译 N 段。」，N 与译文条目数一致（约 1,000）。</li>
+          <li>还原后<b>零残留</b>，源文件未变。</li>
+          <li>取消变体：点取消后停止、不再出现新译文；还原后干净。</li>
+        </ul>
+      </dd>
+    </dl>
+    <div class="result">
+      <span class="rlabel">结果：</span>
+      <label><input type="checkbox"> 通过</label>
+      <label><input type="checkbox"> 有问题</label>
+      <span class="memo">备注：<span class="line"></span></span>
+    </div>
+  </div>
+
+  <a class="backtop" href="#toc">↑ 回到目录</a>
+</section>
+
+<!-- ============================================================ -->
+<section class="sec" id="s3">
+  <h2><span class="num">3</span>0.16.0 回归重点（R1–R7）</h2>
+  <p class="muted">这一节是本次手动测试的重点：0.16 修的是「长文 / 限流 / 取消」的可靠性。你不需要看代码，只按下面的用户可见检查项确认即可。</p>
+
+  <div class="test regr" id="r1">
+    <h3 class="item-title"><span class="tid">R1</span>Google 429/5xx 自动退避并缩批重试</h3>
+    <dl>
+      <dt>现象说明</dt><dd>Google 免费端点在短时间请求过多时会返回 HTTP 429（限流）或 5xx。0.16 的行为：按 20 个文本单元一批发送；遇到 429/5xx 自动指数退避（1 秒 → 2 秒 → 4 秒封顶），并把失败批次缩小为 10 个单元<b>重试一次</b>（20 → 10）；仍然失败的单元保留原文，<b>后续批次继续</b>，不会整篇中断；短笔记仍是一次请求完成。</dd>
+      <dt>操作</dt>
+      <dd>
+        <ol>
+          <li>用 Google 引擎翻译一篇较长的英文笔记（阅读模式或整篇副本）。</li>
+          <li>留意是否出现短暂停顿后继续出译文；整篇完成后检查是否每段都有译文或仅有少量保留原文（配合提示「DualTran：N 段保留原文。」）。</li>
+          <li>再翻译一篇只有 1–2 段的短笔记，确认很快出结果。</li>
+        </ol>
+      </dd>
+      <dt>预期</dt>
+      <dd>
+        <ul>
+          <li>遇到限流时不会直接整篇失败：自动退避重试后大部分/全部段落拿到译文；仍失败的段落保留原文，后续批次继续。</li>
+          <li>没有「失败段落过多」导致整篇未生成（除非失败比例确实很高，此时提示「DualTran：失败段落过多（X/Y），未生成文件。」）。</li>
+          <li>短笔记仍是单次请求、立即返回。</li>
+          <li><b>别误判</b>：同一 IP 高频测试时反复遇到 429 属正常，不是回归；停几分钟或切 AI 引擎即可。</li>
+        </ul>
+      </dd>
+    </dl>
+    <div class="result">
+      <span class="rlabel">结果：</span>
+      <label><input type="checkbox"> 通过</label>
+      <label><input type="checkbox"> 有问题</label>
+      <span class="memo">备注：<span class="line"></span></span>
+    </div>
+  </div>
+
+  <div class="test regr" id="r2">
+    <h3 class="item-title"><span class="tid">R2</span>增量刷新合并（每帧最多一次 DOM 刷新）</h3>
+    <dl>
+      <dt>用户可见判断</dt>
+      <dd>在 T14 约 1,000 段长文的翻译过程中，页面应当持续刷新译文但<b>滚动顺滑</b>，没有明显卡顿、整页闪跳或输入卡死。0.16 把同一帧内的多次增量刷新合并成最多一次 DOM 应用（rAF，退回 50ms 定时器）。</dd>
+    </dl>
+    <div class="result">
+      <span class="rlabel">结果：</span>
+      <label><input type="checkbox"> 通过</label>
+      <label><input type="checkbox"> 有问题</label>
+      <span class="memo">备注：<span class="line"></span></span>
+    </div>
+  </div>
+
+  <div class="test regr" id="r3">
+    <h3 class="item-title"><span class="tid">R3</span>虚拟滚动补译</h3>
+    <dl>
+      <dt>用户可见判断</dt>
+      <dd>长文里滚动到下面再滚回上面：被 Obsidian 虚拟滚动回收过的段落重新出现时，译文仍然在（0.16 新增滚动监听重新应用译文映射）。在 T14 中专门做几次「滚到底 → 滚回顶 → 再滚到底」检查首、中、尾段落。</dd>
+    </dl>
+    <div class="result">
+      <span class="rlabel">结果：</span>
+      <label><input type="checkbox"> 通过</label>
+      <label><input type="checkbox"> 有问题</label>
+      <span class="memo">备注：<span class="line"></span></span>
+    </div>
+  </div>
+
+  <div class="test regr" id="r4">
+    <h3 class="item-title"><span class="tid">R4</span>取消 / 还原零残留</h3>
+    <dl>
+      <dt>用户可见判断</dt>
+      <dd>按 T9 做一遍：取消后不再有新译文、不再请求；还原后页面上 0 处译文；源文件不变。被重新触发的翻译（翻译中再点一次「阅读模式：翻译本篇」）不会叠加两套请求或让提示卡住。</dd>
+    </dl>
+    <div class="result">
+      <span class="rlabel">结果：</span>
+      <label><input type="checkbox"> 通过</label>
+      <label><input type="checkbox"> 有问题</label>
+      <span class="memo">备注：<span class="line"></span></span>
+    </div>
+  </div>
+
+  <div class="test regr" id="r5">
+    <h3 class="item-title"><span class="tid">R5</span>表格与 callout</h3>
+    <dl>
+      <dt>用户可见判断</dt>
+      <dd>按 T7 做一遍：表格每个 th/td 都有译文；callout 正文段落与列表翻译、标题保持原文。注意：只翻了一部分表格单元格 = 不合格，需记录。</dd>
+    </dl>
+    <div class="result">
+      <span class="rlabel">结果：</span>
+      <label><input type="checkbox"> 通过</label>
+      <label><input type="checkbox"> 有问题</label>
+      <span class="memo">备注：<span class="line"></span></span>
+    </div>
+  </div>
+
+  <div class="test regr" id="r6">
+    <h3 class="item-title"><span class="tid">R6</span>不再出现 <code>:has</code> 样式告警（用户侧无感知）</h3>
+    <dl>
+      <dt>用户可见判断</dt>
+      <dd>0.16 把样式表里的 <code>:has(...)</code> 选择器换成了显式类名（术语表设置行的布局不变）。这是给社区插件目录扫描用的合规修复，<b>用户侧没有任何可见变化</b>，无需操作；只需确认术语表设置页布局正常（输入框宽度铺满，不是一字一行）。</dd>
+    </dl>
+    <div class="result">
+      <span class="rlabel">结果：</span>
+      <label><input type="checkbox"> 通过</label>
+      <label><input type="checkbox"> 有问题</label>
+      <span class="memo">备注：<span class="line"></span></span>
+    </div>
+  </div>
+
+  <div class="test regr" id="r7">
+    <h3 class="item-title"><span class="tid">R7</span>短笔记仍为单请求（不被 0.16 拖慢）</h3>
+    <dl>
+      <dt>用户可见判断</dt>
+      <dd>一段 1–2 句话的短笔记，无论选区翻译、整篇副本还是阅读模式，都应很快出结果，没有额外等待或分批提示。</dd>
+    </dl>
+    <div class="result">
+      <span class="rlabel">结果：</span>
+      <label><input type="checkbox"> 通过</label>
+      <label><input type="checkbox"> 有问题</label>
+      <span class="memo">备注：<span class="line"></span></span>
+    </div>
+  </div>
+
+  <a class="backtop" href="#toc">↑ 回到目录</a>
+</section>
+
+<!-- ============================================================ -->
+<section class="sec" id="s4">
+  <h2><span class="num">4</span>长文（约 1,000 段）测试准备</h2>
+
+  <h4>方法 A：用 PowerShell 一步生成（推荐）</h4>
+  <p>在 Windows 上打开 PowerShell，运行下面这段（只在 <code>$vault</code> 根目录新建一篇测试笔记 <code>LongTest-1000.md</code>，不碰设置、插件或其他笔记）。它生成 1,000 个<b>内容各不相同</b>的英文段落（带编号，便于确认位置）。<b>执行前先把 <code>$vault</code> 改成你要用的 vault：手动测试用 <code>DualTran-Empty</code>；UJ / 自动化验收必须用独立的 <code>DualTran-Acceptance</code>，禁止在用户 <code>DualTran-Empty</code> 上执行本脚本。</b></p>
+  <pre><code>$vault = 'C:\Users\Administrator\Documents\DualTran-Empty'   # 手动测试；UJ 自动化改为 ...\Documents\DualTran-Acceptance
+$p = Join-Path $vault 'LongTest-1000.md'
+$lines = @('# Long Note 1000', '')
+0..999 | ForEach-Object {
+  $lines += "Paragraph $_ of the long-note test explains why bilingual reading stays useful when a document contains many detailed sections, tables, callouts and footnotes."
+  $lines += ''
+}
+[System.IO.File]::WriteAllText($p, ($lines -join "`n"), (New-Object System.Text.UTF8Encoding($false)))</code></pre>
+  <p class="small muted">UJ / 自动化验收时请把 <code>$vault</code> 替换为专用验收 vault（<code>C:\Users\Administrator\Documents\DualTran-Acceptance</code>，或由 <code>e2e/uj/vault-factory.mjs</code> 生成的同名 vault）；<b>不得</b>在用户 <code>DualTran-Empty</code> 执行第 4 节脚本或批量/重置操作。用完可在 Obsidian 里删除该测试笔记；它是普通笔记，不属于双链副本，不会影响 0.16 的过期检查记录。</p>
+
+  <h4>方法 B：用已有的长英文笔记</h4>
+  <p>任何几十段以上的英文笔记都可以先用 T9（取消）与 T14 的滚动检查；想验证「1,000 段」级别的性能，请用方法 A。</p>
+
+  <h4>表格 + callout 测试样本（T7 可直接复制）</h4>
+  <pre><code># Sample Note
+
+This paragraph explains how a bilingual reading view keeps the original text visible while the translation appears directly underneath each paragraph.
+
+| Term | Meaning |
+| --- | --- |
+| Vault | The folder Obsidian opens as a workspace |
+| Plugin | An add-on that extends the application |
+
+&gt; [!note] Keep the title
+&gt; Callout bodies are translated in place, while the callout title stays in the source language.
+
+Second paragraph about glossary terms, batch translation and stale translation checks.</code></pre>
+  <p class="small muted">提示：上面表格与 callout 两行以 Markdown 引用语法 <code>&gt; </code> 开头（屏幕上复制即可）；callout 的标题行是 <code>&gt; [!note] Keep the title</code>，预期标题保持原文、正文被翻译。</p>
+
+  <a class="backtop" href="#toc">↑ 回到目录</a>
+</section>
+
+<!-- ============================================================ -->
+<section class="sec" id="s5">
+  <h2><span class="num">5</span>问题记录与反馈</h2>
+
+  <div class="card">
+    <h3 class="item-title">问题记录模板（建议每条问题一段）</h3>
+    <ul>
+      <li><b>测试编号</b>：T1–T14 或 R1–R7（例如 T6 / R1）</li>
+      <li><b>版本与设置</b>：DualTran Dev 0.16.0；引擎（Google / AI 服务商 + 模型）；目标语言；界面语言</li>
+      <li><b>步骤</b>：1. …　2. …　3. …（照实际点击写）</li>
+      <li><b>预期结果</b>：本指南对应条目的「预期」原文</li>
+      <li><b>实际结果</b>：看到的提示文字、界面现象（尽量引用原文）</li>
+      <li><b>截图</b>：整窗口截图（含右上角提示与标题栏）；API Key 请打码</li>
+      <li><b>可复现性</b>：每次 / 偶发（几成）；换一篇笔记或换引擎后是否还出现</li>
+      <li><b>文件是否被改动</b>：源笔记内容/大小是否变化；是否有意外生成的副本</li>
+    </ul>
+  </div>
+
+  <div class="card">
+    <h3 class="item-title">去哪反馈</h3>
+    <ol>
+      <li><b>插件设置页最底部</b>（设置 → DualTran Dev → 反馈问题 / Report a problem）有两个按钮：
+        <ul>
+          <li><b>反馈问题</b>：打开已预填版本与系统信息的 GitHub issue（标题 <code>[Obsidian] Bug report</code>，正文含 Host / DualTran / Platform 三行诊断信息，可直接编辑）。</li>
+          <li><b>seigwen@gmail.com</b>：打开预填主题与诊断信息的邮件草稿（没有 GitHub 账号时用）。</li>
+          <li>诊断信息只包含宿主名、DualTran 版本、平台；<b>不会</b>带出 API Key、自定义端点、笔记内容、vault 名称或完整路径。</li>
+        </ul>
+      </li>
+      <li><b>GitHub 仓库</b>：<a href="https://github.com/seigwen/dualtran-obsidian/issues">https://github.com/seigwen/dualtran-obsidian/issues</a> 新建 issue（可附截图与上面模板）。</li>
+      <li><b>公司任务</b>：在本轮任务 <b>DUAA-56</b>（Paperclip 内）下回复测试结果与问题清单。</li>
+    </ol>
+    <p class="small muted">无论走哪个渠道，请附上版本号 0.16.0、引擎与目标语言，以及测试编号，方便对照复现。</p>
+  </div>
+
+  <a class="backtop" href="#toc">↑ 回到目录</a>
+</section>
+
+<!-- ============================================================ -->
+<section class="sec" id="s6">
+  <h2><span class="num">6</span>已知限制与别误判的现象</h2>
+  <div class="card">
+    <ul>
+      <li><b>移动端未在真机验证</b>：R1 移动端（0.15.0）因没有真实 Android / iOS 设备标记为 BLOCKED，未在真机验证；<b>不能用桌面或模拟器的结论替代移动端真机结论</b>。划词浮标、复制译文按钮都只在桌面端提供；浮动按钮在移动端更方便但本次未真机验证。</li>
+      <li><b>callout 标题不翻译</b>：按产品决定，只翻译 callout 的正文（段落与列表项），标题、图标、颜色保持原文。看到标题没变不是 bug。</li>
+      <li><b>Google 免费端点会限流（HTTP 429）</b>：同一 IP 高频测试会被限流；0.16 已自动退避并缩批重试，仍失败会保留原文继续后续批次。短时间反复遇到 429 <b>不是回归</b>，隔几分钟再试或切 AI 引擎。</li>
+      <li><b>「未找到命令」不代表插件没装</b>：DualTran 的设置是 Obsidian 设置窗口里的 <b>标签页</b>，不是命令；命令面板里搜不到「DualTran 设置」属正常。设置入口：<code>Ctrl+,</code> → 第三方插件分组里的 DualTran Dev 标签页（正式版名 DualTran），或主窗口 ribbon 里的「文A」图标（languages，悬停提示「DualTran：翻译」）菜单 → 设置。</li>
+      <li><b>找不到 languages 图标（功能区图标定位）</b>：它在<b>主窗口</b>最左侧竖排功能区（ribbon）里，外观像「文A」的图标（图标名 <code>languages</code>；悬停提示「DualTran：翻译」）。它<b>不保证排在首位或固定位置</b>——实际位置由 Obsidian 与已安装插件决定（本轮干净环境里它是现有 ribbon 图标的最后一项）；请按图标外形或悬停提示找。设置窗口左侧只有设置分类，没有这个图标。若整条竖栏看不到（Obsidian 1.15.1+ 新建库默认隐藏功能区）→ 设置 → 界面 → 显示功能区（Show ribbon），或命令面板运行 <b>Toggle ribbon</b>。</li>
+      <li><b>命令面板空输入只显示宿主默认/最近使用的命令</b>：<code>Ctrl+P</code> 空输入时列出的是宿主自己的默认或最近使用命令，条数与其中是否包含插件命令取决于宿主状态/历史（不同机器、不同次运行都会不同），<b>不能用固定的空输入条数判断插件是否加载</b>。输入 <code>DualTran</code> 才会按插件名过滤：在 Markdown <b>编辑视图</b>里先点一下正文让编辑器聚焦时，列出全部 10 条插件命令（见<a href="#s7">7.1 命令表</a>）；在<b>阅读视图</b>或编辑器未聚焦时，只列出 6 条不含编辑器的命令（选区×3 与整篇翻译为副本…不出现）——这不代表插件没装好。</li>
+      <li><b>中文界面首次运行的弹窗</b>：目标语言仍是默认 <code>en</code> 时，会出现「先选一下翻译方向」询问是否改成简体中文；选「稍后再说」最多再提醒 1 次。若你选了「保持英文」，翻英文笔记会看起来「没效果」——先确认目标语言。</li>
+      <li><b>API Key 存本机</b>：明文存在 vault 的 <code>.obsidian/plugins/dualtran-translate/data.json</code>；vault 若开启云同步（Obsidian Sync / iCloud），<code>data.json</code> 会一起上传。介意请用单独 Key 或自建端点。</li>
+      <li><b>目录 / 商店版本为 0.16.0，目标下一版 0.16.1（尚未发布）</b>：社区目录页 https://community.obsidian.md/plugins/dualtran-translate 当前版本 0.16.0（2026-12-21 上架）。家用电脑跑的是 0.16.0 的 dev 构建（名称显示 DualTran Dev，manifest 版本 0.16.0，commit <code>d0be235</code>，含 0.16.0 发布内容与之后并入 main 的修复）；0.16.1 发布时会同步更新本指南的版本号与 commit。行为以本指南为准。</li>
+      <li><b>阅读模式的译文是渲染出来的</b>（伪元素），不能直接选中、复制或被屏幕阅读器读取；请用段落/表格复制按钮（T8）或「整篇翻译为副本」生成可编辑文件。译文只在当前视图内存属性里，不写入笔记；关闭/还原后消失。</li>
+      <li><b>整篇翻译的部分失败</b>：少量段落失败时会照常生成文件并提示「DualTran：N 段保留原文。」；失败段落比例超过 30% 时不生成文件并提示「DualTran：失败段落过多（X/Y），未生成文件。」。重试即可。</li>
+      <li><b>评价提示</b>：成功翻译累计满 10 次后，可能会弹一次「DualTran 帮你读完过外文笔记吗？」提示（间隔 90 天，可选「不再提示」）。这是纯本地提醒，不联网、不上传数据。</li>
+      <li><b>模型目录的「奇怪」条目</b>：服务商模型下拉会列出 models.dev 为该服务商登记的全部模型（含 embedding / vision 等）；这是有意的，可用「自定义…」手填任意模型 id。</li>
+      <li><b>译文样式 / 浮动按钮</b>：设置默认译文样式为「左侧强调线」，浮动按钮默认开；如界面变化与预期不符，先确认这些开关没被改过。</li>
+    </ul>
+  </div>
+  <a class="backtop" href="#toc">↑ 回到目录</a>
+</section>
+
+<!-- ============================================================ -->
+<section class="sec" id="s7">
+  <h2><span class="num">7</span>附录：命令表 / 设置表 / 链接</h2>
+
+  <h4>7.1 十个命令对照表（0.16.0）</h4>
+  <table>
+    <thead>
+      <tr><th style="width:4%">#</th><th style="width:26%">中文界面命令名</th><th style="width:30%">英文界面命令名</th><th>作用</th></tr>
+    </thead>
+    <tbody>
+      <tr><td>1</td><td>翻译选区（插入到下方）</td><td>Translate selection (insert below)</td><td>选中文本的译文插在原文下方（对照，推荐）</td></tr>
+      <tr><td>2</td><td>翻译选区（替换原文）</td><td>Translate selection (replace)</td><td>选区直接替换为译文</td></tr>
+      <tr><td>3</td><td>翻译选中并查看</td><td>Translate selection (view only)</td><td>弹窗查看译文，不改文档</td></tr>
+      <tr><td>4</td><td>整篇翻译为副本…</td><td>Translate note to a copy…</td><td>整篇生成安全副本：上下对照 / 仅译文 / 并排分屏</td></tr>
+      <tr><td>5</td><td>阅读模式：翻译本篇</td><td>Translate this note (reading view)</td><td>阅读视图逐段译文（含表格、callout），不改文件</td></tr>
+      <tr><td>6</td><td>阅读模式：还原本篇</td><td>Restore original (reading view)</td><td>移除阅读视图里的全部译文，恢复原文显示</td></tr>
+      <tr><td>7</td><td>批量翻译文件夹…</td><td>Translate folder…</td><td>批量翻译文件夹：最多 20 篇、费用预估、跳过已有、失败隔离、可续跑</td></tr>
+      <tr><td>8</td><td>继续上次批量</td><td>Resume last batch</td><td>继续 <code>DualTran/batch-state.json</code> 中未完成的批量</td></tr>
+      <tr><td>9</td><td>检查术语一致性</td><td>Check glossary consistency</td><td>扫描当前 <code>.bilingual.md</code> 副本，列出未按术语表翻译的段落（不改文件）</td></tr>
+      <tr><td>10</td><td>检查译文过期</td><td>Check stale translations</td><td>列出因源笔记修改而过期（或输出缺失）的译文副本（不改文件）</td></tr>
+    </tbody>
+  </table>
+  <p class="small muted">命令 id 前缀均为 <code>dualtran-translate:</code>（如 <code>dualtran-translate:translate-note</code>）；命令名随插件界面语言变化；插件不默认占用快捷键（可在 Obsidian 设置 → 快捷键里自行绑定，例如把「翻译选区（插入到下方）」绑到 <code>Ctrl+Shift+T</code>）。</p>
+
+  <h4>7.2 关键设置项表（默认值）</h4>
+  <table>
+    <thead>
+      <tr><th style="width:30%">设置项（中 / 英）</th><th style="width:18%">默认</th><th>说明</th></tr>
+    </thead>
+    <tbody>
+      <tr><td>界面语言 / Interface language</td><td>跟随 Obsidian</td><td>38 种界面语言可选；只影响插件文案与命令名</td></tr>
+      <tr><td>引擎 / Engine</td><td>Google</td><td>Google 免费零配置；AI（BYOK）用你自己的密钥</td></tr>
+      <tr><td>源语言 / Source language</td><td>auto</td><td>填语言代码或 <code>auto</code> 自动识别</td></tr>
+      <tr><td>目标语言 / Target language</td><td>en</td><td>翻成简体中文选 <code>zh-CN</code></td></tr>
+      <tr><td>AI 服务商 / AI provider</td><td>（空）</td><td>内置服务商 + models.dev 目录；首次需先选</td></tr>
+      <tr><td>AI API Key / AI API key</td><td>（空）</td><td>仅存本机（data.json）</td></tr>
+      <tr><td>AI 模型 / AI model</td><td>（空）</td><td>目录模型 +「自定义…」</td></tr>
+      <tr><td>AI 推理强度 / AI reasoning effort</td><td>最低（默认）</td><td>「服务商默认」不下发参数；仅支持的模型出现多档</td></tr>
+      <tr><td>AI base URL（可选）</td><td>服务商端点</td><td>留空用默认端点；你填的值不会被覆盖</td></tr>
+      <tr><td>译文样式 / Translation style</td><td>左侧强调线</td><td>引用块 / 弱化 / 虚线下划线可选</td></tr>
+      <tr><td>浮动按钮 / Floating button</td><td>开</td><td>阅读视图右下角翻译按钮</td></tr>
+      <tr><td>复制译文按钮 / Copy translation button</td><td>开</td><td>悬停已翻译段落/表格显示复制按钮；仅桌面端</td></tr>
+      <tr><td>划词浮标 / Selection bubble</td><td>关</td><td>阅读视图选中文字后显示小按钮；仅桌面端</td></tr>
+      <tr><td>默认输出 / Default output</td><td>上下对照</td><td>「整篇翻译为副本…」的默认输出方式</td></tr>
+      <tr><td>翻译文件名 / Translate file name</td><td>开</td><td>用译文一级标题作为输出文件名（非法字符替换为 <code>-</code>）</td></tr>
+      <tr><td>添加原文回链 / Add source backlink</td><td>开</td><td>在 frontmatter 之后插入 <code>&gt; 原文：[[源笔记|源笔记]]</code></td></tr>
+      <tr><td>译文目录 / Translation folder</td><td>与原文同目录</td><td>或源笔记目录下的 <code>译文/</code> 子目录（只影响新输出）</td></tr>
+      <tr><td>每批篇数 / Notes per batch</td><td>20</td><td>范围 1–20</td></tr>
+      <tr><td>并行篇数 / Parallel notes</td><td>2</td><td>范围 1–3</td></tr>
+      <tr><td>跳过已有译文 / Skip existing translations</td><td>开</td><td>输出已存在时跳过，永不覆盖</td></tr>
+      <tr><td>术语表 / Glossary</td><td>空</td><td>每行 <code>原文=译文</code>；导入/导出 <code>DualTran/glossary.txt</code></td></tr>
+    </tbody>
+  </table>
+
+  <h4>7.3 链接</h4>
+  <ul>
+    <li>插件仓库（README，含中英文用法与对比）：<a href="https://github.com/seigwen/dualtran-obsidian">https://github.com/seigwen/dualtran-obsidian</a></li>
+    <li>0.16.0 Release：<a href="https://github.com/seigwen/dualtran-obsidian/releases/tag/0.16.0">https://github.com/seigwen/dualtran-obsidian/releases/tag/0.16.0</a></li>
+    <li>Obsidian 社区目录页：<a href="https://community.obsidian.md/plugins/dualtran-translate">https://community.obsidian.md/plugins/dualtran-translate</a></li>
+    <li>问题反馈（GitHub Issues）：<a href="https://github.com/seigwen/dualtran-obsidian/issues">https://github.com/seigwen/dualtran-obsidian/issues</a></li>
+    <li>反馈邮箱：<a href="mailto:seigwen@gmail.com">seigwen@gmail.com</a></li>
+    <li>浏览器扩展（同引擎）：<a href="https://github.com/seigwen/DualTran-extension">https://github.com/seigwen/DualTran-extension</a></li>
+  </ul>
+  <p class="small muted">页内链接可直接跳转；外部链接需要联网，本指南文件本身离线可读、无外部资源依赖。</p>
+
+  <a class="backtop" href="#toc">↑ 回到目录</a>
+</section>
+
+<footer class="foot">
+  <p><b>核对来源（2026-12-28，dualtran-obsidian 仓库 0.16.0，origin/main commit d0be235）</b>：<code>README.md</code>、<code>manifest.json</code>、<code>package.json</code>、<code>feedback.json</code>、<code>src/i18n.ts</code> / <code>src/i18n.generated.ts</code> 与 <code>locales/zh_CN/messages.json</code>、<code>locales/en/messages.json</code>、<code>src/settings.ts</code>、<code>src/main.ts</code>（命令注册、设置页、ribbon 菜单、反馈行）、<code>src/noteOutput.ts</code>、<code>src/readingMode.ts</code>、<code>src/review.ts</code>、<code>src/ui/noteModal.ts</code> / <code>firstRunModal.ts</code>、<code>src/feedback.ts</code>；发布记录 <code>159-obsidian-v0.16.0-release-record.md</code>；家用节点状态 <code>164-obsidian-home-node-dev-auto-install.md</code>。</p>
+  <p>本文件为单文件离线 HTML：内联 CSS、无外部字体/脚本/图片/网络请求。可直接用 Windows 上的 Chrome / Edge 双击打开，也可打印为 A4 手动测试清单。</p>
+</footer>
+
+</div>
+</body>
+</html>
