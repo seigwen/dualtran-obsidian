@@ -16,43 +16,56 @@ import { execFileSync } from "node:child_process";
 import { fileURLToPath } from "node:url";
 import { buildGoogleReply } from "./mitm-proxy-lib.mjs";
 
-const HERE = path.dirname(fileURLToPath(import.meta.url));
+const HERE = (() => {
+  try {
+    return path.dirname(fileURLToPath(import.meta.url));
+  } catch {
+    // Bundled to CommonJS for the home node: the cert is injected via
+    // globalThis.__UJ_MITM_CERT__, so the on-disk cache dir is unused there.
+    return process.cwd();
+  }
+})();
 const CACHE = path.join(HERE, "..", ".cache");
 const HOST = "translate.googleapis.com";
 
 function ensureCert() {
+  // The bundled home-node runner embeds a pre-generated certificate pair (the
+  // Windows node has no openssl CLI to mint one on the fly).
+  const injected = globalThis.__UJ_MITM_CERT__;
+  if (injected && injected.key && injected.cert) return { key: injected.key, cert: injected.cert };
   fs.mkdirSync(CACHE, { recursive: true });
   const key = path.join(CACHE, "mitm-key.pem");
   const cert = path.join(CACHE, "mitm-cert.pem");
-  if (fs.existsSync(key) && fs.existsSync(cert)) return { key, cert };
-  execFileSync(
-    "openssl",
-    [
-      "req",
-      "-x509",
-      "-newkey",
-      "rsa:2048",
-      "-nodes",
-      "-keyout",
-      key,
-      "-out",
-      cert,
-      "-days",
-      "2",
-      "-subj",
-      `/CN=${HOST}`,
-      "-addext",
-      `subjectAltName=DNS:${HOST}`,
-    ],
-    { stdio: "ignore" }
-  );
-  return { key, cert };
+  if (!fs.existsSync(key) || !fs.existsSync(cert)) {
+    execFileSync(
+      "openssl",
+      [
+        "req",
+        "-x509",
+        "-newkey",
+        "rsa:2048",
+        "-nodes",
+        "-keyout",
+        key,
+        "-out",
+        cert,
+        "-days",
+        "2",
+        "-subj",
+        `/CN=${HOST}`,
+        "-addext",
+        `subjectAltName=DNS:${HOST}`,
+      ],
+      { stdio: "ignore" }
+    );
+  }
+  return { key: fs.readFileSync(key, "utf8"), cert: fs.readFileSync(cert, "utf8") };
 }
 
 
 export async function startMitmProxy() {
   const { key, cert } = ensureCert();
-  const secureContext = tls.createSecureContext({ key: fs.readFileSync(key), cert: fs.readFileSync(cert) });
+  const secureContext = tls.createSecureContext({ key, cert });
   const seen = [];
   const log = [];
   let behavior = {
