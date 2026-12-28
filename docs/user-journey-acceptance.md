@@ -118,7 +118,9 @@ override any of them; env `UJ_SCENARIOS`, `UJ_VAULT_ROOT`, `UJ_BUILD_DIR`,
   runner keeps the newest 3 `run-*` roots.
 - build artifacts: `C:/DualTran-node/incoming/duaa111-uj-build`
 - CDP port: `9225`
-- default scenarios: the smoke set (`J0 J2 J1 T1 T3 T5 T6 T7 T13`)
+- default scenarios: every `smoke: true` scenario in `e2e/uj/scenarios.mjs`
+  (`J0 J2 J1 T1 T3 T5 T6 T7 T10 T13` as of DUAA-116; `UJ_SCENARIOS` or the
+  config file overrides the list)
 
 The runner launches Obsidian through `DualTranSessionAgent.exe --client
 "LAUNCH …"`, drives it over CDP with `playwright-core` (already installed in

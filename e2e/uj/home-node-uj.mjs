@@ -37,7 +37,8 @@ const DEFAULTS = {
   vaultRoot: "C:/DualTran-node/test/uj-acceptance",
   buildDir: "C:/DualTran-node/incoming/duaa111-uj-build",
   port: 9225,
-  scenarios: ["J0", "J2", "J1", "T1", "T3", "T5", "T6", "T7", "T13"],
+  // null → every `smoke: true` scenario in e2e/uj/scenarios.mjs
+  scenarios: null,
   longParagraphs: 1000,
 };
 
@@ -433,7 +434,11 @@ async function launchObsidian({ config, vaultPath, proxyUrl, expectPlugin, keepF
 
 async function main() {
   const config = readConfig();
-  const selected = selectScenarios({ only: config.scenarios.join(",") });
+  // No explicit scenario list → the smoke set from scenarios.mjs (single source
+  // of truth; T10 became smoke with the DUAA-116 guide drift fixes).
+  const selected = config.scenarios && config.scenarios.length
+    ? selectScenarios({ only: config.scenarios.join(",") })
+    : selectScenarios({ smoke: true });
   if (selected.length === 0) {
     console.error("[uj-home] no scenario selected");
     process.exit(2);
