@@ -41,14 +41,14 @@ guide, see what happens"** from a clean install. UJ automates that second view.
 | Journey | Guide | Automated scenario (e2e/uj) | Key assertions |
 |---|---|---|---|
 | J0 全新安装 | guide §2 | `J0` (phase A+B) | clean vault has no plugin/data/cache; Restricted Mode button exists → leaving it succeeds; plugin loads on 2nd boot; defaults (`engine=google`, `target=en`, `aiProvider=""`, `aiModel=""`, `aiBaseUrl=""`, `reasoning=__lowest__`); zh host shows the first-run modal with exact title/body/3 buttons; choosing 稍后 creates `data.json` with `firstRunSkips=1`; empty AI state (disabled placeholder option, enabled picker, model/reasoning disabled, `https://` placeholder, `settingReasoningDescNone`); a real setting change persists. |
-| J1 入口可发现性 | guide §1/§7.1 | `J1` | ribbon icon exists, is visible, has an SVG; ribbon menu lists the exact 8 items in order and its 设置 opens the DualTran settings pane; palette with editor open returns all 10 commands; palette in reading view returns exactly the 6 non-editor commands; no `DualTran: settings` command; exactly 10 `dualtran-translate:*` commands registered. |
+| J1 入口可发现性 | guide §1/§7.1 | `J1` | ribbon icon exists, is visible, has an SVG with the `languages` glyph, and its position is recorded as host-defined (the guide no longer promises 最上方); ribbon menu lists the exact default 8 items in order per `openRibbonMenu()` (+ `阅读模式：还原本篇` while a reading translation is active, + `继续上次批量` when a batch state exists) and its 设置 opens the DualTran settings pane; palette with the editor focused returns all 10 commands; palette in reading view returns exactly the 6 non-editor commands; the empty-input palette is recorded (host-state dependent — never a fixed count); no `DualTran: settings` command; exactly 10 `dualtran-translate:*` commands registered. |
 | J2 设置与语言 | guide §7.2 | `J2` / `T13` | all 21 guide setting labels present; defaults (engine/source/target/UI language); provider list = disabled placeholder + one alphabetical list (no divider) + `自定义…` last; choosing a provider enables model/reasoning and autofills endpoint; custom model row appears for 自定义…; a user-typed base URL survives provider switches; UI language switch changes labels + command names and restores; `data.json` persisted; no `cache.json` from settings only. |
 | J3–J8 (T1–T6) | guide T1–T6 | `T1`–`T6` | T1/T2 insert-below/replace exact editor text; T3 read-only modal + copy + no file change; T4 selection bubble (aria/title, panel copy/close, source unchanged, request sent); T5 whole-note 3 modes, ` (2)` numbering, frontmatter backlink, source unchanged; T6 reading translate/restore, second run cache hit with 0 requests, wrong-mode negative. |
-| J9–J12 (T7–T10) | guide T7–T10 | `T7`–`T10` | T7 every table cell translated + callout body translated, callout title stays source; T8 paragraph + table copy buttons (exact Markdown readback, 0 requests), toggle hides/shows; T9 cancel reading + whole-note → cancel notice, no follow-up requests, no file written, restore 0 residue; T10 batch folder, skip-existing second run, resume negative. |
+| J9–J12 (T7–T10) | guide T7–T10 | `T7`–`T10` | T7 every table cell translated + callout body translated, callout title stays source; T8 paragraph + table copy buttons (exact Markdown readback, 0 requests), toggle hides/shows; T9 cancel reading + whole-note → cancel notice, no follow-up requests, no file written, restore 0 residue; T10 batch folder, skip-existing second run, resume negative, and the pre-disabled empty (`共 0 篇 · 0 字符 · 费用未知`) / over-limit (`找到 21 篇，本次上限 20 篇；请分批。`) states: 开始翻译 disabled, clicking it produces no notice and no file. |
 | J13–J15 (T11–T13) | guide T11–T13 | `T11`–`T13` | T11 glossary protection/export/import + consistency check read-only; T12 stale notice + `check-stale-translations`; T13 provider/model dropdowns, test connection against the local AI mock, persistence. |
 | J5/T14 长文 | guide T14 | `T14` | 1,000-paragraph reading translation, first screen + scroll to bottom, restore leaves 0 attributes, source unchanged. |
 | J16 失败与降级 | guide 负向检查 | `J16` | all-failed 429 is loud (`HTTP 429` error notice), no 「已翻译 0 段」 success notice, map empty, `fallbacksBlocked`, no per-block fallback requests, no cache entries, restore leaves 0 residue, source unchanged. |
-| J17 发布物与版本 | guide 标题/§7.1 | `scripts/check-guide-drift.mjs` + release record | guide version == `manifest.json` == `package.json`; command table ↔ `registerCommands()` ↔ locale names; declared command count == registered count; settings labels ↔ locale; ribbon tooltip/menu label; first-run copy; release assets sha256 == tag build (manual, QA release record). |
+| J17 发布物与版本 | guide 标题/§7.1 | `scripts/check-guide-drift.mjs` + release record | guide version == `manifest.json` == `package.json`; provenance date/version/commit matches the header badge and manifest; command table ↔ `registerCommands()` ↔ locale names; declared command count == registered count; palette counts by host state (editor-focused 10 / reading 6); ribbon position is host-defined + ribbon menu contract ↔ `openRibbonMenu()`; settings labels ↔ locale; ribbon tooltip/menu label; first-run copy; T10 empty/over-limit inline copy + pre-disabled Start; §4 `$vault` path mapped to `DualTran-Acceptance` (never `DualTran-Empty`); release assets sha256 == tag build (manual, QA release record). |
 
 `J0`, `J1`, `J2` and `J17` (drift) are blocking: any failure blocks the release
 candidate. All other scenarios must pass or carry a recorded failure with
@@ -132,9 +132,16 @@ node scripts/check-guide-drift.mjs --json
 ```
 
 Exit 0 = guide matches `manifest.json`/`package.json` version, plugin id,
-command table (↔ `registerCommands()` ↔ `locales/zh_CN` + `locales/en` names),
-declared command counts, settings labels, ribbon tooltip/menu label and
-first-run copy. Any mismatch prints `FAIL …` and exits 1. The check is part of
+verification provenance (header 核对 date == footer 核对来源 date, footer
+version == manifest, pre-UJ commit `6f737f9` gone), command table
+(↔ `registerCommands()` ↔ `locales/zh_CN` + `locales/en` names), declared
+command counts, palette counts by host state (editor-focused 10 / reading 6;
+empty input is host-state dependent, never a fixed count), settings labels,
+ribbon tooltip/menu label, ribbon position wording (host-defined, not
+最上方) and the ribbon menu contract ↔ `openRibbonMenu()`, first-run copy,
+T10 empty/over-limit inline copy + pre-disabled Start (↔ `batchModal.ts` and
+locale templates), and §4 `$vault` / `DualTran-Acceptance` vault mapping.
+Any mismatch prints `FAIL …` and exits 1. The check is part of
 `npm run verify`, so CI fails on drift. A guide that cannot be parsed (missing
 section) also fails — silently skipping checks is the failure mode this script
 exists to prevent.

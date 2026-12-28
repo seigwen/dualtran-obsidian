@@ -12,8 +12,13 @@
  *                         plus locales/zh_CN and locales/en command names
  *   - settings table    → locales/zh_CN and locales/en setting labels
  *   - menu entry        → ribbon tooltip and ribbon menu settings label
+ *   - ribbon menu       → openRibbonMenu() items/order/conditions + host-defined position
+ *   - command palette   → counts by host state (editor-focused vs reading view)
+ *   - T10 batch dialog  → empty/over-limit inline copy + pre-disabled Start
+ *   - guide §4 script   → $vault variable, DualTran-Acceptance mapping, DualTran-Empty ban
  *   - first-run modal   → locale title / body / three button labels
  *   - declared command count ("10 条插件命令") must equal the table and code
+ *   - verification provenance (header/footer date, footer version/commit)
  *
  * Any mismatch is drift: exit 1 with one `FAIL ...` line per problem.
  *
@@ -22,7 +27,7 @@
  *
  * Default guide: docs/guides/165-obsidian-user-guide-0.16.html (a byte-identical
  * copy of /root/DualTran-manage/165-obsidian-user-guide-0.16.html, sha256
- * 2e72e465840e987ef05ef645f3411247977b09ae6e2b5608c3a777d3d1f2fb43).
+ * 46bf6391c3559a273079669b15e48d4955fbca5921d074b4ad6d6d736ad52151).
  */
 import fs from "node:fs";
 import path from "node:path";
@@ -142,8 +147,19 @@ export function parseGuide(html) {
   }
   if (/十个命令/.test(text)) declaredCounts.push(10);
 
+  const ribbonMenuContractRaw = sectionBetween(String(html), '<p id="ribbon-menu-contract">', "</p>");
+  const ribbonMenuContract = ribbonMenuContractRaw ? stripTags(ribbonMenuContractRaw) : "";
+  const t10Raw = sectionBetween(String(html), '<div class="test" id="t10">', "<!-- T11 -->");
+  const t10Text = t10Raw ? stripTags(t10Raw) : "";
+
+  const editorCountMatch = /编辑视图[^。\n]*?全部\s*(\d+)\s*条(?:插件)?命令/.exec(text);
+  const readingCountMatch = /阅读视图[^。\n]*?只列出\s*(\d+)\s*条/.exec(text);
+  const badgeDateMatch = /(\d{4}-\d{2}-\d{2})\s*核对/.exec(text);
+  const footerSourceMatch = /核对来源（(\d{4}-\d{2}-\d{2})，dualtran-obsidian 仓库 (\d+\.\d+\.\d+)，[^）]*commit\s+([0-9a-f]{7,40})）/.exec(text);
+
   return {
     title,
+    plainText: text,
     versions: [...versions],
     pluginIds: [...pluginIds],
     commands: commandRows,
@@ -155,21 +171,59 @@ export function parseGuide(html) {
         ? { title: firstRunTitleMatch[1], body: firstRunBodyMatch[1], buttons: firstRunButtons }
         : null,
     declaredCommandCounts: [...new Set(declaredCounts)],
+    ribbonMenuContract,
+    t10Text,
+    paletteCounts: {
+      editor: editorCountMatch ? Number(editorCountMatch[1]) : null,
+      reading: readingCountMatch ? Number(readingCountMatch[1]) : null,
+    },
+    verification: {
+      badgeDate: badgeDateMatch ? badgeDateMatch[1] : null,
+      footerDate: footerSourceMatch ? footerSourceMatch[1] : null,
+      footerVersion: footerSourceMatch ? footerSourceMatch[2] : null,
+      footerCommit: footerSourceMatch ? footerSourceMatch[3] : null,
+    },
   };
 }
 
-/** Parse the command ids + locale keys registered in registerCommands(). */
+/** Parse the command ids, locale keys and callback kind in registerCommands(). */
 export function parseRegisteredCommands(mainTs) {
   const start = mainTs.indexOf("registerCommands(): void");
   if (start === -1) throw new Error("src/main.ts has no registerCommands(): void");
   const end = mainTs.indexOf("for (const command of commands)", start);
   const block = mainTs.slice(start, end === -1 ? start + 8000 : end);
   const commands = [];
-  const re = /\{\s*id:\s*"([^"]+)",\s*name:\s*this\.t\("([^"]+)"\)/g;
+  const re = /\{\s*id:\s*"([^"]+)",\s*name:\s*this\.t\("([^"]+)"\),[\s\S]*?(editorCallback|callback):/g;
   let m;
-  while ((m = re.exec(block))) commands.push({ id: m[1], localeKey: m[2] });
+  while ((m = re.exec(block))) commands.push({ id: m[1], localeKey: m[2], kind: m[3] });
   if (commands.length === 0) throw new Error("registerCommands() parse found no commands");
   return commands;
+}
+
+/**
+ * Parse the items in openRibbonMenu(), in order, with the condition that hides
+ * each context-dependent item. `settingsMenu` is the last item.
+ */
+export function parseRibbonMenu(mainTs) {
+  const start = mainTs.indexOf("private openRibbonMenu(");
+  if (start === -1) throw new Error("src/main.ts has no openRibbonMenu()");
+  const end = mainTs.indexOf("menu.showAtMouseEvent", start);
+  const block = mainTs.slice(start, end === -1 ? start + 4000 : end);
+  const items = [];
+  let condition = null;
+  for (const line of block.split("\n")) {
+    const ifMatch = /if \((this\.readingView\.isActive|this\.batchState)\) \{/.exec(line);
+    if (ifMatch) condition = ifMatch[1] === "this.readingView.isActive" ? "readingActive" : "hasBatchState";
+    const title = /setTitle\(this\.t\("([^"]+)"\)\)/.exec(line);
+    if (title) {
+      items.push({ localeKey: title[1], condition });
+      condition = null;
+    } else if (condition && /^\s*\}\s*$/.test(line)) {
+      condition = null;
+    }
+  }
+  if (items.length === 0) throw new Error("openRibbonMenu() parse found no items");
+  return items;
 }
 
 function loadLocale(repo, code) {
@@ -219,6 +273,29 @@ export function checkGuideDrift({ guidePath = DEFAULT_GUIDE, repo = DEFAULT_REPO
   if (guide.versions.length > 1) fail(`guide has conflicting versions: ${guide.versions.join(", ")}`);
   if (problems.length === 0) pass(`version ${manifest.version} matches manifest.json, package.json and guide`);
 
+  // 1b. Verification provenance: header date == footer date, footer version ==
+  // manifest, footer names a commit, and the pre-UJ home-node commit is gone.
+  const verifyProblemsBefore = problems.length;
+  const verify = guide.verification;
+  if (!verify.badgeDate) fail("guide header has no 核对 date badge");
+  if (!verify.footerDate || !verify.footerVersion || !verify.footerCommit) {
+    fail("guide footer has no 核对来源（date，version，commit）provenance line");
+  }
+  if (verify.badgeDate && verify.footerDate && verify.badgeDate !== verify.footerDate) {
+    fail(`guide header 核对 date ${verify.badgeDate} != footer 核对来源 date ${verify.footerDate}`);
+  }
+  if (verify.footerVersion && verify.footerVersion !== manifest.version) {
+    fail(`guide footer 核对来源 version ${verify.footerVersion} != manifest.json version ${manifest.version}`);
+  }
+  if (/6f737f9/.test(guide.plainText)) {
+    fail("guide still cites the pre-UJ home-node commit 6f737f9");
+  }
+  if (problems.length === verifyProblemsBefore) {
+    pass(
+      `guide provenance ${verify.footerDate} / 仓库 ${verify.footerVersion} / commit ${verify.footerCommit} matches manifest and the header badge`
+    );
+  }
+
   // 2. Plugin id
   for (const id of guide.pluginIds) {
     if (id !== manifest.id) fail(`guide plugin id ${id} != manifest.json id ${manifest.id}`);
@@ -263,6 +340,35 @@ export function checkGuideDrift({ guidePath = DEFAULT_GUIDE, repo = DEFAULT_REPO
   }
   pass(`${registered.length} commands: registerCommands ids ↔ locale names ↔ guide table`);
 
+  // 3b. Command palette counts depend on host state (editor focus vs reading view).
+  const paletteProblemsBefore = problems.length;
+  const editorCount = registered.filter((command) => command.kind === "editorCallback").length;
+  const nonEditorCount = registered.filter((command) => command.kind === "callback").length;
+  if (editorCount + nonEditorCount !== registered.length) {
+    fail(`registerCommands() has commands without editorCallback/callback: ${JSON.stringify(registered.filter((c) => !c.kind))}`);
+  }
+  if (guide.paletteCounts.editor === null) {
+    fail("guide does not state the editor-focused DualTran palette count (编辑视图…全部 N 条命令)");
+  } else if (guide.paletteCounts.editor !== registered.length) {
+    fail(`guide says ${guide.paletteCounts.editor} commands with the editor focused but registerCommands() registers ${registered.length}`);
+  }
+  if (guide.paletteCounts.reading === null) {
+    fail("guide does not state the reading-view DualTran palette count (阅读视图…只列出 N 条)");
+  } else if (guide.paletteCounts.reading !== nonEditorCount) {
+    fail(`guide says ${guide.paletteCounts.reading} commands in reading view but ${nonEditorCount} are non-editor commands`);
+  }
+  if (/实测\s*13\s*条|其中\s*3\s*条是\s*DualTran/.test(guide.plainText)) {
+    fail("guide still records the historical fixed empty-palette count (13 total / 3 DualTran)");
+  }
+  if (!/空输入[^。\n]{0,100}(宿主|最近|历史)/.test(guide.plainText)) {
+    fail("guide must describe the empty command palette as host-state dependent, not a fixed count");
+  }
+  if (problems.length === paletteProblemsBefore) {
+    pass(
+      `palette counts by state: editor-focused ${guide.paletteCounts.editor}/${registered.length}, reading ${guide.paletteCounts.reading}/${nonEditorCount}`
+    );
+  }
+
   // 4. Settings labels ↔ locale values
   let settingsChecked = 0;
   for (const row of guide.settings) {
@@ -297,6 +403,62 @@ export function checkGuideDrift({ guidePath = DEFAULT_GUIDE, repo = DEFAULT_REPO
   }
   if (guide.ribbonTooltips.length && guide.settingsMenu) pass("ribbon tooltip and menu settings label match zh_CN");
 
+  // 5b. Ribbon position is host-defined, and the ribbon menu is a key-entry
+  // menu (context-dependent), not a mirror of all registered commands.
+  const ribbonProblemsBefore = problems.length;
+  if (/(功能区|ribbon)[^。；\n]{0,24}最上方|最上方[^。；\n]{0,24}(功能区|ribbon|languages|文A)/.test(guide.plainText)) {
+    fail("guide still says the languages ribbon icon is 最上方 (topmost); Obsidian does not guarantee a fixed position");
+  }
+  if (!/不保证|不固定|不承诺|取决于/.test(guide.plainText)) {
+    fail("guide must say the ribbon icon position is host-defined / not fixed");
+  }
+  if (!/显示功能区|Toggle ribbon/.test(guide.plainText)) {
+    fail("guide does not document how to show a hidden ribbon");
+  }
+  if (!/languages/.test(guide.plainText) || !/文A/.test(guide.plainText)) {
+    fail("guide does not identify the ribbon icon by 「文A」 glyph and languages icon name");
+  }
+  const ribbonMenu = parseRibbonMenu(mainTs);
+  const defaultMenu = ribbonMenu.filter((item) => !item.condition);
+  const conditionalMenu = ribbonMenu.filter((item) => item.condition);
+  if (!guide.ribbonMenuContract) {
+    fail("guide has no ribbon menu contract paragraph (#ribbon-menu-contract)");
+  } else {
+    let cursor = -1;
+    for (const item of defaultMenu) {
+      const label = zh[item.localeKey];
+      if (!label) {
+        fail(`ribbon menu item ${item.localeKey} has no zh_CN label`);
+        continue;
+      }
+      const index = guide.ribbonMenuContract.indexOf(label, cursor + 1);
+      if (index === -1) {
+        fail(`guide ribbon menu contract is missing/unordered item "${label}" (${item.localeKey})`);
+      } else {
+        cursor = index;
+      }
+    }
+    for (const item of conditionalMenu) {
+      const label = zh[item.localeKey];
+      if (!label || !guide.ribbonMenuContract.includes(label)) {
+        fail(`guide ribbon menu contract is missing contextual item "${label}" (${item.localeKey})`);
+        continue;
+      }
+      if (item.condition === "readingActive" && !/阅读[^。]{0,40}(激活|多出|出现)/.test(guide.ribbonMenuContract)) {
+        fail(`guide ribbon menu contract does not explain when "${label}" appears`);
+      }
+      if (item.condition === "hasBatchState" && !/未完成批量|batch-state\.json/.test(guide.ribbonMenuContract)) {
+        fail(`guide ribbon menu contract does not explain when "${label}" appears`);
+      }
+    }
+    if (!/翻译选区（替换原文）[^。]*只在命令面板|只在命令面板[^。]*翻译选区（替换原文）/.test(guide.ribbonMenuContract)) {
+      fail("guide ribbon menu contract must state that 翻译选区（替换原文） is command-palette only");
+    }
+  }
+  if (problems.length === ribbonProblemsBefore) {
+    pass("ribbon position wording and ribbon menu contract match openRibbonMenu() and the host contract");
+  }
+
   // 6. First-run modal copy
   if (!guide.firstRun) {
     fail("guide first-run modal copy (title/body/buttons) not found");
@@ -314,6 +476,79 @@ export function checkGuideDrift({ guidePath = DEFAULT_GUIDE, repo = DEFAULT_REPO
       );
     }
     pass("first-run modal title/body/buttons match zh_CN locale");
+  }
+
+  // 7. T10 empty/over-limit feedback is the pre-disabled inline state, not a
+  // post-Start notice. The copy comes from the shipped locale templates.
+  const t10ProblemsBefore = problems.length;
+  const batchModalTs = fs.readFileSync(path.join(repo, "src", "ui", "batchModal.ts"), "utf8");
+  const emptyInline = zh.batchEstimate
+    .replace("$COUNT$", "0")
+    .replace("$CHARS$", "0")
+    .replace("$COST$", zh.costUnknown);
+  const overInline = zh.batchOverLimit.replace("$COUNT$", "21").replace("$LIMIT$", "20");
+  if (!guide.t10Text) {
+    fail("guide has no T10 section");
+  } else {
+    if (!guide.t10Text.includes(emptyInline)) {
+      fail(`guide T10 does not show the empty-folder inline copy "${emptyInline}"`);
+    }
+    if (!guide.t10Text.includes(zh.costFree)) {
+      fail(`guide T10 does not document the Google free variant (${zh.costFree}) of the empty-folder estimate`);
+    }
+    if (!guide.t10Text.includes(overInline)) {
+      fail(`guide T10 does not show the over-limit inline copy "${overInline}"`);
+    }
+    if (!/禁用/.test(guide.t10Text)) {
+      fail("guide T10 does not say 开始翻译 is disabled for empty/over-limit folders");
+    }
+    if (!/不产生(任何)?通知|无通知|没有通知|不会(弹出|产生)?通知/.test(guide.t10Text)) {
+      fail("guide T10 does not say the disabled 开始翻译 produces no notice");
+    }
+    if (
+      guide.t10Text.includes(zh.noticeBatchEmpty) ||
+      guide.t10Text.includes("这个文件夹里没有 Markdown 笔记") ||
+      guide.t10Text.includes("这个文件夹超过")
+    ) {
+      fail("guide T10 still describes the old post-Start empty/over-limit notices");
+    }
+  }
+  if (!batchModalTs.includes("preview.overLimit") || !batchModalTs.includes("preview.count === 0")) {
+    fail("BatchTranslateModal no longer pre-disables Start for empty/over-limit folders; update the guide + drift check");
+  }
+  if (problems.length === t10ProblemsBefore) {
+    pass("T10 empty/over-limit inline copy, disabled Start and no-notice wording match locale + batchModal.ts");
+  }
+
+  // 8. The guide's long-note script uses a $vault variable and the UJ docs map
+  // it to DualTran-Acceptance; DualTran-Empty is never a UJ target.
+  const ujPathProblemsBefore = problems.length;
+  if (!/\$vault\s*=/.test(guide.plainText) || !/Join-Path\s+\$vault/.test(guide.plainText)) {
+    fail("guide §4 must extract the vault path into $vault and build LongTest-1000.md from it");
+  }
+  if (guide.plainText.includes("DualTran-Empty\\LongTest-1000.md")) {
+    fail("guide §4 still hard-codes DualTran-Empty\\LongTest-1000.md");
+  }
+  if (!/DualTran-Acceptance/.test(guide.plainText)) {
+    fail("guide does not mention the DualTran-Acceptance vault used by UJ automation");
+  }
+  if (!/禁止|不得|切勿/.test(guide.plainText)) {
+    fail("guide does not forbid running long-note/batch steps against the user's DualTran-Empty");
+  }
+  const ujDocPath = path.join(repo, "docs", "user-journey-acceptance.md");
+  if (!fs.existsSync(ujDocPath)) {
+    fail("docs/user-journey-acceptance.md is missing");
+  } else {
+    const ujDoc = fs.readFileSync(ujDocPath, "utf8");
+    if (!/DualTran-Acceptance/.test(ujDoc) || !/DualTran-Empty/.test(ujDoc)) {
+      fail("docs/user-journey-acceptance.md must map the guide's DualTran-Empty path to DualTran-Acceptance");
+    }
+    if (!/禁止|不得|never|refuses/.test(ujDoc)) {
+      fail("docs/user-journey-acceptance.md must forbid executing guide snippets in DualTran-Empty");
+    }
+  }
+  if (problems.length === ujPathProblemsBefore) {
+    pass("guide long-note script uses $vault; UJ docs map it to DualTran-Acceptance and forbid DualTran-Empty");
   }
 
   return { ok: problems.length === 0, problems, passes, guide, manifestVersion: manifest.version };

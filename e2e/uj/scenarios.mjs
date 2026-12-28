@@ -585,7 +585,7 @@ async function scenarioJ2(ctx) {
 // ───────────────────────────────────────────────────────────────────────────
 
 async function scenarioJ1(ctx) {
-  await resetState(ctx);
+  await resetState(ctx, { engine: "google", targetLanguage: "zh-CN" });
   const locale = await pluginLocale(ctx);
   const tz = makeT(locale);
   await openNote(ctx, "DualTran-Test.md", "source");
@@ -619,6 +619,9 @@ async function scenarioJ1(ctx) {
   assert(ribbon.index >= 0, `ribbon icon "${tz("ribbonTooltip")}" not found among ${JSON.stringify(ribbon.labels)}`);
   assert(ribbon.visible, "ribbon icon is not visible");
   assert(ribbon.hasSvg, "ribbon icon has no svg glyph");
+  const glyph = `${ribbon.iconName || ""} ${ribbon.svgClass || ""}`;
+  assert(/languages/i.test(glyph), `ribbon icon is not the languages glyph: ${glyph}`);
+  await ctx.shot("j1-ribbon-icon");
   await ctx.page.evaluate((label) => {
     const el = Array.from(document.querySelectorAll(".side-dock-ribbon-action")).find(
       (node) => (node.getAttribute("aria-label") || "") === label
@@ -655,10 +658,87 @@ async function scenarioJ1(ctx) {
   await ctx.shot("j1-settings-via-ribbon", settingsPage);
   await closeSettings(ctx);
 
-  // Command palette with an editor open: all 10 commands for "DualTran".
+  // Reading view alone keeps the default menu; the contextual
+  // 「阅读模式：还原本篇」 item appears right after 「阅读模式：翻译本篇」 only
+  // while a reading translation is active (readingView.isActive).
+  const clickRibbon = () =>
+    ctx.page.evaluate((label) => {
+      const el = Array.from(document.querySelectorAll(".side-dock-ribbon-action")).find(
+        (node) => (node.getAttribute("aria-label") || "") === label
+      );
+      el.click();
+    }, tz("ribbonTooltip"));
+  const readMenuTitles = async () => {
+    await waitFor(() => ctx.page.evaluate(() => document.querySelectorAll(".menu .menu-item").length > 0), {
+      label: "ribbon menu",
+    });
+    return ctx.page.evaluate(() =>
+      Array.from(document.querySelectorAll(".menu .menu-item")).map((el) => (el.textContent || "").trim())
+    );
+  };
+  const closeRibbonMenu = async () => {
+    await ctx.page.keyboard.press("Escape");
+    await waitFor(() => ctx.page.evaluate(() => document.querySelectorAll(".menu .menu-item").length === 0), {
+      label: "ribbon menu closed",
+    });
+  };
+
+  await openNote(ctx, "DualTran-Test.md", "preview");
+  await sleep(500);
+  await clickRibbon();
+  const menuTitlesReadingIdle = await readMenuTitles();
+  assert(
+    JSON.stringify(menuTitlesReadingIdle) === JSON.stringify(expectedMenu),
+    `reading view without an active translation should show the default ribbon menu: ${JSON.stringify(menuTitlesReadingIdle)}`
+  );
+  await closeRibbonMenu();
+
+  await clearNotices(ctx.page);
+  await runPaletteCommand(ctx, tz("cmdReadingTranslate"));
+  await waitReadingSettled(ctx);
+  await waitReadingFallbacks(ctx);
+  assert(
+    (await ctx.page.evaluate(() => document.querySelectorAll("[data-dualtran-tr]").length)) > 0,
+    "J1 reading translation did not render any translated block"
+  );
+  await clickRibbon();
+  const menuTitlesReading = await readMenuTitles();
+  const expectedMenuReading = [
+    tz("cmdReadingTranslate"),
+    tz("cmdReadingRestore"),
+    tz("cmdBatchFolder"),
+    tz("cmdCheckGlossary"),
+    tz("cmdCheckStale"),
+    tz("cmdTranslateNote"),
+    tz("cmdSelectionView"),
+    tz("cmdTranslateInsert"),
+    tz("settingsMenu"),
+  ];
+  assert(
+    JSON.stringify(menuTitlesReading) === JSON.stringify(expectedMenuReading),
+    `active reading-translation ribbon menu items mismatch: ${JSON.stringify(menuTitlesReading)} != ${JSON.stringify(expectedMenuReading)}`
+  );
+  await ctx.shot("j1-ribbon-menu-reading");
+  await closeRibbonMenu();
+  await clearNotices(ctx.page);
+  await runPaletteCommand(ctx, tz("cmdReadingRestore"));
+  await waitFor(() => ctx.page.evaluate(() => document.querySelectorAll("[data-dualtran-tr]").length === 0), {
+    label: "J1 reading restore",
+  });
+
+  // Empty-input palette is host-state dependent (recent/default commands).
+  // Record it; never assert a fixed total or a fixed DualTran count.
   await openNote(ctx, "DualTran-Test.md", "source");
+  await ctx.page.locator(".workspace-leaf.mod-active .cm-content").first().click();
+  await sleep(400);
   await ctx.page.evaluate(() => window.app.commands.executeCommandById("command-palette:open"));
-  await waitFor(() => ctx.page.evaluate(() => !!document.querySelector(".prompt input")), { label: "palette" });
+  await waitFor(() => ctx.page.evaluate(() => !!document.querySelector(".prompt input")), { label: "palette (empty)" });
+  await sleep(400);
+  const emptyPalette = await ctx.page.evaluate(() => {
+    const items = Array.from(document.querySelectorAll(".prompt .suggestion-item")).map((el) => (el.textContent || "").trim());
+    return { total: items.length, dualtran: items.filter((text) => /DualTran/i.test(text)).length, items: items.slice(0, 15) };
+  });
+  await ctx.shot("j1-palette-empty");
   const paletteInput = ctx.page.locator(".prompt input").first();
   await paletteInput.fill("DualTran");
   await sleep(600);
@@ -720,16 +800,15 @@ async function scenarioJ1(ctx) {
   await closeSettings(ctx);
 
   const driftNotes = [];
-  if (ribbon.index !== 0) {
-    driftNotes.push(`guide says the languages ribbon icon is topmost; actual index ${ribbon.index} of ${ribbon.count}`);
-  }
   if (!settingsTabVisible) {
     driftNotes.push("guide says the settings window has a DualTran tab; this host does not show one in the left sidebar");
   }
   return {
     locale,
-    ribbon: { ...ribbon, guideExpectedTop: true },
+    ribbon: { ...ribbon, guidePosition: "host-defined" },
     menu: menuTitles,
+    menuReading: menuTitlesReading,
+    paletteEmpty: emptyPalette,
     paletteEditor: dualItems,
     paletteReading: readingItems,
     registeredCommands: registered.keys,
@@ -1384,7 +1463,134 @@ async function scenarioT10(ctx) {
   await runPaletteCommand(ctx, tz("cmdBatchResume"));
   const noBatch = await waitForNotice(ctx.page, tz("noticeNoBatch"));
   assert(noBatch === tz("noticeNoBatch"), `no-batch notice mismatch: ${noBatch}`);
-  return { estimate, done, skipped, sourcesUnchanged: true, outputHashes: firstOutputHashes };
+
+  // Empty and over-limit folders: the dialog pre-disables 开始翻译 and shows
+  // inline copy; clicking the disabled button produces no notice and no file.
+  const emptyFolder = "NoMarkdown";
+  const overFolder = "BatchOverLimit";
+  await ctx.page.evaluate(
+    async ({ emptyFolder, overFolder }) => {
+      const vault = window.app.vault;
+      if (!vault.getAbstractFileByPath(emptyFolder)) await vault.createFolder(emptyFolder);
+      if (!vault.getAbstractFileByPath(overFolder)) await vault.createFolder(overFolder);
+      for (let i = 1; i <= 21; i += 1) {
+        const path = `${overFolder}/${String(i).padStart(2, "0")}-note.md`;
+        const body = `# Over limit ${i}\n\nParagraph ${i} exists only to exceed the 20-note batch limit.\n`;
+        const existing = vault.getAbstractFileByPath(path);
+        if (existing) await vault.modify(existing, body);
+        else await vault.create(path, body);
+      }
+    },
+    { emptyFolder, overFolder }
+  );
+  await sleep(600);
+
+  const openBatchModal = async (folder, label) => {
+    await openNote(ctx, "DualTran-Test.md", "source");
+    await clearNotices(ctx.page);
+    await runPaletteCommand(ctx, tz("cmdBatchFolder"));
+    await waitFor(() => findModal(ctx, modalTitle), { label: `batch modal (${label})` });
+    await waitFor(
+      () =>
+        ctx.page.evaluate(
+          ({ title, folder }) => {
+            const modal = Array.from(document.querySelectorAll(".modal")).find(
+              (m) => ((m.querySelector("h2") || m.querySelector(".modal-title"))?.textContent || "").trim() === title
+            );
+            const select = modal?.querySelector("select");
+            return !!select && Array.from(select.options).some((option) => option.value === folder);
+          },
+          { title: modalTitle, folder }
+        ),
+      { label: `batch folder option ${folder}` }
+    );
+    await setModalSelect(ctx, modalTitle, tz("batchFolder"), folder);
+  };
+  const readBatchStartState = () =>
+    ctx.page.evaluate(
+      ({ title, startText }) => {
+        const modal = Array.from(document.querySelectorAll(".modal")).find(
+          (m) => ((m.querySelector("h2") || m.querySelector(".modal-title"))?.textContent || "").trim() === title
+        );
+        const button =
+          modal && Array.from(modal.querySelectorAll("button")).find((b) => (b.textContent || "").trim() === startText);
+        return {
+          estimate: (modal?.querySelector(".dualtran-note-estimate")?.textContent || "").trim(),
+          startDisabled: button ? button.disabled : null,
+          startText: button ? (button.textContent || "").trim() : null,
+        };
+      },
+      { title: modalTitle, startText: tz("batchStart") }
+    );
+  const clickDisabledStart = () =>
+    ctx.page.evaluate(
+      ({ title, startText }) => {
+        const modal = Array.from(document.querySelectorAll(".modal")).find(
+          (m) => ((m.querySelector("h2") || m.querySelector(".modal-title"))?.textContent || "").trim() === title
+        );
+        const button =
+          modal && Array.from(modal.querySelectorAll("button")).find((b) => (b.textContent || "").trim() === startText);
+        button?.click();
+        return !!button;
+      },
+      { title: modalTitle, startText: tz("batchStart") }
+    );
+
+  await openBatchModal(emptyFolder, "empty folder");
+  const emptyCopy = tz("batchEstimate", { COUNT: 0, CHARS: 0, COST: tz("costFree") });
+  const emptyState = await waitFor(
+    async () => {
+      const state = await readBatchStartState();
+      return state.estimate === emptyCopy ? state : null;
+    },
+    { label: `empty folder estimate ${emptyCopy}` }
+  );
+  assert(emptyState.startDisabled === true, `空文件夹「开始翻译」未禁用: ${JSON.stringify(emptyState)}`);
+  await ctx.shot("t10-empty-folder-disabled");
+  await clearNotices(ctx.page);
+  assert(await clickDisabledStart(), "空文件夹对话框找不到「开始翻译」按钮");
+  await sleep(800);
+  assert(
+    (await readNotices(ctx.page)).length === 0,
+    `点击禁用「开始翻译」(空文件夹) 产生了通知: ${JSON.stringify(await readNotices(ctx.page))}`
+  );
+  assert(!(await vaultExists(ctx, "DualTran/batch-state.json")), "空文件夹禁用状态写入了 batch-state.json");
+  await closeAnyModal(ctx);
+
+  await openBatchModal(overFolder, "over limit");
+  const overCopy = tz("batchOverLimit", { COUNT: 21, LIMIT: 20 });
+  const overState = await waitFor(
+    async () => {
+      const state = await readBatchStartState();
+      return state.estimate === overCopy ? state : null;
+    },
+    { label: `over-limit estimate ${overCopy}` }
+  );
+  assert(overState.startDisabled === true, `超限「开始翻译」未禁用: ${JSON.stringify(overState)}`);
+  await ctx.shot("t10-overlimit-disabled");
+  await clearNotices(ctx.page);
+  assert(await clickDisabledStart(), "超限对话框找不到「开始翻译」按钮");
+  await sleep(800);
+  assert(
+    (await readNotices(ctx.page)).length === 0,
+    `点击禁用「开始翻译」(超限) 产生了通知: ${JSON.stringify(await readNotices(ctx.page))}`
+  );
+  assert(
+    !(await vaultExists(ctx, `${overFolder}/01-note.bilingual.md`)),
+    "超限禁用状态仍生成了批量输出"
+  );
+  assert(!(await vaultExists(ctx, "DualTran/batch-state.json")), "超限禁用状态写入了 batch-state.json");
+  await closeAnyModal(ctx);
+
+  return {
+    estimate,
+    done,
+    skipped,
+    sourcesUnchanged: true,
+    outputHashes: firstOutputHashes,
+    empty: { folder: emptyFolder, ...emptyState },
+    overLimit: { folder: overFolder, ...overState },
+  };
 }
 
 // ───────────────────────────────────────────────────────────────────────────
@@ -1921,7 +2127,7 @@ export const SCENARIOS = [
   { id: "T7", guide: "T7", title: "reading table cells + callout body", smoke: true, run: scenarioT7 },
   { id: "T8", guide: "T8", title: "paragraph/table copy buttons, no requests", smoke: false, run: scenarioT8 },
   { id: "T9", guide: "T9", title: "cancel reading/whole-note, zero follow-up", smoke: false, run: scenarioT9 },
-  { id: "T10", guide: "T10", title: "batch folder + skip existing + resume negative", smoke: false, run: scenarioT10 },
+  { id: "T10", guide: "T10", title: "batch folder + skip existing + resume negative", smoke: true, run: scenarioT10 },
   { id: "T11", guide: "T11", title: "glossary protection, export/import, consistency check", smoke: false, run: scenarioT11 },
   { id: "T12", guide: "T12", title: "stale notice + check-stale-translations", smoke: false, run: scenarioT12 },
   { id: "T13", guide: "T13", title: "provider/model dropdowns, test connection, persistence", smoke: true, run: scenarioT13 },
