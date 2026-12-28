@@ -1,10 +1,12 @@
-# QA pre-merge checklist — Obsidian Google batch
+# QA pre-merge and release checklist — Obsidian
 
 Fixed checks the QA gate runs before merging a PR that touches the Google
-translation path, and before a release that ships such a change. The five gate
+translation path, and before a release that ships such a change. The six gate
 questions are in
 [`tests/README.md#qa-three-questions`](../tests/README.md#qa-three-questions);
-this page is the repeated, Obsidian-specific part of the gate.
+this page is the repeated, Obsidian-specific part of the gate. The release
+candidate must also pass the [UJ lane](#user-journey-acceptance); the diff gate
+does not replace it.
 
 Path in scope: `src/bridge.ts`, `src/googleBatch.ts`, `src/readingCore.ts`,
 `src/readingMode.ts` (cache), `src/markdown.ts` / `src/glossary.ts` (protection
@@ -174,6 +176,118 @@ Evidence: `tests/unit/blankUnits.test.ts`,
 `google-whole-blank-quote-zhcn` (`e2e/matrix.mjs`, added by 171 T1); real probe
 2026-12-25 (`/root/DualTran-manage/evidence/duaa101-qa-recheck/`).
 
+<a id="user-journey-acceptance"></a>
+## 5. User-journey acceptance (UJ) — release-candidate gate (172 / DUAA-109)
+
+The 165 guide is the user-visible specification. UJ starts from a clean install
+and follows that guide through the real host; unit tests, recorded contracts,
+the e2e matrix and a green PR prove code-path behaviour, not this journey. The
+independent fresh-eyes report for this gate is
+`/root/DualTran-manage/173-duaa109-uj-walkthrough.md`.
+
+### Release decision
+
+- **J0, J1 and J17 are hard gates for 0.16.1.** All three must be `PASS`
+  before the release is accepted or announced. `FAIL`, `NOT RUN`,
+  `INCONCLUSIVE`, a missing assertion or missing evidence blocks acceptance.
+  A dev build or Linux-only smoke run cannot satisfy J17.
+- **Every J2–J16 scenario must have a 165 expectation, an assertion and
+  evidence.** Name the guide entry, expected copy/behaviour, oracle and evidence
+  file in the run summary. A screenshot or a scenario container alone is not a
+  behavioural assertion. A `FAIL` needs its screenshot/log, reason and linked
+  issue; it must not be rewritten as `PASS` by a later unrelated green run.
+- QA also performs a **60–90 minute fresh-eyes walkthrough** without using the
+  diff as a script. Record first-use friction, visual problems and guide drift
+  even when automated assertions pass. The release record links its conclusion
+  and every unpassed or uncovered item.
+
+### Journey / guide mapping
+
+| UJ id | 165 guide expectation that must be asserted |
+|---|---|
+| J0 | Clean installation: Restricted Mode, enable, first-run copy/choice, persisted settings and empty provider/model/endpoint state |
+| J1 | Entry discoverability: ribbon/menu, command palette by host state, settings-tab path and exact labels |
+| J2 | Settings and language: dropdowns, defaults, endpoint preservation, reasoning and UI/target languages |
+| J3 / T1 | Selection insert-below, loading, source preservation, undo and no-selection negative |
+| J4 / T2 | Selection replacement, exact editor result, undo and no-selection negative |
+| J5 / T3 | Read-only result, clipboard readback, close and unchanged source |
+| J6 / T4 | Selection bubble timing/entry, result, copy/close and no file write |
+| J7 / T5 | Whole-note output modes, collision numbering, frontmatter backlink, structure protection and source hash |
+| J8 / T6 | Reading translate/restore, incremental rendering, cache-hit second run, zero residue and wrong-mode negative |
+| J9 / T7 | Every table cell and callout body; title/code/math protection and blank-unit behaviour |
+| J10 / T8 | Exact paragraph/table clipboard Markdown, zero new requests and toggle behaviour |
+| J11 / T9 | Cancellation/re-entry: requests and counts freeze, no output/residue and unchanged source |
+| J12 / T10 | Batch success/skip/failure isolation, empty/over-limit state, real restart/resume and no duplicate output |
+| J13 / T11 | Glossary import/export/protection; consistency check is read-only, with false-positive and true-mismatch oracles |
+| J14 / T12 | Empty/current/stale/missing/unreadable states and read-only stale checks |
+| J15S / T13 | Provider/model/reasoning settings, refresh, connection result, readable errors and restart persistence |
+| J15L / T14 | 1,000-paragraph first paint, map/completeness, bottom block after scrolling, cache, restore and source hash |
+| J16 | Failure/degradation: 429, partial failure, offline, controlled timeout, cancel/re-entry; reason is loud and invariants hold |
+| J17 | Release assets, plugin/tag/guide versions, command/settings tables and clean installation of the tested artifacts |
+
+`J15S` and `J15L` are deliberate gate aliases: plan 172 compressed T11–T14 into
+three numbers. T13 is `J15S`, T14 is `J15L`; T14 must never disappear or be
+relabeled as J5. Evidence may use the guide's T ids, but the summary must carry
+these aliases.
+
+### Clean acceptance lane and host record
+
+- The vault basename is exactly **`DualTran-Acceptance`**, with a dedicated
+  profile/workspace. Manual fresh-eyes uses
+  `C:\Users\Administrator\Documents\DualTran-Acceptance`; an automated factory
+  may use another controlled root with the same basename.
+- Each run starts from recorded clean state: no carried `data.json` or
+  `cache.json`; J0 starts in Restricted Mode and records the initial community
+  plugin configuration. Never use the user's `DualTran-Empty`, a shared UI-test
+  vault, or a reset script that can delete another vault. Save the initial and
+  final state and prove that user notes/settings were unchanged.
+- Release evidence comes from the real home node `WIN-V2O520NNITN`. Record the
+  Windows/node name, **Obsidian host version** (1.16.2 for the 0.16.1 lane),
+  host and plugin UI languages, plugin version, profile, vault, commit and tag.
+  Linux Obsidian 1.14.5 under xvfb is a smoke lane, not sole release evidence.
+- Install exactly `main.js`, `manifest.json` and `styles.css` from the candidate
+  under test. For J17, first double-build the exact merge commit, install that
+  candidate and record all three sha256 values. After the tag workflow publishes
+  the release, download its assets and compare their digests with those tested
+  values; also require `manifest.json.version` = `package.json.version` = tag
+  = guide version, with the same version key in `versions.json` mapped to the
+  intended `minAppVersion`. Only matching candidate **and** downloaded release
+  assets make J17 `PASS`.
+
+### Evidence directory and minimum record
+
+Archive each release run verbatim under:
+
+```text
+/root/DualTran-manage/evidence/uj/<YYYY-MM-DD>-<full-commit-sha>/
+  summary.json                 # gate verdict + every scenario, including not-run/inconclusive
+  evidence-manifest.json       # relative path + sha256 for every archived file
+  home-node/                   # runner summary.json, per-scenario JSON, PNGs and logs
+  release-assets/              # tag, asset metadata, downloaded files and sha256 comparison
+  fresh-eyes/                  # walkthrough report, screenshots and friction/defect list
+```
+
+Additional `linux-smoke/` and `red/` directories may be retained, but neither
+replaces the home-node or release-assets evidence. `summary.json` names every
+J0–J17/J15S/J15L row, its 165 expectation, result, assertion and evidence path;
+it also carries the commit/tag, guide version + sha256, host/Obsidian versions,
+vault/profile and all three artifact hashes. Keep raw failed outputs when a
+later corrected run passes.
+
+For all scenarios, assert semantics as well as structure: translation differs
+from source unless passthrough is explicit, no `⟦DT:`/`⟦GT:` token leaks, and
+source hashes stay unchanged except for the guide's intended edit operations.
+Failed runs have a reason, no success/zero-paragraph notice, no cache pollution
+and no post-failure fallback; partial failures explain the retained-original
+count. New UJ assertions need a clean negative control or baseline RED proof.
+
+Real Google remains a separate low-rate probe under
+[egress governance](#egress-governance). HTTP 429 or a real timeout is
+`INCONCLUSIVE`, never a real-service `PASS`; stop and reschedule. A deterministic
+mock may prove failure presentation, but not real-Google success. A delayed
+response that eventually succeeds is a slow-response result, not timeout
+coverage; J16 timeout requires a controlled timeout oracle.
+
 <a id="verdict-record"></a>
 ## Verdict record
 
@@ -183,6 +297,8 @@ PR: #<n> head <sha> — <verdict>
 2. v1 poisoned cache (3 entries): <pass/fail> — evidence <file>
 3. Hans/Hant variant conversion: <pass/fail> — evidence <file>
 4. Blank / empty units + structure note: <pass/fail/inconclusive> — evidence <file>
-Five questions (tests/README.md#qa-three-questions): answered above
+Six questions (tests/README.md#qa-three-questions): <verdict comment answering Q1–Q6>
+6. Guide operation / entry / copy: <yes — guide section + UJ id + clean-lane evidence | no / n/a>
+UJ release gate: <pass/fail/not-run> — evidence <directory>; J0/J1/J17 <pass/fail/not-run>
 Egress: lock <holder|none>; 429 observed <yes|no>; inconclusive rule applied <yes|no|n-a>
 ```
