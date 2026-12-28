@@ -95,6 +95,11 @@ export async function runSuite({
 }) {
   const results = [];
   fs.mkdirSync(evidenceDir, { recursive: true });
+  // Evidence dir is per-run: drop stale files from a reused directory so a
+  // previous run's failure screenshot or phase JSON cannot be read as this run.
+  for (const entry of fs.readdirSync(evidenceDir)) {
+    fs.rmSync(path.join(evidenceDir, entry), { recursive: true, force: true });
+  }
   const ids = selected.map((scenario) => scenario.id);
   const build = {
     mainJs: sha256File(path.join(buildDir, "main.js")),
