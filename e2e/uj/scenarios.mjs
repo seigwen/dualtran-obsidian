@@ -2149,6 +2149,7 @@ async function scenarioJ16(ctx) {
       !notices.some((text) => /^DualTran：已翻译 \d+ 段。$|^DualTran: translated \d+ paragraphs\.$/.test(text)),
       `all-failed run showed a success notice: ${JSON.stringify(notices)}`
     );
+    await ctx.shot("j16-all-failed-error");
     const snap = await readingRunSnapshot(ctx);
     assert(snap.mapSize === 0, `all-failed map is not empty: ${snap.mapSize}`);
     assert(snap.fallbacksBlocked === true, "fallbacksBlocked is not true after an all-failed run");
