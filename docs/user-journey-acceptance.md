@@ -108,7 +108,12 @@ override any of them; env `UJ_SCENARIOS`, `UJ_VAULT_ROOT`, `UJ_BUILD_DIR`,
 - Obsidian: `C:/DualTran-node/test/Obsidian-1.16.2-full/Obsidian.exe`
 - profile: `C:/DualTran-node/test/obsidian-uj-profile` (dedicated; its
   `obsidian.json` registry is rewritten for each boot)
-- vault root: `C:/DualTran-node/test/uj-acceptance/<j0-vault|main-vault>/DualTran-Acceptance`
+- vault root: `C:/DualTran-node/test/uj-acceptance/run-<UTC stamp>/<j0-vault|main-vault>/DualTran-Acceptance`
+  — a fresh path per run. Obsidian 1.16 stores "community plugins enabled"
+  per vault path in the profile (`localStorage` key
+  `enable-plugin-<sha256(path)[:16]>`), so reusing a path makes J0 phase A
+  start with Restricted Mode already off — a false "clean install". The
+  runner keeps the newest 3 `run-*` roots.
 - build artifacts: `C:/DualTran-node/incoming/duaa111-uj-build`
 - CDP port: `9225`
 - default scenarios: the smoke set (`J0 J2 J1 T1 T3 T5 T6 T7 T13`)
@@ -117,9 +122,11 @@ The runner launches Obsidian through `DualTranSessionAgent.exe --client
 "LAUNCH …"`, drives it over CDP with `playwright-core` (already installed in
 `C:/DualTran-node/node_modules`), and stops only processes whose command line
 contains the dedicated profile name. On Obsidian 1.16.2 a vault with
-`community-plugins.json` first shows the Safe Mode prompt; the runner clicks
-"open in safe mode", turns community plugins on in Settings → Community plugins,
-accepts the trust prompt and, if needed, toggles the DualTran row. It never
+`community-plugins.json` first shows the trust dialog 「你是否信任这个仓库的作者？」
+with 「在安全模式中打开该仓库」 and 「信任仓库作者并启用插件」; the runner clicks
+the trust button (not safe mode), so DualTran loads and the first-run modal
+appears. If the plugin id is still not enabled, it turns community plugins on
+in Settings → Community plugins and toggles the DualTran row. It never
 touches `DualTran-Empty`, the shared UI-test vault, or a parallel QA
 walkthrough vault (`Documents/DualTran-Acceptance`).
 

@@ -90,6 +90,22 @@ function killOurObsidian(profile) {
   }
 }
 
+/** Keep the newest N `run-<stamp>` vault roots so the node disk stays bounded. */
+function pruneOldRuns(root, keep = 3) {
+  try {
+    const dirs = fs
+      .readdirSync(root, { withFileTypes: true })
+      .filter((entry) => entry.isDirectory() && /^run-\d{8}T\d{6}$/.test(entry.name))
+      .map((entry) => entry.name)
+      .sort();
+    for (const name of dirs.slice(0, Math.max(0, dirs.length - keep))) {
+      fs.rmSync(path.join(root, name), { recursive: true, force: true });
+    }
+  } catch {
+    /* best effort */
+  }
+}
+
 function countOurObsidian(profile) {
   const token = profileToken(profile);
   try {
@@ -226,17 +242,22 @@ async function ensurePluginEnabled(browser, mainPage) {
   let rowToggles = 0;
   while (Date.now() < deadline) {
     if (await pluginLoaded(browser)) return true;
-    // 1) safe-mode / trust prompts
-    const safe = await clickModalButton(browser, /在安全模式中打开|Open vault in safe mode|safe mode/i);
+    // 1) Obsidian 1.16 trust dialog vs. safe-mode prompt.
+    // The trust dialog ("你是否信任这个仓库的作者？") has BOTH buttons:
+    // 「在安全模式中打开该仓库」 and 「信任仓库作者并启用插件」. Match trust
+    // FIRST, otherwise the safe-mode regex clicks the wrong button and the
+    // plugin never loads. A safe-mode-only prompt (no trust button) still falls
+    // through to the second match.
+    const trust = await clickModalButton(browser, /信任仓库作者|信任并启用|Trust author|信任|enable plugins|启用插件/i);
+    if (trust) {
+      trustClicks += 1;
+      await sleep(1800);
+      continue;
+    }
+    const safe = await clickModalButton(browser, /在安全模式中打开|Open vault in safe mode/i);
     if (safe) {
       safeClicks += 1;
       await sleep(1500);
-      continue;
-    }
-    const trust = await clickModalButton(browser, /信任|Trust author|enable plugins|启用插件|Turn on community plugins/i);
-    if (trust) {
-      trustClicks += 1;
-      await sleep(1200);
       continue;
     }
     await dismissStrayModals(browser);
@@ -432,6 +453,16 @@ async function main() {
   console.log(`[uj-home] build: main.js ${buildShas.mainJs.slice(0, 12)} manifest ${buildShas.manifestJson.slice(0, 12)}`);
   console.log(`[uj-home] scenarios: ${selected.map((scenario) => scenario.id).join(", ")}`);
 
+  // Obsidian 1.16 remembers "community plugins enabled" per vault path
+  // (profile localStorage key `enable-plugin-<sha256(path)[:16]>`). Reusing the
+  // same vault path across runs made J0 phase A start with Restricted Mode
+  // already off — a false "clean install". A fresh path per run restores the
+  // real first-open state (restricted mode on, trust prompt/button present).
+  const runStamp = new Date().toISOString().replace(/[-:.]/g, "").slice(0, 15);
+  const runVaultRoot = path.join(config.vaultRoot, `run-${runStamp}`);
+  pruneOldRuns(config.vaultRoot, 3);
+  console.log(`[uj-home] vault root: ${runVaultRoot}`);
+
   const proxy = await startMitmProxy();
   proxy.remoteUrl = proxy.url;
   const aiMock = await startAiMock();
@@ -452,8 +483,8 @@ async function main() {
       aiMock,
       longParagraphs: config.longParagraphs,
       vaultPaths: {
-        j0: path.join(config.vaultRoot, "j0-vault", ACCEPTANCE_VAULT_NAME),
-        main: path.join(config.vaultRoot, "main-vault", ACCEPTANCE_VAULT_NAME),
+        j0: path.join(runVaultRoot, "j0-vault", ACCEPTANCE_VAULT_NAME),
+        main: path.join(runVaultRoot, "main-vault", ACCEPTANCE_VAULT_NAME),
       },
       envInfo: {
         platform: "win32",
@@ -461,7 +492,7 @@ async function main() {
         obsidianVersion: config.obsidianVersion,
         obsidianExe: config.obsidianExe,
         profile: config.profile,
-        vaultRoot: config.vaultRoot,
+        vaultRoot: runVaultRoot,
         node: process.version,
         scenarioIds: selected.map((scenario) => scenario.id),
         build: buildShas,
