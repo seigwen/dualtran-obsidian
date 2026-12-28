@@ -1705,6 +1705,38 @@ async function scenarioT11(ctx) {
   assert(consistent === tz("noticeGlossaryConsistent"), `glossary consistency notice mismatch: ${consistent}`);
   assert((await noteHash(ctx, bilingualPath)) === bilingualHash, "check-glossary modified the bilingual copy");
 
+  // Regression (DUAA-115 / UJ J13): a translation that legitimately keeps the
+  // source term (Obsidian=Obsidian) must not be rescanned as a source line and
+  // paired with the next heading. A consistent bilingual pair reports 0 issues.
+  const identityPath = "QA-Glossary-FalsePositive.bilingual.md";
+  const identityFixture = "# Minimal Pair\n\nObsidian keeps its name.\n\n译文 Obsidian\n\n## Next section\n";
+  await ctx.page.evaluate(
+    async ({ rel, content }) => {
+      const file = window.app.vault.getAbstractFileByPath(rel);
+      if (file) await window.app.vault.modify(file, content);
+      else await window.app.vault.create(rel, content);
+    },
+    { rel: identityPath, content: identityFixture }
+  );
+  await sleep(500);
+  await openNote(ctx, identityPath, "source");
+  const identityHash = await noteHash(ctx, identityPath);
+  await clearNotices(ctx.page);
+  await runPaletteCommand(ctx, tz("cmdCheckGlossary"));
+  const identityNotice = await waitForNotice(ctx.page, tz("noticeGlossaryConsistent"));
+  assert(identityNotice === tz("noticeGlossaryConsistent"), `translation keeping the source term was reported: ${identityNotice}`);
+  const identityNotices = await readNotices(ctx.page);
+  assert(
+    identityNotices.every((text) => !/术语不一致|glossary issue/.test(text)),
+    `glossary issue notice raised for a consistent translation: ${JSON.stringify(identityNotices)}`
+  );
+  assert(!(await findModal(ctx, tz("selectionModalTitle"))), "glossary issue modal opened for a consistent translation");
+  assert((await noteHash(ctx, identityPath)) === identityHash, "check-glossary modified the identity fixture");
+  await ctx.page.evaluate(async (rel) => {
+    const file = window.app.vault.getAbstractFileByPath(rel);
+    if (file) await window.app.vault.delete(file, true);
+  }, identityPath);
+
   // Non-bilingual note without a copy beside it → needs-copy negative.
   await openNote(ctx, "GuideTest/03-glossary-terms.md", "source");
   await clearNotices(ctx.page);
