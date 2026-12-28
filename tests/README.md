@@ -55,15 +55,16 @@ cache version") and `tests/integration/googleContract.test.ts` ("discards a
 real v1 poisoned cache wholesale, then flushes clean v2"). Without the bump,
 users keep hitting poisoned entries from their existing `cache.json`.
 
-## QA pre-merge gate — five questions
+## QA pre-merge gate — six questions
 
 <a name="qa-three-questions" id="qa-three-questions"></a>
 
-Every QA pre-merge verdict comment answers all five questions (171 W12; the
-anchor keeps its historical name `qa-three-questions` so older links resolve).
-A "yes" on Q1 with no cited fixture or probe, a Q2 answer of structure/count
-only, a Q3 or Q5 answer of "no", or a Q4 answer with no failure-presentation
-assertion is a gate failure unless the PR explains why the question does not
+Every QA pre-merge verdict comment answers all six questions (171 W12 plus
+172/DUAA-113; the anchor keeps its historical name `qa-three-questions` so older
+links resolve). A "yes" on Q1 with no cited fixture or probe, a Q2 answer of
+structure/count only, a Q3 or Q5 answer of "no", a Q4 answer with no
+failure-presentation assertion, or a Q6 "yes" without a UJ id and clean-lane
+evidence is a gate failure unless the PR explains why the question does not
 apply.
 
 1. **Does this change touch an external-service behaviour path?** If yes → cite
@@ -88,6 +89,12 @@ apply.
    matrix cell id), and does it travel the affected path (e.g. reading view)?
    If the change touches parsing or batching and every input is flat prose →
    FAIL.
+6. **Guide operation / entry / copy and UJ** (172/DUAA-113): does this change
+   touch an operation, entry point or copy in the 165 guide? If yes, name the
+   guide section and corresponding UJ scenario id (J0–J17; T13=`J15S`,
+   T14=`J15L`), then cite the clean **`DualTran-Acceptance`** run evidence,
+   including host/Obsidian version. If the clean environment was not walked →
+   FAIL. If no guide-visible path changed, answer `n/a` explicitly.
 
 Verdict comment template:
 
@@ -98,6 +105,7 @@ QA pre-merge gate — PASS|FAIL
 3. Non-developer input: <file + sha256> (structure/degraded: yes|no) | none
 4. Failure-presentation oracle: <test file + assertions> | n/a (<why>)
 5. Structure / real input: <file + sha256 + matrix cell id> | n/a (<why>)
+6. Guide / UJ: <yes — guide section + UJ id + clean-lane evidence + host version> | n/a (<why>)
 ```
 
 Anything that touches a row in
