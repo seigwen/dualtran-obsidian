@@ -61,6 +61,20 @@ A reading view keeps the original paragraph visible while the translation appear
 The third paragraph closes the plain reading note.
 `;
 
+// J16 runs in the same Obsidian process after clean scenarios (e.g. T6) have
+// already translated other notes. The vendored core memoizes completed Google
+// request hashes process-wide, so the all-failed scenario needs text that has
+// never been translated earlier in the process. Keep this note fixed, reviewable
+// and paragraph-unique across the seeded corpus (tests/unit/ujAcceptanceFixtures.test.ts).
+export const J16_ALL_FAILED_NOTE_PATH = "J16-All-Failed.md";
+
+export const J16_ALL_FAILED_NOTE = `A rate-limited reading run must surface the provider error instead of pretending the passage was translated.
+
+No cache entry may be written when every request in this probe note fails for the session.
+
+The closing paragraph keeps this all-failed fixture distinct from every other journey note.
+`;
+
 export function longTestNote(paragraphs = 1000) {
   const lines = ["# Long Note 1000", ""];
   for (let i = 0; i < paragraphs; i += 1) {
@@ -146,6 +160,7 @@ export function seedNotes(vaultPath, { longParagraphs = 1000 } = {}) {
   writeNote(vaultPath, "Sample-Table-Callout.md", T7_SAMPLE_NOTE);
   writeNote(vaultPath, "Glossary-Sample.md", GLOSSARY_NOTE);
   writeNote(vaultPath, "Plain-Paragraphs.md", PLAIN_PARAGRAPHS_NOTE);
+  writeNote(vaultPath, J16_ALL_FAILED_NOTE_PATH, J16_ALL_FAILED_NOTE);
   if (longParagraphs > 0) writeNote(vaultPath, "LongTest-1000.md", longTestNote(longParagraphs));
   for (const [rel, content] of Object.entries(fixtures)) {
     writeNote(vaultPath, `GuideTest/${rel}`, content);

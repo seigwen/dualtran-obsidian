@@ -49,7 +49,7 @@ guide, see what happens"** from a clean install. UJ automates that second view.
 | J9–J12 (T7–T10) | guide T7–T10 | `T7`–`T10` | T7 every table cell translated + callout body translated, callout title stays source; T8 paragraph + table copy buttons (exact Markdown readback, 0 requests), toggle hides/shows; T9 cancel reading + whole-note → cancel notice, no follow-up requests, no file written, restore 0 residue; T10 batch folder, skip-existing second run, resume negative, and the pre-disabled empty (`共 0 篇 · 0 字符 · 费用未知`) / over-limit (`找到 21 篇，本次上限 20 篇；请分批。`) states: 开始翻译 disabled, clicking it produces no notice and no file. |
 | J13–J15 (T11–T13) | guide T11–T13 | `T11`–`T13` | T11 glossary protection/export/import + consistency check read-only; T12 stale notice + `check-stale-translations`; T13 provider/model dropdowns, test connection against the local AI mock, persistence. |
 | J5/T14 长文 | guide T14 | `T14` | 1,000-paragraph reading translation, first screen + scroll to bottom, restore leaves 0 attributes, source unchanged. |
-| J16 失败与降级 | guide 负向检查 | `J16` | all-failed 429 is loud (`HTTP 429` error notice), no 「已翻译 0 段」 success notice, map empty, `fallbacksBlocked`, no per-block fallback requests, no cache entries, restore leaves 0 residue, source unchanged. |
+| J16 失败与降级 | guide 负向检查 | `J16` | fixed process-unique note `J16-All-Failed.md`; asserts early that the proxy saw the J16 HTTP 429 request(s) (a memo hit cannot masquerade as an all-failed run); all-failed 429 is loud (`HTTP 429` error notice), no 「已翻译 0 段」 success notice, map empty, `fallbacksBlocked`, no per-block fallback requests, no cache entries, restore leaves 0 residue, source unchanged. |
 | J17 发布物与版本 | guide 标题/§7.1 | `scripts/check-guide-drift.mjs` + release record | guide version == `manifest.json` == `package.json`; provenance date/version/commit matches the header badge and manifest; command table ↔ `registerCommands()` ↔ locale names; declared command count == registered count; palette counts by host state (editor-focused 10 / reading 6); ribbon position is host-defined + ribbon menu contract ↔ `openRibbonMenu()`; settings labels ↔ locale; ribbon tooltip/menu label; first-run copy; T10 empty/over-limit inline copy + pre-disabled Start; §4 `$vault` path mapped to `DualTran-Acceptance` (never `DualTran-Empty`); release assets sha256 == tag build (manual, QA release record). |
 
 `J0`, `J1`, `J2` and `J17` (drift) are blocking: any failure blocks the release
@@ -222,6 +222,10 @@ failure is not fixed by adding a unit test alone.
 3. Use a fresh vault or unique fixture text when a scenario must prove a
    network request — the vendored core memoizes completed requests
    (`translationsInProgress`) process-wide, so identical text can resolve with
-   zero requests in a later scenario.
+   zero requests in a later scenario. J16 uses the fixed, paragraph-unique
+   `J16-All-Failed.md` fixture (`J16_ALL_FAILED_NOTE` in
+   `e2e/uj/vault-factory.mjs`, guarded by
+   `tests/unit/ujAcceptanceFixtures.test.ts`) and asserts early that the proxy
+   actually received its HTTP 429 request(s).
 4. Run Linux `--only <ID>` and the full suite; run the home-node bundle for the
    release-gate evidence; attach screenshots and `summary.json` to the PR.

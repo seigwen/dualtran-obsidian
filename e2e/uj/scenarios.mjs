@@ -8,7 +8,7 @@
  */
 import fs from "node:fs";
 import path from "node:path";
-import { seedNotes } from "./vault-factory.mjs";
+import { seedNotes, J16_ALL_FAILED_NOTE_PATH } from "./vault-factory.mjs";
 import {
   LOCALES,
   LOWEST_REASONING,
@@ -2113,33 +2113,78 @@ async function scenarioJ16(ctx) {
   await resetState(ctx, { engine: "google", targetLanguage: "zh-CN" }, { clearCache: true });
   const locale = await pluginLocale(ctx);
   const tz = makeT(locale);
-  const note = "Plain-Paragraphs.md";
+  // Fixed, process-unique content: clean scenarios (e.g. T6) run earlier in the
+  // same Obsidian process and the vendored core memoizes completed Google
+  // request hashes process-wide. Reusing an already-translated note would
+  // resolve from memory with zero network traffic.
+  const note = J16_ALL_FAILED_NOTE_PATH;
   const sourceHash = await noteHash(ctx, note);
   await openNote(ctx, note, "preview");
   ctx.proxy.setBehavior({ rejectAll: true, delayMs: 0, rejectAbove: 0, rejectRequests: [], rejectConnect: false, verbatim: false });
-  await clearNotices(ctx.page);
-  const logStart = ctx.proxy.log.length;
-  await runPaletteCommand(ctx, tz("cmdReadingTranslate"));
-  await waitFor(async () => (await readingRunSnapshot(ctx)).isTranslating === false, { timeout: 20000, label: "all-failed run to end" });
-  const notices = await readNotices(ctx.page);
-  assert(notices.some((text) => text.includes("HTTP 429")), `all-failed error notice missing HTTP 429: ${JSON.stringify(notices)}`);
-  assert(!notices.some((text) => /^DualTran：已翻译 \d+ 段。$/.test(text)), `all-failed run showed a success notice: ${JSON.stringify(notices)}`);
-  const snap = await readingRunSnapshot(ctx);
-  assert(snap.mapSize === 0, `all-failed map is not empty: ${snap.mapSize}`);
-  assert(snap.fallbacksBlocked === true, "fallbacksBlocked is not true after an all-failed run");
-  const logAtEnd = ctx.proxy.log.length;
-  await sleep(1800);
-  assert(ctx.proxy.log.length === logAtEnd, "per-block fallback requests fired after the failed run");
-  assert(ctx.proxy.log.length > logStart, "all-failed run sent no request at all");
-  assert(!existsLocal(ctx, CACHE_REL) || !JSON.parse(readLocal(ctx, CACHE_REL) || "{}").entries || Object.keys(JSON.parse(readLocal(ctx, CACHE_REL) || "{}").entries || {}).length === 0, "all-failed run wrote cache entries");
-  await clearNotices(ctx.page);
-  await runPaletteCommand(ctx, tz("cmdReadingRestore"));
-  await sleep(400);
-  assert((await ctx.page.evaluate(() => document.querySelectorAll("[data-dualtran-tr]").length)) === 0, "restore left attributes after failure");
-  assert((await noteHash(ctx, note)) === sourceHash, "all-failed run changed the source note");
-  await ctx.shot("j16-all-failed");
-  ctx.proxy.setBehavior({ rejectAll: false });
-  return { notices, mapSize: snap.mapSize, fallbacksBlocked: snap.fallbacksBlocked, requests: ctx.proxy.log.length - logStart, sourceUnchanged: true };
+  try {
+    await clearNotices(ctx.page);
+    const logStart = ctx.proxy.log.length;
+    await runPaletteCommand(ctx, tz("cmdReadingTranslate"));
+    // Assert EARLY that the provider actually saw the J16 request. A memo hit
+    // produces zero proxy traffic and must never masquerade as an all-failed run.
+    await waitFor(() => ctx.proxy.log.length > logStart, {
+      timeout: 12000,
+      interval: 100,
+      label: `J16 proxy request for ${note} (memo hit = contaminated fixture)`,
+    });
+    const firstLog = ctx.proxy.log.slice(logStart);
+    assert(
+      firstLog.every((entry) => entry.status === 429),
+      `J16 expected only HTTP 429 provider responses: ${JSON.stringify(firstLog)}`
+    );
+    await waitFor(async () => (await readingRunSnapshot(ctx)).isTranslating === false, { timeout: 20000, label: "all-failed run to end" });
+    const j16Log = ctx.proxy.log.slice(logStart);
+    assert(
+      j16Log.length > 0 && j16Log.every((entry) => entry.status === 429),
+      `J16 provider traffic was not all HTTP 429: ${JSON.stringify(j16Log)}`
+    );
+    const notices = await readNotices(ctx.page);
+    assert(notices.some((text) => text.includes("HTTP 429")), `all-failed error notice missing HTTP 429: ${JSON.stringify(notices)}`);
+    assert(
+      !notices.some((text) => /^DualTran：已翻译 \d+ 段。$|^DualTran: translated \d+ paragraphs\.$/.test(text)),
+      `all-failed run showed a success notice: ${JSON.stringify(notices)}`
+    );
+    const snap = await readingRunSnapshot(ctx);
+    assert(snap.mapSize === 0, `all-failed map is not empty: ${snap.mapSize}`);
+    assert(snap.fallbacksBlocked === true, "fallbacksBlocked is not true after an all-failed run");
+    const logAtEnd = ctx.proxy.log.length;
+    await sleep(1800);
+    assert(ctx.proxy.log.length === logAtEnd, "per-block fallback requests fired after the failed run");
+    const cacheRaw = existsLocal(ctx, CACHE_REL) ? JSON.parse(readLocal(ctx, CACHE_REL) || "{}") : null;
+    const cacheEntries = cacheRaw && cacheRaw.entries ? Object.keys(cacheRaw.entries).length : 0;
+    assert(cacheEntries === 0, `all-failed run wrote ${cacheEntries} cache entries: ${JSON.stringify(cacheRaw)}`);
+    await clearNotices(ctx.page);
+    await runPaletteCommand(ctx, tz("cmdReadingRestore"));
+    await waitFor(() => ctx.page.evaluate(() => document.querySelectorAll("[data-dualtran-tr]").length === 0), {
+      timeout: 10000,
+      label: "J16 restore to clear translations",
+    });
+    await sleep(400);
+    const residualAttributes = await ctx.page.evaluate(() => document.querySelectorAll("[data-dualtran-tr]").length);
+    assert(residualAttributes === 0, `restore left ${residualAttributes} translated attributes after failure`);
+    assert((await noteHash(ctx, note)) === sourceHash, "all-failed run changed the source note");
+    await ctx.shot("j16-all-failed");
+    return {
+      note,
+      sourceHash,
+      notices,
+      mapSize: snap.mapSize,
+      fallbacksBlocked: snap.fallbacksBlocked,
+      requests: j16Log.length,
+      requestStatuses: j16Log.map((entry) => entry.status),
+      requestItems: j16Log.map((entry) => entry.items),
+      cacheEntries,
+      residualAttributes,
+      sourceUnchanged: true,
+    };
+  } finally {
+    ctx.proxy.setBehavior({ rejectAll: false, delayMs: 0 });
+  }
 }
 
 // ───────────────────────────────────────────────────────────────────────────
