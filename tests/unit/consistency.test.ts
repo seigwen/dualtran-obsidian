@@ -35,4 +35,57 @@ describe("scanConsistency", () => {
     ].join("\n");
     expect(scanConsistency(content, entries)).toEqual([]);
   });
+
+  it("does not rescan a translation that kept the source term before the next heading", () => {
+    const identity = [{ source: "Obsidian", target: "Obsidian" }];
+    const content = ["# Minimal Pair", "", "Obsidian keeps its name.", "", "译文 Obsidian", "", "## Next section"].join(
+      "\n"
+    );
+    expect(scanConsistency(content, identity)).toEqual([]);
+  });
+
+  it("does not rescan a multi-term translation line before the next heading", () => {
+    const glossary = [
+      { source: "Obsidian", target: "Obsidian" },
+      { source: "vault", target: "仓库" },
+    ];
+    const content = ["Obsidian keeps the vault open.", "", "译文 Obsidian 仓库", "", "## Next section"].join("\n");
+    expect(scanConsistency(content, glossary)).toEqual([]);
+  });
+
+  it("reports only the later pair when an earlier translation kept the source term", () => {
+    const identity = [{ source: "Obsidian", target: "Obsidian" }];
+    const content = [
+      "Obsidian keeps its name.",
+      "",
+      "译文 Obsidian",
+      "",
+      "## Next section",
+      "",
+      "Obsidian appears again.",
+      "",
+      "译文 完全不同",
+    ].join("\n");
+    const issues = scanConsistency(content, identity);
+    expect(issues).toHaveLength(1);
+    expect(issues[0]).toMatchObject({
+      line: 7,
+      source: "Obsidian",
+      target: "Obsidian",
+      snippet: "译文 完全不同",
+    });
+  });
+
+  it("still flags the minimal fixture when the translation really misses the term", () => {
+    const identity = [{ source: "Obsidian", target: "Obsidian" }];
+    const content = ["# Real Issue", "", "Obsidian keeps its name.", "", "译文 完全不同"].join("\n");
+    const issues = scanConsistency(content, identity);
+    expect(issues).toHaveLength(1);
+    expect(issues[0]).toMatchObject({
+      line: 3,
+      source: "Obsidian",
+      target: "Obsidian",
+      snippet: "译文 完全不同",
+    });
+  });
 });
