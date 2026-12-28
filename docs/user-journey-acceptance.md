@@ -2,10 +2,12 @@
 
 Source of truth: `/root/DualTran-manage/172-obsidian-user-journey-acceptance-v4.md`
 (plan 172, DUAA-109) and the 165 user guide
-(`docs/guides/165-obsidian-user-guide-0.16.html`, a byte-identical copy of the
-manual test script). The guide is the specification: if the guide and the
-shipped plugin disagree, that is a defect (fix the plugin or fix the guide —
-either way the diff must be deliberate and reviewed).
+(`docs/guides/165-obsidian-user-guide-0.16.html`, the 2026-12-28 revision,
+byte-identical to the manual test script; re-copy it when the guide changes).
+The guide is the specification: if the guide and the shipped plugin disagree,
+that is a defect (fix the plugin or fix the guide — either way the diff must be
+deliberate and reviewed). `scripts/check-guide-drift.mjs --guide <path>` checks
+any other revision without editing the snapshot.
 
 This lane exists because unit tests, the recorded Google contract and the e2e
 matrix all test **code paths**, while users test **"open the app, follow the
