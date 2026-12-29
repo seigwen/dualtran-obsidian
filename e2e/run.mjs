@@ -122,8 +122,12 @@ async function startMock() {
         const lastUser = Array.isArray(body?.messages)
           ? String(body.messages[body.messages.length - 1]?.content || "")
           : "";
+        // The plugin sends the unit inside a <译泽 id="…">…</译泽> block and reads
+        // the translation back out of the same block: answer in that shape.
+        const unitId = (lastUser.match(/^<译泽\s+id="([^"]+)"/) || [])[1] || "";
         const tokens = (lastUser.match(/⟦(?:DT|GT):\d+⟧/g) || []).join(" ");
-        const content = ai.echoTokens && tokens ? `译文 ${tokens}` : ai.content;
+        const translated = ai.echoTokens && tokens ? `译文 ${tokens}` : ai.content;
+        const content = unitId ? `<译泽 id="${unitId}">${translated}</译泽>` : translated;
         res.writeHead(200, {
           "content-type": "text/event-stream",
           "cache-control": "no-cache",

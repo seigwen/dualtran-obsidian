@@ -106,9 +106,12 @@ describe("DUAA-102 D1 — blank units never enter an engine request", () => {
     const core = {
       translateGoogle: vi.fn(),
       streamChat: vi.fn(async ({ messages, onChunk }: any) => {
-        const content = messages[messages.length - 1].content as string;
-        sent.push(content);
-        onChunk(`译:${content}`);
+        // The unit arrives inside the <译泽> XML block of the AI protocol.
+        const unit = messages[messages.length - 1].content as string;
+        sent.push(unit);
+        const id = unit.match(/^<译泽 id="([^"]+)">/)?.[1] ?? "";
+        const inner = unit.replace(/^<译泽[^>]*>/, "").replace(/<\/译泽>\s*$/, "");
+        onChunk(`<译泽 id="${id}">译:${inner}</译泽>`);
         return { totalChunks: 1, streamError: null };
       }),
       buildTranslationMessages: vi.fn(() => ({ system: "SYS", assistant: "ACK" })),
@@ -123,7 +126,7 @@ describe("DUAA-102 D1 — blank units never enter an engine request", () => {
       onUnitResult: (index) => seen.push(index),
     });
 
-    expect(sent).toEqual(["A.", "B."]);
+    expect(sent).toEqual(['<译泽 id="dt-0">A.</译泽>', '<译泽 id="dt-1">B.</译泽>']);
     expect(results).toEqual([
       { ok: true, text: "译:A." },
       { ok: true, text: "", passthrough: true },

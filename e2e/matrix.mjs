@@ -164,8 +164,12 @@ async function startAiMock() {
       const lastUser = Array.isArray(body?.messages)
         ? String(body.messages[body.messages.length - 1]?.content || "")
         : "";
+      // Answer in the AI protocol shape: the unit arrives wrapped in <译泽> and
+      // the translation must come back inside the same block.
+      const unitId = (lastUser.match(/^<译泽\s+id="([^"]+)"/) || [])[1] || "";
       const tokens = (lastUser.match(/⟦(?:DT|GT):\d+⟧/g) || []).join(" ");
-      const content = tokens ? `译文 ${tokens}` : "译文";
+      const translated = tokens ? `译文 ${tokens}` : "译文";
+      const content = unitId ? `<译泽 id="${unitId}">${translated}</译泽>` : translated;
       res.writeHead(200, {
         "content-type": "text/event-stream",
         "cache-control": "no-cache",
@@ -1012,10 +1016,15 @@ const CELLS = {
     const chatRequests = mock.requests.filter((entry) => entry.url.startsWith("/v1/chat/completions"));
     assert(googleLog.length === 0, `AI path touched Google: ${JSON.stringify(googleLog)}`);
     assert(chatRequests.length === 3, `expected 3 per-block AI requests, got ${chatRequests.length}`);
-    const sent = chatRequests.map((entry) => {
+    const units = chatRequests.map((entry) => {
       const messages = Array.isArray(entry.body?.messages) ? entry.body.messages : [];
       return String(messages[messages.length - 1]?.content || "");
     });
+    assert(
+      units.every((unit) => /^<译泽\s+id="[^"]+">[\s\S]*<\/译泽>$/.test(unit)),
+      `AI requests did not carry the <译泽> XML unit: ${JSON.stringify(units)}`
+    );
+    const sent = units.map((unit) => unit.replace(/^<译泽[^>]*>/, "").replace(/<\/译泽>$/, ""));
     assert(
       JSON.stringify([...sent].sort()) === JSON.stringify([...MIXED_SOURCES].sort()),
       `AI requests did not carry the 3 blocks one by one: ${JSON.stringify(sent)}`

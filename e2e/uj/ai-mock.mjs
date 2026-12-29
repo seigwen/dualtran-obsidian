@@ -29,8 +29,12 @@ export async function startAiMock() {
       const lastUser = Array.isArray(body?.messages)
         ? String(body.messages[body.messages.length - 1]?.content || "")
         : "";
+      // Answer in the AI protocol shape: the unit arrives wrapped in <译泽> and
+      // the translation must come back inside the same block.
+      const unitId = (lastUser.match(/^<译泽\s+id="([^"]+)"/) || [])[1] || "";
       const tokens = (lastUser.match(/⟦(?:DT|GT):\d+⟧/g) || []).join(" ");
-      const content = tokens ? `译文 ${tokens}` : "译文";
+      const translated = tokens ? `译文 ${tokens}` : "译文";
+      const content = unitId ? `<译泽 id="${unitId}">${translated}</译泽>` : translated;
       res.writeHead(200, {
         "content-type": "text/event-stream",
         "cache-control": "no-cache",
