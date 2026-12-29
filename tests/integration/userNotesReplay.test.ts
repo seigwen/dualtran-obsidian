@@ -48,12 +48,15 @@ const GOOGLE_SETTINGS = {
 } as const;
 
 function mockGoogleFetch(calls: string[][]): FetchLike {
-  return async (url: string) => {
+  return async (url: string, init) => {
     const parsed = new URL(url);
-    const units = (parsed.searchParams.get("q") || "").split("\n\n\n");
+    const form = new URLSearchParams(init?.body || "");
+    const bodyQ = form.getAll("q");
+    const q = bodyQ.length > 0 ? bodyQ.join("\n\n\n") : parsed.searchParams.get("q") || "";
+    const units = q.split("\n\n\n");
     const tl = parsed.searchParams.get("tl") || "";
     calls.push(units);
-    const body = buildGoogleReply(units, tl, { status: 200, verbatim: false });
+    const body = buildGoogleReply(units, tl, { status: 200, verbatim: false, sl: parsed.searchParams.get("sl") || "auto" });
     return {
       ok: true,
       status: 200,
@@ -86,7 +89,9 @@ describe("171 W7/W9 — frozen 01-table-callout.md replay through the real core"
       fetchImpl: mockGoogleFetch(calls),
     });
     expect(calls).toEqual([["First unit.", "", "After blank unit."]]);
-    expect(raw).toEqual(["译文"]);
+    // The batch parser returns aligned items and does not run the legacy
+    // five-newline cross-request split, so the blank piece stays aligned.
+    expect(raw).toEqual(["译文", "", "译文"]);
   });
 
   it("bridge sends only non-blank units for the frozen note and returns 33 aligned outcomes", async () => {

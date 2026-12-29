@@ -1,21 +1,21 @@
 {
-  "formatVersion": 1,
+  "formatVersion": 2,
   "id": "http-429-probe",
   "category": "http-error",
-  "description": "Real HTTP 429 anti-abuse response body from translate.googleapis.com/translate_a/single (client=gtx) - the exact endpoint the plugin calls.",
+  "description": "Real HTTP 429 anti-abuse response body from translate.googleapis.com (recorded on the legacy translate_a/single client=gtx endpoint; the batch transport gets the same 429 shape).",
   "request": {
-    "method": "GET",
-    "url": "https://translate.googleapis.com/translate_a/single",
+    "method": "POST",
+    "url": "https://translate.googleapis.com/translate_a/t",
     "params": {
-      "client": "gtx",
+      "client": "dict-chrome-ex",
       "sl": "auto",
-      "tl": "zh-CN",
-      "dt": "t"
+      "tl": "zh-CN"
     },
     "units": [
       "Hello again"
     ],
-    "q": "Hello again"
+    "q": "Hello again",
+    "body": "q=Hello+again"
   },
   "response": {
     "status": 429,
@@ -29,6 +29,6 @@
     "at": "2026-12-25T09:33:14.715Z",
     "node": "WIN-V2O520NNITN (Windows 10, ssh dual-home)",
     "egress": "http://127.0.0.1:7892",
-    "note": "Captured from the live translate.googleapis.com translate_a/single endpoint (client=gtx) after the endpoint's rate limiter engaged; body is Google's 'automated queries' page."
+    "note": "Response body captured from the live translate.googleapis.com translate_a/single endpoint (client=gtx) after its rate limiter engaged (2026-12-25T09:33:14.715Z); body is Google's 'automated queries' page and is kept byte-for-byte. The request summary was updated to the batch endpoint shape when the plugin switched to translate_a/t (the 429 status/body shape is endpoint-independent)."
   }
 }

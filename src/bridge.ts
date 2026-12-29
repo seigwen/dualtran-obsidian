@@ -35,8 +35,10 @@ export interface FetchResponseLike {
 
 export interface FetchInitLike {
   method?: string;
-  headers?: Record<string, string>;
+  /** @dualtran/core sends a WHATWG Headers instance for POST form bodies. */
+  headers?: Record<string, string> | Headers;
   body?: string;
+  signal?: AbortSignal;
 }
 
 export type FetchLike = (url: string, init?: FetchInitLike) => Promise<FetchResponseLike>;
@@ -107,22 +109,68 @@ export interface TranslateOptions {
 }
 
 /**
+ * Obsidian's requestUrl() takes plain header records, while @dualtran/core
+ * (built on the WHATWG fetch shape) passes a `Headers` instance. Flatten every
+ * supported header shape before the requestUrl call; passing a Headers object
+ * straight through loses the Content-Type of the Google batch POST.
+ */
+export function normalizeRequestHeaders(headers: unknown): Record<string, string> | undefined {
+  if (!headers) return undefined;
+  if (typeof Headers !== "undefined" && headers instanceof Headers) {
+    const record: Record<string, string> = {};
+    headers.forEach((value, key) => {
+      record[key] = value;
+    });
+    return record;
+  }
+  if (Array.isArray(headers)) {
+    const record: Record<string, string> = {};
+    for (const pair of headers) {
+      if (Array.isArray(pair) && typeof pair[0] === "string") {
+        record[pair[0]] = String(pair[1]);
+      }
+    }
+    return record;
+  }
+  return headers as Record<string, string>;
+}
+
+/**
  * Adapt Obsidian's requestUrl() (no CORS on desktop or mobile) to the fetch
  * surface @dualtran/core expects: (url, init) → { ok, status, statusText, text() }.
  * throw:false keeps HTTP errors as data so the core maps them to its own
  * "Google translation failed: …" error messages instead of raw exceptions.
  */
+/** Find a Content-Type header regardless of key casing. */
+function findContentType(headers: Record<string, string> | undefined): string | undefined {
+  if (!headers) return undefined;
+  for (const [key, value] of Object.entries(headers)) {
+    if (key.toLowerCase() === "content-type") return value;
+  }
+  return undefined;
+}
+
 export function createRequestUrlFetch(
-  requestUrl: (req: { url: string; method?: string; headers?: unknown; body?: unknown; throw?: boolean }) => Promise<{
+  requestUrl: (req: {
+    url: string;
+    method?: string;
+    headers?: unknown;
+    contentType?: string;
+    body?: unknown;
+    throw?: boolean;
+  }) => Promise<{
     status: number;
     text: string;
   }>
 ): FetchLike {
   return async (url, init = {}) => {
+    const headers = normalizeRequestHeaders(init.headers);
+    const contentType = findContentType(headers);
     const res = await requestUrl({
       url,
       method: init.method || "GET",
-      headers: init.headers,
+      headers,
+      ...(contentType ? { contentType } : {}),
       body: init.body,
       throw: false,
     });
@@ -138,17 +186,27 @@ export function createRequestUrlFetch(
 }
 
 export function createResponseFetch(
-  requestUrl: (req: { url: string; method?: string; headers?: unknown; body?: unknown; throw?: boolean }) => Promise<{
+  requestUrl: (req: {
+    url: string;
+    method?: string;
+    headers?: unknown;
+    contentType?: string;
+    body?: unknown;
+    throw?: boolean;
+  }) => Promise<{
     status: number;
     headers?: Record<string, string>;
     text: string;
   }>
 ): ResponseFetchLike {
   return async (url, init = {}) => {
+    const requestHeaders = normalizeRequestHeaders(init.headers);
+    const requestContentType = findContentType(requestHeaders);
     const res = await requestUrl({
       url,
       method: init.method || "GET",
-      headers: init.headers,
+      headers: requestHeaders,
+      ...(requestContentType ? { contentType: requestContentType } : {}),
       body: init.body,
       throw: false,
     });

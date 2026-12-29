@@ -4,16 +4,16 @@ import { createBridge } from "../../src/bridge";
 
 describe("coreAdapter — the real @dualtran/core through the bridge", () => {
   it("translates a batch with an injected fetch (no network)", async () => {
-    const calls: string[] = [];
-    const fetchImpl = async (url: string) => {
-      calls.push(url);
+    const calls: Array<{ url: string; method?: string; body?: string }> = [];
+    const fetchImpl = async (url: string, init?: { method?: string; body?: string }) => {
+      calls.push({ url, method: init?.method, body: init?.body });
+      // translate_a/t response shape with sl=auto: [["translated", "detectedLang"], ...]
       return {
         ok: true,
         status: 200,
         statusText: "OK",
-        // Real response shape: [[["translated","original",...],...], null, "detectedLang", ...]
-        text: async () => JSON.stringify([[[ "Bonjour le monde", "Hello world", null, null, 10]], null, "en"]),
-        json: async () => JSON.parse(JSON.stringify([[[ "Bonjour le monde", "Hello world", null, null, 10]], null, "en"])),
+        text: async () => JSON.stringify([["Bonjour le monde", "en"]]),
+        json: async () => JSON.parse(JSON.stringify([["Bonjour le monde", "en"]])),
       };
     };
     const bridge = createBridge({
@@ -40,6 +40,8 @@ describe("coreAdapter — the real @dualtran/core through the bridge", () => {
     const out = await bridge.translateBlocks(["Hello world"]);
     expect(out).toEqual(["Bonjour le monde"]);
     expect(calls).toHaveLength(1);
-    expect(calls[0]).toContain("translate.googleapis.com");
+    expect(calls[0].url).toContain("translate.googleapis.com/translate_a/t");
+    expect(calls[0].method).toBe("POST");
+    expect(calls[0].body).toContain("q=Hello+world");
   });
 });

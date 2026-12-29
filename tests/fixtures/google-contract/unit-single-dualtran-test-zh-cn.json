@@ -1,21 +1,21 @@
 {
-  "formatVersion": 1,
+  "formatVersion": 2,
   "id": "unit-single-dualtran-test-zh-cn",
   "category": "single-unit-replay",
   "description": "Single-unit replay for 'DualTran Test' -> zh-CN.",
   "request": {
-    "method": "GET",
-    "url": "https://translate.googleapis.com/translate_a/single",
+    "method": "POST",
+    "url": "https://translate.googleapis.com/translate_a/t",
     "params": {
-      "client": "gtx",
+      "client": "dict-chrome-ex",
       "sl": "auto",
-      "tl": "zh-CN",
-      "dt": "t"
+      "tl": "zh-CN"
     },
     "units": [
       "DualTran Test"
     ],
-    "q": "DualTran Test"
+    "q": "DualTran Test",
+    "body": "q=DualTran+Test"
   },
   "response": {
     "status": 200,
@@ -23,10 +23,10 @@
     "headers": {
       "content-type": "application/json; charset=utf-8"
     },
-    "body": "[[[\"双传输测试\",\"DualTran Test\",null,null,3,null,null,[[]],[[[\"6ffafab0da7e640be86ac09d0d5e539c\",\"en_zh_2023q1.md\"]]]]],null,\"en\",null,null,null,0.9871693,[],[[\"en\"],null,[0.9871693],[\"en\"]]]"
+    "body": "[[\"双传输测试\",\"en\"]]"
   },
   "captured": {
-    "at": "2026-12-25T09:24:16.258Z",
+    "at": "2026-12-29T02:30:15.106Z",
     "node": "WIN-V2O520NNITN (Windows 10, ssh dual-home)",
     "egress": "http://127.0.0.1:7892",
     "note": "Single-unit replay for 'DualTran Test' -> zh-CN."

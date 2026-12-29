@@ -1,22 +1,22 @@
 {
-  "formatVersion": 1,
+  "formatVersion": 2,
   "id": "variant-traditional-to-zh-cn",
   "category": "variant-conversion",
   "description": "Traditional 電話 / 我的電話壞了。 -> zh-CN (variant conversion; DUAA-87 regression sample).",
   "request": {
-    "method": "GET",
-    "url": "https://translate.googleapis.com/translate_a/single",
+    "method": "POST",
+    "url": "https://translate.googleapis.com/translate_a/t",
     "params": {
-      "client": "gtx",
+      "client": "dict-chrome-ex",
       "sl": "auto",
-      "tl": "zh-CN",
-      "dt": "t"
+      "tl": "zh-CN"
     },
     "units": [
       "電話",
       "我的電話壞了。"
     ],
-    "q": "電話\n\n\n我的電話壞了。"
+    "q": "電話\n\n\n我的電話壞了。",
+    "body": "q=%E9%9B%BB%E8%A9%B1%0A%0A%0A%E6%88%91%E7%9A%84%E9%9B%BB%E8%A9%B1%E5%A3%9E%E4%BA%86%E3%80%82"
   },
   "response": {
     "status": 200,
@@ -24,10 +24,10 @@
     "headers": {
       "content-type": "application/json; charset=utf-8"
     },
-    "body": "[[[\"电话\\n\\n\\n我的电话坏了。\",\"電話\\n\\n\\n我的電話壞了。\",null,null,7]],null,\"en\",null,null,null,1,[],[[\"en\"],null,[1],[\"en\"]]]"
+    "body": "[[\"电话\\n\\n\\n我的电话坏了。\",\"en\"]]"
   },
   "captured": {
-    "at": "2026-12-25T09:26:19.220Z",
+    "at": "2026-12-29T02:29:41.439Z",
     "node": "WIN-V2O520NNITN (Windows 10, ssh dual-home)",
     "egress": "http://127.0.0.1:7892",
     "note": "Traditional 電話 / 我的電話壞了。 -> zh-CN (variant conversion; DUAA-87 regression sample)."

@@ -57,32 +57,44 @@ export function beijingDate(date = new Date()) {
   return new Date(date.getTime() + 8 * 3600 * 1000).toISOString().slice(0, 10);
 }
 
-/** Raw "key response summary" of a translate_a/single body. */
-export function summarizeGtxResponse(body) {
+/** Raw "key response summary" of a translate_a/t batch body. */
+export function summarizeGoogleResponse(body) {
   const text = typeof body === "string" ? body : "";
+  const empty = { parsed: false, detected: null, text: "", units: [], bodyBytes: text.length };
   try {
     const parsed = JSON.parse(text);
-    if (!Array.isArray(parsed) || !Array.isArray(parsed[0])) {
-      return { parsed: false, detected: null, text: "", units: [], bodyBytes: text.length };
+    if (!Array.isArray(parsed)) return empty;
+    const texts = [];
+    let detected = null;
+    for (const item of parsed) {
+      if (Array.isArray(item)) {
+        if (detected === null && typeof item[1] === "string" && item[1]) detected = item[1];
+        texts.push(typeof item[0] === "string" ? item[0] : "");
+      } else if (typeof item === "string") {
+        texts.push(item);
+      } else if (item === null || item === undefined) {
+        texts.push("");
+      } else {
+        texts.push(String(item));
+      }
     }
-    const full = parsed[0]
-      .map((segment) => (Array.isArray(segment) && typeof segment[0] === "string" ? segment[0] : ""))
-      .join("");
+    if (texts.length === 0) return empty;
+    const full = texts.join("\n\n\n");
     return {
       parsed: true,
-      detected: typeof parsed[2] === "string" ? parsed[2] : null,
+      detected,
       text: full,
       units: full.split("\n\n\n"),
       bodyBytes: text.length,
     };
   } catch {
-    return { parsed: false, detected: null, text: "", units: [], bodyBytes: text.length };
+    return empty;
   }
 }
 
 /** What a recorded fixture says a healthy live request should look like. */
 export function fixtureExpectation(fixture) {
-  const summary = summarizeGtxResponse(fixture.response.body);
+  const summary = summarizeGoogleResponse(fixture.response.body);
   const units = fixture.request.units;
   const outputs = summary.units.length === units.length ? summary.units : null;
   return {
@@ -105,7 +117,7 @@ export function compareWithContract(expected, live) {
     details.push(`status: recorded ${expected.status}, live ${live.status}`);
   }
   if (!live.parsed) {
-    details.push("response is not a gtx JSON array");
+    details.push("response is not a translate_a/t JSON array");
     return details;
   }
   if (expected.detected && live.detected !== expected.detected) {
@@ -134,9 +146,10 @@ export function scriptMarkers(source, recorded) {
   );
 }
 
-export function parseRequestSummary(url) {
+export function parseRequestSummary(url, init) {
   const parsed = new URL(url);
-  const q = parsed.searchParams.get("q") ?? "";
+  const bodyQ = init?.body ? new URLSearchParams(String(init.body)).getAll("q") : [];
+  const q = bodyQ.length > 0 ? bodyQ.join("\n\n\n") : parsed.searchParams.get("q") ?? "";
   return {
     host: parsed.host,
     pathname: parsed.pathname,
@@ -159,7 +172,6 @@ export function createCurlFetch({
   ipv4 = false,
 } = {}) {
   return async (url, init) => {
-    void init;
     const tmp = fs.mkdtempSync(path.join(os.tmpdir(), "dt-canary-"));
     const headersFile = path.join(tmp, "headers.txt");
     const bodyFile = path.join(tmp, "body.txt");
@@ -176,6 +188,19 @@ export function createCurlFetch({
       ];
       if (proxy) argv.push("-x", proxy);
       if (ipv4) argv.push("-4");
+      const method = String(init?.method || "GET").toUpperCase();
+      if (method !== "GET") argv.push("-X", method);
+      const requestHeaders = init?.headers;
+      if (requestHeaders) {
+        const entries =
+          typeof Headers !== "undefined" && requestHeaders instanceof Headers
+            ? Array.from(requestHeaders.entries())
+            : Object.entries(requestHeaders);
+        for (const [key, value] of entries) {
+          argv.push("-H", `${key}: ${value}`);
+        }
+      }
+      if (typeof init?.body === "string") argv.push("--data-raw", init.body);
       argv.push(url);
       const run = spawnSync(curlBin, argv, { encoding: "utf8", maxBuffer: 8 * 1024 * 1024 });
       if (run.error) throw run.error;
@@ -232,7 +257,7 @@ export function createRecordingFetch(
 ) {
   let trippedAt = null;
   return async (url, init) => {
-    const summary = parseRequestSummary(url);
+    const summary = parseRequestSummary(url, init);
     const baseEntry = {
       seq: calls.length + 1,
       tl: summary.tl,
@@ -289,22 +314,22 @@ export function createRecordingFetch(
       trippedAt = calls.length + 1;
     }
     const body = await response.text();
-    const gtx = summarizeGtxResponse(body);
+    const summaryBody = summarizeGoogleResponse(body);
     const verbatim =
-      gtx.units.length > 0 &&
-      gtx.units.length === summary.units.length &&
-      summary.units.every((unit, index) => normalizePlain(unit) === normalizePlain(gtx.units[index]));
+      summaryBody.units.length > 0 &&
+      summaryBody.units.length === summary.units.length &&
+      summary.units.every((unit, index) => normalizePlain(unit) === normalizePlain(summaryBody.units[index]));
     calls.push({
       ...baseEntry,
       status: response.status,
       ok: response.ok,
       durationMs: Date.now() - started,
-      parsed: gtx.parsed,
-      detected: gtx.detected,
+      parsed: summaryBody.parsed,
+      detected: summaryBody.detected,
       verbatim,
-      outputs: gtx.units,
-      bodyBytes: gtx.bodyBytes,
-      bodyPreview: gtx.parsed ? undefined : body.slice(0, 200),
+      outputs: summaryBody.units,
+      bodyBytes: summaryBody.bodyBytes,
+      bodyPreview: summaryBody.parsed ? undefined : body.slice(0, 200),
     });
     return {
       ok: response.ok,

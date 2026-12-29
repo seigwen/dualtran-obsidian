@@ -1,6 +1,7 @@
 #!/usr/bin/env node
 /**
- * Record the real Google translate_a/single contract fixtures (W1 / DUAA-96).
+ * Record the real Google translate_a/t client=dict-chrome-ex contract fixtures
+ * (W1 / DUAA-96; batch transport switch 2026-12).
  *
  * Run this ONLY on the home node (residential egress). The VPS cannot reach
  * translate.googleapis.com and CI never records — it only replays the JSON
@@ -14,6 +15,7 @@
  *   --proxy <url>     default: http://127.0.0.1:7892 on the home node
  *   --gap <ms>        delay between normal requests (default 5000, minimum 5000)
  *   --only <id>       record a single normal fixture (no error probes)
+ *   --ids <a,b,c>     record only the listed normal fixture ids
  *   --with-error-probes  opt-in: probe the HTTP 429/503 error shapes. Off by
  *                     default; requires an explicit --maintenance-window. The
  *                     script refuses to run with a non-zero exit when the flag
@@ -41,7 +43,8 @@
  * ESM-only syntax. That lets the same file run as `.mjs` on Linux or as a
  * copied `.js` on the Windows node.
  */
-const ENDPOINT = "https://translate.googleapis.com/translate_a/single";
+const ENDPOINT = "https://translate.googleapis.com/translate_a/t";
+const CLIENT = "dict-chrome-ex";
 const NODE_LABEL = "WIN-V2O520NNITN (Windows 10, ssh dual-home)";
 const DEFAULT_LOCK_FILE = "/root/DualTran-manage/evidence/google-egress-lock.json";
 const MAX_REQUESTS_HARD_CAP = 12;
@@ -56,6 +59,7 @@ let outDir;
 let proxy;
 let gapMs;
 let only;
+let ids;
 let withErrorProbes;
 let errorBurst;
 let maintenanceWindow;
@@ -205,13 +209,26 @@ function arg(name, fallback) {
   return index >= 0 && index + 1 < process.argv.length ? process.argv[index + 1] : fallback;
 }
 
-function curlGet(url, proxyUrl) {
+function curlPost(tl, q, proxyUrl) {
   const tmp = fs.mkdtempSync(path.join(os.tmpdir(), "dt-contract-"));
   const headersFile = path.join(tmp, "headers.txt");
   const bodyFile = path.join(tmp, "body.txt");
-  const argv = ["-sS", "--compressed", "-D", headersFile, "-o", bodyFile];
+  const argv = [
+    "-sS",
+    "--compressed",
+    "-D",
+    headersFile,
+    "-o",
+    bodyFile,
+    "-X",
+    "POST",
+    "-H",
+    "Content-Type: application/x-www-form-urlencoded",
+    "--data-raw",
+    buildBody(q),
+  ];
   if (proxyUrl) argv.push("-x", proxyUrl);
-  argv.push(url);
+  argv.push(buildUrl(tl));
   const run = spawnSync(curlBin, argv, { encoding: "utf8", maxBuffer: 10 * 1024 * 1024 });
   try {
     if (run.error) throw run.error;
@@ -241,8 +258,12 @@ function curlGet(url, proxyUrl) {
   }
 }
 
-function buildUrl(tl, q) {
-  return `${ENDPOINT}?client=gtx&sl=auto&tl=${encodeURIComponent(tl)}&dt=t&q=${encodeURIComponent(q)}`;
+function buildUrl(tl) {
+  return `${ENDPOINT}?client=${CLIENT}&sl=auto&tl=${encodeURIComponent(tl)}`;
+}
+
+function buildBody(q) {
+  return new URLSearchParams({ q }).toString();
 }
 
 function writeFixture(fixture) {
@@ -253,17 +274,19 @@ function writeFixture(fixture) {
 }
 
 function makeFixture(id, category, description, tl, units, response, note) {
+  const q = units.join("\n\n\n");
   return {
-    formatVersion: 1,
+    formatVersion: 2,
     id,
     category,
     description,
     request: {
-      method: "GET",
+      method: "POST",
       url: ENDPOINT,
-      params: { client: "gtx", sl: "auto", tl, dt: "t" },
+      params: { client: CLIENT, sl: "auto", tl },
       units,
-      q: units.join("\n\n\n"),
+      q,
+      body: buildBody(q),
     },
     response: {
       status: response.status,
@@ -317,13 +340,13 @@ async function captureErrorProbe(probe, startAt) {
     }
     requestsSent += 1;
     const q = `${probe.q.replace(/\.$/, "")} ${startAt}-${attempt}.`;
-    const response = curlGet(buildUrl(probe.tl, q), proxy);
+    const response = curlPost(probe.tl, q, proxy);
     if (response.status === probe.status) {
       writeFixture(
         makeFixture(
           probe.id,
           probe.category,
-          `Real HTTP ${probe.status} response from translate_a/single (captured by a low-rate error probe).`,
+          `Real HTTP ${probe.status} response from translate_a/t (captured by a low-rate error probe).`,
           probe.tl,
           [q],
           response,
@@ -363,6 +386,10 @@ async function main() {
   outDir = path.resolve(arg("--out", process.env.DUALTRAN_OUT || "tests/fixtures/google-contract"));
   proxy = arg("--proxy", process.platform === "win32" ? "http://127.0.0.1:7892" : "");
   only = arg("--only", "");
+  ids = arg("--ids", "")
+    .split(",")
+    .map((value) => value.trim())
+    .filter(Boolean);
   withErrorProbes = process.argv.includes("--with-error-probes");
   maintenanceWindow = process.argv.includes("--maintenance-window");
   dryRun = process.argv.includes("--dry-run");
@@ -387,9 +414,15 @@ async function main() {
     process.exit(2);
   }
 
-  const normalCases = NORMAL_CASES.filter((item) => !only || item.id === only);
+  const normalCases = NORMAL_CASES.filter(
+    (item) => (!only || item.id === only) && (ids.length === 0 || ids.includes(item.id))
+  );
   if (only && normalCases.length === 0) {
     console.error(`[contract] unknown --only id: ${only}`);
+    process.exit(2);
+  }
+  if (ids.length > 0 && normalCases.length === 0) {
+    console.error(`[contract] unknown --ids entry: ${ids.join(",")}`);
     process.exit(2);
   }
   const probeBudget = !only && withErrorProbes && maintenanceWindow ? ERROR_PROBES.length * errorBurst : 0;
@@ -443,7 +476,7 @@ async function main() {
       break;
     }
     requestsSent += 1;
-    const response = curlGet(buildUrl(item.tl, item.units.join("\n\n\n")), proxy);
+    const response = curlPost(item.tl, item.units.join("\n\n\n"), proxy);
     if (response.status === 429) {
       recordBlocked({
         status: 429,

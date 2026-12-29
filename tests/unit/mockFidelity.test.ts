@@ -15,8 +15,11 @@ import {
 
 function replyText(body: string): string {
   const parsed = JSON.parse(body) as unknown;
-  const segments = (parsed as [Array<[string, ...unknown[]]>])[0];
-  return segments.map((segment) => segment[0]).join("");
+  if (!Array.isArray(parsed)) return "";
+  // translate_a/t: an array of aligned items (sl=auto items are [text, lang]).
+  return parsed
+    .map((item) => (Array.isArray(item) ? String(item[0] ?? "") : typeof item === "string" ? item : ""))
+    .join("\n\n\n");
 }
 
 function replyPieces(body: string): string[] {
@@ -25,7 +28,9 @@ function replyPieces(body: string): string[] {
 
 function replyDetected(body: string): string | null {
   const parsed = JSON.parse(body) as unknown;
-  return (parsed as [unknown, unknown, string | null])[2] ?? null;
+  if (!Array.isArray(parsed) || !Array.isArray(parsed[0])) return null;
+  const detected = (parsed[0] as unknown[])[1];
+  return typeof detected === "string" ? detected : null;
 }
 
 describe("171 W9 — buildGoogleReply keeps degenerate input honest", () => {

@@ -1,7 +1,7 @@
 # Google real-service canary (170 W4 / DUAA-99)
 
-A lightweight daily probe of the **real** Google `translate_a/single` endpoint
-through the plugin's own translation path. The live run executes on the home node
+A lightweight daily probe of the **real** Google `translate_a/t` batch endpoint
+(`client=dict-chrome-ex`) through the plugin's own translation path. The live run executes on the home node
 `WIN-V2O520NNITN` (`ssh dual-home`) via
 `/root/DualTran-manage/scripts/home-node/node-task.sh`; the VPS builds the
 bundle, ships one `.cjs`, pulls the result JSON, and alerts on failure.
