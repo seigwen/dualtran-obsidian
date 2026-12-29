@@ -21,6 +21,7 @@ import {
   selectGlossaryForText,
   type GlossaryEntry,
 } from "./glossary";
+import { buildTranslationUnit, parseAiTranslationReply } from "./aiProtocol";
 
 /** English source string for the unconfigured-provider error (overridable). */
 export const PROVIDER_REQUIRED_ERROR = "Choose an AI provider in settings before translating.";
@@ -289,12 +290,19 @@ export function createBridge({
           system +=
             "\n\nKeep every ⟦DT:n⟧ and ⟦GT:n⟧ token exactly as written. Do not translate, remove, duplicate, or reorder these tokens.";
         }
-        // Message shape mirrors the extension's fetchSSE assembly (system prompt +
-        // acknowledgment + content) so translation quality matches the product.
+        // Message shape mirrors the extension's fetchSSE assembly
+        // (src/contentScript/fetchSSE.js: system → assistant ack → user XML) so
+        // the model gets what its system prompt describes: an XML unit inside
+        // <译泽> tags. A bare user string made models answer "请提供需要翻译的
+        // XML 内容。" and that refusal was saved as the translation.
+        const unitId = `dt-${index}`;
         const messages = [
           { role: "system", content: system },
-          { role: "user", content: "I understand. Please give me the text." },
-          { role: "user", content: protectedBlock.text },
+          {
+            role: "assistant",
+            content: prompt.assistant || "I understand. Please give me the text.",
+          },
+          { role: "user", content: buildTranslationUnit(protectedBlock.text, unitId) },
         ];
         let text = "";
         const reasoningDepth = resolveReasoningDepth
@@ -321,7 +329,14 @@ export function createBridge({
         if (totalChunks === 0) {
           throw new Error("No response from AI provider");
         }
-        const restored = restoreGlossary(text, protectedBlock.placeholders);
+        // Only a <译泽> block is a translation; a reply that asks for the XML
+        // (or acknowledges the acknowledgement) fails this unit instead of
+        // being written into the note.
+        const parsed = parseAiTranslationReply(text, unitId);
+        if (!parsed.ok) {
+          throw new Error(parsed.error);
+        }
+        const restored = restoreGlossary(parsed.text, protectedBlock.placeholders);
         if (!restored.ok) {
           throw new Error("The AI provider dropped a glossary token");
         }

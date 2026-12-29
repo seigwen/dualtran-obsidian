@@ -64,8 +64,11 @@ function aiBridge(answer: (content: string) => string) {
     core: {
       translateGoogle: vi.fn(),
       streamChat: async (args: { messages: Array<{ role: string; content: string }>; onChunk?: (text: string) => void }) => {
-        const content = args.messages[args.messages.length - 1]?.content ?? "";
-        args.onChunk?.(answer(content));
+        // The unit arrives inside the <译泽> XML block; answer in the same shape.
+        const unit = args.messages[args.messages.length - 1]?.content ?? "";
+        const id = unit.match(/^<译泽 id="([^"]+)">/)?.[1] ?? "";
+        const inner = unit.replace(/^<译泽[^>]*>/, "").replace(/<\/译泽>\s*$/, "");
+        args.onChunk?.(`<译泽 id="${id}">${answer(inner)}</译泽>`);
         return { totalChunks: 1, streamError: null };
       },
       buildTranslationMessages: ({ content }: { content: string }) => ({ system: "translate", assistant: "ok" }),

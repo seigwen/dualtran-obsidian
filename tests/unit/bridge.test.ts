@@ -23,6 +23,9 @@ function makeCore(overrides: Record<string, unknown> = {}) {
   };
 }
 
+/** The AI protocol answer: translation inside one <译泽 id>…</译泽> block. */
+const tagged = (text: string, id = "dt-0") => `<译泽 id="${id}">${text}</译泽>`;
+
 describe("normalizeBlocks", () => {
   it("trims, drops empty entries and keeps order", () => {
     expect(normalizeBlocks(["  a  ", "", "   ", "b"])).toEqual(["a", "b"]);
@@ -284,8 +287,9 @@ describe("createBridge — ai engine", () => {
   it("streams one chat request per block and assembles the chunks", async () => {
     const core = makeCore({
       streamChat: vi.fn(async ({ onChunk }: any) => {
-        onChunk("Hola ");
-        onChunk("mundo");
+        // The protocol answer is one <译泽> block, chunked mid-tag.
+        onChunk('<译泽 id="dt-0">Hola ');
+        onChunk("mundo</译泽>");
         return { totalChunks: 2, streamError: null };
       }),
     });
@@ -296,10 +300,13 @@ describe("createBridge — ai engine", () => {
     expect(arg.apiKey).toBe("k");
     expect(arg.model).toBe("gpt-test");
     expect(arg.extra).toEqual({ baseURL: "https://proxy.example/v1" });
-    expect(arg.messages.map((m: any) => m.role)).toEqual(["system", "user", "user"]);
+    // The extension protocol: the acknowledgement is an ASSISTANT turn and the
+    // unit arrives wrapped in the <译泽> XML the system prompt asks the model to
+    // answer — a bare user string made models answer "please provide the XML".
+    expect(arg.messages.map((m: any) => m.role)).toEqual(["system", "assistant", "user"]);
     expect(arg.messages[0].content).toBe("SYS");
-    expect(arg.messages[1].content).toBe("I understand. Please give me the text.");
-    expect(arg.messages[2].content).toBe("Hello world");
+    expect(arg.messages[1].content).toBe("ACK");
+    expect(arg.messages[2].content).toBe('<译泽 id="dt-0">Hello world</译泽>');
     expect(core.buildTranslationMessages).toHaveBeenCalledWith(
       expect.objectContaining({ content: "Hello world", targetLanguageName: "English" })
     );
@@ -323,7 +330,7 @@ describe("createBridge — ai engine", () => {
   it("omits extra when no base URL is configured", async () => {
     const core = makeCore({
       streamChat: vi.fn(async ({ onChunk }: any) => {
-        onChunk("OK");
+        onChunk(tagged("OK"));
         return { totalChunks: 1, streamError: null };
       }),
     });
@@ -374,7 +381,7 @@ describe("createBridge — unconfigured AI provider (SPEC 2.1)", () => {
   it("never invents an OpenAI provider for an empty id", async () => {
     const core = makeCore({
       streamChat: vi.fn(async ({ onChunk }: any) => {
-        onChunk("OK");
+        onChunk(tagged("OK"));
         return { totalChunks: 1, streamError: null };
       }),
     });
@@ -421,7 +428,7 @@ describe("createBridge — models.dev store", () => {
     const store = { getProvidersData: vi.fn(async () => ({})) };
     const core = makeCore({
       streamChat: vi.fn(async ({ onChunk }: any) => {
-        onChunk("OK");
+        onChunk(tagged("OK"));
         return { totalChunks: 1, streamError: null };
       }),
     });
@@ -438,7 +445,7 @@ describe("createBridge — models.dev store", () => {
   it("passes null when no store is configured (unchanged legacy behaviour)", async () => {
     const core = makeCore({
       streamChat: vi.fn(async ({ onChunk }: any) => {
-        onChunk("OK");
+        onChunk(tagged("OK"));
         return { totalChunks: 1, streamError: null };
       }),
     });
@@ -451,7 +458,7 @@ describe("createBridge — models.dev store", () => {
     const aiFetch = vi.fn();
     const core = makeCore({
       streamChat: vi.fn(async ({ onChunk }: any) => {
-        onChunk("OK");
+        onChunk(tagged("OK"));
         return { totalChunks: 1, streamError: null };
       }),
     });
@@ -531,7 +538,7 @@ describe("createBridge — reasoning effort", () => {
   it("forwards the resolved reasoning depth to core.streamChat", async () => {
     const core = makeCore({
       streamChat: vi.fn(async ({ onChunk }: any) => {
-        onChunk("OK");
+        onChunk(tagged("OK"));
         return { totalChunks: 1, streamError: null };
       }),
     });
@@ -548,7 +555,7 @@ describe("createBridge — reasoning effort", () => {
   it("never leaks the lowest sentinel to the core when no resolver is injected", async () => {
     const core = makeCore({
       streamChat: vi.fn(async ({ onChunk }: any) => {
-        onChunk("OK");
+        onChunk(tagged("OK"));
         return { totalChunks: 1, streamError: null };
       }),
     });
@@ -564,7 +571,7 @@ describe("createBridge — reasoning effort", () => {
   it("passes an explicit level through unchanged without a resolver", async () => {
     const core = makeCore({
       streamChat: vi.fn(async ({ onChunk }: any) => {
-        onChunk("OK");
+        onChunk(tagged("OK"));
         return { totalChunks: 1, streamError: null };
       }),
     });
@@ -596,7 +603,7 @@ describe("createBridge — translateTexts (whole notes)", () => {
       streamChat: vi.fn(async ({ onChunk }: any) => {
         call += 1;
         if (call === 2) return { totalChunks: 0, streamError: { statusCode: 500 } };
-        onChunk("ok");
+        onChunk(tagged("ok"));
         return { totalChunks: 1, streamError: null };
       }),
       formatAiError: vi.fn(() => ({ message: "provider failed" })),
@@ -614,10 +621,57 @@ describe("createBridge — translateTexts (whole notes)", () => {
     expect(results[1].error).toBe("provider failed");
   });
 
+  it("gives every AI unit its own <译泽 id> and strips a chatty preamble", async () => {
+    const core = makeCore({
+      streamChat: vi.fn(async ({ messages, onChunk }: any) => {
+        const id = String(messages[2].content).match(/^<译泽 id="([^"]+)">/)?.[1] ?? "";
+        // DeepSeek/GLM behaviour seen in the 2026-12-29 incident: an acknowledgement
+        // sentence before the XML answer.
+        onChunk(`我明白了。请把文本给我。\n\n${tagged(`译:${id}`, id)}`);
+        return { totalChunks: 1, streamError: null };
+      }),
+    });
+    const aiSettings = {
+      ...googleSettings,
+      engine: "ai",
+      aiProvider: "openai",
+      aiApiKey: "k",
+      aiModel: "gpt-test",
+    };
+    const bridge = createBridge({ core, fetchImpl: null, getSettings: () => aiSettings as any });
+    const results = await bridge.translateTexts(["first", "second"]);
+    expect(results.map((result) => result.text)).toEqual(["译:dt-0", "译:dt-1"]);
+  });
+
+  it("fails a unit whose reply asks for the XML instead of translating", async () => {
+    // The incident: the model answered "请提供需要翻译的 XML 内容。" because it was
+    // sent bare text (no <译泽> block, ack as a user turn). That sentence was
+    // saved as the translation — and as the note's file name.
+    const core = makeCore({
+      streamChat: vi.fn(async ({ onChunk }: any) => {
+        onChunk("请提供需要翻译的 XML 内容。");
+        return { totalChunks: 1, streamError: null };
+      }),
+    });
+    const aiSettings = {
+      ...googleSettings,
+      engine: "ai",
+      aiProvider: "openai",
+      aiApiKey: "k",
+      aiModel: "gpt-test",
+    };
+    const bridge = createBridge({ core, fetchImpl: null, getSettings: () => aiSettings as any });
+    const results = await bridge.translateTexts(["Paragraph one."]);
+    expect(results[0].ok).toBe(false);
+    expect(results[0].text).toBe("Paragraph one.");
+    expect(results[0].error).toMatch(/<译泽>/);
+    expect(results[0].error).toContain("请提供需要翻译的 XML 内容。");
+  });
+
   it("asks the model to preserve placeholder tokens", async () => {
     const core = makeCore({
       streamChat: vi.fn(async ({ onChunk }: any) => {
-        onChunk("译文");
+        onChunk(tagged("译文"));
         return { totalChunks: 1, streamError: null };
       }),
     });
@@ -638,7 +692,7 @@ describe("createBridge — translateTexts (whole notes)", () => {
   it("reports progress after each AI text", async () => {
     const core = makeCore({
       streamChat: vi.fn(async ({ onChunk }: any) => {
-        onChunk("ok");
+        onChunk(tagged("ok"));
         return { totalChunks: 1, streamError: null };
       }),
     });
@@ -680,8 +734,11 @@ describe("createBridge — glossary protection", () => {
   it("injects the glossary into the AI system prompt and restores tokens", async () => {
     const core = makeCore({
       streamChat: vi.fn(async ({ messages, onChunk }: any) => {
-        expect(messages[2].content).toContain("⟦GT:0⟧");
-        onChunk(`译:${messages[2].content}`);
+        const unit = String(messages[2].content);
+        expect(unit).toContain('<译泽 id="dt-0">');
+        expect(unit).toContain("⟦GT:0⟧");
+        const inner = unit.replace(/^<译泽[^>]*>/, "").replace(/<\/译泽>\s*$/, "");
+        onChunk(tagged(`译:${inner}`));
         return { totalChunks: 1, streamError: null };
       }),
     });
