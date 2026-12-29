@@ -119,24 +119,6 @@
   "settingBaseUrlDesc": {
     "message": "Lad feltet være tomt for at bruge udbyderens endpoint, som vises i feltet."
   },
-  "settingCatalog": {
-    "message": "Udbyder- og modelliste"
-  },
-  "catalogLoading": {
-    "message": "Indlæser udbyderliste…"
-  },
-  "catalogOffline": {
-    "message": "models.dev er ikke tilgængelig — kun indbyggede udbydere."
-  },
-  "catalogSummary": {
-    "message": "$PROVIDERS$ udbydere · $MODELS$ modeller fra models.dev."
-  },
-  "btnRefresh": {
-    "message": "Opdater"
-  },
-  "btnRefreshing": {
-    "message": "Opdaterer…"
-  },
   "settingLanguage": {
     "message": "Sprog i grænsefladen"
   },

@@ -36,7 +36,7 @@ describe("createTranslator", () => {
   it("translates, falls back per key and interpolates", () => {
     const { code, t } = createTranslator("de-DE");
     expect(code).toBe("de");
-    expect(t("btnRefresh")).not.toBe("btnRefresh");
+    expect(t("settingLanguage")).not.toBe("settingLanguage");
     expect(t("noticeWrote", { PATH: "a.md" })).toContain("a.md");
     expect(t("no-such-key")).toBe("no-such-key");
   });
@@ -44,7 +44,7 @@ describe("createTranslator", () => {
   it("uses English when nothing else matches", () => {
     const { code, t } = createTranslator("xx");
     expect(code).toBe("en");
-    expect(t("btnRefresh")).toBe("Refresh");
+    expect(t("settingLanguage")).toBe("Interface language");
   });
 });
 

@@ -119,24 +119,6 @@
   "settingBaseUrlDesc": {
     "message": "Ostavite prazno za korištenje krajnje točke pružatelja prikazane u polju."
   },
-  "settingCatalog": {
-    "message": "Popis pružatelja i modela"
-  },
-  "catalogLoading": {
-    "message": "Učitavanje popisa pružatelja…"
-  },
-  "catalogOffline": {
-    "message": "models.dev nedostupan — samo ugrađeni pružatelji."
-  },
-  "catalogSummary": {
-    "message": "$PROVIDERS$ pružatelja · $MODELS$ modela s models.dev."
-  },
-  "btnRefresh": {
-    "message": "Osvježi"
-  },
-  "btnRefreshing": {
-    "message": "Osvježavanje…"
-  },
   "settingLanguage": {
     "message": "Jezik sučelja"
   },

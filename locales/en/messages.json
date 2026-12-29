@@ -119,24 +119,6 @@
   "settingBaseUrlDesc": {
     "message": "Leave empty to use the provider endpoint shown in the field."
   },
-  "settingCatalog": {
-    "message": "Provider & model list"
-  },
-  "catalogLoading": {
-    "message": "Loading provider list…"
-  },
-  "catalogOffline": {
-    "message": "models.dev unavailable — built-in providers only."
-  },
-  "catalogSummary": {
-    "message": "$PROVIDERS$ providers · $MODELS$ models from models.dev."
-  },
-  "btnRefresh": {
-    "message": "Refresh"
-  },
-  "btnRefreshing": {
-    "message": "Refreshing…"
-  },
   "settingLanguage": {
     "message": "Interface language"
   },

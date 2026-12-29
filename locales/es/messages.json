@@ -119,24 +119,6 @@
   "settingBaseUrlDesc": {
     "message": "Déjalo vacío para usar el endpoint del proveedor que se muestra en el campo."
   },
-  "settingCatalog": {
-    "message": "Lista de proveedores y modelos"
-  },
-  "catalogLoading": {
-    "message": "Cargando lista de proveedores…"
-  },
-  "catalogOffline": {
-    "message": "models.dev no disponible — solo proveedores integrados."
-  },
-  "catalogSummary": {
-    "message": "$PROVIDERS$ proveedores · $MODELS$ modelos de models.dev."
-  },
-  "btnRefresh": {
-    "message": "Actualizar"
-  },
-  "btnRefreshing": {
-    "message": "Actualizando…"
-  },
   "settingLanguage": {
     "message": "Idioma de la interfaz"
   },

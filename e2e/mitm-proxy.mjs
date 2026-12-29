@@ -15,6 +15,7 @@ import tls from "node:tls";
 import { execFileSync } from "node:child_process";
 import { fileURLToPath } from "node:url";
 import { buildGoogleReply } from "./mitm-proxy-lib.mjs";
+import { buildModelsDevFixture } from "./models-dev-fixture.mjs";
 
 const HERE = (() => {
   try {
@@ -68,6 +69,8 @@ export async function startMitmProxy() {
   const secureContext = tls.createSecureContext({ key, cert });
   const seen = [];
   const log = [];
+  /** models.dev catalogue requests (the plugin refreshes it in the background). */
+  const modelsDevRequests = [];
   let behavior = {
     delayMs: 0,
     rejectAbove: 0,
@@ -76,9 +79,32 @@ export async function startMitmProxy() {
     rejectRequests: [],
     /** Simulate an unreachable network: answer CONNECT with 502. */
     rejectConnect: false,
+    /** HTTP status for models.dev/api.json (200 = fixture catalogue). */
+    modelsDevStatus: 200,
   };
 
-  const answer = (socket, request) => {
+  const answerModelsDev = (socket, request) => {
+    modelsDevRequests.push({ at: Date.now(), url: request.url });
+    const status = behavior.modelsDevStatus || 200;
+    const body =
+      status === 200
+        ? JSON.stringify(buildModelsDevFixture())
+        : JSON.stringify({ error: "models.dev unavailable", status });
+    const statusLine = status === 200 ? "200 OK" : `${status} Error`;
+    socket.end(
+      `HTTP/1.1 ${statusLine}\r\n` +
+        "content-type: application/json\r\n" +
+        `content-length: ${Buffer.byteLength(body)}\r\n` +
+        "connection: close\r\n\r\n" +
+        body
+    );
+  };
+
+  const answer = (socket, request, host) => {
+    if (String(host || "").split(":")[0] === "models.dev") {
+      answerModelsDev(socket, request);
+      return;
+    }
     const { url, body: requestBody } = request;
     const parsed = new URL(url, `https://${HOST}`);
     // The batch transport carries q in the POST form body; keep the legacy
@@ -130,7 +156,8 @@ export async function startMitmProxy() {
   });
 
   server.on("connect", (req, clientSocket, head) => {
-    seen.push(req.url);
+    const host = String(req.url || "");
+    seen.push(host);
     if (behavior.rejectConnect) {
       // Network-down oracle: refuse the tunnel so requestUrl rejects instead
       // of receiving a Google-shaped HTTP response.
@@ -160,7 +187,7 @@ export async function startMitmProxy() {
       const body =
         contentLength > 0 ? buffer.slice(end + 4, total).toString("utf8") : "";
       secure.removeListener("data", onData);
-      answer(secure, { method, url, body });
+      answer(secure, { method, url, body }, host);
     };
     secure.on("data", onData);
     secure.on("error", () => clientSocket.destroy());
@@ -173,6 +200,7 @@ export async function startMitmProxy() {
     url: `http://127.0.0.1:${port}`,
     seen,
     log,
+    modelsDevRequests,
     setBehavior: (next) => {
       behavior = { ...behavior, ...next };
     },

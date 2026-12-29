@@ -119,24 +119,6 @@
   "settingBaseUrlDesc": {
     "message": "Оставьте пустым, чтобы использовать эндпоинт провайдера, указанный в поле."
   },
-  "settingCatalog": {
-    "message": "Список провайдеров и моделей"
-  },
-  "catalogLoading": {
-    "message": "Загрузка списка провайдеров…"
-  },
-  "catalogOffline": {
-    "message": "models.dev недоступен — только встроенные провайдеры."
-  },
-  "catalogSummary": {
-    "message": "$PROVIDERS$ провайдеров · $MODELS$ моделей из models.dev."
-  },
-  "btnRefresh": {
-    "message": "Обновить"
-  },
-  "btnRefreshing": {
-    "message": "Обновление…"
-  },
   "settingLanguage": {
     "message": "Язык интерфейса"
   },

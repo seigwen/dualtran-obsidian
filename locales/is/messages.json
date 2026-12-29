@@ -119,24 +119,6 @@
   "settingBaseUrlDesc": {
     "message": "Skildu eftir autt til að nota endapunkt veitandans sem sýndur er í reitnum."
   },
-  "settingCatalog": {
-    "message": "Listi yfir veitendur og líkön"
-  },
-  "catalogLoading": {
-    "message": "Hleð lista yfir veitendur…"
-  },
-  "catalogOffline": {
-    "message": "models.dev ekki tiltækt — aðeins innbyggðir veitendur."
-  },
-  "catalogSummary": {
-    "message": "$PROVIDERS$ veitendur · $MODELS$ líkön frá models.dev."
-  },
-  "btnRefresh": {
-    "message": "Endurnýja"
-  },
-  "btnRefreshing": {
-    "message": "Endurnýja…"
-  },
   "settingLanguage": {
     "message": "Tungumál viðmóts"
   },

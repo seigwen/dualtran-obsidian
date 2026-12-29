@@ -183,7 +183,7 @@
       <span class="badge strong">适用版本 0.16.0</span>
       <span class="badge">插件 id：dualtran-translate</span>
       <span class="badge">家用电脑：Obsidian 1.16.2 · 手动 Vault：DualTran-Empty · UJ 验收 Vault：DualTran-Acceptance</span>
-      <span class="badge">2026-12-28 核对</span>
+      <span class="badge">2026-12-29 核对</span>
     </div>
   </div>
 </header>
@@ -214,7 +214,7 @@
       <li>Obsidian 里的<b>双语对照翻译插件</b>：选中一段文字即可把译文插在原文下面，原文不丢，随时对照。</li>
       <li><b>Google 引擎</b>零配置、免费、无需账号；<b>AI 引擎（BYOK）</b>用你自己的服务商 API Key（内置 20+ 服务商 + models.dev 目录 200+ 服务商，也可接任意 OpenAI 兼容端点）。</li>
       <li>开源：插件代码 MIT，内置 <code>@dualtran/core</code> 为 MPL-2.0。无账号、无统计、无遥测。</li>
-      <li>插件 id 固定为 <code>dualtran-translate</code>；本指南的全部命令名、设置项与行为均按 <b>0.16.0</b> 仓库逐条核对（核对来源见页脚）。当前修订对应 <b>0.16.1</b> 候选基线 <code>origin/main d0be235</code>；0.16.1 尚未发布，发布时会同步更新版本号。</li>
+      <li>插件 id 固定为 <code>dualtran-translate</code>；本指南的全部命令名、设置项与行为均按 <b>0.16.0</b> 仓库逐条核对（核对来源见页脚）。当前修订对应 <b>0.16.1</b> 候选基线 <code>origin/main 800a77e</code>；0.16.1 尚未发布，发布时会同步更新版本号。</li>
     </ul>
   </div>
 
@@ -283,13 +283,12 @@
       <li><b>引擎</b> / <span class="muted">Engine</span>：<b>Google</b>（免费、零配置，默认）或 <b>AI（BYOK）</b>。</li>
       <li><b>源语言</b> / <span class="muted">Source language</span>：默认 <code>auto</code>（自动识别）。</li>
       <li><b>目标语言</b> / <span class="muted">Target language</span>：默认 <code>en</code>；要把英文翻成简体中文请选 <code>zh-CN</code>。</li>
-      <li><b>AI 服务商</b> / <span class="muted">AI provider</span>：先列内置服务商，再接 models.dev 目录的全部服务商（单一字母序列表，末尾是「自定义提供商」）。首次为空时显示「请选择 AI 提供商」。选好服务商会自动挑一个合适的模型，并把默认端点写入 AI base URL。</li>
+      <li><b>AI 服务商</b> / <span class="muted">AI provider</span>：先列内置服务商，再接 models.dev 目录的全部服务商（单一字母序列表，末尾是「自定义提供商」）。首次为空时显示「请选择 AI 提供商」。选好服务商会自动挑一个合适的模型，并把默认端点写入 AI base URL。目录（models.dev）每天在后台自动更新，缓存在本机；离线时继续用上次的列表。</li>
       <li><b>AI API Key</b>：只保存在本机；输入框是密码样式。</li>
       <li><b>AI 模型</b> / <span class="muted">AI model</span>：列出该服务商的目录模型，最后一项是「自定义…」。没选服务商时该下拉禁用并显示「请先选择提供商」。</li>
       <li><b>自定义模型 id</b> / <span class="muted">Custom model id</span>：只在模型选「自定义…」时出现，原样传给服务商（占位符 <code>model-id</code>）。</li>
       <li><b>AI 推理强度</b> / <span class="muted">AI reasoning effort</span>：默认「最低（默认）」（模型允许的最低档，翻译更快）；另有「服务商默认」（不下发推理参数）。<b>只有模型声明了多个推理档位时才会出现更多选项</b>；模型不支持推理时该项无效，描述会显示「该模型未声明推理档位，此项对它无效。」</li>
       <li><b>AI base URL（可选）</b> / <span class="muted">AI base URL (optional)</span>：选服务商后自动填入端点；留空（占位符 <code>https://</code>）表示用服务商默认端点；你自己输入过的值不会被覆盖。</li>
-      <li><b>服务商与模型列表</b> / <span class="muted">Provider &amp; model list</span>：显示「来自 models.dev 的 N 个服务商 · M 个模型」（离线时显示「models.dev 不可用 —— 只显示内置服务商。」）；右侧 <b>刷新</b> / <span class="muted">Refresh</span> 按钮可立即拉最新目录（目录默认每天自动刷新一次，缓存在本机）。</li>
       <li><b>测试翻译</b> / <span class="muted">Test translation</span> → <b>立即翻译</b> / <span class="muted">Translate now</span>：用当前设置翻译一句示例文本并弹提示。</li>
       <li><b>术语表</b> / <span class="muted">Glossary</span>：每行一条 <code>原文=译文</code>，支持 <b>导入…</b> / <b>导出</b> <code>.txt</code>；AI 会按术语表提示翻译，Google 等机翻走精确术语保护。</li>
       <li><b>批量翻译</b> / <span class="muted">Batch translation</span>：<b>每批篇数</b>（1–20，默认 20）、<b>并行篇数</b>（1–3，默认 2）、<b>跳过已有译文</b>（默认开）。</li>
@@ -714,7 +713,7 @@ vault=仓库</code></pre>
   <div class="test" id="t13">
     <h3 class="item-title"><span class="tid">T13</span>服务商 / 模型下拉与主要设置项</h3>
     <dl>
-      <dt>用途</dt><dd>验证 AI BYOK 的设置链路、目录刷新、推理强度、测试连接/测试翻译与界面语言。</dd>
+      <dt>用途</dt><dd>验证 AI BYOK 的设置链路、目录自动更新、推理强度、测试连接/测试翻译与界面语言。</dd>
       <dt>操作</dt>
       <dd>
         <ol>
@@ -723,7 +722,7 @@ vault=仓库</code></pre>
           <li>选一个服务商（例如 DeepSeek / OpenAI 等）：观察 <b>AI 模型</b>下拉自动出现该服务商的模型并选中一个默认模型；<b>AI base URL</b> 自动写入该服务商端点。</li>
           <li>把 <b>AI 模型</b> 选为「自定义…」：下方出现 <b>自定义模型 id</b> 输入框；填一个任意 id 后切回目录模型。</li>
           <li>看 <b>AI 推理强度</b>：默认「最低（默认）」；换不同模型，确认只有声明了多档推理能力的模型才出现更多档位；不支持推理的模型显示「该模型未声明推理档位，此项对它无效。」。</li>
-          <li>点 <b>服务商与模型列表</b> 右侧的 <b>刷新</b>：按钮短暂变「刷新中…」，随后描述显示「来自 models.dev 的 N 个服务商 · M 个模型。」（离线时显示「models.dev 不可用 —— 只显示内置服务商。」）。</li>
+          <li>不需要手动刷新：设置页里已经没有「服务商与模型列表」这一项；<b>AI 服务商</b>下拉仍包含 models.dev 目录（每天在后台自动更新一次，离线时继续用本机缓存）。</li>
           <li><b>测试连接</b>（在「整篇翻译」分组下方）：点按钮 → 成功提示「连接正常（模型名，N ms）」；失败会出现红色常驻错误提示（如 Key 错误）。</li>
           <li><b>测试翻译</b> → <b>立即翻译</b>：弹出「DualTran：…」示例译文提示。</li>
           <li>负向：引擎切到 AI 但服务商仍为空时运行任一翻译命令 → 提示「翻译前请先在设置中选择 AI 提供商。」。</li>
@@ -733,7 +732,7 @@ vault=仓库</code></pre>
       <dd>
         <ul>
           <li>以上全部按步骤表现；切换服务商后模型列表与端点自动更新，你手动输入过的 base URL 不会被覆盖。</li>
-          <li>目录刷新后条数正常显示；重启 Obsidian 后设置保持不变。</li>
+          <li>目录在后台自动更新，设置页没有手动刷新入口；重启 Obsidian 后设置保持不变。</li>
           <li>把 API Key 清空或填错时，测试连接与 AI 翻译给出持久错误提示（不会静默失败）。</li>
         </ul>
       </dd>
@@ -1074,7 +1073,7 @@ Second paragraph about glossary terms, batch translation and stale translation c
 </section>
 
 <footer class="foot">
-  <p><b>核对来源（2026-12-28，dualtran-obsidian 仓库 0.16.0，origin/main commit d0be235）</b>：<code>README.md</code>、<code>manifest.json</code>、<code>package.json</code>、<code>feedback.json</code>、<code>src/i18n.ts</code> / <code>src/i18n.generated.ts</code> 与 <code>locales/zh_CN/messages.json</code>、<code>locales/en/messages.json</code>、<code>src/settings.ts</code>、<code>src/main.ts</code>（命令注册、设置页、ribbon 菜单、反馈行）、<code>src/noteOutput.ts</code>、<code>src/readingMode.ts</code>、<code>src/review.ts</code>、<code>src/ui/noteModal.ts</code> / <code>firstRunModal.ts</code>、<code>src/feedback.ts</code>；发布记录 <code>159-obsidian-v0.16.0-release-record.md</code>；家用节点状态 <code>164-obsidian-home-node-dev-auto-install.md</code>。</p>
+  <p><b>核对来源（2026-12-29，dualtran-obsidian 仓库 0.16.0，origin/main commit 800a77e）</b>：<code>README.md</code>、<code>manifest.json</code>、<code>package.json</code>、<code>feedback.json</code>、<code>src/i18n.ts</code> / <code>src/i18n.generated.ts</code> 与 <code>locales/zh_CN/messages.json</code>、<code>locales/en/messages.json</code>、<code>src/settings.ts</code>、<code>src/main.ts</code>（命令注册、设置页、ribbon 菜单、反馈行）、<code>src/noteOutput.ts</code>、<code>src/readingMode.ts</code>、<code>src/review.ts</code>、<code>src/ui/noteModal.ts</code> / <code>firstRunModal.ts</code>、<code>src/feedback.ts</code>；发布记录 <code>159-obsidian-v0.16.0-release-record.md</code>；家用节点状态 <code>164-obsidian-home-node-dev-auto-install.md</code>。</p>
   <p>本文件为单文件离线 HTML：内联 CSS、无外部字体/脚本/图片/网络请求。可直接用 Windows 上的 Chrome / Edge 双击打开，也可打印为 A4 手动测试清单。</p>
 </footer>
 

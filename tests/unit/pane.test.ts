@@ -130,3 +130,45 @@ describe("settings pane — empty provider state (SPEC 2.1)", () => {
     expect(styles).toMatch(/\.setting-item\.dualtran-glossary-setting\s+\.dualtran-glossary-input\s*\{/);
   });
 });
+
+describe("settings pane — catalogue refreshes on its own", () => {
+  const onload = MAIN.slice(MAIN.indexOf("async onload(): Promise<void>"), MAIN.indexOf("onunload(): void"));
+
+  it("drops the manual Provider & model list row and its locale keys", () => {
+    for (const key of [
+      "settingCatalog",
+      "catalogLoading",
+      "catalogOffline",
+      "catalogSummary",
+      "btnRefresh",
+      "btnRefreshing",
+    ]) {
+      expect(MAIN, `main.ts still renders ${key}`).not.toContain(`"${key}"`);
+    }
+    expect(MAIN).not.toMatch(/refreshCatalog\(/);
+    expect(MAIN).not.toMatch(/summarizeCatalog/);
+  });
+
+  it("loads the catalogue at startup and checks it on an hourly timer", () => {
+    expect(onload).toMatch(/void this\.ensureCatalog\(\)/);
+    expect(onload).toMatch(/registerInterval\(\s*window\.setInterval\([\s\S]*?CATALOG_CHECK_INTERVAL_MS/);
+  });
+
+  it("refreshes through the core store behind a 24 h gate and adopts the result", () => {
+    const start = MAIN.indexOf("async refreshCatalogIfDue(");
+    expect(start, "main.ts has no refreshCatalogIfDue()").toBeGreaterThan(-1);
+    const end = MAIN.indexOf("\n  async ", start + 10);
+    const body = MAIN.slice(start, end === -1 ? undefined : end);
+    expect(body).toMatch(/catalogRefreshDue\(\{/);
+    expect(body).toMatch(/this\.store\.refreshProvidersData\(\)/);
+    expect(body).toMatch(/this\.ensureCatalog\(\)/);
+    expect(body).toMatch(/redrawIfIdle\(\)/);
+  });
+
+  it("re-reads the store snapshot on every display instead of only once", () => {
+    // ensureCatalog() is a store memory hit after the first load, so the pane
+    // adopts a background refresh without any manual button.
+    expect(MAIN).toMatch(/void this\.plugin\.ensureCatalog\(\)\.then\(/);
+    expect(MAIN).not.toMatch(/if\s*\(!this\.plugin\.catalogLoaded\)\s*\{/);
+  });
+});

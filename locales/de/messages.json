@@ -119,24 +119,6 @@
   "settingBaseUrlDesc": {
     "message": "Leer lassen, um den im Feld angezeigten Anbieter-Endpunkt zu verwenden."
   },
-  "settingCatalog": {
-    "message": "Anbieter- und Modellliste"
-  },
-  "catalogLoading": {
-    "message": "Anbieterliste wird geladen…"
-  },
-  "catalogOffline": {
-    "message": "models.dev nicht verfügbar — nur integrierte Anbieter."
-  },
-  "catalogSummary": {
-    "message": "$PROVIDERS$ Anbieter · $MODELS$ Modelle von models.dev."
-  },
-  "btnRefresh": {
-    "message": "Aktualisieren"
-  },
-  "btnRefreshing": {
-    "message": "Wird aktualisiert…"
-  },
   "settingLanguage": {
     "message": "Oberflächensprache"
   },

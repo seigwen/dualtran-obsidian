@@ -20,6 +20,7 @@ import { fileURLToPath } from "node:url";
 import { chromium } from "playwright";
 import { ensureObsidian } from "./install.mjs";
 import { startMitmProxy } from "./mitm-proxy.mjs";
+import { buildModelsDevFixture, E2E_FRESH_PROVIDER, E2E_STALE_PROVIDER } from "./models-dev-fixture.mjs";
 
 const HERE = path.dirname(fileURLToPath(import.meta.url));
 const ROOT = path.join(HERE, "..");
@@ -697,6 +698,102 @@ async function main() {
       plugin.applyLanguage();
       plugin.registerCommands();
     });
+
+    // 6b) catalogue auto-refresh: a stale device cache (25 h old) is refreshed
+    // in the background when the plugin loads — the settings pane has no
+    // refresh row or button any more — and a fresh cache is not fetched again
+    // (24 h TTL). A failing models.dev keeps the cached catalogue.
+    {
+      const until = async (fn, timeoutMs = 15000) => {
+        const deadline = Date.now() + timeoutMs;
+        for (;;) {
+          const value = await fn();
+          if (value) return value;
+          if (Date.now() > deadline) return null;
+          await sleep(150);
+        }
+      };
+      const reloadPlugin = async () => {
+        await page.evaluate(async (id) => {
+          const plugins = window.app.plugins;
+          await plugins.disablePlugin(id);
+          await plugins.enablePluginAndSave(id);
+        }, PLUGIN_ID);
+        return until(() => page.evaluate((id) => !!window.app.plugins.plugins[id], PLUGIN_ID));
+      };
+      // What opening the settings pane reads: adopt the store snapshot, render
+      // the pane into a detached container, then read the provider values.
+      const providerValues = () =>
+        page.evaluate(async (id) => {
+          const plugin = window.app.plugins.plugins[id];
+          if (!plugin) return null;
+          const tabs = (window.app.setting && window.app.setting.pluginTabs) || [];
+          const tab = tabs.find(
+            (entry) =>
+              entry.id === id ||
+              (entry.manifest && entry.manifest.id === id) ||
+              (entry.plugin && entry.plugin.manifest && entry.plugin.manifest.id === id)
+          );
+          if (!tab) return null;
+          await plugin.ensureCatalog();
+          tab.containerEl = createDiv();
+          tab.display();
+          const provider = Array.from(tab.containerEl.querySelectorAll("select")).find((select) =>
+            Array.from(select.options).some(
+              (option) => option.value === "e2e-fresh" || option.value === "e2e-stale" || option.value === "openai"
+            )
+          );
+          return provider ? Array.from(provider.options).map((option) => option.value) : [];
+        }, PLUGIN_ID);
+
+      const staleCatalogue = buildModelsDevFixture();
+      delete staleCatalogue[E2E_FRESH_PROVIDER.id];
+      staleCatalogue[E2E_STALE_PROVIDER.id] = E2E_STALE_PROVIDER;
+      const seed = (data) =>
+        page.evaluate(
+          ({ key, entry }) => window.app.saveLocalStorage(key, entry),
+          { key: "dualtran:modelsdev:v1", entry: { data, ts: Date.now() - 25 * 60 * 60 * 1000 } }
+        );
+
+      const requestsBefore = proxy.modelsDevRequests.length;
+      await seed(staleCatalogue);
+      await reloadPlugin();
+      const refreshed = await until(async () => {
+        if (proxy.modelsDevRequests.length <= requestsBefore) return null;
+        const values = await providerValues();
+        return values && values.includes(E2E_FRESH_PROVIDER.id) && !values.includes(E2E_STALE_PROVIDER.id) ? values : null;
+      });
+      assert(refreshed, "stale catalogue cache was not refreshed in the background (or the stale entry survived)");
+      assert(
+        proxy.modelsDevRequests.length === requestsBefore + 1,
+        `expected exactly one models.dev fetch after the stale load, got ${proxy.modelsDevRequests.length - requestsBefore}`
+      );
+      await page.screenshot({ path: path.join(ARTIFACTS, "catalogue-auto-refresh.png") });
+
+      // Negative control: the freshly written cache (24 h TTL) is not fetched again.
+      const requestsAfterRefresh = proxy.modelsDevRequests.length;
+      await reloadPlugin();
+      await sleep(2500);
+      assert(
+        proxy.modelsDevRequests.length === requestsAfterRefresh,
+        "a fresh catalogue cache was fetched again (24 h TTL ignored)"
+      );
+
+      // A failing models.dev keeps the cached catalogue instead of dropping it.
+      proxy.setBehavior({ modelsDevStatus: 503 });
+      const requestsBeforeFailure = proxy.modelsDevRequests.length;
+      await seed(staleCatalogue);
+      await reloadPlugin();
+      await until(() => proxy.modelsDevRequests.length > requestsBeforeFailure);
+      const keptValues = await until(async () => {
+        const values = await providerValues();
+        return values && values.includes(E2E_STALE_PROVIDER.id) ? values : null;
+      });
+      assert(keptValues, "a failed catalogue refresh dropped the cached provider list");
+      proxy.setBehavior({ modelsDevStatus: 200 });
+      // Leave the following scenarios on a healthy catalogue.
+      await reloadPlugin();
+    }
 
     // 5) v0.5 whole-note copy: source untouched, structure preserved, never overwrite
     mock.setAi({ status: 200, echoTokens: true });

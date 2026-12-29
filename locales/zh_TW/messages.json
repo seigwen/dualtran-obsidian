@@ -119,24 +119,6 @@
   "settingBaseUrlDesc": {
     "message": "留空則使用輸入框中顯示的服務商端點。"
   },
-  "settingCatalog": {
-    "message": "服務商與模型列表"
-  },
-  "catalogLoading": {
-    "message": "正在載入服務商列表…"
-  },
-  "catalogOffline": {
-    "message": "models.dev 無法使用 —— 只顯示內建服務商。"
-  },
-  "catalogSummary": {
-    "message": "來自 models.dev 的 $PROVIDERS$ 個服務商 · $MODELS$ 個模型。"
-  },
-  "btnRefresh": {
-    "message": "重新整理"
-  },
-  "btnRefreshing": {
-    "message": "重新整理中…"
-  },
   "settingLanguage": {
     "message": "介面語言"
   },

@@ -119,24 +119,6 @@
   "settingBaseUrlDesc": {
     "message": "Ostavite prazno da biste koristili endpoint provajdera prikazan u polju."
   },
-  "settingCatalog": {
-    "message": "Lista provajdera i modela"
-  },
-  "catalogLoading": {
-    "message": "Učitavanje liste provajdera…"
-  },
-  "catalogOffline": {
-    "message": "models.dev nije dostupan — samo ugrađeni provajderi."
-  },
-  "catalogSummary": {
-    "message": "$PROVIDERS$ provajdera · $MODELS$ modela sa models.dev."
-  },
-  "btnRefresh": {
-    "message": "Osveži"
-  },
-  "btnRefreshing": {
-    "message": "Osvežavanje…"
-  },
   "settingLanguage": {
     "message": "Jezik interfejsa"
   },

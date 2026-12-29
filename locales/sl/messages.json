@@ -119,24 +119,6 @@
   "settingBaseUrlDesc": {
     "message": "Pustite prazno za uporabo končne točke ponudnika, prikazane v polju."
   },
-  "settingCatalog": {
-    "message": "Seznam ponudnikov in modelov"
-  },
-  "catalogLoading": {
-    "message": "Nalaganje seznama ponudnikov…"
-  },
-  "catalogOffline": {
-    "message": "models.dev ni dosegljiv — samo vgrajeni ponudniki."
-  },
-  "catalogSummary": {
-    "message": "$PROVIDERS$ ponudnikov · $MODELS$ modelov iz models.dev."
-  },
-  "btnRefresh": {
-    "message": "Osveži"
-  },
-  "btnRefreshing": {
-    "message": "Osveževanje…"
-  },
   "settingLanguage": {
     "message": "Jezik vmesnika"
   },

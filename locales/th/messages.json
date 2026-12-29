@@ -119,24 +119,6 @@
   "settingBaseUrlDesc": {
     "message": "เว้นว่างไว้เพื่อใช้ปลายทางของผู้ให้บริการที่แสดงในช่อง"
   },
-  "settingCatalog": {
-    "message": "รายการผู้ให้บริการและโมเดล"
-  },
-  "catalogLoading": {
-    "message": "กำลังโหลดรายการผู้ให้บริการ…"
-  },
-  "catalogOffline": {
-    "message": "models.dev ไม่พร้อมใช้งาน — ใช้เฉพาะผู้ให้บริการในตัวเท่านั้น"
-  },
-  "catalogSummary": {
-    "message": "$PROVIDERS$ ผู้ให้บริการ · $MODELS$ โมเดลจาก models.dev"
-  },
-  "btnRefresh": {
-    "message": "รีเฟรช"
-  },
-  "btnRefreshing": {
-    "message": "กำลังรีเฟรช…"
-  },
   "settingLanguage": {
     "message": "ภาษาของอินเทอร์เฟซ"
   },

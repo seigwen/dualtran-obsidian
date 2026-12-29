@@ -119,24 +119,6 @@
   "settingBaseUrlDesc": {
     "message": "비워 두면 필드에 표시된 제공자 엔드포인트를 사용합니다."
   },
-  "settingCatalog": {
-    "message": "제공자 및 모델 목록"
-  },
-  "catalogLoading": {
-    "message": "제공자 목록 불러오는 중…"
-  },
-  "catalogOffline": {
-    "message": "models.dev를 사용할 수 없음 — 내장 제공자만 사용합니다."
-  },
-  "catalogSummary": {
-    "message": "models.dev에서 $PROVIDERS$개 제공자 · $MODELS$개 모델."
-  },
-  "btnRefresh": {
-    "message": "새로 고침"
-  },
-  "btnRefreshing": {
-    "message": "새로 고치는 중…"
-  },
   "settingLanguage": {
     "message": "인터페이스 언어"
   },

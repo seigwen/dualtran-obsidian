@@ -119,24 +119,6 @@
   "settingBaseUrlDesc": {
     "message": "空欄の場合はフィールドに表示されているプロバイダーのエンドポイントを使用します"
   },
-  "settingCatalog": {
-    "message": "プロバイダーとモデルの一覧"
-  },
-  "catalogLoading": {
-    "message": "プロバイダー一覧を読み込み中…"
-  },
-  "catalogOffline": {
-    "message": "models.dev に接続できません — 組み込みプロバイダーのみ利用可能です"
-  },
-  "catalogSummary": {
-    "message": "models.dev から $PROVIDERS$ プロバイダー · $MODELS$ モデル"
-  },
-  "btnRefresh": {
-    "message": "更新"
-  },
-  "btnRefreshing": {
-    "message": "更新中…"
-  },
   "settingLanguage": {
     "message": "インターフェース言語"
   },

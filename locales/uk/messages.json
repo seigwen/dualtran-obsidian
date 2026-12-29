@@ -119,24 +119,6 @@
   "settingBaseUrlDesc": {
     "message": "Залиште порожнім, щоб використовувати кінцеву точку постачальника, показану в полі."
   },
-  "settingCatalog": {
-    "message": "Список постачальників і моделей"
-  },
-  "catalogLoading": {
-    "message": "Завантаження списку постачальників…"
-  },
-  "catalogOffline": {
-    "message": "models.dev недоступний — лише вбудовані постачальники."
-  },
-  "catalogSummary": {
-    "message": "$PROVIDERS$ постачальників · $MODELS$ моделей з models.dev."
-  },
-  "btnRefresh": {
-    "message": "Оновити"
-  },
-  "btnRefreshing": {
-    "message": "Оновлення…"
-  },
   "settingLanguage": {
     "message": "Мова інтерфейсу"
   },

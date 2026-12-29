@@ -122,24 +122,6 @@ export const LOCALES: Record<string, LocaleCatalogue> = {
     "settingBaseUrlDesc": {
       "message": "Laat leeg om die verskaffer-eindpunt te gebruik wat in die veld gewys word."
     },
-    "settingCatalog": {
-      "message": "Verskaffer- en modellys"
-    },
-    "catalogLoading": {
-      "message": "Laai tans verskafferlys…"
-    },
-    "catalogOffline": {
-      "message": "models.dev nie beskikbaar nie — slegs ingeboude verskaffers."
-    },
-    "catalogSummary": {
-      "message": "$PROVIDERS$ verskaffers · $MODELS$ modelle van models.dev."
-    },
-    "btnRefresh": {
-      "message": "Verfris"
-    },
-    "btnRefreshing": {
-      "message": "Verfris tans…"
-    },
     "settingLanguage": {
       "message": "Koppelvlaktaal"
     },
@@ -651,24 +633,6 @@ export const LOCALES: Record<string, LocaleCatalogue> = {
     },
     "settingBaseUrlDesc": {
       "message": "اتركه فارغًا لاستخدام نقطة نهاية المزود المعروضة في الحقل."
-    },
-    "settingCatalog": {
-      "message": "قائمة المزودين والنماذج"
-    },
-    "catalogLoading": {
-      "message": "جارٍ تحميل قائمة المزودين…"
-    },
-    "catalogOffline": {
-      "message": "models.dev غير متاح — المزودون المدمجون فقط."
-    },
-    "catalogSummary": {
-      "message": "$PROVIDERS$ مزودًا · $MODELS$ نموذجًا من models.dev."
-    },
-    "btnRefresh": {
-      "message": "تحديث"
-    },
-    "btnRefreshing": {
-      "message": "جارٍ التحديث…"
     },
     "settingLanguage": {
       "message": "لغة الواجهة"
@@ -1182,24 +1146,6 @@ export const LOCALES: Record<string, LocaleCatalogue> = {
     "settingBaseUrlDesc": {
       "message": "Deixa-ho buit per utilitzar el punt de connexió del proveïdor mostrat al camp."
     },
-    "settingCatalog": {
-      "message": "Llista de proveïdors i models"
-    },
-    "catalogLoading": {
-      "message": "S'està carregant la llista de proveïdors…"
-    },
-    "catalogOffline": {
-      "message": "models.dev no disponible — només proveïdors integrats."
-    },
-    "catalogSummary": {
-      "message": "$PROVIDERS$ proveïdors · $MODELS$ models de models.dev."
-    },
-    "btnRefresh": {
-      "message": "Actualitza"
-    },
-    "btnRefreshing": {
-      "message": "S'està actualitzant…"
-    },
     "settingLanguage": {
       "message": "Idioma de la interfície"
     },
@@ -1711,24 +1657,6 @@ export const LOCALES: Record<string, LocaleCatalogue> = {
     },
     "settingBaseUrlDesc": {
       "message": "Ponechte prázdné pro použití koncového bodu poskytovatele zobrazeného v poli."
-    },
-    "settingCatalog": {
-      "message": "Seznam poskytovatelů a modelů"
-    },
-    "catalogLoading": {
-      "message": "Načítání seznamu poskytovatelů…"
-    },
-    "catalogOffline": {
-      "message": "models.dev není dostupné — pouze vestavění poskytovatelé."
-    },
-    "catalogSummary": {
-      "message": "$PROVIDERS$ poskytovatelů · $MODELS$ modelů z models.dev."
-    },
-    "btnRefresh": {
-      "message": "Obnovit"
-    },
-    "btnRefreshing": {
-      "message": "Obnovování…"
     },
     "settingLanguage": {
       "message": "Jazyk rozhraní"
@@ -2242,24 +2170,6 @@ export const LOCALES: Record<string, LocaleCatalogue> = {
     "settingBaseUrlDesc": {
       "message": "Lad feltet være tomt for at bruge udbyderens endpoint, som vises i feltet."
     },
-    "settingCatalog": {
-      "message": "Udbyder- og modelliste"
-    },
-    "catalogLoading": {
-      "message": "Indlæser udbyderliste…"
-    },
-    "catalogOffline": {
-      "message": "models.dev er ikke tilgængelig — kun indbyggede udbydere."
-    },
-    "catalogSummary": {
-      "message": "$PROVIDERS$ udbydere · $MODELS$ modeller fra models.dev."
-    },
-    "btnRefresh": {
-      "message": "Opdater"
-    },
-    "btnRefreshing": {
-      "message": "Opdaterer…"
-    },
     "settingLanguage": {
       "message": "Sprog i grænsefladen"
     },
@@ -2771,24 +2681,6 @@ export const LOCALES: Record<string, LocaleCatalogue> = {
     },
     "settingBaseUrlDesc": {
       "message": "Leer lassen, um den im Feld angezeigten Anbieter-Endpunkt zu verwenden."
-    },
-    "settingCatalog": {
-      "message": "Anbieter- und Modellliste"
-    },
-    "catalogLoading": {
-      "message": "Anbieterliste wird geladen…"
-    },
-    "catalogOffline": {
-      "message": "models.dev nicht verfügbar — nur integrierte Anbieter."
-    },
-    "catalogSummary": {
-      "message": "$PROVIDERS$ Anbieter · $MODELS$ Modelle von models.dev."
-    },
-    "btnRefresh": {
-      "message": "Aktualisieren"
-    },
-    "btnRefreshing": {
-      "message": "Wird aktualisiert…"
     },
     "settingLanguage": {
       "message": "Oberflächensprache"
@@ -3302,24 +3194,6 @@ export const LOCALES: Record<string, LocaleCatalogue> = {
     "settingBaseUrlDesc": {
       "message": "Αφήστε κενό για να χρησιμοποιηθεί το endpoint παρόχου που εμφανίζεται στο πεδίο."
     },
-    "settingCatalog": {
-      "message": "Λίστα παρόχων & μοντέλων"
-    },
-    "catalogLoading": {
-      "message": "Φόρτωση λίστας παρόχων…"
-    },
-    "catalogOffline": {
-      "message": "Το models.dev δεν είναι διαθέσιμο — μόνο ενσωματωμένοι πάροχοι."
-    },
-    "catalogSummary": {
-      "message": "$PROVIDERS$ πάροχοι · $MODELS$ μοντέλα από το models.dev."
-    },
-    "btnRefresh": {
-      "message": "Ανανέωση"
-    },
-    "btnRefreshing": {
-      "message": "Ανανέωση…"
-    },
     "settingLanguage": {
       "message": "Γλώσσα διεπαφής"
     },
@@ -3831,24 +3705,6 @@ export const LOCALES: Record<string, LocaleCatalogue> = {
     },
     "settingBaseUrlDesc": {
       "message": "Leave empty to use the provider endpoint shown in the field."
-    },
-    "settingCatalog": {
-      "message": "Provider & model list"
-    },
-    "catalogLoading": {
-      "message": "Loading provider list…"
-    },
-    "catalogOffline": {
-      "message": "models.dev unavailable — built-in providers only."
-    },
-    "catalogSummary": {
-      "message": "$PROVIDERS$ providers · $MODELS$ models from models.dev."
-    },
-    "btnRefresh": {
-      "message": "Refresh"
-    },
-    "btnRefreshing": {
-      "message": "Refreshing…"
     },
     "settingLanguage": {
       "message": "Interface language"
@@ -4362,24 +4218,6 @@ export const LOCALES: Record<string, LocaleCatalogue> = {
     "settingBaseUrlDesc": {
       "message": "Déjalo vacío para usar el endpoint del proveedor que se muestra en el campo."
     },
-    "settingCatalog": {
-      "message": "Lista de proveedores y modelos"
-    },
-    "catalogLoading": {
-      "message": "Cargando lista de proveedores…"
-    },
-    "catalogOffline": {
-      "message": "models.dev no disponible — solo proveedores integrados."
-    },
-    "catalogSummary": {
-      "message": "$PROVIDERS$ proveedores · $MODELS$ modelos de models.dev."
-    },
-    "btnRefresh": {
-      "message": "Actualizar"
-    },
-    "btnRefreshing": {
-      "message": "Actualizando…"
-    },
     "settingLanguage": {
       "message": "Idioma de la interfaz"
     },
@@ -4891,24 +4729,6 @@ export const LOCALES: Record<string, LocaleCatalogue> = {
     },
     "settingBaseUrlDesc": {
       "message": "برای استفاده از نقطه پایانی ارائه‌دهنده نمایش‌داده‌شده در فیلد، خالی بگذارید."
-    },
-    "settingCatalog": {
-      "message": "فهرست ارائه‌دهنده و مدل"
-    },
-    "catalogLoading": {
-      "message": "در حال بارگذاری فهرست ارائه‌دهندگان…"
-    },
-    "catalogOffline": {
-      "message": "models.dev در دسترس نیست — فقط ارائه‌دهندگان داخلی."
-    },
-    "catalogSummary": {
-      "message": "$PROVIDERS$ ارائه‌دهنده · $MODELS$ مدل از models.dev."
-    },
-    "btnRefresh": {
-      "message": "تازه‌سازی"
-    },
-    "btnRefreshing": {
-      "message": "در حال تازه‌سازی…"
     },
     "settingLanguage": {
       "message": "زبان رابط کاربری"
@@ -5422,24 +5242,6 @@ export const LOCALES: Record<string, LocaleCatalogue> = {
     "settingBaseUrlDesc": {
       "message": "Jätä tyhjäksi käyttääksesi kentässä näkyvää palveluntarjoajan päätepistettä."
     },
-    "settingCatalog": {
-      "message": "Palveluntarjoaja- ja malliluettelo"
-    },
-    "catalogLoading": {
-      "message": "Ladataan palveluntarjoajaluetteloa…"
-    },
-    "catalogOffline": {
-      "message": "models.dev ei ole käytettävissä — vain sisäänrakennetut palveluntarjoajat."
-    },
-    "catalogSummary": {
-      "message": "$PROVIDERS$ palveluntarjoajaa · $MODELS$ mallia models.dev-palvelusta."
-    },
-    "btnRefresh": {
-      "message": "Päivitä"
-    },
-    "btnRefreshing": {
-      "message": "Päivitetään…"
-    },
     "settingLanguage": {
       "message": "Käyttöliittymän kieli"
     },
@@ -5951,24 +5753,6 @@ export const LOCALES: Record<string, LocaleCatalogue> = {
     },
     "settingBaseUrlDesc": {
       "message": "Laissez vide pour utiliser le point de terminaison du fournisseur affiché dans le champ."
-    },
-    "settingCatalog": {
-      "message": "Liste des fournisseurs et modèles"
-    },
-    "catalogLoading": {
-      "message": "Chargement de la liste des fournisseurs…"
-    },
-    "catalogOffline": {
-      "message": "models.dev indisponible — fournisseurs intégrés uniquement."
-    },
-    "catalogSummary": {
-      "message": "$PROVIDERS$ fournisseurs · $MODELS$ modèles depuis models.dev."
-    },
-    "btnRefresh": {
-      "message": "Actualiser"
-    },
-    "btnRefreshing": {
-      "message": "Actualisation…"
     },
     "settingLanguage": {
       "message": "Langue de l'interface"
@@ -6482,24 +6266,6 @@ export const LOCALES: Record<string, LocaleCatalogue> = {
     "settingBaseUrlDesc": {
       "message": "השאר ריק כדי להשתמש בכתובת נקודת הקצה של הספק המוצגת בשדה."
     },
-    "settingCatalog": {
-      "message": "רשימת ספקים ודגמים"
-    },
-    "catalogLoading": {
-      "message": "טוען רשימת ספקים…"
-    },
-    "catalogOffline": {
-      "message": "models.dev אינו זמין — רק ספקים מובנים."
-    },
-    "catalogSummary": {
-      "message": "$PROVIDERS$ ספקים · $MODELS$ דגמים מ-models.dev."
-    },
-    "btnRefresh": {
-      "message": "רענן"
-    },
-    "btnRefreshing": {
-      "message": "מרענן…"
-    },
     "settingLanguage": {
       "message": "שפת הממשק"
     },
@@ -7011,24 +6777,6 @@ export const LOCALES: Record<string, LocaleCatalogue> = {
     },
     "settingBaseUrlDesc": {
       "message": "फ़ील्ड में दिखाए गए प्रदाता एंडपॉइंट का उपयोग करने के लिए खाली छोड़ें"
-    },
-    "settingCatalog": {
-      "message": "प्रदाता और मॉडल सूची"
-    },
-    "catalogLoading": {
-      "message": "प्रदाता सूची लोड हो रही है…"
-    },
-    "catalogOffline": {
-      "message": "models.dev उपलब्ध नहीं — केवल अंतर्निहित प्रदाता"
-    },
-    "catalogSummary": {
-      "message": "models.dev से $PROVIDERS$ प्रदाता · $MODELS$ मॉडल"
-    },
-    "btnRefresh": {
-      "message": "रीफ़्रेश करें"
-    },
-    "btnRefreshing": {
-      "message": "रीफ़्रेश हो रहा है…"
     },
     "settingLanguage": {
       "message": "इंटरफ़ेस भाषा"
@@ -7542,24 +7290,6 @@ export const LOCALES: Record<string, LocaleCatalogue> = {
     "settingBaseUrlDesc": {
       "message": "Ostavite prazno za korištenje krajnje točke pružatelja prikazane u polju."
     },
-    "settingCatalog": {
-      "message": "Popis pružatelja i modela"
-    },
-    "catalogLoading": {
-      "message": "Učitavanje popisa pružatelja…"
-    },
-    "catalogOffline": {
-      "message": "models.dev nedostupan — samo ugrađeni pružatelji."
-    },
-    "catalogSummary": {
-      "message": "$PROVIDERS$ pružatelja · $MODELS$ modela s models.dev."
-    },
-    "btnRefresh": {
-      "message": "Osvježi"
-    },
-    "btnRefreshing": {
-      "message": "Osvježavanje…"
-    },
     "settingLanguage": {
       "message": "Jezik sučelja"
     },
@@ -8071,24 +7801,6 @@ export const LOCALES: Record<string, LocaleCatalogue> = {
     },
     "settingBaseUrlDesc": {
       "message": "Hagyja üresen a mezőben látható szolgáltatói végpont használatához."
-    },
-    "settingCatalog": {
-      "message": "Szolgáltatók és modellek listája"
-    },
-    "catalogLoading": {
-      "message": "Szolgáltatólista betöltése…"
-    },
-    "catalogOffline": {
-      "message": "A models.dev nem érhető el — csak beépített szolgáltatók."
-    },
-    "catalogSummary": {
-      "message": "$PROVIDERS$ szolgáltató · $MODELS$ modell a models.dev-ről."
-    },
-    "btnRefresh": {
-      "message": "Frissítés"
-    },
-    "btnRefreshing": {
-      "message": "Frissítés…"
     },
     "settingLanguage": {
       "message": "Felület nyelve"
@@ -8602,24 +8314,6 @@ export const LOCALES: Record<string, LocaleCatalogue> = {
     "settingBaseUrlDesc": {
       "message": "Skildu eftir autt til að nota endapunkt veitandans sem sýndur er í reitnum."
     },
-    "settingCatalog": {
-      "message": "Listi yfir veitendur og líkön"
-    },
-    "catalogLoading": {
-      "message": "Hleð lista yfir veitendur…"
-    },
-    "catalogOffline": {
-      "message": "models.dev ekki tiltækt — aðeins innbyggðir veitendur."
-    },
-    "catalogSummary": {
-      "message": "$PROVIDERS$ veitendur · $MODELS$ líkön frá models.dev."
-    },
-    "btnRefresh": {
-      "message": "Endurnýja"
-    },
-    "btnRefreshing": {
-      "message": "Endurnýja…"
-    },
     "settingLanguage": {
       "message": "Tungumál viðmóts"
     },
@@ -9131,24 +8825,6 @@ export const LOCALES: Record<string, LocaleCatalogue> = {
     },
     "settingBaseUrlDesc": {
       "message": "Lascia vuoto per usare l'endpoint del provider mostrato nel campo."
-    },
-    "settingCatalog": {
-      "message": "Elenco provider e modelli"
-    },
-    "catalogLoading": {
-      "message": "Caricamento elenco provider…"
-    },
-    "catalogOffline": {
-      "message": "models.dev non disponibile — solo provider integrati."
-    },
-    "catalogSummary": {
-      "message": "$PROVIDERS$ provider · $MODELS$ modelli da models.dev."
-    },
-    "btnRefresh": {
-      "message": "Aggiorna"
-    },
-    "btnRefreshing": {
-      "message": "Aggiornamento…"
     },
     "settingLanguage": {
       "message": "Lingua dell'interfaccia"
@@ -9662,24 +9338,6 @@ export const LOCALES: Record<string, LocaleCatalogue> = {
     "settingBaseUrlDesc": {
       "message": "空欄の場合はフィールドに表示されているプロバイダーのエンドポイントを使用します"
     },
-    "settingCatalog": {
-      "message": "プロバイダーとモデルの一覧"
-    },
-    "catalogLoading": {
-      "message": "プロバイダー一覧を読み込み中…"
-    },
-    "catalogOffline": {
-      "message": "models.dev に接続できません — 組み込みプロバイダーのみ利用可能です"
-    },
-    "catalogSummary": {
-      "message": "models.dev から $PROVIDERS$ プロバイダー · $MODELS$ モデル"
-    },
-    "btnRefresh": {
-      "message": "更新"
-    },
-    "btnRefreshing": {
-      "message": "更新中…"
-    },
     "settingLanguage": {
       "message": "インターフェース言語"
     },
@@ -10191,24 +9849,6 @@ export const LOCALES: Record<string, LocaleCatalogue> = {
     },
     "settingBaseUrlDesc": {
       "message": "비워 두면 필드에 표시된 제공자 엔드포인트를 사용합니다."
-    },
-    "settingCatalog": {
-      "message": "제공자 및 모델 목록"
-    },
-    "catalogLoading": {
-      "message": "제공자 목록 불러오는 중…"
-    },
-    "catalogOffline": {
-      "message": "models.dev를 사용할 수 없음 — 내장 제공자만 사용합니다."
-    },
-    "catalogSummary": {
-      "message": "models.dev에서 $PROVIDERS$개 제공자 · $MODELS$개 모델."
-    },
-    "btnRefresh": {
-      "message": "새로 고침"
-    },
-    "btnRefreshing": {
-      "message": "새로 고치는 중…"
     },
     "settingLanguage": {
       "message": "인터페이스 언어"
@@ -10722,24 +10362,6 @@ export const LOCALES: Record<string, LocaleCatalogue> = {
     "settingBaseUrlDesc": {
       "message": "Atstājiet tukšu, lai izmantotu laukā norādīto pakalpojuma sniedzēja galapunktu."
     },
-    "settingCatalog": {
-      "message": "Pakalpojumu sniedzēju un modeļu saraksts"
-    },
-    "catalogLoading": {
-      "message": "Ielādē pakalpojumu sniedzēju sarakstu…"
-    },
-    "catalogOffline": {
-      "message": "models.dev nav pieejams — tikai iebūvētie pakalpojumu sniedzēji."
-    },
-    "catalogSummary": {
-      "message": "$PROVIDERS$ pakalpojumu sniedzēji · $MODELS$ modeļi no models.dev."
-    },
-    "btnRefresh": {
-      "message": "Atjaunot"
-    },
-    "btnRefreshing": {
-      "message": "Atjauno…"
-    },
     "settingLanguage": {
       "message": "Saskarnes valoda"
     },
@@ -11251,24 +10873,6 @@ export const LOCALES: Record<string, LocaleCatalogue> = {
     },
     "settingBaseUrlDesc": {
       "message": "Laat leeg om het provider-eindpunt te gebruiken dat in het veld wordt getoond."
-    },
-    "settingCatalog": {
-      "message": "Provider- en modellenlijst"
-    },
-    "catalogLoading": {
-      "message": "Providerlijst laden…"
-    },
-    "catalogOffline": {
-      "message": "models.dev niet beschikbaar — alleen ingebouwde providers."
-    },
-    "catalogSummary": {
-      "message": "$PROVIDERS$ providers · $MODELS$ modellen van models.dev."
-    },
-    "btnRefresh": {
-      "message": "Vernieuwen"
-    },
-    "btnRefreshing": {
-      "message": "Vernieuwen…"
     },
     "settingLanguage": {
       "message": "Interfacetaal"
@@ -11782,24 +11386,6 @@ export const LOCALES: Record<string, LocaleCatalogue> = {
     "settingBaseUrlDesc": {
       "message": "La stå tom for å bruke leverandørens endepunkt som vises i feltet."
     },
-    "settingCatalog": {
-      "message": "Leverandør- og modelliste"
-    },
-    "catalogLoading": {
-      "message": "Laster inn leverandørliste…"
-    },
-    "catalogOffline": {
-      "message": "models.dev er utilgjengelig – kun innebygde leverandører."
-    },
-    "catalogSummary": {
-      "message": "$PROVIDERS$ leverandører · $MODELS$ modeller fra models.dev."
-    },
-    "btnRefresh": {
-      "message": "Oppdater"
-    },
-    "btnRefreshing": {
-      "message": "Oppdaterer…"
-    },
     "settingLanguage": {
       "message": "Grensesnittspråk"
     },
@@ -12311,24 +11897,6 @@ export const LOCALES: Record<string, LocaleCatalogue> = {
     },
     "settingBaseUrlDesc": {
       "message": "Pozostaw puste, aby użyć punktu końcowego dostawcy wyświetlanego w polu."
-    },
-    "settingCatalog": {
-      "message": "Lista dostawców i modeli"
-    },
-    "catalogLoading": {
-      "message": "Ładowanie listy dostawców…"
-    },
-    "catalogOffline": {
-      "message": "models.dev niedostępny — tylko wbudowani dostawcy."
-    },
-    "catalogSummary": {
-      "message": "$PROVIDERS$ dostawców · $MODELS$ modeli z models.dev."
-    },
-    "btnRefresh": {
-      "message": "Odśwież"
-    },
-    "btnRefreshing": {
-      "message": "Odświeżanie…"
     },
     "settingLanguage": {
       "message": "Język interfejsu"
@@ -12842,24 +12410,6 @@ export const LOCALES: Record<string, LocaleCatalogue> = {
     "settingBaseUrlDesc": {
       "message": "Deixe vazio para usar o endpoint do provedor exibido no campo."
     },
-    "settingCatalog": {
-      "message": "Lista de provedores e modelos"
-    },
-    "catalogLoading": {
-      "message": "Carregando lista de provedores…"
-    },
-    "catalogOffline": {
-      "message": "models.dev indisponível — apenas provedores integrados."
-    },
-    "catalogSummary": {
-      "message": "$PROVIDERS$ provedores · $MODELS$ modelos do models.dev."
-    },
-    "btnRefresh": {
-      "message": "Atualizar"
-    },
-    "btnRefreshing": {
-      "message": "Atualizando…"
-    },
     "settingLanguage": {
       "message": "Idioma da interface"
     },
@@ -13371,24 +12921,6 @@ export const LOCALES: Record<string, LocaleCatalogue> = {
     },
     "settingBaseUrlDesc": {
       "message": "Deixe vazio para usar o endpoint do fornecedor mostrado no campo."
-    },
-    "settingCatalog": {
-      "message": "Lista de fornecedores e modelos"
-    },
-    "catalogLoading": {
-      "message": "A carregar a lista de fornecedores…"
-    },
-    "catalogOffline": {
-      "message": "models.dev indisponível — apenas fornecedores integrados."
-    },
-    "catalogSummary": {
-      "message": "$PROVIDERS$ fornecedores · $MODELS$ modelos de models.dev."
-    },
-    "btnRefresh": {
-      "message": "Atualizar"
-    },
-    "btnRefreshing": {
-      "message": "A atualizar…"
     },
     "settingLanguage": {
       "message": "Idioma da interface"
@@ -13902,24 +13434,6 @@ export const LOCALES: Record<string, LocaleCatalogue> = {
     "settingBaseUrlDesc": {
       "message": "Lăsați gol pentru a utiliza endpointul furnizorului afișat în câmp."
     },
-    "settingCatalog": {
-      "message": "Listă furnizori și modele"
-    },
-    "catalogLoading": {
-      "message": "Se încarcă lista de furnizori…"
-    },
-    "catalogOffline": {
-      "message": "models.dev indisponibil — doar furnizori încorporați."
-    },
-    "catalogSummary": {
-      "message": "$PROVIDERS$ furnizori · $MODELS$ modele de la models.dev."
-    },
-    "btnRefresh": {
-      "message": "Reîmprospătează"
-    },
-    "btnRefreshing": {
-      "message": "Se reîmprospătează…"
-    },
     "settingLanguage": {
       "message": "Limba interfeței"
     },
@@ -14431,24 +13945,6 @@ export const LOCALES: Record<string, LocaleCatalogue> = {
     },
     "settingBaseUrlDesc": {
       "message": "Оставьте пустым, чтобы использовать эндпоинт провайдера, указанный в поле."
-    },
-    "settingCatalog": {
-      "message": "Список провайдеров и моделей"
-    },
-    "catalogLoading": {
-      "message": "Загрузка списка провайдеров…"
-    },
-    "catalogOffline": {
-      "message": "models.dev недоступен — только встроенные провайдеры."
-    },
-    "catalogSummary": {
-      "message": "$PROVIDERS$ провайдеров · $MODELS$ моделей из models.dev."
-    },
-    "btnRefresh": {
-      "message": "Обновить"
-    },
-    "btnRefreshing": {
-      "message": "Обновление…"
     },
     "settingLanguage": {
       "message": "Язык интерфейса"
@@ -14962,24 +14458,6 @@ export const LOCALES: Record<string, LocaleCatalogue> = {
     "settingBaseUrlDesc": {
       "message": "Pustite prazno za uporabo končne točke ponudnika, prikazane v polju."
     },
-    "settingCatalog": {
-      "message": "Seznam ponudnikov in modelov"
-    },
-    "catalogLoading": {
-      "message": "Nalaganje seznama ponudnikov…"
-    },
-    "catalogOffline": {
-      "message": "models.dev ni dosegljiv — samo vgrajeni ponudniki."
-    },
-    "catalogSummary": {
-      "message": "$PROVIDERS$ ponudnikov · $MODELS$ modelov iz models.dev."
-    },
-    "btnRefresh": {
-      "message": "Osveži"
-    },
-    "btnRefreshing": {
-      "message": "Osveževanje…"
-    },
     "settingLanguage": {
       "message": "Jezik vmesnika"
     },
@@ -15491,24 +14969,6 @@ export const LOCALES: Record<string, LocaleCatalogue> = {
     },
     "settingBaseUrlDesc": {
       "message": "Ostavite prazno da biste koristili endpoint provajdera prikazan u polju."
-    },
-    "settingCatalog": {
-      "message": "Lista provajdera i modela"
-    },
-    "catalogLoading": {
-      "message": "Učitavanje liste provajdera…"
-    },
-    "catalogOffline": {
-      "message": "models.dev nije dostupan — samo ugrađeni provajderi."
-    },
-    "catalogSummary": {
-      "message": "$PROVIDERS$ provajdera · $MODELS$ modela sa models.dev."
-    },
-    "btnRefresh": {
-      "message": "Osveži"
-    },
-    "btnRefreshing": {
-      "message": "Osvežavanje…"
     },
     "settingLanguage": {
       "message": "Jezik interfejsa"
@@ -16022,24 +15482,6 @@ export const LOCALES: Record<string, LocaleCatalogue> = {
     "settingBaseUrlDesc": {
       "message": "Lämna tomt för att använda leverantörens slutpunkt som visas i fältet."
     },
-    "settingCatalog": {
-      "message": "Leverantörs- och modellista"
-    },
-    "catalogLoading": {
-      "message": "Läser in leverantörslista…"
-    },
-    "catalogOffline": {
-      "message": "models.dev är inte tillgänglig – endast inbyggda leverantörer."
-    },
-    "catalogSummary": {
-      "message": "$PROVIDERS$ leverantörer · $MODELS$ modeller från models.dev."
-    },
-    "btnRefresh": {
-      "message": "Uppdatera"
-    },
-    "btnRefreshing": {
-      "message": "Uppdaterar…"
-    },
     "settingLanguage": {
       "message": "Gränssnittsspråk"
     },
@@ -16551,24 +15993,6 @@ export const LOCALES: Record<string, LocaleCatalogue> = {
     },
     "settingBaseUrlDesc": {
       "message": "เว้นว่างไว้เพื่อใช้ปลายทางของผู้ให้บริการที่แสดงในช่อง"
-    },
-    "settingCatalog": {
-      "message": "รายการผู้ให้บริการและโมเดล"
-    },
-    "catalogLoading": {
-      "message": "กำลังโหลดรายการผู้ให้บริการ…"
-    },
-    "catalogOffline": {
-      "message": "models.dev ไม่พร้อมใช้งาน — ใช้เฉพาะผู้ให้บริการในตัวเท่านั้น"
-    },
-    "catalogSummary": {
-      "message": "$PROVIDERS$ ผู้ให้บริการ · $MODELS$ โมเดลจาก models.dev"
-    },
-    "btnRefresh": {
-      "message": "รีเฟรช"
-    },
-    "btnRefreshing": {
-      "message": "กำลังรีเฟรช…"
     },
     "settingLanguage": {
       "message": "ภาษาของอินเทอร์เฟซ"
@@ -17082,24 +16506,6 @@ export const LOCALES: Record<string, LocaleCatalogue> = {
     "settingBaseUrlDesc": {
       "message": "Sağlayıcı uç noktasını kullanmak için boş bırakın."
     },
-    "settingCatalog": {
-      "message": "Sağlayıcı ve model listesi"
-    },
-    "catalogLoading": {
-      "message": "Sağlayıcı listesi yükleniyor…"
-    },
-    "catalogOffline": {
-      "message": "models.dev kullanılamıyor — yalnızca yerleşik sağlayıcılar."
-    },
-    "catalogSummary": {
-      "message": "models.dev üzerinden $PROVIDERS$ sağlayıcı · $MODELS$ model."
-    },
-    "btnRefresh": {
-      "message": "Yenile"
-    },
-    "btnRefreshing": {
-      "message": "Yenileniyor…"
-    },
     "settingLanguage": {
       "message": "Arayüz dili"
     },
@@ -17611,24 +17017,6 @@ export const LOCALES: Record<string, LocaleCatalogue> = {
     },
     "settingBaseUrlDesc": {
       "message": "بوش قالدۇرسىڭىز، رايوندا كۆرسىتىلگەن تەمىنلىگۈچى ئاخىرلاشقان نۇقتىسى ئىشلىتىلىدۇ."
-    },
-    "settingCatalog": {
-      "message": "تەمىنلىگۈچى ۋە مودېل تىزىملىكى"
-    },
-    "catalogLoading": {
-      "message": "تەمىنلىگۈچى تىزىملىكى يۈكلىنىۋاتىدۇ…"
-    },
-    "catalogOffline": {
-      "message": "models.dev ئىشلەتكىلى بولمايدۇ — پەقەت قۇرۇلغان تەمىنلىگۈچىلەر."
-    },
-    "catalogSummary": {
-      "message": "$PROVIDERS$ تەمىنلىگۈچى · models.dev دىن $MODELS$ مودېل."
-    },
-    "btnRefresh": {
-      "message": "يېڭىلاش"
-    },
-    "btnRefreshing": {
-      "message": "يېڭىلىنىۋاتىدۇ…"
     },
     "settingLanguage": {
       "message": "كۆرۈنمە يۈزى تىلى"
@@ -18142,24 +17530,6 @@ export const LOCALES: Record<string, LocaleCatalogue> = {
     "settingBaseUrlDesc": {
       "message": "Залиште порожнім, щоб використовувати кінцеву точку постачальника, показану в полі."
     },
-    "settingCatalog": {
-      "message": "Список постачальників і моделей"
-    },
-    "catalogLoading": {
-      "message": "Завантаження списку постачальників…"
-    },
-    "catalogOffline": {
-      "message": "models.dev недоступний — лише вбудовані постачальники."
-    },
-    "catalogSummary": {
-      "message": "$PROVIDERS$ постачальників · $MODELS$ моделей з models.dev."
-    },
-    "btnRefresh": {
-      "message": "Оновити"
-    },
-    "btnRefreshing": {
-      "message": "Оновлення…"
-    },
     "settingLanguage": {
       "message": "Мова інтерфейсу"
     },
@@ -18671,24 +18041,6 @@ export const LOCALES: Record<string, LocaleCatalogue> = {
     },
     "settingBaseUrlDesc": {
       "message": "Để trống để dùng điểm cuối nhà cung cấp hiển thị trong trường."
-    },
-    "settingCatalog": {
-      "message": "Danh sách nhà cung cấp & mô hình"
-    },
-    "catalogLoading": {
-      "message": "Đang tải danh sách nhà cung cấp…"
-    },
-    "catalogOffline": {
-      "message": "models.dev không khả dụng — chỉ dùng nhà cung cấp tích hợp."
-    },
-    "catalogSummary": {
-      "message": "$PROVIDERS$ nhà cung cấp · $MODELS$ mô hình từ models.dev."
-    },
-    "btnRefresh": {
-      "message": "Làm mới"
-    },
-    "btnRefreshing": {
-      "message": "Đang làm mới…"
     },
     "settingLanguage": {
       "message": "Ngôn ngữ giao diện"
@@ -19202,24 +18554,6 @@ export const LOCALES: Record<string, LocaleCatalogue> = {
     "settingBaseUrlDesc": {
       "message": "留空则使用输入框中显示的服务商端点。"
     },
-    "settingCatalog": {
-      "message": "服务商与模型列表"
-    },
-    "catalogLoading": {
-      "message": "正在加载服务商列表…"
-    },
-    "catalogOffline": {
-      "message": "models.dev 不可用 —— 只显示内置服务商。"
-    },
-    "catalogSummary": {
-      "message": "来自 models.dev 的 $PROVIDERS$ 个服务商 · $MODELS$ 个模型。"
-    },
-    "btnRefresh": {
-      "message": "刷新"
-    },
-    "btnRefreshing": {
-      "message": "刷新中…"
-    },
     "settingLanguage": {
       "message": "界面语言"
     },
@@ -19731,24 +19065,6 @@ export const LOCALES: Record<string, LocaleCatalogue> = {
     },
     "settingBaseUrlDesc": {
       "message": "留空則使用輸入框中顯示的服務商端點。"
-    },
-    "settingCatalog": {
-      "message": "服務商與模型列表"
-    },
-    "catalogLoading": {
-      "message": "正在載入服務商列表…"
-    },
-    "catalogOffline": {
-      "message": "models.dev 無法使用 —— 只顯示內建服務商。"
-    },
-    "catalogSummary": {
-      "message": "來自 models.dev 的 $PROVIDERS$ 個服務商 · $MODELS$ 個模型。"
-    },
-    "btnRefresh": {
-      "message": "重新整理"
-    },
-    "btnRefreshing": {
-      "message": "重新整理中…"
     },
     "settingLanguage": {
       "message": "介面語言"

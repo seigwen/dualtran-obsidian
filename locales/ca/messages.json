@@ -119,24 +119,6 @@
   "settingBaseUrlDesc": {
     "message": "Deixa-ho buit per utilitzar el punt de connexió del proveïdor mostrat al camp."
   },
-  "settingCatalog": {
-    "message": "Llista de proveïdors i models"
-  },
-  "catalogLoading": {
-    "message": "S'està carregant la llista de proveïdors…"
-  },
-  "catalogOffline": {
-    "message": "models.dev no disponible — només proveïdors integrats."
-  },
-  "catalogSummary": {
-    "message": "$PROVIDERS$ proveïdors · $MODELS$ models de models.dev."
-  },
-  "btnRefresh": {
-    "message": "Actualitza"
-  },
-  "btnRefreshing": {
-    "message": "S'està actualitzant…"
-  },
   "settingLanguage": {
     "message": "Idioma de la interfície"
   },

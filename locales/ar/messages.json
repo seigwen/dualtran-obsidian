@@ -119,24 +119,6 @@
   "settingBaseUrlDesc": {
     "message": "اتركه فارغًا لاستخدام نقطة نهاية المزود المعروضة في الحقل."
   },
-  "settingCatalog": {
-    "message": "قائمة المزودين والنماذج"
-  },
-  "catalogLoading": {
-    "message": "جارٍ تحميل قائمة المزودين…"
-  },
-  "catalogOffline": {
-    "message": "models.dev غير متاح — المزودون المدمجون فقط."
-  },
-  "catalogSummary": {
-    "message": "$PROVIDERS$ مزودًا · $MODELS$ نموذجًا من models.dev."
-  },
-  "btnRefresh": {
-    "message": "تحديث"
-  },
-  "btnRefreshing": {
-    "message": "جارٍ التحديث…"
-  },
   "settingLanguage": {
     "message": "لغة الواجهة"
   },

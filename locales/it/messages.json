@@ -119,24 +119,6 @@
   "settingBaseUrlDesc": {
     "message": "Lascia vuoto per usare l'endpoint del provider mostrato nel campo."
   },
-  "settingCatalog": {
-    "message": "Elenco provider e modelli"
-  },
-  "catalogLoading": {
-    "message": "Caricamento elenco provider…"
-  },
-  "catalogOffline": {
-    "message": "models.dev non disponibile — solo provider integrati."
-  },
-  "catalogSummary": {
-    "message": "$PROVIDERS$ provider · $MODELS$ modelli da models.dev."
-  },
-  "btnRefresh": {
-    "message": "Aggiorna"
-  },
-  "btnRefreshing": {
-    "message": "Aggiornamento…"
-  },
   "settingLanguage": {
     "message": "Lingua dell'interfaccia"
   },

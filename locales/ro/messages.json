@@ -119,24 +119,6 @@
   "settingBaseUrlDesc": {
     "message": "Lăsați gol pentru a utiliza endpointul furnizorului afișat în câmp."
   },
-  "settingCatalog": {
-    "message": "Listă furnizori și modele"
-  },
-  "catalogLoading": {
-    "message": "Se încarcă lista de furnizori…"
-  },
-  "catalogOffline": {
-    "message": "models.dev indisponibil — doar furnizori încorporați."
-  },
-  "catalogSummary": {
-    "message": "$PROVIDERS$ furnizori · $MODELS$ modele de la models.dev."
-  },
-  "btnRefresh": {
-    "message": "Reîmprospătează"
-  },
-  "btnRefreshing": {
-    "message": "Se reîmprospătează…"
-  },
   "settingLanguage": {
     "message": "Limba interfeței"
   },

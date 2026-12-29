@@ -119,24 +119,6 @@
   "settingBaseUrlDesc": {
     "message": "Lämna tomt för att använda leverantörens slutpunkt som visas i fältet."
   },
-  "settingCatalog": {
-    "message": "Leverantörs- och modellista"
-  },
-  "catalogLoading": {
-    "message": "Läser in leverantörslista…"
-  },
-  "catalogOffline": {
-    "message": "models.dev är inte tillgänglig – endast inbyggda leverantörer."
-  },
-  "catalogSummary": {
-    "message": "$PROVIDERS$ leverantörer · $MODELS$ modeller från models.dev."
-  },
-  "btnRefresh": {
-    "message": "Uppdatera"
-  },
-  "btnRefreshing": {
-    "message": "Uppdaterar…"
-  },
   "settingLanguage": {
     "message": "Gränssnittsspråk"
   },

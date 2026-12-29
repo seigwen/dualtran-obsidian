@@ -119,24 +119,6 @@
   "settingBaseUrlDesc": {
     "message": "Ponechte prázdné pro použití koncového bodu poskytovatele zobrazeného v poli."
   },
-  "settingCatalog": {
-    "message": "Seznam poskytovatelů a modelů"
-  },
-  "catalogLoading": {
-    "message": "Načítání seznamu poskytovatelů…"
-  },
-  "catalogOffline": {
-    "message": "models.dev není dostupné — pouze vestavění poskytovatelé."
-  },
-  "catalogSummary": {
-    "message": "$PROVIDERS$ poskytovatelů · $MODELS$ modelů z models.dev."
-  },
-  "btnRefresh": {
-    "message": "Obnovit"
-  },
-  "btnRefreshing": {
-    "message": "Obnovování…"
-  },
   "settingLanguage": {
     "message": "Jazyk rozhraní"
   },

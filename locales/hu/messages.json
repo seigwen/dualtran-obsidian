@@ -119,24 +119,6 @@
   "settingBaseUrlDesc": {
     "message": "Hagyja üresen a mezőben látható szolgáltatói végpont használatához."
   },
-  "settingCatalog": {
-    "message": "Szolgáltatók és modellek listája"
-  },
-  "catalogLoading": {
-    "message": "Szolgáltatólista betöltése…"
-  },
-  "catalogOffline": {
-    "message": "A models.dev nem érhető el — csak beépített szolgáltatók."
-  },
-  "catalogSummary": {
-    "message": "$PROVIDERS$ szolgáltató · $MODELS$ modell a models.dev-ről."
-  },
-  "btnRefresh": {
-    "message": "Frissítés"
-  },
-  "btnRefreshing": {
-    "message": "Frissítés…"
-  },
   "settingLanguage": {
     "message": "Felület nyelve"
   },

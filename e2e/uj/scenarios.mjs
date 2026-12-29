@@ -1914,17 +1914,20 @@ async function scenarioT13(ctx) {
   saved = await dataJson(ctx);
   assert(saved.aiReasoningDepth === providerDefault.value, `reasoning choice not persisted: ${saved.aiReasoningDepth}`);
 
-  // Refresh button: shows 刷新中… then either the offline or summary text.
-  await clickSettingButton(ctx, tz("settingCatalog"));
-  await waitFor(
-    async () => {
-      const current = rowByName(await readSettingsPane(ctx), tz("settingCatalog"));
-      const text = current?.desc || "";
-      return text === tz("catalogOffline") || /^来自 models\.dev 的 \d+ 个服务商 · \d+ 个模型。$/.test(text) || /^models\.dev unavailable/.test(text) || /providers · \d+ models from models\.dev/.test(text);
-    },
-    { timeout: 20000, label: "catalog refresh result" }
+  // No manual refresh row any more: the catalogue refreshes itself in the
+  // background, so the pane must not offer a "Provider & model list" setting.
+  // The provider list still carries models.dev entries (the e2e proxy serves
+  // its own 13-provider catalogue fixture) without anyone pressing Refresh.
+  rows = await readSettingsPane(ctx);
+  for (const removedLabel of ["服务商与模型列表", "Provider & model list"]) {
+    assert(rowByName(rows, removedLabel) === null, `manual catalogue refresh row still present: ${removedLabel}`);
+  }
+  const providerAfterReasoning = rowByName(rows, tz("settingProvider"));
+  const catalogueEntry = providerAfterReasoning?.select?.options?.find((option) => option.value === "aurora-labs");
+  assert(
+    !!catalogueEntry,
+    `provider list has no models.dev catalogue entry (catalogue not loaded?): ${JSON.stringify(providerAfterReasoning?.select?.options?.slice(0, 6))}`
   );
-  const catalogDesc = rowByName(await readSettingsPane(ctx), tz("settingCatalog")).desc;
 
   // Point the AI path at the local deterministic mock and test connection.
   await setText(ctx, tz("settingApiKey"), "test-key");
@@ -1998,7 +2001,7 @@ async function scenarioT13(ctx) {
     customModelPersisted: saved.aiModel,
     reasoningOptions: reasoning.select.options.map((o) => o.text),
     reasoningChosen: providerDefault.value,
-    catalogDesc,
+    catalogueRowAbsent: true,
     testConnectionNotice: testNotice,
     persistedAfterReload: afterReload,
     aiRequests: ctx.aiMock.requests.length - mockStart,

@@ -336,19 +336,33 @@ export function reasoningDepthChoices({
   return choices;
 }
 
-/** Status line under the catalogue controls. */
-export function summarizeCatalog(data: ModelsDevData | null): {
-  providerCount: number;
-  modelCount: number;
-  offline: boolean;
-} {
-  if (!data) return { providerCount: 0, modelCount: 0, offline: true };
-  const providers = Object.values(data);
-  return {
-    providerCount: providers.length,
-    modelCount: providers.reduce((total, provider) => total + Object.keys(provider?.models || {}).length, 0),
-    offline: false,
-  };
+/**
+ * How often the plugin checks whether the models.dev catalogue needs a
+ * refresh while Obsidian stays open. The core store's 24 h TTL decides whether
+ * a check actually issues a request, so a tick is cheap.
+ */
+export const CATALOG_CHECK_INTERVAL_MS = 60 * 60 * 1000;
+
+/** A cached models.dev catalogue older than this is refreshed in the background. */
+export const CATALOG_REFRESH_INTERVAL_MS = 24 * 60 * 60 * 1000;
+
+/**
+ * Whether the daily background check should refresh the catalogue now.
+ * `lastCheckedAt <= 0` (never checked) and a clock that moved backwards both
+ * count as due — refreshing once is cheaper than waiting forever.
+ */
+export function catalogRefreshDue({
+  lastCheckedAt,
+  now,
+  intervalMs = CATALOG_REFRESH_INTERVAL_MS,
+}: {
+  lastCheckedAt: number;
+  now: number;
+  intervalMs?: number;
+}): boolean {
+  if (!Number.isFinite(lastCheckedAt) || lastCheckedAt <= 0) return true;
+  if (!Number.isFinite(now) || now < lastCheckedAt) return true;
+  return now - lastCheckedAt >= intervalMs;
 }
 
 /** Endpoint the AI client will actually use when the user leaves the override empty. */

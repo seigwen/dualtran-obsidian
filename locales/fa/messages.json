@@ -119,24 +119,6 @@
   "settingBaseUrlDesc": {
     "message": "برای استفاده از نقطه پایانی ارائه‌دهنده نمایش‌داده‌شده در فیلد، خالی بگذارید."
   },
-  "settingCatalog": {
-    "message": "فهرست ارائه‌دهنده و مدل"
-  },
-  "catalogLoading": {
-    "message": "در حال بارگذاری فهرست ارائه‌دهندگان…"
-  },
-  "catalogOffline": {
-    "message": "models.dev در دسترس نیست — فقط ارائه‌دهندگان داخلی."
-  },
-  "catalogSummary": {
-    "message": "$PROVIDERS$ ارائه‌دهنده · $MODELS$ مدل از models.dev."
-  },
-  "btnRefresh": {
-    "message": "تازه‌سازی"
-  },
-  "btnRefreshing": {
-    "message": "در حال تازه‌سازی…"
-  },
   "settingLanguage": {
     "message": "زبان رابط کاربری"
   },
