@@ -119,24 +119,6 @@
   "settingBaseUrlDesc": {
     "message": "Laissez vide pour utiliser le point de terminaison du fournisseur affiché dans le champ."
   },
-  "settingCatalog": {
-    "message": "Liste des fournisseurs et modèles"
-  },
-  "catalogLoading": {
-    "message": "Chargement de la liste des fournisseurs…"
-  },
-  "catalogOffline": {
-    "message": "Liste des fournisseurs indisponible — fournisseurs intégrés uniquement."
-  },
-  "catalogSummary": {
-    "message": "$PROVIDERS$ fournisseurs · $MODELS$ modèles."
-  },
-  "btnRefresh": {
-    "message": "Actualiser"
-  },
-  "btnRefreshing": {
-    "message": "Actualisation…"
-  },
   "settingLanguage": {
     "message": "Langue de l'interface"
   },

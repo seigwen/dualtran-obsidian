@@ -119,24 +119,6 @@
   "settingBaseUrlDesc": {
     "message": "Để trống để dùng điểm cuối nhà cung cấp hiển thị trong trường."
   },
-  "settingCatalog": {
-    "message": "Danh sách nhà cung cấp & mô hình"
-  },
-  "catalogLoading": {
-    "message": "Đang tải danh sách nhà cung cấp…"
-  },
-  "catalogOffline": {
-    "message": "Danh sách nhà cung cấp không khả dụng — chỉ dùng nhà cung cấp tích hợp"
-  },
-  "catalogSummary": {
-    "message": "$PROVIDERS$ nhà cung cấp · $MODELS$ mô hình"
-  },
-  "btnRefresh": {
-    "message": "Làm mới"
-  },
-  "btnRefreshing": {
-    "message": "Đang làm mới…"
-  },
   "settingLanguage": {
     "message": "Ngôn ngữ giao diện"
   },

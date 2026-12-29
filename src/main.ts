@@ -17,7 +17,9 @@ import type { Editor } from "obsidian";
 import { createBridge, createRequestUrlFetch, createResponseFetch } from "./bridge";
 import { coreNamespace } from "./coreAdapter";
 import {
+  CATALOG_CHECK_INTERVAL_MS,
   CUSTOM_MODEL_VALUE,
+  catalogRefreshDue,
   effectiveBaseUrl,
   endpointState,
   languageOptions,
@@ -31,7 +33,6 @@ import {
   reasoningDepthChoices,
   resolveEndpointOnProviderChange,
   resolveReasoningDepth,
-  summarizeCatalog,
   type CatalogCore,
   type ModelOption,
   type ModelsDevData,
@@ -101,6 +102,11 @@ export default class DualTranPlugin extends Plugin {
   /** models.dev payload (null until loaded / when offline). */
   catalog: ModelsDevData | null = null;
   catalogLoaded = false;
+  /** Last time the daily catalogue check ran (in-memory, per session). */
+  private catalogCheckedAt = 0;
+  /** Single in-flight `ensureCatalog` so concurrent callers share one read. */
+  private catalogTask: Promise<boolean> | null = null;
+  private settingsTab?: DualTranSettingTab;
   private bridge!: ReturnType<typeof createBridge>;
   private store!: ModelsDevStore;
   private core!: CatalogCore;
@@ -214,7 +220,15 @@ export default class DualTranPlugin extends Plugin {
     });
     this.readingCopy.mount();
 
-    this.addSettingTab(new DualTranSettingTab(this.app, this));
+    this.settingsTab = new DualTranSettingTab(this.app, this);
+    this.addSettingTab(this.settingsTab);
+    // The models.dev catalogue refreshes itself: load the cached snapshot at
+    // startup (the core store revalidates it in the background when it is
+    // older than 24 h) and re-check hourly, fetching at most once a day.
+    // The settings pane has no manual refresh row.
+    this.catalogCheckedAt = Date.now();
+    void this.ensureCatalog();
+    this.registerInterval(window.setInterval(() => void this.refreshCatalogIfDue(), CATALOG_CHECK_INTERVAL_MS));
     this.registerCommands();
     this.addRibbonIcon("languages", this.t("ribbonTooltip"), (event: MouseEvent) => this.openRibbonMenu(event));
     this.registerEvent(this.app.workspace.on("layout-change", () => {
@@ -483,35 +497,50 @@ export default class DualTranPlugin extends Plugin {
     this.loadingLabel = null;
   }
 
-  /** Load the catalogue once; failures leave the pane on the built-in list. */
-  async ensureCatalog(): Promise<void> {
-    if (this.catalogLoaded) return;
-    try {
-      this.catalog = (await this.store.getProvidersData()) ?? null;
-    } catch {
-      this.catalog = null;
+  /**
+   * Adopt the store's current catalogue snapshot. The first call reads the
+   * device cache (and the core store revalidates it in the background when it
+   * is older than 24 h); later calls are an in-memory read. Returns whether
+   * the snapshot changed so the settings pane can redraw.
+   */
+  async ensureCatalog(): Promise<boolean> {
+    if (!this.catalogTask) {
+      this.catalogTask = this.adoptStoreCatalog().finally(() => {
+        this.catalogTask = null;
+      });
     }
-    this.catalogLoaded = true;
+    return this.catalogTask;
   }
 
-  /** Drop the cached payload and fetch again (the Refresh button). */
-  async refreshCatalog(): Promise<void> {
+  private async adoptStoreCatalog(): Promise<boolean> {
+    let data: ModelsDevData | null = this.catalog;
     try {
-      this.app.saveLocalStorage(MODELSDEV_CACHE_KEY, null);
+      data = (await this.store.getProvidersData()) ?? this.catalog;
     } catch {
-      // storage unavailable: the in-memory refresh below still runs
+      // keep the previous snapshot
     }
+    const changed = !this.catalogLoaded || data !== this.catalog;
+    this.catalog = data;
+    this.catalogLoaded = true;
+    return changed;
+  }
+
+  /**
+   * Daily background check (hourly tick, 24 h gate). `refreshProvidersData()`
+   * skips the request itself while the core store's cache is younger than 24 h,
+   * so an offline check costs nothing and a due check fetches once. Failures
+   * keep the cached payload — there is no notice and no manual refresh row.
+   */
+  async refreshCatalogIfDue(): Promise<void> {
+    const now = Date.now();
+    if (!catalogRefreshDue({ lastCheckedAt: this.catalogCheckedAt, now })) return;
+    this.catalogCheckedAt = now;
     try {
       await this.store.refreshProvidersData();
     } catch {
-      // offline: keep the previous payload
+      // offline: keep the cached payload
     }
-    try {
-      this.catalog = (await this.store.getProvidersData()) ?? null;
-    } catch {
-      this.catalog = null;
-    }
-    this.catalogLoaded = true;
+    if (await this.ensureCatalog()) this.settingsTab?.redrawIfIdle();
   }
 
   private async translateSelection(editor: Editor, mode: "replace" | "insert"): Promise<void> {
@@ -1287,7 +1316,6 @@ function feedbackPlatform(): string {
 
 class DualTranSettingTab extends PluginSettingTab {
   plugin: DualTranPlugin;
-  private redrawQueued = false;
 
   constructor(app: App, plugin: DualTranPlugin) {
     super(app, plugin);
@@ -1533,23 +1561,6 @@ class DualTranSettingTab extends PluginSettingTab {
           })
       );
 
-    const summary = summarizeCatalog(data);
-    const status = !this.plugin.catalogLoaded
-      ? this.plugin.t("catalogLoading")
-      : summary.offline
-        ? this.plugin.t("catalogOffline")
-        : this.plugin.t("catalogSummary", { PROVIDERS: summary.providerCount, MODELS: summary.modelCount });
-    new Setting(containerEl)
-      .setName(this.plugin.t("settingCatalog"))
-      .setDesc(status)
-      .addButton((button) =>
-        button.setButtonText(this.plugin.t("btnRefresh")).onClick(async () => {
-          button.setDisabled(true).setButtonText(this.plugin.t("btnRefreshing"));
-          await this.plugin.refreshCatalog();
-          this.display();
-        })
-      );
-
     // The pane's primary action. Without an AI provider it stays disabled and
     // explains why with the same localized message the request path throws.
     const needsProvider = settings.engine === "ai" && providerIsUnconfigured(settings.aiProvider);
@@ -1745,9 +1756,11 @@ class DualTranSettingTab extends PluginSettingTab {
         );
     }
 
-    if (!this.plugin.catalogLoaded) {
-      void this.plugin.ensureCatalog().then(() => this.redrawAfterLoad());
-    }
+    // Adopt the store snapshot every time the pane opens (cheap after the
+    // first read); a background refresh that landed meanwhile redraws here.
+    void this.plugin.ensureCatalog().then((changed) => {
+      if (changed) this.redrawAfterLoad();
+    });
   }
 
   /**
@@ -1847,10 +1860,8 @@ class DualTranSettingTab extends PluginSettingTab {
     }
   }
 
-  /** Redraw once the catalogue arrives — but never while the user is typing in the pane. */
+  /** Redraw once the catalogue changed — but never while the user is typing in the pane. */
   private redrawAfterLoad(): void {
-    if (this.redrawQueued) return;
-    this.redrawQueued = true;
     const active = document.activeElement as HTMLElement | null;
     const typing =
       !!active &&
@@ -1858,5 +1869,11 @@ class DualTranSettingTab extends PluginSettingTab {
       this.containerEl.contains(active);
     if (typing) return;
     this.display();
+  }
+
+  /** Called after a background catalogue refresh: redraw only while the pane is mounted and idle. */
+  redrawIfIdle(): void {
+    if (!this.containerEl.isConnected) return;
+    this.redrawAfterLoad();
   }
 }

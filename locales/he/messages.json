@@ -119,24 +119,6 @@
   "settingBaseUrlDesc": {
     "message": "השאר ריק כדי להשתמש בכתובת נקודת הקצה של הספק המוצגת בשדה."
   },
-  "settingCatalog": {
-    "message": "רשימת ספקים ודגמים"
-  },
-  "catalogLoading": {
-    "message": "טוען רשימת ספקים…"
-  },
-  "catalogOffline": {
-    "message": "רשימת הספקים אינה זמינה — רק ספקים מובנים."
-  },
-  "catalogSummary": {
-    "message": "$PROVIDERS$ ספקים · $MODELS$ מודלים."
-  },
-  "btnRefresh": {
-    "message": "רענן"
-  },
-  "btnRefreshing": {
-    "message": "מרענן…"
-  },
   "settingLanguage": {
     "message": "שפת הממשק"
   },

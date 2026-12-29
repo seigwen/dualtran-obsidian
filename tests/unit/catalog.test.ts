@@ -1,7 +1,10 @@
 import { describe, expect, it } from "vitest";
 import {
+  CATALOG_CHECK_INTERVAL_MS,
+  CATALOG_REFRESH_INTERVAL_MS,
   CUSTOM_MODEL_VALUE,
   CUSTOM_PROVIDER_ID,
+  catalogRefreshDue,
   effectiveBaseUrl,
   endpointState,
   languageOptions,
@@ -18,7 +21,6 @@ import {
   providerIsUnconfigured,
   providerPlaceholderOption,
   providerPickerOptions,
-  summarizeCatalog,
   type ModelsDevData,
   type ProviderDef,
 } from "../../src/catalog";
@@ -303,13 +305,31 @@ describe("pickModelForProvider", () => {
   });
 });
 
-describe("summarizeCatalog", () => {
-  it("reports offline when there is no data", () => {
-    expect(summarizeCatalog(null)).toEqual({ providerCount: 0, modelCount: 0, offline: true });
+describe("catalogRefreshDue", () => {
+  const HOUR = 60 * 60 * 1000;
+
+  it("is due before the first check", () => {
+    expect(catalogRefreshDue({ lastCheckedAt: 0, now: 1_000 })).toBe(true);
   });
 
-  it("counts providers and models", () => {
-    expect(summarizeCatalog(DATA)).toEqual({ providerCount: 8, modelCount: 8, offline: false });
+  it("is not due before the 24 h interval has elapsed", () => {
+    expect(catalogRefreshDue({ lastCheckedAt: 1_000, now: 1_000 + 23 * HOUR })).toBe(false);
+    expect(catalogRefreshDue({ lastCheckedAt: 1_000, now: 1_000 + 24 * HOUR - 1 })).toBe(false);
+  });
+
+  it("is due once 24 h have passed", () => {
+    expect(catalogRefreshDue({ lastCheckedAt: 1_000, now: 1_000 + 24 * HOUR })).toBe(true);
+    expect(catalogRefreshDue({ lastCheckedAt: 1_000, now: 1_000 + 30 * HOUR })).toBe(true);
+  });
+
+  it("is due when the clock moved backwards instead of waiting forever", () => {
+    expect(catalogRefreshDue({ lastCheckedAt: 10_000, now: 5_000 })).toBe(true);
+  });
+
+  it("checks hourly and refreshes at most daily", () => {
+    expect(CATALOG_CHECK_INTERVAL_MS).toBe(60 * 60 * 1000);
+    expect(CATALOG_REFRESH_INTERVAL_MS).toBe(24 * 60 * 60 * 1000);
+    expect(CATALOG_CHECK_INTERVAL_MS).toBeLessThan(CATALOG_REFRESH_INTERVAL_MS);
   });
 });
 

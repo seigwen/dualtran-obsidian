@@ -119,24 +119,6 @@
   "settingBaseUrlDesc": {
     "message": "Laat leeg om het provider-eindpunt te gebruiken dat in het veld wordt getoond."
   },
-  "settingCatalog": {
-    "message": "Provider- en modellenlijst"
-  },
-  "catalogLoading": {
-    "message": "Providerlijst laden…"
-  },
-  "catalogOffline": {
-    "message": "Providerlijst niet beschikbaar — alleen ingebouwde providers."
-  },
-  "catalogSummary": {
-    "message": "$PROVIDERS$ providers · $MODELS$ modellen."
-  },
-  "btnRefresh": {
-    "message": "Vernieuwen"
-  },
-  "btnRefreshing": {
-    "message": "Vernieuwen…"
-  },
   "settingLanguage": {
     "message": "Interfacetaal"
   },

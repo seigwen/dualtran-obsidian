@@ -119,24 +119,6 @@
   "settingBaseUrlDesc": {
     "message": "Laat leeg om die verskaffer-eindpunt te gebruik wat in die veld gewys word."
   },
-  "settingCatalog": {
-    "message": "Verskaffer- en modellys"
-  },
-  "catalogLoading": {
-    "message": "Laai tans verskafferlys…"
-  },
-  "catalogOffline": {
-    "message": "Verskafferlys nie beskikbaar nie — slegs ingeboude verskaffers."
-  },
-  "catalogSummary": {
-    "message": "$PROVIDERS$ verskaffers · $MODELS$ modelle."
-  },
-  "btnRefresh": {
-    "message": "Verfris"
-  },
-  "btnRefreshing": {
-    "message": "Verfris tans…"
-  },
   "settingLanguage": {
     "message": "Koppelvlaktaal"
   },

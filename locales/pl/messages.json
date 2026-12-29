@@ -119,24 +119,6 @@
   "settingBaseUrlDesc": {
     "message": "Pozostaw puste, aby użyć punktu końcowego dostawcy wyświetlanego w polu."
   },
-  "settingCatalog": {
-    "message": "Lista dostawców i modeli"
-  },
-  "catalogLoading": {
-    "message": "Ładowanie listy dostawców…"
-  },
-  "catalogOffline": {
-    "message": "Lista dostawców niedostępna — tylko wbudowani dostawcy."
-  },
-  "catalogSummary": {
-    "message": "$PROVIDERS$ dostawców · $MODELS$ modeli."
-  },
-  "btnRefresh": {
-    "message": "Odśwież"
-  },
-  "btnRefreshing": {
-    "message": "Odświeżanie…"
-  },
   "settingLanguage": {
     "message": "Język interfejsu"
   },

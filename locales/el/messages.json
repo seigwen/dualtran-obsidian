@@ -119,24 +119,6 @@
   "settingBaseUrlDesc": {
     "message": "Αφήστε κενό για να χρησιμοποιηθεί το endpoint παρόχου που εμφανίζεται στο πεδίο."
   },
-  "settingCatalog": {
-    "message": "Λίστα παρόχων & μοντέλων"
-  },
-  "catalogLoading": {
-    "message": "Φόρτωση λίστας παρόχων…"
-  },
-  "catalogOffline": {
-    "message": "Η λίστα παρόχων δεν είναι διαθέσιμη — μόνο ενσωματωμένοι πάροχοι."
-  },
-  "catalogSummary": {
-    "message": "$PROVIDERS$ πάροχοι · $MODELS$ μοντέλα."
-  },
-  "btnRefresh": {
-    "message": "Ανανέωση"
-  },
-  "btnRefreshing": {
-    "message": "Ανανέωση…"
-  },
   "settingLanguage": {
     "message": "Γλώσσα διεπαφής"
   },

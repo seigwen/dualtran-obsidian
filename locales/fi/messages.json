@@ -119,24 +119,6 @@
   "settingBaseUrlDesc": {
     "message": "Jätä tyhjäksi käyttääksesi kentässä näkyvää palveluntarjoajan päätepistettä."
   },
-  "settingCatalog": {
-    "message": "Palveluntarjoaja- ja malliluettelo"
-  },
-  "catalogLoading": {
-    "message": "Ladataan palveluntarjoajaluetteloa…"
-  },
-  "catalogOffline": {
-    "message": "Palveluntarjoajaluettelo ei saatavilla — vain sisäänrakennetut palveluntarjoajat."
-  },
-  "catalogSummary": {
-    "message": "$PROVIDERS$ palveluntarjoajaa · $MODELS$ mallia."
-  },
-  "btnRefresh": {
-    "message": "Päivitä"
-  },
-  "btnRefreshing": {
-    "message": "Päivitetään…"
-  },
   "settingLanguage": {
     "message": "Käyttöliittymän kieli"
   },

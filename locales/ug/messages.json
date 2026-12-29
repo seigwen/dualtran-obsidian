@@ -119,24 +119,6 @@
   "settingBaseUrlDesc": {
     "message": "بوش قالدۇرسىڭىز، رايوندا كۆرسىتىلگەن تەمىنلىگۈچى ئاخىرلاشقان نۇقتىسى ئىشلىتىلىدۇ."
   },
-  "settingCatalog": {
-    "message": "تەمىنلىگۈچى ۋە مودېل تىزىملىكى"
-  },
-  "catalogLoading": {
-    "message": "تەمىنلىگۈچى تىزىملىكى يۈكلىنىۋاتىدۇ…"
-  },
-  "catalogOffline": {
-    "message": "تەمىنلىگۈچىلەر تىزىملىكى يوق — پەقەت قۇرۇلغان تەمىنلىگۈچىلەر."
-  },
-  "catalogSummary": {
-    "message": "$PROVIDERS$ تەمىنلىگۈچى · $MODELS$ مودېل."
-  },
-  "btnRefresh": {
-    "message": "يېڭىلاش"
-  },
-  "btnRefreshing": {
-    "message": "يېڭىلىنىۋاتىدۇ…"
-  },
   "settingLanguage": {
     "message": "كۆرۈنمە يۈزى تىلى"
   },

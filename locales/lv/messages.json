@@ -119,24 +119,6 @@
   "settingBaseUrlDesc": {
     "message": "Atstājiet tukšu, lai izmantotu laukā norādīto pakalpojuma sniedzēja galapunktu."
   },
-  "settingCatalog": {
-    "message": "Pakalpojumu sniedzēju un modeļu saraksts"
-  },
-  "catalogLoading": {
-    "message": "Ielādē pakalpojumu sniedzēju sarakstu…"
-  },
-  "catalogOffline": {
-    "message": "Nodrošinātāju saraksts nav pieejams — tikai iebūvētie nodrošinātāji."
-  },
-  "catalogSummary": {
-    "message": "$PROVIDERS$ nodrošinātāji · $MODELS$ modeļi."
-  },
-  "btnRefresh": {
-    "message": "Atjaunot"
-  },
-  "btnRefreshing": {
-    "message": "Atjauno…"
-  },
   "settingLanguage": {
     "message": "Saskarnes valoda"
   },

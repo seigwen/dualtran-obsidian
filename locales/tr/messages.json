@@ -119,24 +119,6 @@
   "settingBaseUrlDesc": {
     "message": "Sağlayıcı uç noktasını kullanmak için boş bırakın."
   },
-  "settingCatalog": {
-    "message": "Sağlayıcı ve model listesi"
-  },
-  "catalogLoading": {
-    "message": "Sağlayıcı listesi yükleniyor…"
-  },
-  "catalogOffline": {
-    "message": "Sağlayıcı listesi kullanılamıyor — yalnızca yerleşik sağlayıcılar."
-  },
-  "catalogSummary": {
-    "message": "$PROVIDERS$ sağlayıcı · $MODELS$ model."
-  },
-  "btnRefresh": {
-    "message": "Yenile"
-  },
-  "btnRefreshing": {
-    "message": "Yenileniyor…"
-  },
   "settingLanguage": {
     "message": "Arayüz dili"
   },

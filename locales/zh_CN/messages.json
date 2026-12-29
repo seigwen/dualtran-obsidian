@@ -119,24 +119,6 @@
   "settingBaseUrlDesc": {
     "message": "留空则使用输入框中显示的服务商端点。"
   },
-  "settingCatalog": {
-    "message": "服务商与模型列表"
-  },
-  "catalogLoading": {
-    "message": "正在加载服务商列表…"
-  },
-  "catalogOffline": {
-    "message": "服务商列表暂不可用 —— 只显示内置服务商。"
-  },
-  "catalogSummary": {
-    "message": "$PROVIDERS$ 个服务商 · $MODELS$ 个模型。"
-  },
-  "btnRefresh": {
-    "message": "刷新"
-  },
-  "btnRefreshing": {
-    "message": "刷新中…"
-  },
   "settingLanguage": {
     "message": "界面语言"
   },

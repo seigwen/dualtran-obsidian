@@ -119,24 +119,6 @@
   "settingBaseUrlDesc": {
     "message": "La stå tom for å bruke leverandørens endepunkt som vises i feltet."
   },
-  "settingCatalog": {
-    "message": "Leverandør- og modelliste"
-  },
-  "catalogLoading": {
-    "message": "Laster inn leverandørliste…"
-  },
-  "catalogOffline": {
-    "message": "Leverandørlisten er utilgjengelig – kun innebygde leverandører."
-  },
-  "catalogSummary": {
-    "message": "$PROVIDERS$ leverandører · $MODELS$ modeller."
-  },
-  "btnRefresh": {
-    "message": "Oppdater"
-  },
-  "btnRefreshing": {
-    "message": "Oppdaterer…"
-  },
   "settingLanguage": {
     "message": "Grensesnittspråk"
   },

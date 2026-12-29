@@ -119,24 +119,6 @@
   "settingBaseUrlDesc": {
     "message": "Lämna tomt för att använda leverantörens slutpunkt som visas i fältet."
   },
-  "settingCatalog": {
-    "message": "Leverantörs- och modellista"
-  },
-  "catalogLoading": {
-    "message": "Läser in leverantörslista…"
-  },
-  "catalogOffline": {
-    "message": "Leverantörslistan är otillgänglig – endast inbyggda leverantörer"
-  },
-  "catalogSummary": {
-    "message": "$PROVIDERS$ leverantörer · $MODELS$ modeller"
-  },
-  "btnRefresh": {
-    "message": "Uppdatera"
-  },
-  "btnRefreshing": {
-    "message": "Uppdaterar…"
-  },
   "settingLanguage": {
     "message": "Gränssnittsspråk"
   },
