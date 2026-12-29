@@ -54,7 +54,7 @@
     "message": "AI プロバイダー"
   },
   "settingProviderDesc": {
-    "message": "組み込みプロバイダーが先、その後にmodels.devが把握しているすべて（毎日更新）。"
+    "message": "利用可能なすべてのプロバイダーを一覧表示するか、カスタムのものを選択します"
   },
   "providerPlaceholder": {
     "message": "プロバイダーを選択"
@@ -81,7 +81,7 @@
     "message": "AIモデル"
   },
   "settingModelDescListed": {
-    "message": "models.devがこのプロバイダー向けに一覧表示しているモデルです"
+    "message": "このプロバイダーで利用可能なモデル"
   },
   "settingModelDescMissing": {
     "message": "このプロバイダーのカタログ情報がありません。以下にモデルIDを入力してください"

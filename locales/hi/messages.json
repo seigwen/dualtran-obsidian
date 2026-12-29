@@ -54,7 +54,7 @@
     "message": "एआई प्रदाता"
   },
   "settingProviderDesc": {
-    "message": "पहले अंतर्निहित प्रोवाइडर, फिर वे सभी जिन्हें models.dev जानता है (रोज़ाना रीफ़्रेश होता है)।"
+    "message": "सभी उपलब्ध प्रदाताओं को सूचीबद्ध करता है, या कस्टम प्रदाता चुनें।"
   },
   "providerPlaceholder": {
     "message": "प्रदाता चुनें"
@@ -81,7 +81,7 @@
     "message": "AI मॉडल"
   },
   "settingModelDescListed": {
-    "message": "models.dev इस प्रदाता के लिए सूचीबद्ध मॉडल।"
+    "message": "इस प्रदाता के लिए उपलब्ध मॉडल।"
   },
   "settingModelDescMissing": {
     "message": "इस प्रदाता के लिए कोई कैटलॉग प्रविष्टि नहीं — नीचे मॉडल आईडी दर्ज करें।"

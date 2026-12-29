@@ -54,7 +54,7 @@
     "message": "AI dobavljač"
   },
   "settingProviderDesc": {
-    "message": "Prvo ugrađeni provajderi, zatim sve što models.dev poznaje (osvežava se dnevno)."
+    "message": "Prikazuje sve dostupne provajdere ili izaberite prilagođeni."
   },
   "providerPlaceholder": {
     "message": "Изаберите провајдера"
@@ -81,7 +81,7 @@
     "message": "AI model"
   },
   "settingModelDescListed": {
-    "message": "Modeli koje models.dev navodi za ovog provajdera."
+    "message": "Modeli dostupni za ovog provajdera."
   },
   "settingModelDescMissing": {
     "message": "Nema unosa u katalogu za ovog provajdera — unesite ID modela ispod."

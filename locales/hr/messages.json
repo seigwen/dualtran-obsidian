@@ -54,7 +54,7 @@
     "message": "Dobavljač AI-a"
   },
   "settingProviderDesc": {
-    "message": "Prvo ugrađeni pružatelji usluga, zatim sve što models.dev poznaje (osvježava se dnevno)."
+    "message": "Prikazuje sve dostupne pružatelje usluga ili odaberite prilagođenog."
   },
   "providerPlaceholder": {
     "message": "Odaberite pružatelja"
@@ -81,7 +81,7 @@
     "message": "AI model"
   },
   "settingModelDescListed": {
-    "message": "Modeli koje models.dev navodi za ovog pružatelja usluga."
+    "message": "Modeli dostupni za ovog pružatelja usluga."
   },
   "settingModelDescMissing": {
     "message": "Nema unosa u katalogu za ovog pružatelja usluga — unesite ID modela u nastavku."

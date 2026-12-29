@@ -54,7 +54,7 @@
     "message": "AI-palveluntarjoaja"
   },
   "settingProviderDesc": {
-    "message": "Sisäänrakennetut palveluntarjoajat ensin, sitten kaikki mitä models.dev tuntee (päivitetään päivittäin)."
+    "message": "Luettelee kaikki saatavilla olevat palveluntarjoajat tai valitse mukautettu."
   },
   "providerPlaceholder": {
     "message": "Valitse palveluntarjoaja"
@@ -81,7 +81,7 @@
     "message": "Tekoälymalli"
   },
   "settingModelDescListed": {
-    "message": "Mallit, jotka models.dev listaa tälle palveluntarjoajalle."
+    "message": "Tälle palveluntarjoajalle saatavilla olevat mallit."
   },
   "settingModelDescMissing": {
     "message": "Ei luettelomerkintää tälle palveluntarjoajalle — syötä mallin tunniste alle."

@@ -57,7 +57,7 @@ export const LOCALES: Record<string, LocaleCatalogue> = {
       "message": "KI-verskaffer"
     },
     "settingProviderDesc": {
-      "message": "Ingeboude verskaffers eerste, dan alles wat models.dev van weet (daagliks verfris)."
+      "message": "Lys alle beskikbare verskaffers, of kies 'n pasgemaakte een."
     },
     "providerPlaceholder": {
       "message": "Kies 'n verskaffer"
@@ -84,7 +84,7 @@ export const LOCALES: Record<string, LocaleCatalogue> = {
       "message": "KI-model"
     },
     "settingModelDescListed": {
-      "message": "Modelle wat models.dev vir hierdie verskaffer lys."
+      "message": "Modelle beskikbaar vir hierdie verskaffer."
     },
     "settingModelDescMissing": {
       "message": "Geen katalogusinskrywing vir hierdie verskaffer nie — voer 'n model-id hieronder in."
@@ -569,7 +569,7 @@ export const LOCALES: Record<string, LocaleCatalogue> = {
       "message": "مزود الذكاء الاصطناعي"
     },
     "settingProviderDesc": {
-      "message": "المزودون المدمجون أولاً، ثم كل ما يعرفه models.dev (يُحدَّث يومياً)."
+      "message": "يسرد جميع المزودين المتاحين، أو اختر مزودًا مخصصًا."
     },
     "providerPlaceholder": {
       "message": "اختر مزودًا"
@@ -596,7 +596,7 @@ export const LOCALES: Record<string, LocaleCatalogue> = {
       "message": "طراز الذكاء الاصطناعي"
     },
     "settingModelDescListed": {
-      "message": "الطرازات التي يسردها models.dev لهذا المزوّد."
+      "message": "النماذج المتاحة لهذا المزود."
     },
     "settingModelDescMissing": {
       "message": "لا يوجد إدخال في الكتالوج لهذا المزوّد — أدخل معرّف طراز أدناه."
@@ -1081,7 +1081,7 @@ export const LOCALES: Record<string, LocaleCatalogue> = {
       "message": "Proveïdor d'IA"
     },
     "settingProviderDesc": {
-      "message": "Primer els proveïdors integrats, després tot el que models.dev coneix (actualitzat diàriament)."
+      "message": "Llista tots els proveïdors disponibles o tria'n un de personalitzat."
     },
     "providerPlaceholder": {
       "message": "Selecciona un proveïdor"
@@ -1108,7 +1108,7 @@ export const LOCALES: Record<string, LocaleCatalogue> = {
       "message": "Model d'IA"
     },
     "settingModelDescListed": {
-      "message": "Models que models.dev llista per a aquest proveïdor."
+      "message": "Models disponibles per a aquest proveïdor."
     },
     "settingModelDescMissing": {
       "message": "No hi ha cap entrada al catàleg per a aquest proveïdor: introduïu un id de model a continuació."
@@ -1593,7 +1593,7 @@ export const LOCALES: Record<string, LocaleCatalogue> = {
       "message": "Poskytovatel AI"
     },
     "settingProviderDesc": {
-      "message": "Nejprve vestavění poskytovatelé, poté vše, co models.dev zná (aktualizováno denně)."
+      "message": "Vypíše všechny dostupné poskytovatele, nebo vyberte vlastního."
     },
     "providerPlaceholder": {
       "message": "Vyberte poskytovatele"
@@ -1620,7 +1620,7 @@ export const LOCALES: Record<string, LocaleCatalogue> = {
       "message": "AI model"
     },
     "settingModelDescListed": {
-      "message": "Modely, které models.dev uvádí pro tohoto poskytovatele."
+      "message": "Modely dostupné pro tohoto poskytovatele."
     },
     "settingModelDescMissing": {
       "message": "Pro tohoto poskytovatele není v katalogu záznam — zadejte ID modelu níže."
@@ -2105,7 +2105,7 @@ export const LOCALES: Record<string, LocaleCatalogue> = {
       "message": "AI-udbyder"
     },
     "settingProviderDesc": {
-      "message": "Indbyggede udbydere først, derefter alt som models.dev kender til (opdateres dagligt)."
+      "message": "Viser alle tilgængelige udbydere, eller vælg en brugerdefineret"
     },
     "providerPlaceholder": {
       "message": "Vælg en udbyder"
@@ -2132,7 +2132,7 @@ export const LOCALES: Record<string, LocaleCatalogue> = {
       "message": "AI-model"
     },
     "settingModelDescListed": {
-      "message": "Modeller, som models.dev viser for denne udbyder."
+      "message": "Modeller tilgængelige for denne udbyder"
     },
     "settingModelDescMissing": {
       "message": "Ingen katalogpost for denne udbyder – indtast et model-id nedenfor."
@@ -2617,7 +2617,7 @@ export const LOCALES: Record<string, LocaleCatalogue> = {
       "message": "KI-Anbieter"
     },
     "settingProviderDesc": {
-      "message": "Zuerst integrierte Provider, dann alles, was models.dev kennt (täglich aktualisiert)."
+      "message": "Listet alle verfügbaren Anbieter auf oder wähle einen benutzerdefinierten aus."
     },
     "providerPlaceholder": {
       "message": "Anbieter auswählen"
@@ -2644,7 +2644,7 @@ export const LOCALES: Record<string, LocaleCatalogue> = {
       "message": "KI-Modell"
     },
     "settingModelDescListed": {
-      "message": "Modelle, die models.dev für diesen Anbieter auflistet."
+      "message": "Für diesen Anbieter verfügbare Modelle."
     },
     "settingModelDescMissing": {
       "message": "Kein Katalogeintrag für diesen Anbieter — geben Sie unten eine Modell-ID ein."
@@ -3129,7 +3129,7 @@ export const LOCALES: Record<string, LocaleCatalogue> = {
       "message": "Πάροχος τεχνητής νοημοσύνης"
     },
     "settingProviderDesc": {
-      "message": "Πρώτα οι ενσωματωμένοι πάροχοι, μετά ό,τι γνωρίζει το models.dev (ενημερώνεται καθημερινά)."
+      "message": "Εμφανίζει όλους τους διαθέσιμους παρόχους ή επιλέξτε έναν προσαρμοσμένο."
     },
     "providerPlaceholder": {
       "message": "Επιλέξτε πάροχο"
@@ -3156,7 +3156,7 @@ export const LOCALES: Record<string, LocaleCatalogue> = {
       "message": "Μοντέλο AI"
     },
     "settingModelDescListed": {
-      "message": "Μοντέλα που εμφανίζει το models.dev για αυτόν τον πάροχο."
+      "message": "Μοντέλα διαθέσιμα για αυτόν τον πάροχο."
     },
     "settingModelDescMissing": {
       "message": "Δεν υπάρχει καταχώριση καταλόγου για αυτόν τον πάροχο — εισαγάγετε ένα αναγνωριστικό μοντέλου παρακάτω."
@@ -3641,7 +3641,7 @@ export const LOCALES: Record<string, LocaleCatalogue> = {
       "message": "AI provider"
     },
     "settingProviderDesc": {
-      "message": "Pick the provider you want to use. The list merges built-in providers with models.dev."
+      "message": "Lists all available providers, or pick a custom one."
     },
     "providerPlaceholder": {
       "message": "Select a provider"
@@ -3668,7 +3668,7 @@ export const LOCALES: Record<string, LocaleCatalogue> = {
       "message": "AI model"
     },
     "settingModelDescListed": {
-      "message": "Models models.dev lists for this provider."
+      "message": "Models available for this provider."
     },
     "settingModelDescMissing": {
       "message": "No catalogue entry for this provider — enter a model id below."
@@ -4153,7 +4153,7 @@ export const LOCALES: Record<string, LocaleCatalogue> = {
       "message": "Proveedor de IA"
     },
     "settingProviderDesc": {
-      "message": "Primero los proveedores integrados, luego todo lo que conoce models.dev (actualizado a diario)."
+      "message": "Enumera todos los proveedores disponibles o elige uno personalizado."
     },
     "providerPlaceholder": {
       "message": "Selecciona un proveedor"
@@ -4180,7 +4180,7 @@ export const LOCALES: Record<string, LocaleCatalogue> = {
       "message": "Modelo de IA"
     },
     "settingModelDescListed": {
-      "message": "Modelos que models.dev lista para este proveedor."
+      "message": "Modelos disponibles para este proveedor."
     },
     "settingModelDescMissing": {
       "message": "No hay entrada de catálogo para este proveedor: introduce un id de modelo abajo."
@@ -4665,7 +4665,7 @@ export const LOCALES: Record<string, LocaleCatalogue> = {
       "message": "ارائه‌دهنده هوش مصنوعی"
     },
     "settingProviderDesc": {
-      "message": "ابتدا ارائه‌دهنده‌های داخلی، سپس هر چیزی که models.dev می‌شناسد (روزانه به‌روزرسانی می‌شود)."
+      "message": "همه ارائه‌دهندگان موجود را فهرست می‌کند یا یک ارائه‌دهنده سفارشی انتخاب کنید"
     },
     "providerPlaceholder": {
       "message": "یک ارائه‌دهنده انتخاب کنید"
@@ -4692,7 +4692,7 @@ export const LOCALES: Record<string, LocaleCatalogue> = {
       "message": "مدل هوش مصنوعی"
     },
     "settingModelDescListed": {
-      "message": "مدل‌هایی که models.dev برای این ارائه‌دهنده فهرست کرده است."
+      "message": "مدل‌های موجود برای این ارائه‌دهنده"
     },
     "settingModelDescMissing": {
       "message": "هیچ مدخلی در فهرست برای این ارائه‌دهنده وجود ندارد — شناسه مدل را در زیر وارد کنید."
@@ -5177,7 +5177,7 @@ export const LOCALES: Record<string, LocaleCatalogue> = {
       "message": "AI-palveluntarjoaja"
     },
     "settingProviderDesc": {
-      "message": "Sisäänrakennetut palveluntarjoajat ensin, sitten kaikki mitä models.dev tuntee (päivitetään päivittäin)."
+      "message": "Luettelee kaikki saatavilla olevat palveluntarjoajat tai valitse mukautettu."
     },
     "providerPlaceholder": {
       "message": "Valitse palveluntarjoaja"
@@ -5204,7 +5204,7 @@ export const LOCALES: Record<string, LocaleCatalogue> = {
       "message": "Tekoälymalli"
     },
     "settingModelDescListed": {
-      "message": "Mallit, jotka models.dev listaa tälle palveluntarjoajalle."
+      "message": "Tälle palveluntarjoajalle saatavilla olevat mallit."
     },
     "settingModelDescMissing": {
       "message": "Ei luettelomerkintää tälle palveluntarjoajalle — syötä mallin tunniste alle."
@@ -5689,7 +5689,7 @@ export const LOCALES: Record<string, LocaleCatalogue> = {
       "message": "Fournisseur d'IA"
     },
     "settingProviderDesc": {
-      "message": "Fournisseurs intégrés d'abord, puis tout ce que models.dev connaît (actualisé quotidiennement)."
+      "message": "Liste tous les fournisseurs disponibles, ou choisissez-en un personnalisé."
     },
     "providerPlaceholder": {
       "message": "Sélectionner un fournisseur"
@@ -5716,7 +5716,7 @@ export const LOCALES: Record<string, LocaleCatalogue> = {
       "message": "Modèle IA"
     },
     "settingModelDescListed": {
-      "message": "Modèles listés par models.dev pour ce fournisseur."
+      "message": "Modèles disponibles pour ce fournisseur."
     },
     "settingModelDescMissing": {
       "message": "Aucune entrée de catalogue pour ce fournisseur — saisissez un identifiant de modèle ci-dessous."
@@ -6201,7 +6201,7 @@ export const LOCALES: Record<string, LocaleCatalogue> = {
       "message": "ספק בינה מלאכותית"
     },
     "settingProviderDesc": {
-      "message": "ספקים מובנים תחילה, ואחר כך כל מה ש-models.dev מכיר (מתעדכן מדי יום)."
+      "message": "מציג את כל הספקים הזמינים, או בחר ספק מותאם אישית."
     },
     "providerPlaceholder": {
       "message": "בחרו ספק"
@@ -6228,7 +6228,7 @@ export const LOCALES: Record<string, LocaleCatalogue> = {
       "message": "מודל AI"
     },
     "settingModelDescListed": {
-      "message": "מודלים ש-models.dev מפרט עבור ספק זה."
+      "message": "מודלים הזמינים עבור ספק זה."
     },
     "settingModelDescMissing": {
       "message": "אין רשומת קטלוג עבור ספק זה — הזן מזהה מודל למטה."
@@ -6713,7 +6713,7 @@ export const LOCALES: Record<string, LocaleCatalogue> = {
       "message": "एआई प्रदाता"
     },
     "settingProviderDesc": {
-      "message": "पहले अंतर्निहित प्रोवाइडर, फिर वे सभी जिन्हें models.dev जानता है (रोज़ाना रीफ़्रेश होता है)।"
+      "message": "सभी उपलब्ध प्रदाताओं को सूचीबद्ध करता है, या कस्टम प्रदाता चुनें।"
     },
     "providerPlaceholder": {
       "message": "प्रदाता चुनें"
@@ -6740,7 +6740,7 @@ export const LOCALES: Record<string, LocaleCatalogue> = {
       "message": "AI मॉडल"
     },
     "settingModelDescListed": {
-      "message": "models.dev इस प्रदाता के लिए सूचीबद्ध मॉडल।"
+      "message": "इस प्रदाता के लिए उपलब्ध मॉडल।"
     },
     "settingModelDescMissing": {
       "message": "इस प्रदाता के लिए कोई कैटलॉग प्रविष्टि नहीं — नीचे मॉडल आईडी दर्ज करें।"
@@ -7225,7 +7225,7 @@ export const LOCALES: Record<string, LocaleCatalogue> = {
       "message": "Dobavljač AI-a"
     },
     "settingProviderDesc": {
-      "message": "Prvo ugrađeni pružatelji usluga, zatim sve što models.dev poznaje (osvježava se dnevno)."
+      "message": "Prikazuje sve dostupne pružatelje usluga ili odaberite prilagođenog."
     },
     "providerPlaceholder": {
       "message": "Odaberite pružatelja"
@@ -7252,7 +7252,7 @@ export const LOCALES: Record<string, LocaleCatalogue> = {
       "message": "AI model"
     },
     "settingModelDescListed": {
-      "message": "Modeli koje models.dev navodi za ovog pružatelja usluga."
+      "message": "Modeli dostupni za ovog pružatelja usluga."
     },
     "settingModelDescMissing": {
       "message": "Nema unosa u katalogu za ovog pružatelja usluga — unesite ID modela u nastavku."
@@ -7737,7 +7737,7 @@ export const LOCALES: Record<string, LocaleCatalogue> = {
       "message": "MI-szolgáltató"
     },
     "settingProviderDesc": {
-      "message": "Először a beépített szolgáltatók, majd minden, amit a models.dev ismer (naponta frissül)."
+      "message": "Kilistázza az összes elérhető szolgáltatót, vagy válasszon egyéni szolgáltatót."
     },
     "providerPlaceholder": {
       "message": "Válasszon szolgáltatót"
@@ -7764,7 +7764,7 @@ export const LOCALES: Record<string, LocaleCatalogue> = {
       "message": "AI-modell"
     },
     "settingModelDescListed": {
-      "message": "A models.dev által ehhez a szolgáltatóhoz listázott modellek."
+      "message": "A szolgáltatóhoz elérhető modellek."
     },
     "settingModelDescMissing": {
       "message": "Nincs katalógusbejegyzés ehhez a szolgáltatóhoz – adjon meg egy modell-azonosítót alább."
@@ -8249,7 +8249,7 @@ export const LOCALES: Record<string, LocaleCatalogue> = {
       "message": "AI-veitandi"
     },
     "settingProviderDesc": {
-      "message": "Innbyggðir veitendur fyrst, síðan allt sem models.dev þekkir (endurnýjað daglega)."
+      "message": "Listar alla tiltæka þjónustuveitendur, eða veldu sérsniðinn."
     },
     "providerPlaceholder": {
       "message": "Veldu þjónustuveitu"
@@ -8276,7 +8276,7 @@ export const LOCALES: Record<string, LocaleCatalogue> = {
       "message": "AI líkan"
     },
     "settingModelDescListed": {
-      "message": "Líkön sem models.dev skráir fyrir þennan þjónustuveitanda."
+      "message": "Líkön í boði fyrir þennan þjónustuveitanda."
     },
     "settingModelDescMissing": {
       "message": "Engin skráning í vörulista fyrir þennan þjónustuveitanda — sláðu inn auðkenni líkans hér að neðan."
@@ -8761,7 +8761,7 @@ export const LOCALES: Record<string, LocaleCatalogue> = {
       "message": "Provider di IA"
     },
     "settingProviderDesc": {
-      "message": "Prima i provider integrati, poi tutto ciò che models.dev conosce (aggiornato ogni giorno)."
+      "message": "Elenca tutti i provider disponibili oppure scegline uno personalizzato."
     },
     "providerPlaceholder": {
       "message": "Seleziona un provider"
@@ -8788,7 +8788,7 @@ export const LOCALES: Record<string, LocaleCatalogue> = {
       "message": "Modello AI"
     },
     "settingModelDescListed": {
-      "message": "Modelli elencati da models.dev per questo provider."
+      "message": "Modelli disponibili per questo provider."
     },
     "settingModelDescMissing": {
       "message": "Nessuna voce di catalogo per questo provider — inserisci un id modello qui sotto."
@@ -9273,7 +9273,7 @@ export const LOCALES: Record<string, LocaleCatalogue> = {
       "message": "AI プロバイダー"
     },
     "settingProviderDesc": {
-      "message": "組み込みプロバイダーが先、その後にmodels.devが把握しているすべて（毎日更新）。"
+      "message": "利用可能なすべてのプロバイダーを一覧表示するか、カスタムのものを選択します"
     },
     "providerPlaceholder": {
       "message": "プロバイダーを選択"
@@ -9300,7 +9300,7 @@ export const LOCALES: Record<string, LocaleCatalogue> = {
       "message": "AIモデル"
     },
     "settingModelDescListed": {
-      "message": "models.devがこのプロバイダー向けに一覧表示しているモデルです"
+      "message": "このプロバイダーで利用可能なモデル"
     },
     "settingModelDescMissing": {
       "message": "このプロバイダーのカタログ情報がありません。以下にモデルIDを入力してください"
@@ -9785,7 +9785,7 @@ export const LOCALES: Record<string, LocaleCatalogue> = {
       "message": "AI 공급자"
     },
     "settingProviderDesc": {
-      "message": "내장 제공자가 먼저 표시되고, 그다음 models.dev가 아는 모든 제공자가 표시됩니다(매일 갱신)."
+      "message": "사용 가능한 모든 제공자를 나열하거나 사용자 지정 제공자를 선택합니다."
     },
     "providerPlaceholder": {
       "message": "공급자 선택"
@@ -9812,7 +9812,7 @@ export const LOCALES: Record<string, LocaleCatalogue> = {
       "message": "AI 모델"
     },
     "settingModelDescListed": {
-      "message": "models.dev에서 이 제공자에 대해 나열한 모델입니다."
+      "message": "이 제공자에서 사용 가능한 모델입니다."
     },
     "settingModelDescMissing": {
       "message": "이 제공자에 대한 카탈로그 항목이 없습니다. 아래에 모델 ID를 입력하세요."
@@ -10297,7 +10297,7 @@ export const LOCALES: Record<string, LocaleCatalogue> = {
       "message": "AI pakalpojumu sniedzējs"
     },
     "settingProviderDesc": {
-      "message": "Vispirms iebūvētie pakalpojumu sniedzēji, pēc tam viss, ko zina models.dev (atjaunināts katru dienu)."
+      "message": "Uzskaita visus pieejamos nodrošinātājus vai izvēlieties pielāgotu."
     },
     "providerPlaceholder": {
       "message": "Atlasiet pakalpojumu sniedzēju"
@@ -10324,7 +10324,7 @@ export const LOCALES: Record<string, LocaleCatalogue> = {
       "message": "AI modelis"
     },
     "settingModelDescListed": {
-      "message": "Modeļi, ko models.dev uzrāda šim pakalpojumu sniedzējam."
+      "message": "Šim nodrošinātājam pieejamie modeļi."
     },
     "settingModelDescMissing": {
       "message": "Šim pakalpojumu sniedzējam nav kataloga ieraksta — ievadiet modeļa id zemāk."
@@ -10809,7 +10809,7 @@ export const LOCALES: Record<string, LocaleCatalogue> = {
       "message": "AI-provider"
     },
     "settingProviderDesc": {
-      "message": "Eerst ingebouwde providers, daarna alles wat models.dev kent (dagelijks vernieuwd)."
+      "message": "Toont alle beschikbare providers, of kies een aangepaste."
     },
     "providerPlaceholder": {
       "message": "Selecteer een provider"
@@ -10836,7 +10836,7 @@ export const LOCALES: Record<string, LocaleCatalogue> = {
       "message": "AI-model"
     },
     "settingModelDescListed": {
-      "message": "Modellen die models.dev voor deze provider vermeldt."
+      "message": "Modellen beschikbaar voor deze provider."
     },
     "settingModelDescMissing": {
       "message": "Geen catalogusvermelding voor deze provider — voer hieronder een model-id in."
@@ -11321,7 +11321,7 @@ export const LOCALES: Record<string, LocaleCatalogue> = {
       "message": "AI-leverandør"
     },
     "settingProviderDesc": {
-      "message": "Innebygde leverandører først, deretter alt models.dev kjenner til (oppdateres daglig)."
+      "message": "Viser alle tilgjengelige leverandører, eller velg en egendefinert."
     },
     "providerPlaceholder": {
       "message": "Velg en leverandør"
@@ -11348,7 +11348,7 @@ export const LOCALES: Record<string, LocaleCatalogue> = {
       "message": "AI-modell"
     },
     "settingModelDescListed": {
-      "message": "Modeller som models.dev viser for denne leverandøren."
+      "message": "Modeller tilgjengelig for denne leverandøren."
     },
     "settingModelDescMissing": {
       "message": "Ingen katalogoppføring for denne leverandøren – skriv inn en modell-id nedenfor."
@@ -11833,7 +11833,7 @@ export const LOCALES: Record<string, LocaleCatalogue> = {
       "message": "Dostawca AI"
     },
     "settingProviderDesc": {
-      "message": "Najpierw wbudowani dostawcy, potem wszystko, co zna models.dev (odświeżane codziennie)."
+      "message": "Wyświetla wszystkich dostępnych dostawców lub wybierz własnego."
     },
     "providerPlaceholder": {
       "message": "Wybierz dostawcę"
@@ -11860,7 +11860,7 @@ export const LOCALES: Record<string, LocaleCatalogue> = {
       "message": "Model AI"
     },
     "settingModelDescListed": {
-      "message": "Modele wymienione przez models.dev dla tego dostawcy."
+      "message": "Modele dostępne dla tego dostawcy."
     },
     "settingModelDescMissing": {
       "message": "Brak wpisu w katalogu dla tego dostawcy — wpisz identyfikator modelu poniżej."
@@ -12345,7 +12345,7 @@ export const LOCALES: Record<string, LocaleCatalogue> = {
       "message": "Provedor de IA"
     },
     "settingProviderDesc": {
-      "message": "Provedores integrados primeiro, depois tudo o que o models.dev conhece (atualizado diariamente)."
+      "message": "Lista todos os provedores disponíveis, ou escolha um personalizado."
     },
     "providerPlaceholder": {
       "message": "Selecione um provedor"
@@ -12372,7 +12372,7 @@ export const LOCALES: Record<string, LocaleCatalogue> = {
       "message": "Modelo de IA"
     },
     "settingModelDescListed": {
-      "message": "Modelos que o models.dev lista para este provedor."
+      "message": "Modelos disponíveis para este provedor."
     },
     "settingModelDescMissing": {
       "message": "Nenhuma entrada de catálogo para este provedor — insira um id de modelo abaixo."
@@ -12857,7 +12857,7 @@ export const LOCALES: Record<string, LocaleCatalogue> = {
       "message": "Fornecedor de IA"
     },
     "settingProviderDesc": {
-      "message": "Primeiro os fornecedores integrados, depois tudo o que o models.dev conhece (atualizado diariamente)."
+      "message": "Lista todos os fornecedores disponíveis, ou escolha um personalizado."
     },
     "providerPlaceholder": {
       "message": "Selecione um fornecedor"
@@ -12884,7 +12884,7 @@ export const LOCALES: Record<string, LocaleCatalogue> = {
       "message": "Modelo de IA"
     },
     "settingModelDescListed": {
-      "message": "Modelos que o models.dev lista para este fornecedor."
+      "message": "Modelos disponíveis para este fornecedor."
     },
     "settingModelDescMissing": {
       "message": "Sem entrada de catálogo para este fornecedor — introduza um id de modelo abaixo."
@@ -13369,7 +13369,7 @@ export const LOCALES: Record<string, LocaleCatalogue> = {
       "message": "Furnizor de IA"
     },
     "settingProviderDesc": {
-      "message": "Mai întâi furnizorii încorporați, apoi tot ce cunoaște models.dev (actualizat zilnic)."
+      "message": "Listează toți furnizorii disponibili sau alege unul personalizat."
     },
     "providerPlaceholder": {
       "message": "Selectați un furnizor"
@@ -13396,7 +13396,7 @@ export const LOCALES: Record<string, LocaleCatalogue> = {
       "message": "Model AI"
     },
     "settingModelDescListed": {
-      "message": "Modelele listate de models.dev pentru acest furnizor."
+      "message": "Modele disponibile pentru acest furnizor."
     },
     "settingModelDescMissing": {
       "message": "Nu există o intrare în catalog pentru acest furnizor — introduceți un id de model mai jos."
@@ -13881,7 +13881,7 @@ export const LOCALES: Record<string, LocaleCatalogue> = {
       "message": "Поставщик ИИ"
     },
     "settingProviderDesc": {
-      "message": "Сначала встроенные провайдеры, затем все, что известно models.dev (обновляется ежедневно)."
+      "message": "Показывает всех доступных провайдеров или позволяет выбрать собственного."
     },
     "providerPlaceholder": {
       "message": "Выберите провайдера"
@@ -13908,7 +13908,7 @@ export const LOCALES: Record<string, LocaleCatalogue> = {
       "message": "Модель ИИ"
     },
     "settingModelDescListed": {
-      "message": "Модели, которые models.dev указывает для этого провайдера."
+      "message": "Модели, доступные для этого провайдера."
     },
     "settingModelDescMissing": {
       "message": "Нет записи в каталоге для этого провайдера — введите идентификатор модели ниже."
@@ -14393,7 +14393,7 @@ export const LOCALES: Record<string, LocaleCatalogue> = {
       "message": "Ponudnik umetne inteligence"
     },
     "settingProviderDesc": {
-      "message": "Najprej vgrajeni ponudniki, nato vse, kar pozna models.dev (osveženo dnevno)."
+      "message": "Prikaže vse razpoložljive ponudnike ali izberite ponudnika po meri."
     },
     "providerPlaceholder": {
       "message": "Izberite ponudnika"
@@ -14420,7 +14420,7 @@ export const LOCALES: Record<string, LocaleCatalogue> = {
       "message": "Model AI"
     },
     "settingModelDescListed": {
-      "message": "Modeli, ki jih models.dev navaja za tega ponudnika."
+      "message": "Modeli, ki so na voljo za tega ponudnika."
     },
     "settingModelDescMissing": {
       "message": "Za tega ponudnika ni vnosa v katalogu – spodaj vnesite ID modela."
@@ -14905,7 +14905,7 @@ export const LOCALES: Record<string, LocaleCatalogue> = {
       "message": "AI dobavljač"
     },
     "settingProviderDesc": {
-      "message": "Prvo ugrađeni provajderi, zatim sve što models.dev poznaje (osvežava se dnevno)."
+      "message": "Prikazuje sve dostupne provajdere ili izaberite prilagođeni."
     },
     "providerPlaceholder": {
       "message": "Изаберите провајдера"
@@ -14932,7 +14932,7 @@ export const LOCALES: Record<string, LocaleCatalogue> = {
       "message": "AI model"
     },
     "settingModelDescListed": {
-      "message": "Modeli koje models.dev navodi za ovog provajdera."
+      "message": "Modeli dostupni za ovog provajdera."
     },
     "settingModelDescMissing": {
       "message": "Nema unosa u katalogu za ovog provajdera — unesite ID modela ispod."
@@ -15417,7 +15417,7 @@ export const LOCALES: Record<string, LocaleCatalogue> = {
       "message": "AI-leverantör"
     },
     "settingProviderDesc": {
-      "message": "Inbyggda leverantörer först, sedan allt som models.dev känner till (uppdateras dagligen)."
+      "message": "Visar alla tillgängliga leverantörer, eller välj en anpassad"
     },
     "providerPlaceholder": {
       "message": "Välj en leverantör"
@@ -15444,7 +15444,7 @@ export const LOCALES: Record<string, LocaleCatalogue> = {
       "message": "AI-modell"
     },
     "settingModelDescListed": {
-      "message": "Modeller som models.dev listar för den här leverantören."
+      "message": "Modeller som är tillgängliga för denna leverantör"
     },
     "settingModelDescMissing": {
       "message": "Ingen katalogpost för den här leverantören – ange ett modell-id nedan."
@@ -15929,7 +15929,7 @@ export const LOCALES: Record<string, LocaleCatalogue> = {
       "message": "ผู้ให้บริการ AI"
     },
     "settingProviderDesc": {
-      "message": "ผู้ให้บริการในตัวก่อน จากนั้นทุกอย่างที่ models.dev รู้จัก (อัปเดตทุกวัน)"
+      "message": "แสดงผู้ให้บริการทั้งหมดที่มี หรือเลือกผู้ให้บริการที่กำหนดเอง"
     },
     "providerPlaceholder": {
       "message": "เลือกผู้ให้บริการ"
@@ -15956,7 +15956,7 @@ export const LOCALES: Record<string, LocaleCatalogue> = {
       "message": "โมเดล AI"
     },
     "settingModelDescListed": {
-      "message": "โมเดลที่ models.dev แสดงสำหรับผู้ให้บริการรายนี้"
+      "message": "โมเดลที่ใช้ได้สำหรับผู้ให้บริการนี้"
     },
     "settingModelDescMissing": {
       "message": "ไม่มีรายการแคตตาล็อกสำหรับผู้ให้บริการรายนี้ — ป้อนรหัสโมเดลด้านล่าง"
@@ -16441,7 +16441,7 @@ export const LOCALES: Record<string, LocaleCatalogue> = {
       "message": "Yapay zekâ sağlayıcısı"
     },
     "settingProviderDesc": {
-      "message": "Önce yerleşik sağlayıcılar, ardından models.dev'in bildiği her şey (günlük yenilenir)."
+      "message": "Tüm kullanılabilir sağlayıcıları listeler veya özel bir sağlayıcı seçin."
     },
     "providerPlaceholder": {
       "message": "Bir sağlayıcı seçin"
@@ -16468,7 +16468,7 @@ export const LOCALES: Record<string, LocaleCatalogue> = {
       "message": "AI modeli"
     },
     "settingModelDescListed": {
-      "message": "models.dev bu sağlayıcı için listelenen modeller."
+      "message": "Bu sağlayıcı için kullanılabilir modeller."
     },
     "settingModelDescMissing": {
       "message": "Bu sağlayıcı için katalog kaydı yok — aşağıya bir model kimliği girin."
@@ -16953,7 +16953,7 @@ export const LOCALES: Record<string, LocaleCatalogue> = {
       "message": "AI تەمىنلىگۈچىسى"
     },
     "settingProviderDesc": {
-      "message": "ئالدى بىلەن قۇرۇلغان تەمىنلىگۈچىلەر، ئاندىن models.dev بىلگەن ھەممە نەرسە (كۈندىلىك يېڭىلىنىدۇ)."
+      "message": "بارلىق تەمىنلىگۈچىلەرنى تىزىپ بېرىدۇ ياكى ئۆزىڭىز تاللىغاننى تاللاڭ."
     },
     "providerPlaceholder": {
       "message": "تەمىنلىگۈچى تاللاڭ"
@@ -16980,7 +16980,7 @@ export const LOCALES: Record<string, LocaleCatalogue> = {
       "message": "AI مودېلى"
     },
     "settingModelDescListed": {
-      "message": "models.dev بۇ تەمىنلىگۈچى ئۈچۈن تىزىملىگەن مودېللار."
+      "message": "بۇ تەمىنلىگۈچى ئۈچۈن بار بولغان مودېللار."
     },
     "settingModelDescMissing": {
       "message": "بۇ تەمىنلىگۈچى ئۈچۈن كاتالوگ تۈرى يوق — تۆۋەندە مودېل id نى كىرگۈزۈڭ."
@@ -17465,7 +17465,7 @@ export const LOCALES: Record<string, LocaleCatalogue> = {
       "message": "Постачальник ШІ"
     },
     "settingProviderDesc": {
-      "message": "Спочатку вбудовані постачальники, потім усе, що відомо models.dev (оновлюється щодня)."
+      "message": "Перелічує всі доступні провайдери або дозволяє вибрати власний"
     },
     "providerPlaceholder": {
       "message": "Виберіть постачальника"
@@ -17492,7 +17492,7 @@ export const LOCALES: Record<string, LocaleCatalogue> = {
       "message": "Модель AI"
     },
     "settingModelDescListed": {
-      "message": "Моделі, які models.dev вказує для цього постачальника."
+      "message": "Моделі, доступні для цього провайдера"
     },
     "settingModelDescMissing": {
       "message": "Немає запису в каталозі для цього постачальника — введіть ідентифікатор моделі нижче."
@@ -17977,7 +17977,7 @@ export const LOCALES: Record<string, LocaleCatalogue> = {
       "message": "Nhà cung cấp AI"
     },
     "settingProviderDesc": {
-      "message": "Các nhà cung cấp tích hợp trước, sau đó là mọi thứ models.dev biết (cập nhật hàng ngày)."
+      "message": "Liệt kê tất cả nhà cung cấp khả dụng hoặc chọn nhà cung cấp tùy chỉnh"
     },
     "providerPlaceholder": {
       "message": "Chọn nhà cung cấp"
@@ -18004,7 +18004,7 @@ export const LOCALES: Record<string, LocaleCatalogue> = {
       "message": "Mô hình AI"
     },
     "settingModelDescListed": {
-      "message": "Các mô hình mà models.dev liệt kê cho nhà cung cấp này."
+      "message": "Các mô hình khả dụng cho nhà cung cấp này"
     },
     "settingModelDescMissing": {
       "message": "Không có mục danh mục cho nhà cung cấp này — nhập id mô hình bên dưới."
@@ -18489,7 +18489,7 @@ export const LOCALES: Record<string, LocaleCatalogue> = {
       "message": "AI 服务商"
     },
     "settingProviderDesc": {
-      "message": "先列内置服务商，再列 models.dev 收录的全部服务商（每日刷新）。"
+      "message": "列出所有可用的服务商，也可以自定义。"
     },
     "providerPlaceholder": {
       "message": "请选择 AI 提供商"
@@ -18516,7 +18516,7 @@ export const LOCALES: Record<string, LocaleCatalogue> = {
       "message": "AI 模型"
     },
     "settingModelDescListed": {
-      "message": "models.dev 为该服务商列出的模型。"
+      "message": "该服务商可用的模型。"
     },
     "settingModelDescMissing": {
       "message": "该服务商没有目录条目 —— 在下方填写模型 id。"
@@ -19001,7 +19001,7 @@ export const LOCALES: Record<string, LocaleCatalogue> = {
       "message": "AI 服務商"
     },
     "settingProviderDesc": {
-      "message": "先列內建服務商，再列 models.dev 收錄的全部服務商（每日更新）。"
+      "message": "列出所有可用的服務商，也可以自訂。"
     },
     "providerPlaceholder": {
       "message": "請選擇 AI 提供商"
@@ -19028,7 +19028,7 @@ export const LOCALES: Record<string, LocaleCatalogue> = {
       "message": "AI 模型"
     },
     "settingModelDescListed": {
-      "message": "models.dev 為該服務商列出的模型。"
+      "message": "該服務商可用的模型。"
     },
     "settingModelDescMissing": {
       "message": "該服務商沒有目錄項目 —— 在下方填寫模型 id。"

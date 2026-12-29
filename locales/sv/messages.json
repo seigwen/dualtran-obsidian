@@ -54,7 +54,7 @@
     "message": "AI-leverantör"
   },
   "settingProviderDesc": {
-    "message": "Inbyggda leverantörer först, sedan allt som models.dev känner till (uppdateras dagligen)."
+    "message": "Visar alla tillgängliga leverantörer, eller välj en anpassad"
   },
   "providerPlaceholder": {
     "message": "Välj en leverantör"
@@ -81,7 +81,7 @@
     "message": "AI-modell"
   },
   "settingModelDescListed": {
-    "message": "Modeller som models.dev listar för den här leverantören."
+    "message": "Modeller som är tillgängliga för denna leverantör"
   },
   "settingModelDescMissing": {
     "message": "Ingen katalogpost för den här leverantören – ange ett modell-id nedan."

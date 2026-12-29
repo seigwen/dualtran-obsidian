@@ -54,7 +54,7 @@
     "message": "MI-szolgáltató"
   },
   "settingProviderDesc": {
-    "message": "Először a beépített szolgáltatók, majd minden, amit a models.dev ismer (naponta frissül)."
+    "message": "Kilistázza az összes elérhető szolgáltatót, vagy válasszon egyéni szolgáltatót."
   },
   "providerPlaceholder": {
     "message": "Válasszon szolgáltatót"
@@ -81,7 +81,7 @@
     "message": "AI-modell"
   },
   "settingModelDescListed": {
-    "message": "A models.dev által ehhez a szolgáltatóhoz listázott modellek."
+    "message": "A szolgáltatóhoz elérhető modellek."
   },
   "settingModelDescMissing": {
     "message": "Nincs katalógusbejegyzés ehhez a szolgáltatóhoz – adjon meg egy modell-azonosítót alább."

@@ -54,7 +54,7 @@
     "message": "Yapay zekâ sağlayıcısı"
   },
   "settingProviderDesc": {
-    "message": "Önce yerleşik sağlayıcılar, ardından models.dev'in bildiği her şey (günlük yenilenir)."
+    "message": "Tüm kullanılabilir sağlayıcıları listeler veya özel bir sağlayıcı seçin."
   },
   "providerPlaceholder": {
     "message": "Bir sağlayıcı seçin"
@@ -81,7 +81,7 @@
     "message": "AI modeli"
   },
   "settingModelDescListed": {
-    "message": "models.dev bu sağlayıcı için listelenen modeller."
+    "message": "Bu sağlayıcı için kullanılabilir modeller."
   },
   "settingModelDescMissing": {
     "message": "Bu sağlayıcı için katalog kaydı yok — aşağıya bir model kimliği girin."

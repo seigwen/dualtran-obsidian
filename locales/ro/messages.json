@@ -54,7 +54,7 @@
     "message": "Furnizor de IA"
   },
   "settingProviderDesc": {
-    "message": "Mai întâi furnizorii încorporați, apoi tot ce cunoaște models.dev (actualizat zilnic)."
+    "message": "Listează toți furnizorii disponibili sau alege unul personalizat."
   },
   "providerPlaceholder": {
     "message": "Selectați un furnizor"
@@ -81,7 +81,7 @@
     "message": "Model AI"
   },
   "settingModelDescListed": {
-    "message": "Modelele listate de models.dev pentru acest furnizor."
+    "message": "Modele disponibile pentru acest furnizor."
   },
   "settingModelDescMissing": {
     "message": "Nu există o intrare în catalog pentru acest furnizor — introduceți un id de model mai jos."

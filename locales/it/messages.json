@@ -54,7 +54,7 @@
     "message": "Provider di IA"
   },
   "settingProviderDesc": {
-    "message": "Prima i provider integrati, poi tutto ciò che models.dev conosce (aggiornato ogni giorno)."
+    "message": "Elenca tutti i provider disponibili oppure scegline uno personalizzato."
   },
   "providerPlaceholder": {
     "message": "Seleziona un provider"
@@ -81,7 +81,7 @@
     "message": "Modello AI"
   },
   "settingModelDescListed": {
-    "message": "Modelli elencati da models.dev per questo provider."
+    "message": "Modelli disponibili per questo provider."
   },
   "settingModelDescMissing": {
     "message": "Nessuna voce di catalogo per questo provider — inserisci un id modello qui sotto."

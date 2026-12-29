@@ -54,7 +54,7 @@
     "message": "Fournisseur d'IA"
   },
   "settingProviderDesc": {
-    "message": "Fournisseurs intégrés d'abord, puis tout ce que models.dev connaît (actualisé quotidiennement)."
+    "message": "Liste tous les fournisseurs disponibles, ou choisissez-en un personnalisé."
   },
   "providerPlaceholder": {
     "message": "Sélectionner un fournisseur"
@@ -81,7 +81,7 @@
     "message": "Modèle IA"
   },
   "settingModelDescListed": {
-    "message": "Modèles listés par models.dev pour ce fournisseur."
+    "message": "Modèles disponibles pour ce fournisseur."
   },
   "settingModelDescMissing": {
     "message": "Aucune entrée de catalogue pour ce fournisseur — saisissez un identifiant de modèle ci-dessous."

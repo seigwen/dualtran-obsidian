@@ -54,7 +54,7 @@
     "message": "AI 공급자"
   },
   "settingProviderDesc": {
-    "message": "내장 제공자가 먼저 표시되고, 그다음 models.dev가 아는 모든 제공자가 표시됩니다(매일 갱신)."
+    "message": "사용 가능한 모든 제공자를 나열하거나 사용자 지정 제공자를 선택합니다."
   },
   "providerPlaceholder": {
     "message": "공급자 선택"
@@ -81,7 +81,7 @@
     "message": "AI 모델"
   },
   "settingModelDescListed": {
-    "message": "models.dev에서 이 제공자에 대해 나열한 모델입니다."
+    "message": "이 제공자에서 사용 가능한 모델입니다."
   },
   "settingModelDescMissing": {
     "message": "이 제공자에 대한 카탈로그 항목이 없습니다. 아래에 모델 ID를 입력하세요."

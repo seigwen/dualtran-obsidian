@@ -54,7 +54,7 @@
     "message": "AI provider"
   },
   "settingProviderDesc": {
-    "message": "Pick the provider you want to use. The list merges built-in providers with models.dev."
+    "message": "Lists all available providers, or pick a custom one."
   },
   "providerPlaceholder": {
     "message": "Select a provider"
@@ -81,7 +81,7 @@
     "message": "AI model"
   },
   "settingModelDescListed": {
-    "message": "Models models.dev lists for this provider."
+    "message": "Models available for this provider."
   },
   "settingModelDescMissing": {
     "message": "No catalogue entry for this provider — enter a model id below."

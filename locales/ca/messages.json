@@ -54,7 +54,7 @@
     "message": "Proveïdor d'IA"
   },
   "settingProviderDesc": {
-    "message": "Primer els proveïdors integrats, després tot el que models.dev coneix (actualitzat diàriament)."
+    "message": "Llista tots els proveïdors disponibles o tria'n un de personalitzat."
   },
   "providerPlaceholder": {
     "message": "Selecciona un proveïdor"
@@ -81,7 +81,7 @@
     "message": "Model d'IA"
   },
   "settingModelDescListed": {
-    "message": "Models que models.dev llista per a aquest proveïdor."
+    "message": "Models disponibles per a aquest proveïdor."
   },
   "settingModelDescMissing": {
     "message": "No hi ha cap entrada al catàleg per a aquest proveïdor: introduïu un id de model a continuació."

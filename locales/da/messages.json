@@ -54,7 +54,7 @@
     "message": "AI-udbyder"
   },
   "settingProviderDesc": {
-    "message": "Indbyggede udbydere først, derefter alt som models.dev kender til (opdateres dagligt)."
+    "message": "Viser alle tilgængelige udbydere, eller vælg en brugerdefineret"
   },
   "providerPlaceholder": {
     "message": "Vælg en udbyder"
@@ -81,7 +81,7 @@
     "message": "AI-model"
   },
   "settingModelDescListed": {
-    "message": "Modeller, som models.dev viser for denne udbyder."
+    "message": "Modeller tilgængelige for denne udbyder"
   },
   "settingModelDescMissing": {
     "message": "Ingen katalogpost for denne udbyder – indtast et model-id nedenfor."

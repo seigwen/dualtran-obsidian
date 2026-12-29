@@ -54,7 +54,7 @@
     "message": "AI 服務商"
   },
   "settingProviderDesc": {
-    "message": "先列內建服務商，再列 models.dev 收錄的全部服務商（每日更新）。"
+    "message": "列出所有可用的服務商，也可以自訂。"
   },
   "providerPlaceholder": {
     "message": "請選擇 AI 提供商"
@@ -81,7 +81,7 @@
     "message": "AI 模型"
   },
   "settingModelDescListed": {
-    "message": "models.dev 為該服務商列出的模型。"
+    "message": "該服務商可用的模型。"
   },
   "settingModelDescMissing": {
     "message": "該服務商沒有目錄項目 —— 在下方填寫模型 id。"
