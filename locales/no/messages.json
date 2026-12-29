@@ -54,7 +54,7 @@
     "message": "AI-leverandør"
   },
   "settingProviderDesc": {
-    "message": "Innebygde leverandører først, deretter alt models.dev kjenner til (oppdateres daglig)."
+    "message": "Viser alle tilgjengelige leverandører, eller velg en egendefinert."
   },
   "providerPlaceholder": {
     "message": "Velg en leverandør"
@@ -81,7 +81,7 @@
     "message": "AI-modell"
   },
   "settingModelDescListed": {
-    "message": "Modeller som models.dev viser for denne leverandøren."
+    "message": "Modeller tilgjengelig for denne leverandøren."
   },
   "settingModelDescMissing": {
     "message": "Ingen katalogoppføring for denne leverandøren – skriv inn en modell-id nedenfor."
@@ -126,10 +126,10 @@
     "message": "Laster inn leverandørliste…"
   },
   "catalogOffline": {
-    "message": "models.dev er utilgjengelig – kun innebygde leverandører."
+    "message": "Leverandørlisten er utilgjengelig – kun innebygde leverandører."
   },
   "catalogSummary": {
-    "message": "$PROVIDERS$ leverandører · $MODELS$ modeller fra models.dev."
+    "message": "$PROVIDERS$ leverandører · $MODELS$ modeller."
   },
   "btnRefresh": {
     "message": "Oppdater"

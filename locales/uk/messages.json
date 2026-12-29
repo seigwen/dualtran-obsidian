@@ -54,7 +54,7 @@
     "message": "Постачальник ШІ"
   },
   "settingProviderDesc": {
-    "message": "Спочатку вбудовані постачальники, потім усе, що відомо models.dev (оновлюється щодня)."
+    "message": "Перелічує всі доступні провайдери або дозволяє вибрати власний"
   },
   "providerPlaceholder": {
     "message": "Виберіть постачальника"
@@ -81,7 +81,7 @@
     "message": "Модель AI"
   },
   "settingModelDescListed": {
-    "message": "Моделі, які models.dev вказує для цього постачальника."
+    "message": "Моделі, доступні для цього провайдера"
   },
   "settingModelDescMissing": {
     "message": "Немає запису в каталозі для цього постачальника — введіть ідентифікатор моделі нижче."
@@ -126,10 +126,10 @@
     "message": "Завантаження списку постачальників…"
   },
   "catalogOffline": {
-    "message": "models.dev недоступний — лише вбудовані постачальники."
+    "message": "Список провайдерів недоступний — лише вбудовані провайдери"
   },
   "catalogSummary": {
-    "message": "$PROVIDERS$ постачальників · $MODELS$ моделей з models.dev."
+    "message": "$PROVIDERS$ провайдерів · $MODELS$ моделей"
   },
   "btnRefresh": {
     "message": "Оновити"

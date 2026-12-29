@@ -54,7 +54,7 @@
     "message": "Dostawca AI"
   },
   "settingProviderDesc": {
-    "message": "Najpierw wbudowani dostawcy, potem wszystko, co zna models.dev (odświeżane codziennie)."
+    "message": "Wyświetla wszystkich dostępnych dostawców lub wybierz własnego."
   },
   "providerPlaceholder": {
     "message": "Wybierz dostawcę"
@@ -81,7 +81,7 @@
     "message": "Model AI"
   },
   "settingModelDescListed": {
-    "message": "Modele wymienione przez models.dev dla tego dostawcy."
+    "message": "Modele dostępne dla tego dostawcy."
   },
   "settingModelDescMissing": {
     "message": "Brak wpisu w katalogu dla tego dostawcy — wpisz identyfikator modelu poniżej."
@@ -126,10 +126,10 @@
     "message": "Ładowanie listy dostawców…"
   },
   "catalogOffline": {
-    "message": "models.dev niedostępny — tylko wbudowani dostawcy."
+    "message": "Lista dostawców niedostępna — tylko wbudowani dostawcy."
   },
   "catalogSummary": {
-    "message": "$PROVIDERS$ dostawców · $MODELS$ modeli z models.dev."
+    "message": "$PROVIDERS$ dostawców · $MODELS$ modeli."
   },
   "btnRefresh": {
     "message": "Odśwież"

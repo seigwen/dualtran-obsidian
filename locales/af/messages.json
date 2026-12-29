@@ -54,7 +54,7 @@
     "message": "KI-verskaffer"
   },
   "settingProviderDesc": {
-    "message": "Ingeboude verskaffers eerste, dan alles wat models.dev van weet (daagliks verfris)."
+    "message": "Lys alle beskikbare verskaffers, of kies 'n pasgemaakte een."
   },
   "providerPlaceholder": {
     "message": "Kies 'n verskaffer"
@@ -81,7 +81,7 @@
     "message": "KI-model"
   },
   "settingModelDescListed": {
-    "message": "Modelle wat models.dev vir hierdie verskaffer lys."
+    "message": "Modelle beskikbaar vir hierdie verskaffer."
   },
   "settingModelDescMissing": {
     "message": "Geen katalogusinskrywing vir hierdie verskaffer nie — voer 'n model-id hieronder in."
@@ -126,10 +126,10 @@
     "message": "Laai tans verskafferlys…"
   },
   "catalogOffline": {
-    "message": "models.dev nie beskikbaar nie — slegs ingeboude verskaffers."
+    "message": "Verskafferlys nie beskikbaar nie — slegs ingeboude verskaffers."
   },
   "catalogSummary": {
-    "message": "$PROVIDERS$ verskaffers · $MODELS$ modelle van models.dev."
+    "message": "$PROVIDERS$ verskaffers · $MODELS$ modelle."
   },
   "btnRefresh": {
     "message": "Verfris"

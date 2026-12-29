@@ -54,7 +54,7 @@
     "message": "Poskytovatel AI"
   },
   "settingProviderDesc": {
-    "message": "Nejprve vestavění poskytovatelé, poté vše, co models.dev zná (aktualizováno denně)."
+    "message": "Vypíše všechny dostupné poskytovatele, nebo vyberte vlastního."
   },
   "providerPlaceholder": {
     "message": "Vyberte poskytovatele"
@@ -81,7 +81,7 @@
     "message": "AI model"
   },
   "settingModelDescListed": {
-    "message": "Modely, které models.dev uvádí pro tohoto poskytovatele."
+    "message": "Modely dostupné pro tohoto poskytovatele."
   },
   "settingModelDescMissing": {
     "message": "Pro tohoto poskytovatele není v katalogu záznam — zadejte ID modelu níže."
@@ -126,10 +126,10 @@
     "message": "Načítání seznamu poskytovatelů…"
   },
   "catalogOffline": {
-    "message": "models.dev není dostupné — pouze vestavění poskytovatelé."
+    "message": "Seznam poskytovatelů není k dispozici — pouze vestavění poskytovatelé."
   },
   "catalogSummary": {
-    "message": "$PROVIDERS$ poskytovatelů · $MODELS$ modelů z models.dev."
+    "message": "$PROVIDERS$ poskytovatelů · $MODELS$ modelů."
   },
   "btnRefresh": {
     "message": "Obnovit"

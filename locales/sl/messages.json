@@ -54,7 +54,7 @@
     "message": "Ponudnik umetne inteligence"
   },
   "settingProviderDesc": {
-    "message": "Najprej vgrajeni ponudniki, nato vse, kar pozna models.dev (osveženo dnevno)."
+    "message": "Prikaže vse razpoložljive ponudnike ali izberite ponudnika po meri."
   },
   "providerPlaceholder": {
     "message": "Izberite ponudnika"
@@ -81,7 +81,7 @@
     "message": "Model AI"
   },
   "settingModelDescListed": {
-    "message": "Modeli, ki jih models.dev navaja za tega ponudnika."
+    "message": "Modeli, ki so na voljo za tega ponudnika."
   },
   "settingModelDescMissing": {
     "message": "Za tega ponudnika ni vnosa v katalogu – spodaj vnesite ID modela."
@@ -126,10 +126,10 @@
     "message": "Nalaganje seznama ponudnikov…"
   },
   "catalogOffline": {
-    "message": "models.dev ni dosegljiv — samo vgrajeni ponudniki."
+    "message": "Seznam ponudnikov ni na voljo — samo vgrajeni ponudniki."
   },
   "catalogSummary": {
-    "message": "$PROVIDERS$ ponudnikov · $MODELS$ modelov iz models.dev."
+    "message": "$PROVIDERS$ ponudnikov · $MODELS$ modelov."
   },
   "btnRefresh": {
     "message": "Osveži"

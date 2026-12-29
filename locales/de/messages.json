@@ -54,7 +54,7 @@
     "message": "KI-Anbieter"
   },
   "settingProviderDesc": {
-    "message": "Zuerst integrierte Provider, dann alles, was models.dev kennt (täglich aktualisiert)."
+    "message": "Listet alle verfügbaren Anbieter auf oder wähle einen benutzerdefinierten aus."
   },
   "providerPlaceholder": {
     "message": "Anbieter auswählen"
@@ -81,7 +81,7 @@
     "message": "KI-Modell"
   },
   "settingModelDescListed": {
-    "message": "Modelle, die models.dev für diesen Anbieter auflistet."
+    "message": "Für diesen Anbieter verfügbare Modelle."
   },
   "settingModelDescMissing": {
     "message": "Kein Katalogeintrag für diesen Anbieter — geben Sie unten eine Modell-ID ein."
@@ -126,10 +126,10 @@
     "message": "Anbieterliste wird geladen…"
   },
   "catalogOffline": {
-    "message": "models.dev nicht verfügbar — nur integrierte Anbieter."
+    "message": "Anbieterliste nicht verfügbar — nur integrierte Anbieter."
   },
   "catalogSummary": {
-    "message": "$PROVIDERS$ Anbieter · $MODELS$ Modelle von models.dev."
+    "message": "$PROVIDERS$ Anbieter · $MODELS$ Modelle."
   },
   "btnRefresh": {
     "message": "Aktualisieren"

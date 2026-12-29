@@ -54,7 +54,7 @@
     "message": "AI-provider"
   },
   "settingProviderDesc": {
-    "message": "Eerst ingebouwde providers, daarna alles wat models.dev kent (dagelijks vernieuwd)."
+    "message": "Toont alle beschikbare providers, of kies een aangepaste."
   },
   "providerPlaceholder": {
     "message": "Selecteer een provider"
@@ -81,7 +81,7 @@
     "message": "AI-model"
   },
   "settingModelDescListed": {
-    "message": "Modellen die models.dev voor deze provider vermeldt."
+    "message": "Modellen beschikbaar voor deze provider."
   },
   "settingModelDescMissing": {
     "message": "Geen catalogusvermelding voor deze provider — voer hieronder een model-id in."
@@ -126,10 +126,10 @@
     "message": "Providerlijst laden…"
   },
   "catalogOffline": {
-    "message": "models.dev niet beschikbaar — alleen ingebouwde providers."
+    "message": "Providerlijst niet beschikbaar — alleen ingebouwde providers."
   },
   "catalogSummary": {
-    "message": "$PROVIDERS$ providers · $MODELS$ modellen van models.dev."
+    "message": "$PROVIDERS$ providers · $MODELS$ modellen."
   },
   "btnRefresh": {
     "message": "Vernieuwen"

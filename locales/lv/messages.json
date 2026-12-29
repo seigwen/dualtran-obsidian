@@ -54,7 +54,7 @@
     "message": "AI pakalpojumu sniedzējs"
   },
   "settingProviderDesc": {
-    "message": "Vispirms iebūvētie pakalpojumu sniedzēji, pēc tam viss, ko zina models.dev (atjaunināts katru dienu)."
+    "message": "Uzskaita visus pieejamos nodrošinātājus vai izvēlieties pielāgotu."
   },
   "providerPlaceholder": {
     "message": "Atlasiet pakalpojumu sniedzēju"
@@ -81,7 +81,7 @@
     "message": "AI modelis"
   },
   "settingModelDescListed": {
-    "message": "Modeļi, ko models.dev uzrāda šim pakalpojumu sniedzējam."
+    "message": "Šim nodrošinātājam pieejamie modeļi."
   },
   "settingModelDescMissing": {
     "message": "Šim pakalpojumu sniedzējam nav kataloga ieraksta — ievadiet modeļa id zemāk."
@@ -126,10 +126,10 @@
     "message": "Ielādē pakalpojumu sniedzēju sarakstu…"
   },
   "catalogOffline": {
-    "message": "models.dev nav pieejams — tikai iebūvētie pakalpojumu sniedzēji."
+    "message": "Nodrošinātāju saraksts nav pieejams — tikai iebūvētie nodrošinātāji."
   },
   "catalogSummary": {
-    "message": "$PROVIDERS$ pakalpojumu sniedzēji · $MODELS$ modeļi no models.dev."
+    "message": "$PROVIDERS$ nodrošinātāji · $MODELS$ modeļi."
   },
   "btnRefresh": {
     "message": "Atjaunot"
