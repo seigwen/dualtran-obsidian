@@ -54,7 +54,7 @@
     "message": "ספק בינה מלאכותית"
   },
   "settingProviderDesc": {
-    "message": "ספקים מובנים תחילה, ואחר כך כל מה ש-models.dev מכיר (מתעדכן מדי יום)."
+    "message": "מציג את כל הספקים הזמינים, או בחר ספק מותאם אישית."
   },
   "providerPlaceholder": {
     "message": "בחרו ספק"
@@ -81,7 +81,7 @@
     "message": "מודל AI"
   },
   "settingModelDescListed": {
-    "message": "מודלים ש-models.dev מפרט עבור ספק זה."
+    "message": "מודלים הזמינים עבור ספק זה."
   },
   "settingModelDescMissing": {
     "message": "אין רשומת קטלוג עבור ספק זה — הזן מזהה מודל למטה."
@@ -126,10 +126,10 @@
     "message": "טוען רשימת ספקים…"
   },
   "catalogOffline": {
-    "message": "models.dev אינו זמין — רק ספקים מובנים."
+    "message": "רשימת הספקים אינה זמינה — רק ספקים מובנים."
   },
   "catalogSummary": {
-    "message": "$PROVIDERS$ ספקים · $MODELS$ דגמים מ-models.dev."
+    "message": "$PROVIDERS$ ספקים · $MODELS$ מודלים."
   },
   "btnRefresh": {
     "message": "רענן"

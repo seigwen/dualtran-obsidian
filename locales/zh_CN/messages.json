@@ -54,7 +54,7 @@
     "message": "AI 服务商"
   },
   "settingProviderDesc": {
-    "message": "先列内置服务商，再列 models.dev 收录的全部服务商（每日刷新）。"
+    "message": "列出所有可用的服务商，也可以自定义。"
   },
   "providerPlaceholder": {
     "message": "请选择 AI 提供商"
@@ -81,7 +81,7 @@
     "message": "AI 模型"
   },
   "settingModelDescListed": {
-    "message": "models.dev 为该服务商列出的模型。"
+    "message": "该服务商可用的模型。"
   },
   "settingModelDescMissing": {
     "message": "该服务商没有目录条目 —— 在下方填写模型 id。"
@@ -126,10 +126,10 @@
     "message": "正在加载服务商列表…"
   },
   "catalogOffline": {
-    "message": "models.dev 不可用 —— 只显示内置服务商。"
+    "message": "服务商列表暂不可用 —— 只显示内置服务商。"
   },
   "catalogSummary": {
-    "message": "来自 models.dev 的 $PROVIDERS$ 个服务商 · $MODELS$ 个模型。"
+    "message": "$PROVIDERS$ 个服务商 · $MODELS$ 个模型。"
   },
   "btnRefresh": {
     "message": "刷新"

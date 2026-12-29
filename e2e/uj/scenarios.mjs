@@ -1914,13 +1914,19 @@ async function scenarioT13(ctx) {
   saved = await dataJson(ctx);
   assert(saved.aiReasoningDepth === providerDefault.value, `reasoning choice not persisted: ${saved.aiReasoningDepth}`);
 
-  // Refresh button: shows 刷新中… then either the offline or summary text.
+  // Refresh button: shows 刷新中… then either the offline or the summary text.
+  // The summary carries live counts, so build its pattern from the locale copy.
+  const summaryPattern = tz("catalogSummary")
+    .replace(/\$PROVIDERS\$|\$MODELS\$/g, "\u0000")
+    .replace(/[.*+?^${}()|[\]\\]/g, "\\$&")
+    .replace(/\u0000/g, "\\d+");
+  const summaryRe = new RegExp(`^${summaryPattern}$`);
   await clickSettingButton(ctx, tz("settingCatalog"));
   await waitFor(
     async () => {
       const current = rowByName(await readSettingsPane(ctx), tz("settingCatalog"));
       const text = current?.desc || "";
-      return text === tz("catalogOffline") || /^来自 models\.dev 的 \d+ 个服务商 · \d+ 个模型。$/.test(text) || /^models\.dev unavailable/.test(text) || /providers · \d+ models from models\.dev/.test(text);
+      return text === tz("catalogOffline") || summaryRe.test(text);
     },
     { timeout: 20000, label: "catalog refresh result" }
   );

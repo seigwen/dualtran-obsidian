@@ -54,7 +54,7 @@
     "message": "Nhà cung cấp AI"
   },
   "settingProviderDesc": {
-    "message": "Các nhà cung cấp tích hợp trước, sau đó là mọi thứ models.dev biết (cập nhật hàng ngày)."
+    "message": "Liệt kê tất cả nhà cung cấp khả dụng hoặc chọn nhà cung cấp tùy chỉnh"
   },
   "providerPlaceholder": {
     "message": "Chọn nhà cung cấp"
@@ -81,7 +81,7 @@
     "message": "Mô hình AI"
   },
   "settingModelDescListed": {
-    "message": "Các mô hình mà models.dev liệt kê cho nhà cung cấp này."
+    "message": "Các mô hình khả dụng cho nhà cung cấp này"
   },
   "settingModelDescMissing": {
     "message": "Không có mục danh mục cho nhà cung cấp này — nhập id mô hình bên dưới."
@@ -126,10 +126,10 @@
     "message": "Đang tải danh sách nhà cung cấp…"
   },
   "catalogOffline": {
-    "message": "models.dev không khả dụng — chỉ dùng nhà cung cấp tích hợp."
+    "message": "Danh sách nhà cung cấp không khả dụng — chỉ dùng nhà cung cấp tích hợp"
   },
   "catalogSummary": {
-    "message": "$PROVIDERS$ nhà cung cấp · $MODELS$ mô hình từ models.dev."
+    "message": "$PROVIDERS$ nhà cung cấp · $MODELS$ mô hình"
   },
   "btnRefresh": {
     "message": "Làm mới"

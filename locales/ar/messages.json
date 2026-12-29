@@ -54,7 +54,7 @@
     "message": "مزود الذكاء الاصطناعي"
   },
   "settingProviderDesc": {
-    "message": "المزودون المدمجون أولاً، ثم كل ما يعرفه models.dev (يُحدَّث يومياً)."
+    "message": "يسرد جميع المزودين المتاحين، أو اختر مزودًا مخصصًا."
   },
   "providerPlaceholder": {
     "message": "اختر مزودًا"
@@ -81,7 +81,7 @@
     "message": "طراز الذكاء الاصطناعي"
   },
   "settingModelDescListed": {
-    "message": "الطرازات التي يسردها models.dev لهذا المزوّد."
+    "message": "النماذج المتاحة لهذا المزود."
   },
   "settingModelDescMissing": {
     "message": "لا يوجد إدخال في الكتالوج لهذا المزوّد — أدخل معرّف طراز أدناه."
@@ -126,10 +126,10 @@
     "message": "جارٍ تحميل قائمة المزودين…"
   },
   "catalogOffline": {
-    "message": "models.dev غير متاح — المزودون المدمجون فقط."
+    "message": "قائمة المزودين غير متاحة — المزودون المدمجون فقط."
   },
   "catalogSummary": {
-    "message": "$PROVIDERS$ مزودًا · $MODELS$ نموذجًا من models.dev."
+    "message": "$PROVIDERS$ مزود · $MODELS$ نموذج."
   },
   "btnRefresh": {
     "message": "تحديث"

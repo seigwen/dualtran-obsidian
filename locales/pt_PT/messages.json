@@ -54,7 +54,7 @@
     "message": "Fornecedor de IA"
   },
   "settingProviderDesc": {
-    "message": "Primeiro os fornecedores integrados, depois tudo o que o models.dev conhece (atualizado diariamente)."
+    "message": "Lista todos os fornecedores disponíveis, ou escolha um personalizado."
   },
   "providerPlaceholder": {
     "message": "Selecione um fornecedor"
@@ -81,7 +81,7 @@
     "message": "Modelo de IA"
   },
   "settingModelDescListed": {
-    "message": "Modelos que o models.dev lista para este fornecedor."
+    "message": "Modelos disponíveis para este fornecedor."
   },
   "settingModelDescMissing": {
     "message": "Sem entrada de catálogo para este fornecedor — introduza um id de modelo abaixo."
@@ -126,10 +126,10 @@
     "message": "A carregar a lista de fornecedores…"
   },
   "catalogOffline": {
-    "message": "models.dev indisponível — apenas fornecedores integrados."
+    "message": "Lista de fornecedores indisponível — apenas fornecedores integrados."
   },
   "catalogSummary": {
-    "message": "$PROVIDERS$ fornecedores · $MODELS$ modelos de models.dev."
+    "message": "$PROVIDERS$ fornecedores · $MODELS$ modelos."
   },
   "btnRefresh": {
     "message": "Atualizar"

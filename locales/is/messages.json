@@ -54,7 +54,7 @@
     "message": "AI-veitandi"
   },
   "settingProviderDesc": {
-    "message": "Innbyggðir veitendur fyrst, síðan allt sem models.dev þekkir (endurnýjað daglega)."
+    "message": "Listar alla tiltæka þjónustuveitendur, eða veldu sérsniðinn."
   },
   "providerPlaceholder": {
     "message": "Veldu þjónustuveitu"
@@ -81,7 +81,7 @@
     "message": "AI líkan"
   },
   "settingModelDescListed": {
-    "message": "Líkön sem models.dev skráir fyrir þennan þjónustuveitanda."
+    "message": "Líkön í boði fyrir þennan þjónustuveitanda."
   },
   "settingModelDescMissing": {
     "message": "Engin skráning í vörulista fyrir þennan þjónustuveitanda — sláðu inn auðkenni líkans hér að neðan."
@@ -126,10 +126,10 @@
     "message": "Hleð lista yfir veitendur…"
   },
   "catalogOffline": {
-    "message": "models.dev ekki tiltækt — aðeins innbyggðir veitendur."
+    "message": "Listi yfir þjónustuveitendur ekki tiltækur — aðeins innbyggðir þjónustuveitendur."
   },
   "catalogSummary": {
-    "message": "$PROVIDERS$ veitendur · $MODELS$ líkön frá models.dev."
+    "message": "$PROVIDERS$ þjónustuveitendur · $MODELS$ líkön."
   },
   "btnRefresh": {
     "message": "Endurnýja"
