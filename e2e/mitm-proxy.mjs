@@ -78,16 +78,21 @@ export async function startMitmProxy() {
     rejectConnect: false,
   };
 
-  const answer = (socket, raw) => {
-    const first = raw.split("\r\n")[0] || "";
-    const url = first.split(" ")[1] || "/";
+  const answer = (socket, request) => {
+    const { url, body: requestBody } = request;
     const parsed = new URL(url, `https://${HOST}`);
-    const query = parsed.searchParams.get("q") || "";
+    // The batch transport carries q in the POST form body; keep the legacy
+    // query-string shape readable too (older fixtures / rollback transport).
+    const form = new URLSearchParams(requestBody || "");
+    const bodyQ = form.getAll("q");
+    const query = bodyQ.length > 0 ? bodyQ.join("\n\n\n") : parsed.searchParams.get("q") || "";
     const tl = parsed.searchParams.get("tl") || "";
+    const sl = parsed.searchParams.get("sl") || "auto";
     const queryPieces = query.split("\n\n\n");
     const pieces = queryPieces.length;
     const blanks = queryPieces.filter((piece) => piece.trim().length === 0).length;
-    const isTranslate = url.startsWith("/translate_a/single");
+    const isTranslate =
+      url.startsWith("/translate_a/t") || url.startsWith("/translate_a/single");
     const nextIndex = log.length + 1;
     const rejectedByIndex =
       Array.isArray(behavior.rejectRequests) && behavior.rejectRequests.includes(nextIndex);
@@ -100,7 +105,7 @@ export async function startMitmProxy() {
       log.push({ at: Date.now(), items: pieces, blanks, status, tl });
     }
     const send = () => {
-      const body = buildGoogleReply(queryPieces, tl, { status, verbatim: behavior.verbatim });
+      const body = buildGoogleReply(queryPieces, tl, { status, verbatim: behavior.verbatim, sl });
       const statusLine =
         status === 200
           ? "200 OK"
@@ -139,8 +144,23 @@ export async function startMitmProxy() {
       buffer = Buffer.concat([buffer, chunk]);
       const end = buffer.indexOf("\r\n\r\n");
       if (end === -1) return;
+      const head = buffer.slice(0, end).toString("utf8");
+      const lines = head.split("\r\n");
+      const [method, url] = (lines[0] || "").split(" ");
+      const headers = {};
+      for (const line of lines.slice(1)) {
+        const colon = line.indexOf(":");
+        if (colon > 0) {
+          headers[line.slice(0, colon).trim().toLowerCase()] = line.slice(colon + 1).trim();
+        }
+      }
+      const contentLength = Number(headers["content-length"] || 0);
+      const total = end + 4 + (Number.isFinite(contentLength) && contentLength > 0 ? contentLength : 0);
+      if (buffer.length < total) return;
+      const body =
+        contentLength > 0 ? buffer.slice(end + 4, total).toString("utf8") : "";
       secure.removeListener("data", onData);
-      answer(secure, buffer.toString("utf8"));
+      answer(secure, { method, url, body });
     };
     secure.on("data", onData);
     secure.on("error", () => clientSocket.destroy());

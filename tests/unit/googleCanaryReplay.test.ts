@@ -12,7 +12,7 @@ import {
   compareWithContract,
   fixtureExpectation,
   runCanary,
-  summarizeGtxResponse,
+  summarizeGoogleResponse,
 } from "../../scripts/google-canary.mjs";
 import { createReplayFetch, loadContractFixtures } from "../helpers/canaryReplay";
 
@@ -105,7 +105,7 @@ describe("google canary — recorded contract replay", () => {
     expect(en.outputs).toHaveLength(2);
     expect(en.detected).toBe("en");
 
-    expect(summarizeGtxResponse("<html>429 Too Many Requests</html>")).toMatchObject({
+    expect(summarizeGoogleResponse("<html>429 Too Many Requests</html>")).toMatchObject({
       parsed: false,
       detected: null,
       units: [],

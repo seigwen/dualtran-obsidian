@@ -20,9 +20,10 @@ export interface CanaryContractFixture {
   request: {
     method: string;
     url: string;
-    params: { client: string; sl: string; tl: string; dt: string };
+    params: { client: string; sl: string; tl: string; dt?: string };
     units: string[];
     q: string;
+    body?: string;
   };
   response: {
     status: number;
@@ -47,19 +48,27 @@ export function loadContractFixtures(): CanaryContractFixture[] {
     .filter((name) => name.endsWith(".json"))
     .sort()
     .map((name) => JSON.parse(fs.readFileSync(path.join(CONTRACT_DIR, name), "utf8")) as CanaryContractFixture)
-    .filter((fixture) => fixture.formatVersion === 1);
+    .filter((fixture) => fixture.formatVersion === 2);
 }
 
 export function createReplayFetch(
   fixtures: CanaryContractFixture[],
   mutate?: (fixture: CanaryContractFixture) => string | undefined
-): { fetchImpl: (url: string) => Promise<CanaryFetchResponse>; hits: string[] } {
+): {
+  fetchImpl: (url: string, init?: { body?: string }) => Promise<CanaryFetchResponse>;
+  hits: string[];
+} {
   const hits: string[] = [];
-  const fetchImpl = async (url: string): Promise<CanaryFetchResponse> => {
+  const fetchImpl = async (
+    url: string,
+    init?: { body?: string }
+  ): Promise<CanaryFetchResponse> => {
     const parsed = new URL(url);
     const sl = parsed.searchParams.get("sl") ?? "";
     const tl = parsed.searchParams.get("tl") ?? "";
-    const q = parsed.searchParams.get("q") ?? "";
+    const form = new URLSearchParams(init?.body || "");
+    const bodyQ = form.getAll("q");
+    const q = bodyQ.length > 0 ? bodyQ.join("\n\n\n") : parsed.searchParams.get("q") ?? "";
     const fixture = fixtures.find(
       (item) => item.request.params.sl === sl && item.request.params.tl === tl && item.request.q === q
     );

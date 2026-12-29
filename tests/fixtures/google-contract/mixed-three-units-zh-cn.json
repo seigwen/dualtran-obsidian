@@ -1,23 +1,23 @@
 {
-  "formatVersion": 1,
+  "formatVersion": 2,
   "id": "mixed-three-units-zh-cn",
   "category": "mixed-verbatim-batch",
   "description": "Mixed EN+ZH 3 units -> zh-CN (whole batch echoed verbatim; DUAA-86 incident sample).",
   "request": {
-    "method": "GET",
-    "url": "https://translate.googleapis.com/translate_a/single",
+    "method": "POST",
+    "url": "https://translate.googleapis.com/translate_a/t",
     "params": {
-      "client": "gtx",
+      "client": "dict-chrome-ex",
       "sl": "auto",
-      "tl": "zh-CN",
-      "dt": "t"
+      "tl": "zh-CN"
     },
     "units": [
       "DualTran Test",
       "The quick brown fox jumps over the lazy dog.",
       "敏捷的棕色狐狸跳过了懒狗。"
     ],
-    "q": "DualTran Test\n\n\nThe quick brown fox jumps over the lazy dog.\n\n\n敏捷的棕色狐狸跳过了懒狗。"
+    "q": "DualTran Test\n\n\nThe quick brown fox jumps over the lazy dog.\n\n\n敏捷的棕色狐狸跳过了懒狗。",
+    "body": "q=DualTran+Test%0A%0A%0AThe+quick+brown+fox+jumps+over+the+lazy+dog.%0A%0A%0A%E6%95%8F%E6%8D%B7%E7%9A%84%E6%A3%95%E8%89%B2%E7%8B%90%E7%8B%B8%E8%B7%B3%E8%BF%87%E4%BA%86%E6%87%92%E7%8B%97%E3%80%82"
   },
   "response": {
     "status": 200,
@@ -25,10 +25,10 @@
     "headers": {
       "content-type": "application/json; charset=utf-8"
     },
-    "body": "[[[\"DualTran Test\\n\\n\\nThe quick brown fox jumps over the lazy dog.\\n\\n\\n敏捷的棕色狐狸跳过了懒狗。\",\"DualTran Test\\n\\n\\nThe quick brown fox jumps over the lazy dog.\\n\\n\\n敏捷的棕色狐狸跳过了懒狗。\",null,null,5]],null,\"zh-CN\",null,null,null,1,[],[[\"zh-CN\"],null,[1],[\"zh-CN\"]]]"
+    "body": "[[\"DualTran Test\\n\\n\\nThe quick brown fox jumps over the lazy dog.\\n\\n\\n敏捷的棕色狐狸跳过了懒狗。\",\"zh-CN\"]]"
   },
   "captured": {
-    "at": "2026-12-25T09:26:02.810Z",
+    "at": "2026-12-29T02:29:25.323Z",
     "node": "WIN-V2O520NNITN (Windows 10, ssh dual-home)",
     "egress": "http://127.0.0.1:7892",
     "note": "Mixed EN+ZH 3 units -> zh-CN (whole batch echoed verbatim; DUAA-86 incident sample)."

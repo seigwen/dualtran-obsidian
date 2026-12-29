@@ -1,21 +1,21 @@
 {
-  "formatVersion": 1,
+  "formatVersion": 2,
   "id": "markers-single-zh-cn",
   "category": "marker-preservation",
   "description": "Single unit carrying ⟦DT:1⟧ and ⟦GT:1⟧ protection tokens -> zh-CN.",
   "request": {
-    "method": "GET",
-    "url": "https://translate.googleapis.com/translate_a/single",
+    "method": "POST",
+    "url": "https://translate.googleapis.com/translate_a/t",
     "params": {
-      "client": "gtx",
+      "client": "dict-chrome-ex",
       "sl": "auto",
-      "tl": "zh-CN",
-      "dt": "t"
+      "tl": "zh-CN"
     },
     "units": [
       "The quick brown fox ⟦DT:1⟧ jumps over the lazy dog ⟦GT:1⟧."
     ],
-    "q": "The quick brown fox ⟦DT:1⟧ jumps over the lazy dog ⟦GT:1⟧."
+    "q": "The quick brown fox ⟦DT:1⟧ jumps over the lazy dog ⟦GT:1⟧.",
+    "body": "q=The+quick+brown+fox+%E2%9F%A6DT%3A1%E2%9F%A7+jumps+over+the+lazy+dog+%E2%9F%A6GT%3A1%E2%9F%A7."
   },
   "response": {
     "status": 200,
@@ -23,10 +23,10 @@
     "headers": {
       "content-type": "application/json; charset=utf-8"
     },
-    "body": "[[[\"敏捷的棕色狐狸⟦DT:1⟧跳过了懒狗⟦GT:1⟧。\",\"The quick brown fox ⟦DT:1⟧ jumps over the lazy dog ⟦GT:1⟧.\",null,null,3,null,null,[[]],[[[\"6ffafab0da7e640be86ac09d0d5e539c\",\"en_zh_2023q1.md\"]]]]],null,\"en\",null,null,null,1,[],[[\"en\"],null,[1],[\"en\"]]]"
+    "body": "[[\"敏捷的棕色狐狸⟦DT:1⟧跳过了懒狗⟦GT:1⟧。\",\"en\"]]"
   },
   "captured": {
-    "at": "2026-12-25T09:24:05.190Z",
+    "at": "2026-12-29T02:29:59.065Z",
     "node": "WIN-V2O520NNITN (Windows 10, ssh dual-home)",
     "egress": "http://127.0.0.1:7892",
     "note": "Single unit carrying ⟦DT:1⟧ and ⟦GT:1⟧ protection tokens -> zh-CN."

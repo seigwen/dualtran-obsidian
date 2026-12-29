@@ -130,8 +130,8 @@ Inputs (target `zh-CN`): `電話`, `我的電話壞了。`
 
 Required assertions:
 
-- both directions actually reach `translate_a/single` — request log length ≥ 1,
-  never 0 requests and never a local passthrough;
+- both directions actually reach `translate_a/t` (client=dict-chrome-ex) —
+  request log length ≥ 1, never 0 requests and never a local passthrough;
 - results are converted (`電話` / `我的電話壞了。` and `电话` / `我的电话坏了。`),
   `passthrough` is false, and the cache holds no verbatim value;
 - also probe short common-character pairs (`电脑`/`電腦`, `身体`/`身體`,

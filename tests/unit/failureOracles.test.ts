@@ -225,13 +225,19 @@ describe("I8 — no silent degradation oracle", () => {
     expect(() => assertCompleteness(degraded, inputs, { failedUnits: 2 })).not.toThrow();
   });
 
-  it("replays the frozen blank-unit truncation through the real core (RED shape of 5c1836b)", async () => {
+  it("replays a blank unit through the real core and keeps aligned outcomes", async () => {
     const calls: string[][] = [];
-    const fetchImpl = async (url: string) => {
+    const fetchImpl = async (url: string, init?: { body?: string }) => {
       const parsed = new URL(url);
-      const units = (parsed.searchParams.get("q") || "").split("\n\n\n");
+      const form = new URLSearchParams(init?.body || "");
+      const bodyQ = form.getAll("q");
+      const q = bodyQ.length > 0 ? bodyQ.join("\n\n\n") : parsed.searchParams.get("q") || "";
+      const units = q.split("\n\n\n");
       calls.push(units);
-      const body = buildGoogleReply(units, parsed.searchParams.get("tl") || "", { status: 200 });
+      const body = buildGoogleReply(units, parsed.searchParams.get("tl") || "", {
+        status: 200,
+        sl: parsed.searchParams.get("sl") || "auto",
+      });
       return {
         ok: true,
         status: 200,
@@ -240,8 +246,9 @@ describe("I8 — no silent degradation oracle", () => {
         json: async () => JSON.parse(body) as unknown,
       };
     };
-    // Old behaviour: the blank unit is sent; core splits the reply on five
-    // newlines and returns only the first piece (3 units -> 1 translation).
+    // The batch transport returns one aligned item; the core splits the
+    // intra-q separators without the legacy five-newline truncation, so the
+    // blank unit stays aligned instead of dropping the rest of the batch.
     const raw = await coreNamespace.translateGoogle({
       sourceArray: ["First unit.", "", "After blank unit."],
       sourceLanguage: "auto",
@@ -250,8 +257,7 @@ describe("I8 — no silent degradation oracle", () => {
       fetchImpl,
     });
     expect(calls).toEqual([["First unit.", "", "After blank unit."]]);
-    expect(raw).toHaveLength(1);
-    expect(raw[0]).toBe("译文");
+    expect(raw).toEqual(["译文", "", "译文"]);
 
     // Current behaviour: the bridge filters the blank unit before the core, so
     // the same 3 inputs come back as 3 aligned results with a passthrough blank.

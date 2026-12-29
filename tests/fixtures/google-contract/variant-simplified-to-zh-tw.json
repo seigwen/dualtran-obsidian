@@ -1,22 +1,22 @@
 {
-  "formatVersion": 1,
+  "formatVersion": 2,
   "id": "variant-simplified-to-zh-tw",
   "category": "variant-conversion",
   "description": "Simplified 电话 / 我的电话坏了。 -> zh-TW (variant conversion; DUAA-87 regression sample).",
   "request": {
-    "method": "GET",
-    "url": "https://translate.googleapis.com/translate_a/single",
+    "method": "POST",
+    "url": "https://translate.googleapis.com/translate_a/t",
     "params": {
-      "client": "gtx",
+      "client": "dict-chrome-ex",
       "sl": "auto",
-      "tl": "zh-TW",
-      "dt": "t"
+      "tl": "zh-TW"
     },
     "units": [
       "电话",
       "我的电话坏了。"
     ],
-    "q": "电话\n\n\n我的电话坏了。"
+    "q": "电话\n\n\n我的电话坏了。",
+    "body": "q=%E7%94%B5%E8%AF%9D%0A%0A%0A%E6%88%91%E7%9A%84%E7%94%B5%E8%AF%9D%E5%9D%8F%E4%BA%86%E3%80%82"
   },
   "response": {
     "status": 200,
@@ -24,10 +24,10 @@
     "headers": {
       "content-type": "application/json; charset=utf-8"
     },
-    "body": "[[[\"電話\\n\\n\\n\",\"电话\\n\\n\\n\",null,null,3,null,null,[[]],[[[\"84b1db8c3c94d5ff25f228b8bdffe536\",\"zh_zh-hant_2023q3.md\"],true]]],[\"我的電話壞了。\",\"我的电话坏了。\",null,null,3,null,null,[[]],[[[\"84b1db8c3c94d5ff25f228b8bdffe536\",\"zh_zh-hant_2023q3.md\"]]]]],null,\"zh-CN\",null,null,null,1,[],[[\"zh-CN\"],null,[1],[\"zh-CN\"]]]"
+    "body": "[[\"電話\\n\\n\\n我的電話壞了。\",\"zh-CN\"]]"
   },
   "captured": {
-    "at": "2026-12-25T09:26:13.932Z",
+    "at": "2026-12-29T02:29:35.911Z",
     "node": "WIN-V2O520NNITN (Windows 10, ssh dual-home)",
     "egress": "http://127.0.0.1:7892",
     "note": "Simplified 电话 / 我的电话坏了。 -> zh-TW (variant conversion; DUAA-87 regression sample)."

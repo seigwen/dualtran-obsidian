@@ -133,6 +133,7 @@ export default class DualTranPlugin extends Plugin {
       url: string;
       method?: string;
       headers?: unknown;
+      contentType?: string;
       body?: unknown;
       throw?: boolean;
     }) =>
@@ -140,6 +141,7 @@ export default class DualTranPlugin extends Plugin {
         url: req.url,
         method: req.method,
         headers: req.headers as Record<string, string> | undefined,
+        ...(req.contentType ? { contentType: req.contentType } : {}),
         body: typeof req.body === "string" ? req.body : undefined,
         throw: false,
       });

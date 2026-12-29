@@ -17,15 +17,14 @@ import { createReplayFetch, loadContractFixtures, type CanaryContractFixture } f
 function mutateBody(fixture: CanaryContractFixture): string | undefined {
   if (fixture.id === "mixed-three-units-zh-cn") {
     const parsed = JSON.parse(fixture.response.body) as unknown[];
-    const segments = parsed[0] as Array<Array<unknown>>;
-    segments[0][0] =
-      "双传输测试\n\n\n敏捷的棕色狐狸跳过了那只懒狗。\n\n\n敏捷的棕色狐狸跳过了懒狗。";
+    const item = parsed[0] as unknown[];
+    item[0] = "双传输测试\n\n\n敏捷的棕色狐狸跳过了那只懒狗。\n\n\n敏捷的棕色狐狸跳过了懒狗。";
     return JSON.stringify(parsed);
   }
   if (fixture.id === "en-two-units-zh-cn") {
     const parsed = JSON.parse(fixture.response.body) as unknown[];
-    const segments = parsed[0] as Array<Array<unknown>>;
-    segments[0][0] = "敏捷的棕色狐狸跳过了那只懒狗。\n\n\n来自合同记录器的被改写译文。";
+    const item = parsed[0] as unknown[];
+    item[0] = "敏捷的棕色狐狸跳过了那只懒狗。\n\n\n来自合同记录器的被改写译文。";
     return JSON.stringify(parsed);
   }
   return undefined;

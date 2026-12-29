@@ -50,6 +50,26 @@ describe("createRequestUrlFetch", () => {
     expect(await res.text()).toBe("hello");
   });
 
+  it("flattens a WHATWG Headers init before requestUrl (the Google batch POST keeps Content-Type)", async () => {
+    const requestUrl = vi.fn(async () => ({ status: 200, text: "[]" }));
+    const fetchImpl = createRequestUrlFetch(requestUrl as any);
+    const headers = new Headers();
+    headers.set("Content-Type", "application/x-www-form-urlencoded");
+    await fetchImpl("https://translate.googleapis.com/translate_a/t?client=dict-chrome-ex", {
+      method: "POST",
+      headers,
+      body: "q=Hello+world",
+    });
+    const arg = requestUrl.mock.calls[0][0] as {
+      headers?: Record<string, string>;
+      contentType?: string;
+      body?: string;
+    };
+    expect(arg.headers).toEqual({ "content-type": "application/x-www-form-urlencoded" });
+    expect(arg.contentType).toBe("application/x-www-form-urlencoded");
+    expect(arg.body).toBe("q=Hello+world");
+  });
+
   it("flags non-2xx responses as not ok without throwing at the adapter layer", async () => {
     const fetchImpl = createRequestUrlFetch((async () => ({ status: 429, text: "slow down" })) as any);
     const res = await fetchImpl("https://example.com/x", {});

@@ -12,7 +12,7 @@ quick matrix subset.
 | `tests/unit/` | Vitest unit tests: pure logic, settings, i18n, cache and translation invariants |
 | `tests/integration/` | Recorded Google contract replay (`tests/integration/googleContract.test.ts`) and real-core checks (`tests/integration/googleVerbatimCore.test.ts`) |
 | `tests/helpers/translationInvariants.ts` | Test-only semantic oracle (I1–I6); never import it from `src/` |
-| `tests/fixtures/google-contract/` | Raw recorded `translate_a/single` responses with request summary and capture metadata — see its `README.md` |
+| `tests/fixtures/google-contract/` | Raw recorded `translate_a/t` (client=dict-chrome-ex) batch responses with request summary and capture metadata — see its `README.md` |
 | `tests/fixtures/multilang-sample/` | Fixed-seed sample of the home-node `MultiLang-100` corpus with `manifest.json` (sha256 per file) |
 | `tests/fixtures/poisoned-v1-cache.json` | Three real v1 reading-cache entries from the DUAA-86 home-node probe |
 | `tests/fixtures/matrix.json` | The 10-cell input/state matrix |

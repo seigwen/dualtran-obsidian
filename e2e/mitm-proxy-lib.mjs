@@ -75,10 +75,12 @@ export function translatePiece(piece, tl) {
 }
 
 /**
- * Build a gtx-shaped answer for every logical piece in the request.
+ * Build a translate_a/t-shaped answer for every logical piece in the request.
  *
  * `units` is the per-piece request array (`q.split("\n\n\n")`). Returns the raw
- * JSON response body string, exactly like the proxy used to build inline.
+ * JSON response body string for the batch transport the plugin actually uses:
+ * one POST `q` carrying all pieces, answered by one aligned item
+ * (`[[translatedJoined, detected]]` for sl=auto, `[translatedJoined]` otherwise).
  *
  * Empty/whitespace-only pieces are echoed unchanged and NEVER turned into a
  * translation constant: a blank unit inside a batch must keep the six-newline
@@ -86,6 +88,8 @@ export function translatePiece(piece, tl) {
  *
  * opts:
  *   - status   HTTP status (default 200); non-200 returns the mock error body
+ *   - sl       source language query param (default "auto"); controls whether
+ *              the reply is an array of `[text, detected]` pairs or plain strings
  *   - verbatim when true, model the real DUAA-86 endpoint shape: a multi-piece
  *              batch containing a target-language unit echoes the whole batch;
  *              a single target-language unit echoes; other units translate.
@@ -106,6 +110,10 @@ export function buildGoogleReply(units, tl, opts = {}) {
     return JSON.stringify({ error: { message: `mock HTTP ${status}` } });
   }
   const query = units.join(REQUEST_SEPARATOR);
+  const reply = (translatedJoined, detected) =>
+    (opts.sl ?? "auto") === "auto"
+      ? JSON.stringify([[translatedJoined, detected]])
+      : JSON.stringify([translatedJoined]);
   if (!opts.verbatim) {
     const translated = units.map((piece) => {
       if (piece.trim().length === 0) return piece;
@@ -115,7 +123,7 @@ export function buildGoogleReply(units, tl, opts = {}) {
       return tokens ? `译文 ${tokens}` : "译文";
     });
     const fullTranslatedText = translated.join(GOOGLE_REPLY_SEPARATOR);
-    return JSON.stringify([[[fullTranslatedText, query, null, null, 10]], null, "en"]);
+    return reply(fullTranslatedText, "en");
   }
   const hasTargetPiece = units.some((piece) => isTargetLanguagePiece(piece, tl));
   const detected = hasTargetPiece
@@ -137,5 +145,5 @@ export function buildGoogleReply(units, tl, opts = {}) {
               : translatePiece(piece, tl)
         );
   const fullTranslatedText = translated.join(GOOGLE_REPLY_SEPARATOR);
-  return JSON.stringify([[[fullTranslatedText, query, null, null, 10]], null, detected]);
+  return reply(fullTranslatedText, detected);
 }

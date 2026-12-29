@@ -1,5 +1,6 @@
 /**
- * Recorded-contract replay for translate_a/single (W1 / DUAA-96).
+ * Recorded-contract replay for translate_a/t client=dict-chrome-ex (W1 / DUAA-96;
+ * batch transport switch 2026-12).
  *
  * Every fixture under tests/fixtures/google-contract/ is one real request's raw
  * response body captured on the home node, plus its request summary. The fake
@@ -46,9 +47,10 @@ interface ContractFixture {
   request: {
     method: string;
     url: string;
-    params: { client: string; sl: string; tl: string; dt: string };
+    params: { client: string; sl: string; tl: string; dt?: string };
     units: string[];
     q: string;
+    body?: string;
   };
   response: {
     status: number;
@@ -65,7 +67,7 @@ function loadFixtures(): ContractFixture[] {
     .filter((name) => name.endsWith(".json"))
     .sort()
     .map((name) => JSON.parse(fs.readFileSync(path.join(CONTRACT_DIR, name), "utf8")) as ContractFixture)
-    .filter((fixture) => fixture.formatVersion === 1);
+    .filter((fixture) => fixture.formatVersion === 2);
 }
 
 const FIXTURES = loadFixtures();
@@ -76,13 +78,13 @@ function fixture(id: string): ContractFixture {
   return match;
 }
 
-/** Raw translated text from a gtx-shaped fixture body (no core import needed). */
+/** Raw translated text from a translate_a/t fixture body (no core import needed). */
 function translatedTextOf(fixtureItem: ContractFixture): string {
   const parsed = JSON.parse(fixtureItem.response.body) as unknown;
-  if (!Array.isArray(parsed) || !Array.isArray(parsed[0])) return "";
-  return (parsed[0] as unknown[])
-    .map((segment) => (Array.isArray(segment) && typeof segment[0] === "string" ? segment[0] : ""))
-    .join("");
+  if (!Array.isArray(parsed)) return "";
+  return parsed
+    .map((item) => (Array.isArray(item) ? String(item[0] ?? "") : typeof item === "string" ? item : ""))
+    .join("\n\n\n");
 }
 
 function responseFromFixture(fixtureItem: ContractFixture): FetchResponseLike {
@@ -118,11 +120,13 @@ export function requestSignature(sl: string, tl: string, q: string): string {
 function createReplayFetch(fixtures: ContractFixture[]): ReplayFetch {
   const calls: ReplayCall[] = [];
   const gaps: string[] = [];
-  const fetchImpl: FetchLike = async (url) => {
+  const fetchImpl: FetchLike = async (url, init) => {
     const parsed = new URL(url);
     const sl = parsed.searchParams.get("sl") || "";
     const tl = parsed.searchParams.get("tl") || "";
-    const q = parsed.searchParams.get("q") || "";
+    const form = new URLSearchParams(init?.body || "");
+    const bodyQ = form.getAll("q");
+    const q = bodyQ.length > 0 ? bodyQ.join("\n\n\n") : parsed.searchParams.get("q") || "";
     const signature = requestSignature(sl, tl, q);
     calls.push({ signature, sl, tl, q, units: q.split("\n\n\n") });
     const match = fixtures.find(
@@ -189,18 +193,19 @@ describe("recorded Google contract — fixture set", () => {
       expect(categories.has(required), `missing contract category: ${required}`).toBe(true);
     }
     for (const item of FIXTURES) {
-      expect(item.formatVersion).toBe(1);
-      expect(["GET", "POST"]).toContain(item.request.method);
+      expect(item.formatVersion).toBe(2);
+      expect(item.request.method).toBe("POST");
       expect(item.captured.node.length).toBeGreaterThan(0);
       expect(Number.isNaN(Date.parse(item.captured.at))).toBe(false);
       expect(typeof item.response.body).toBe("string");
       if (item.category !== "http-error") {
-        // Every normal fixture is a real translate_a/single GET request.
-        expect(item.request.url.endsWith("/translate_a/single")).toBe(true);
+        // Every normal fixture is a real translate_a/t batch POST.
+        expect(item.request.url.endsWith("/translate_a/t")).toBe(true);
+        expect(item.request.params.client).toBe("dict-chrome-ex");
         expect(item.request.params.sl).toBe("auto");
       }
     }
-    expect(fixture("http-429-probe").request.url).toBe("https://translate.googleapis.com/translate_a/single");
+    expect(fixture("http-429-probe").request.url).toBe("https://translate.googleapis.com/translate_a/t");
     expect(fixture("http-503-probe").response.status).toBe(503);
   });
 });
@@ -427,10 +432,11 @@ describe("Google contract — real HTTP error shapes", () => {
 describe("contract gap — no silent universal mock", () => {
   it("throws and prints `contract gap: <signature>` for an unrecorded request", async () => {
     const replay = createReplayFetch(FIXTURES);
-    const url =
-      "https://translate.googleapis.com/translate_a/single?client=gtx&sl=auto&tl=zh-CN&dt=t&q=" +
-      encodeURIComponent("An unrecorded sentence that has no fixture.");
-    await expect(replay.fetchImpl(url)).rejects.toThrow(/^contract gap: sl=auto&tl=zh-CN&units=1&q=/);
+    const url = "https://translate.googleapis.com/translate_a/t?client=dict-chrome-ex&sl=auto&tl=zh-CN";
+    const body = new URLSearchParams({ q: "An unrecorded sentence that has no fixture." }).toString();
+    await expect(replay.fetchImpl(url, { method: "POST", body })).rejects.toThrow(
+      /^contract gap: sl=auto&tl=zh-CN&units=1&q=/
+    );
     expect(replay.gaps).toHaveLength(1);
     expect(replay.gaps[0]).toContain("sl=auto");
     expect(replay.gaps[0]).toContain("tl=zh-CN");
