@@ -118,6 +118,7 @@ shift || true
 case "$cmd" in
   run)
     cp "$FAKE_HOME_JSON" "$FAKE_REMOTE/google-canary.json"
+    if [ -n "\${FAKE_BUNDLE_COPY:-}" ]; then cp "$1" "$FAKE_BUNDLE_COPY"; fi
     echo "[fake-node-task] run $*"
     exit "\${FAKE_HOME_RC:-1}"
     ;;
@@ -290,5 +291,91 @@ describe("google canary — daily driver egress fallback", () => {
     expect(fs.existsSync(run.archivePath)).toBe(false);
     expect(run.notifyCalls).toBe(1);
     expect(run.notifyMeta).toContain("Google canary 失败");
+  });
+});
+
+function initFakeRepo(): string {
+  const repo = path.join(sandbox, "repo");
+  const bare = path.join(sandbox, "origin.git");
+  fs.mkdirSync(path.join(repo, "vendor"), { recursive: true });
+  fs.mkdirSync(path.join(repo, "scripts"), { recursive: true });
+  // vendor/dualtran-core.tgz with the npm layout package/...
+  const packRoot = path.join(sandbox, "pkg", "package");
+  fs.mkdirSync(packRoot, { recursive: true });
+  fs.writeFileSync(path.join(packRoot, "package.json"), '{"name":"dualtran","version":"1.0.0"}\n');
+  fs.writeFileSync(path.join(packRoot, "index.mjs"), 'export const CORE = "VENDORED-CORE-MARKER";\n');
+  const tgz = path.join(repo, "vendor", "dualtran-core.tgz");
+  const tarResult = spawnSync("tar", ["-czf", tgz, "-C", path.join(sandbox, "pkg"), "package"], {
+    encoding: "utf8",
+  });
+  if (tarResult.status !== 0) throw new Error(tarResult.stderr);
+  fs.writeFileSync(
+    path.join(repo, "scripts", "build-google-canary.mjs"),
+    [
+      'import fs from "node:fs";',
+      'import path from "node:path";',
+      'import { fileURLToPath } from "node:url";',
+      "const here = path.dirname(fileURLToPath(import.meta.url));",
+      'const out = process.argv[process.argv.indexOf("--out") + 1];',
+      'const core = fs.readFileSync(path.join(here, "..", "node_modules", "dualtran", "index.mjs"), "utf8");',
+      'fs.writeFileSync(out, "/* bundle */\\n" + core);',
+      "",
+    ].join("\n")
+  );
+  const git = (...args: string[]): string => {
+    const result = spawnSync("git", ["-C", repo, ...args], { encoding: "utf8" });
+    if (result.status !== 0) throw new Error(`git ${args.join(" ")}: ${result.stderr}`);
+    return result.stdout;
+  };
+  git("init", "-q", "-b", "main");
+  git("config", "user.email", "test@example.com");
+  git("config", "user.name", "test");
+  git("add", "-A");
+  git("commit", "-q", "-m", "seed");
+  fs.mkdirSync(bare);
+  const bareInit = spawnSync("git", ["init", "-q", "--bare", bare], { encoding: "utf8" });
+  if (bareInit.status !== 0) throw new Error(bareInit.stderr);
+  git("remote", "add", "origin", bare);
+  git("push", "-q", "origin", "main");
+
+  // The shared install the driver must NOT trust: a stale core plus one real dependency.
+  fs.mkdirSync(path.join(repo, "node_modules", "dualtran"), { recursive: true });
+  fs.writeFileSync(
+    path.join(repo, "node_modules", "dualtran", "index.mjs"),
+    'export const CORE = "STALE-SHARED-CORE";\n'
+  );
+  fs.mkdirSync(path.join(repo, "node_modules", "other-pkg"), { recursive: true });
+  fs.writeFileSync(path.join(repo, "node_modules", "other-pkg", "index.js"), "module.exports = 1;\n");
+  return repo;
+}
+
+describe("google canary — daily driver build uses the archive's vendored core", () => {
+  it("bundles vendor/dualtran-core.tgz, never the mutable shared node_modules/dualtran", () => {
+    const repo = initFakeRepo();
+    const homeJson = path.join(sandbox, "home-ok.json");
+    fs.writeFileSync(homeJson, `${JSON.stringify(homeEvidence("ok"), null, 2)}\n`, "utf8");
+    const bundleCopy = path.join(sandbox, "bundle-seen.cjs");
+    const env: NodeJS.ProcessEnv = {
+      ...process.env,
+      TMPDIR: path.join(sandbox, "scratch"),
+      GOOGLE_CANARY_REPO: repo,
+      GOOGLE_CANARY_NAME: "2026-12-25",
+      GOOGLE_CANARY_TAG: "google-canary-test",
+      GOOGLE_CANARY_EVIDENCE_DIR: path.join(sandbox, "evidence"),
+      GOOGLE_CANARY_NOTIFY: writeExecutable("fake-notify.sh", NOTIFY),
+      GOOGLE_CANARY_NODE_TASK: writeExecutable("fake-node-task.sh", NODE_TASK),
+      FAKE_HOME_JSON: homeJson,
+      FAKE_REMOTE: path.join(sandbox, "remote"),
+      FAKE_HOME_RC: "0",
+      FAKE_BUNDLE_COPY: bundleCopy,
+      FAKE_BUNDLE_MARKER: path.join(sandbox, "bundle-marker.json"),
+      FAKE_NOTIFY_DIR: path.join(sandbox, "notify"),
+    };
+    const result = spawnSync("bash", [DRIVER], { env, encoding: "utf8", timeout: 30000 });
+    expect(result.status).toBe(0);
+    expect(fs.existsSync(bundleCopy)).toBe(true);
+    const bundle = fs.readFileSync(bundleCopy, "utf8");
+    expect(bundle).toContain("VENDORED-CORE-MARKER");
+    expect(bundle).not.toContain("STALE-SHARED-CORE");
   });
 });

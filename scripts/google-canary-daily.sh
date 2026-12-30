@@ -209,7 +209,32 @@ else
     notify_from_evidence
     exit 1
   fi
-  ln -sfn "$REPO/node_modules" "$work/node_modules"
+  # Resolve `dualtran` from the archive's own vendor/dualtran-core.tgz — never
+  # from $REPO/node_modules. That shared install is mutable and once held a
+  # pre-batch core, so the daily canary tested the old gtx transport and
+  # flagged the translate_a/t contract as "drift". Symlink every other
+  # dependency from the shared install.
+  if [ ! -f "$work/vendor/dualtran-core.tgz" ]; then
+    echo "[canary-daily] archive has no vendor/dualtran-core.tgz"
+    write_failure_evidence "archive has no vendor/dualtran-core.tgz (commit $sha)"
+    notify_from_evidence
+    exit 1
+  fi
+  mkdir -p "$work/node_modules/dualtran"
+  for entry in "$REPO"/node_modules/*; do
+    name="$(basename "$entry")"
+    [ "$name" = "dualtran" ] && continue
+    ln -s "$entry" "$work/node_modules/$name"
+  done
+  if [ -d "$REPO/node_modules/.bin" ]; then
+    ln -s "$REPO/node_modules/.bin" "$work/node_modules/.bin"
+  fi
+  if ! tar -xzf "$work/vendor/dualtran-core.tgz" --strip-components=1 -C "$work/node_modules/dualtran"; then
+    echo "[canary-daily] cannot unpack vendor/dualtran-core.tgz"
+    write_failure_evidence "cannot unpack vendor/dualtran-core.tgz (commit $sha)"
+    notify_from_evidence
+    exit 1
+  fi
   if ! "$NODE_BIN" "$work/scripts/build-google-canary.mjs" --out "$work/google-canary.cjs" --commit "$sha"; then
     echo "[canary-daily] canary bundle build failed"
     write_failure_evidence "canary bundle build failed (commit $sha)"
