@@ -10,8 +10,10 @@ does not replace it.
 
 Path in scope: `src/bridge.ts`, `src/googleBatch.ts`, `src/readingCore.ts`,
 `src/readingMode.ts` (cache), `src/markdown.ts` / `src/glossary.ts` (protection
-tokens), `src/noteTranslation.ts`, `e2e/mitm-proxy.mjs`, or any change to a row
-in [`docs/external-assumptions.md`](external-assumptions.md).
+tokens), `src/noteTranslation.ts`, `src/aiBatch.ts` / `src/aiProtocol.ts` (AI
+packing, §6), `e2e/mitm-proxy.mjs`, or any change to a row in
+[`docs/external-assumptions.md`](external-assumptions.md) /
+[`docs/ai-translation-assumptions.md`](ai-translation-assumptions.md).
 
 Offline replay first (CI runs it too):
 
@@ -287,6 +289,30 @@ Real Google remains a separate low-rate probe under
 mock may prove failure presentation, but not real-Google success. A delayed
 response that eventually succeeds is a slow-response result, not timeout
 coverage; J16 timeout requires a controlled timeout oracle.
+
+<a id="ai-packing"></a>
+## 6. AI request packing (plan 177)
+
+Fixed checks for a PR that touches `src/aiBatch.ts`, the AI message shape
+(`src/aiProtocol.ts` `AI_MULTI_UNIT_INSTRUCTION` / `parseAiBlockList` /
+`resolveAiBlocks`) or `src/bridge.ts` `translateTextsAi`:
+
+- `npx vitest run tests/unit/aiBatch.test.ts tests/unit/aiProtocol.test.ts tests/unit/bridge.test.ts`
+  — budget table (4096 → 6144, 8192 → 12288, cap 20000), frozen
+  `04-long-200.md` pack counts (16 fallback / 5 at the cap), a short note in one
+  request, split at the budget boundary, one missing-id retry, no retry on a
+  refusal or transport failure, `Cancelled` for the rest after an abort.
+- `xvfb-run -a npm run e2e:matrix ai-reading-zhcn-mixed ai-reading-pack-split`
+  — cell 9 asserts ONE packed request with 3 `<译泽 id>` units; cell 17 asserts a
+  45-paragraph note splits into 2 requests (34 + 11 units) with unique ids and a
+  complete map.
+- Real model (VPS → local `ollama` cloud, `reasoning_effort: none`): rerun
+  `/root/DualTran-manage/evidence/177-ai-batch/ai-pack-probe.mjs` (8 units × 10 samples) and
+  record compliance plus any missing block. A missing block is expected
+  occasionally (seen 2026-12-30: unclosed last block `dt-7` in 1/10 samples) and
+  the single-unit retry must recover it. Update
+  [`docs/ai-translation-assumptions.md`](ai-translation-assumptions.md) A-01
+  `Last verified` with the probe date.
 
 <a id="verdict-record"></a>
 ## Verdict record

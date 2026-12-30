@@ -148,6 +148,12 @@ export interface ReadingTranslatorDeps {
   ) => Promise<TextTranslation[]>;
   targetLanguage: () => string;
   cache: ReadingCache;
+  /**
+   * Units per translateTexts call. Defaults to READING_CHUNK_SIZE (20) — the
+   * Google batch size. The host lifts the cap for the AI engine (plan 177) so
+   * the bridge packs by model budget instead of 20 blocks at a time.
+   */
+  chunkSize?: () => number;
 }
 
 export interface ReadingResult {
@@ -294,9 +300,10 @@ export class ReadingTranslator {
       this.deps.cache.set(entry.key, result.text);
     };
 
-    for (let offset = 0; offset < pending.length; offset += READING_CHUNK_SIZE) {
+    const chunkSize = Math.max(1, Math.floor(this.deps.chunkSize?.() ?? READING_CHUNK_SIZE));
+    for (let offset = 0; offset < pending.length; offset += chunkSize) {
       if (options.signal?.aborted) break;
-      const chunk = pending.slice(offset, offset + READING_CHUNK_SIZE);
+      const chunk = pending.slice(offset, offset + chunkSize);
       const translated = await this.deps.translateTexts(
         chunk.map((entry) => entry.item.protectedText),
         {

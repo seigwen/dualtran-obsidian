@@ -16,6 +16,8 @@ export interface ModelsDevModel {
   reasoning_options?: ReasoningOption[];
   /** USD per 1M tokens, as published by models.dev. */
   cost?: { input?: number; output?: number };
+  /** Context/output windows, as published by models.dev (plan 177 AI budget). */
+  limit?: { context?: number; output?: number };
 }
 
 /** models.dev `reasoning_options` entry (`effort` values, `toggle`, `budget_tokens`). */

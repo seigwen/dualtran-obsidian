@@ -80,10 +80,18 @@ const PERF_CANCEL_NOTE = Array.from(
   (_, index) => `Cancel paragraph ${index} has a unique sentence for the thousand block cancel test.`
 ).join("\n\n");
 
-const REENTRANT_NOTE = Array.from(
-  { length: 8 },
-  (_, index) => `Reentry paragraph ${index} has a unique sentence for the superseded run test.`
+// A note above the 6144-char AI packing budget (plan 177): under the fallback
+// budget the bridge splits it into two requests (35 + 5 blocks), which keeps a
+// mid-run window for the incremental / cancel / re-entry scenarios — Obsidian's
+// requestUrl buffers each response, so one packed request would arrive whole.
+const PACKED_BLOCK_COUNT = 40;
+const PACKED_LONG_NOTE = Array.from(
+  { length: PACKED_BLOCK_COUNT },
+  (_, index) =>
+    `Packed paragraph ${index + 1} keeps a unique sentence so a mis-mapped block would be visible, and pads the note past the packing budget.`
 ).join("\n\n");
+
+const REENTRANT_NOTE = PACKED_LONG_NOTE;
 
 // DUAA-86 mixed-language fixture: two English paragraphs plus one zh-CN
 // paragraph. A real Google batch detects the whole q as zh-CN and echoes it.
@@ -122,12 +130,18 @@ async function startMock() {
         const lastUser = Array.isArray(body?.messages)
           ? String(body.messages[body.messages.length - 1]?.content || "")
           : "";
-        // The plugin sends the unit inside a <译泽 id="…">…</译泽> block and reads
-        // the translation back out of the same block: answer in that shape.
-        const unitId = (lastUser.match(/^<译泽\s+id="([^"]+)"/) || [])[1] || "";
-        const tokens = (lastUser.match(/⟦(?:DT|GT):\d+⟧/g) || []).join(" ");
-        const translated = ai.echoTokens && tokens ? `译文 ${tokens}` : ai.content;
-        const content = unitId ? `<译泽 id="${unitId}">${translated}</译泽>` : translated;
+        // The plugin sends one <译泽 id="…">…</译泽> block per unit (packed into
+        // one request since plan 177) and reads the translations back out of the
+        // same blocks: answer every requested block in that shape.
+        const unitBlocks = [];
+        const unitRe = /<译泽\s+id="([^"]+)">([\s\S]*?)<\/译泽>/g;
+        let unitMatch;
+        while ((unitMatch = unitRe.exec(lastUser)) !== null) {
+          const tokens = (unitMatch[2].match(/⟦(?:DT|GT):\d+⟧/g) || []).join(" ");
+          const translated = ai.echoTokens && tokens ? `译文 ${tokens}` : ai.content;
+          unitBlocks.push(`<译泽 id="${unitMatch[1]}">${translated}</译泽>`);
+        }
+        const content = unitBlocks.length > 0 ? unitBlocks.join("\n") : ai.content;
         res.writeHead(200, {
           "content-type": "text/event-stream",
           "cache-control": "no-cache",
@@ -166,26 +180,7 @@ function seedVault(base) {
   fs.writeFileSync(path.join(vault, "note.md"), "Hello world, this is a test note.\n", "utf8");
   fs.writeFileSync(path.join(vault, "v05-note.md"), V05_NOTE, "utf8");
   fs.writeFileSync(path.join(vault, "v06-reading.md"), READING_NOTE, "utf8");
-  fs.writeFileSync(
-    path.join(vault, "v07-incremental.md"),
-    [
-      "# Incremental fixture",
-      "",
-      "First incremental paragraph.",
-      "",
-      "Second incremental paragraph.",
-      "",
-      "Third incremental paragraph.",
-      "",
-      "Fourth incremental paragraph.",
-      "",
-      "Fifth incremental paragraph.",
-      "",
-      "Sixth incremental paragraph.",
-      "",
-    ].join("\n"),
-    "utf8"
-  );
+  fs.writeFileSync(path.join(vault, "v07-incremental.md"), PACKED_LONG_NOTE, "utf8");
   fs.writeFileSync(path.join(vault, "v08-callout.md"), [
       "# Callout fixture",
       "",
@@ -210,26 +205,7 @@ function seedVault(base) {
       "Normal closing paragraph.",
       "",
     ].join("\n"), "utf8");
-  fs.writeFileSync(
-    path.join(vault, "v07-cancel.md"),
-    [
-      "# Cancel fixture",
-      "",
-      "Cancel fixture paragraph one.",
-      "",
-      "Cancel fixture paragraph two.",
-      "",
-      "Cancel fixture paragraph three.",
-      "",
-      "Cancel fixture paragraph four.",
-      "",
-      "Cancel fixture paragraph five.",
-      "",
-      "Cancel fixture paragraph six.",
-      "",
-    ].join("\n"),
-    "utf8"
-  );
+  fs.writeFileSync(path.join(vault, "v07-cancel.md"), PACKED_LONG_NOTE, "utf8");
   fs.writeFileSync(path.join(vault, "v09-google-429.md"), GOOGLE_FALLBACK_NOTE, "utf8");
   fs.writeFileSync(path.join(vault, "v09-google-fail.md"), "Failure fixture paragraph one.\n", "utf8");
   fs.writeFileSync(
@@ -801,6 +777,7 @@ async function main() {
 
     // 5) v0.5 whole-note copy: source untouched, structure preserved, never overwrite
     mock.setAi({ status: 200, echoTokens: true });
+    mock.clear();
     const v05 = await page.evaluate(async (origin) => {
       const plugin = window.app.plugins.plugins["dualtran-translate"];
       Object.assign(plugin.settings, {
@@ -850,6 +827,15 @@ async function main() {
     assert(v05.first.includes("| A | B |"), "table header must survive");
     assert(v05.first.includes("tags: [test]"), "frontmatter tags must survive");
     assert(v05.secondExists, "a second run must create a numbered copy, never overwrite");
+    const v05Chat = mock.requests.filter((entry) => entry.url.startsWith("/v1/chat/completions"));
+    const v05PackedCounts = v05Chat.map((entry) => {
+      const messages = Array.isArray(entry.body?.messages) ? entry.body.messages : [];
+      return (String(messages[messages.length - 1]?.content || "").match(/<译泽\s+id="/g) || []).length;
+    });
+    assert(
+      v05Chat.length === 3 && v05PackedCounts.filter((count) => count > 1).length === 2,
+      `each whole-note AI translation must be ONE packed request (2 packed + 1 direct): ${JSON.stringify(v05PackedCounts)}`
+    );
     fs.writeFileSync(path.join(ARTIFACTS, "v05-note-output.md"), v05.first);
     await page.screenshot({ path: path.join(ARTIFACTS, "v05-note.png") });
 
@@ -1175,6 +1161,9 @@ async function main() {
         }
         await new Promise((resolve) => setTimeout(resolve, 25));
       }
+      // The reading view virtualizes the 40-paragraph fixture, so DOM counts
+      // only cover mounted blocks: track the whole-note map size for progress.
+      const firstMap = plugin.readingView.mapSize;
       const deadline = Date.now() + 12000;
       while (Date.now() < deadline && plugin.readingView.isTranslating) {
         await new Promise((resolve) => setTimeout(resolve, 50));
@@ -1183,14 +1172,22 @@ async function main() {
       return {
         firstCount,
         firstAt,
+        firstMap,
         finalCount,
+        finalMap: plugin.readingView.mapSize,
         total: document.querySelectorAll(".workspace-leaf.mod-active .markdown-preview-view .el-p").length,
         sourceUnchanged: before === (await window.app.vault.read(file)),
       };
     }, mock.origin);
     assert(incremental.firstCount > 0, `incremental reading showed nothing before completion: ${JSON.stringify(incremental)}`);
-    assert(incremental.finalCount > incremental.firstCount, `incremental reading only appeared at completion: ${JSON.stringify(incremental)}`);
-    assert(incremental.finalCount >= 6, `incremental reading missed paragraphs: ${JSON.stringify(incremental)}`);
+    assert(
+      incremental.finalMap > incremental.firstMap,
+      `incremental reading only appeared at completion: ${JSON.stringify(incremental)}`
+    );
+    assert(
+      incremental.finalMap === PACKED_BLOCK_COUNT,
+      `incremental reading missed paragraphs: ${JSON.stringify(incremental)}`
+    );
     assert(incremental.sourceUnchanged, "incremental reading modified the source note");
     fs.writeFileSync(path.join(ARTIFACTS, "incremental-reading.json"), JSON.stringify(incremental, null, 2));
 
@@ -1742,9 +1739,11 @@ async function main() {
     };
     fs.writeFileSync(path.join(ARTIFACTS, "reading-reentry.json"), JSON.stringify(reentrySummary, null, 2));
     assert(!reentrySecond.isTranslating, `re-entry run stayed in flight: ${JSON.stringify(reentrySummary)}`);
-    assert(reentrySecond.mapSize === 8, `re-entry map is incomplete: ${JSON.stringify(reentrySummary)}`);
+    assert(reentrySecond.mapSize === PACKED_BLOCK_COUNT, `re-entry map is incomplete: ${JSON.stringify(reentrySummary)}`);
     assert(
-      reentryFinal.blocks === 8 && reentryFinal.translated === 8 && reentryFinal.allTranslated,
+      reentryFinal.blocks > 0 &&
+        reentryFinal.blocks === reentryFinal.translated &&
+        reentryFinal.allTranslated,
       `re-entry DOM is incomplete: ${JSON.stringify(reentrySummary)}`
     );
     assert(!reentryFinal.loadingNotice, `re-entry left the loading notice visible: ${JSON.stringify(reentrySummary)}`);

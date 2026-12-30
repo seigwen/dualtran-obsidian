@@ -144,9 +144,9 @@
       "input": "B-mixed",
       "structure": "prose",
       "state": "clean",
-      "behavior": "ai-per-block",
+      "behavior": "ai-packed",
       "assertions": [
-        "AI path sends one request per block (no batch fallback)",
+        "AI path packs the 3 short blocks into ONE request carrying 3 <译泽 id> units (no batch fallback)",
         "all blocks rendered and differ from source",
         "no verbatim cache entries"
       ]
@@ -267,6 +267,22 @@
         "blank quote line stays blank (no fabricated translation line); translated text != source",
         "request log blanks === 0; first request carries only the 5 non-blank units",
         "source unchanged; output file exists and is well formed"
+      ]
+    },
+    {
+      "id": "ai-reading-pack-split",
+      "row": 17,
+      "engine": "ai-mock",
+      "path": "reading",
+      "target": "zh-CN",
+      "input": "structure:pack-split",
+      "structure": "prose-long",
+      "state": "clean",
+      "behavior": "ai-packed-split",
+      "assertions": [
+        "a note above the 6144-char fallback AI budget is split into 2 requests (34 + 11 units)",
+        "unit ids across packs are unique and cover all 45 blocks; each request stays within the budget",
+        "all blocks rendered and differ from source; restore leaves 0 attributes; cache v2 holds no verbatim value"
       ]
     }
   ]

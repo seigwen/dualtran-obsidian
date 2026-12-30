@@ -615,7 +615,14 @@ describe("createBridge — translateTexts (whole notes)", () => {
       aiApiKey: "k",
       aiModel: "gpt-test",
     };
-    const bridge = createBridge({ core, fetchImpl: null, getSettings: () => aiSettings as any });
+    // A one-char budget forces one request per block, so the "later request"
+    // failure lands on block two (packing is covered in the packing suite).
+    const bridge = createBridge({
+      core,
+      fetchImpl: null,
+      getSettings: () => aiSettings as any,
+      getModelLimits: () => ({ output: 1 }),
+    });
     const results = await bridge.translateTexts(["one", "two", "three"]);
     expect(results.map((result) => result.ok)).toEqual([true, false, true]);
     expect(results[1].error).toBe("provider failed");
@@ -1003,5 +1010,263 @@ describe("createBridge — Google verbatim batch guard", () => {
     expect(results[1]).toMatchObject({ ok: true, text: "译:The quick brown fox jumps over the lazy dog." });
     expect(results[1].passthrough).toBeUndefined();
     expect(results[2]).toMatchObject({ ok: true, text: "你好", passthrough: true });
+  });
+});
+
+describe("createBridge — AI request packing (plan 177)", () => {
+  const aiSettings = {
+    ...googleSettings,
+    engine: "ai",
+    aiProvider: "openai",
+    aiApiKey: "k",
+    aiModel: "gpt-test",
+  };
+
+  const idsIn = (content: string): string[] =>
+    [...String(content).matchAll(/<译泽\s+id="([^"]+)">/g)].map((match) => match[1]);
+
+  /** Deterministic protocol answer: one <译泽 id> block per requested unit. */
+  const answerAll = (content: string) =>
+    [...String(content).matchAll(/<译泽\s+id="([^"]+)">([\s\S]*?)<\/译泽>/g)]
+      .map((match) => `<译泽 id="${match[1]}">译:${match[1]}</译泽>`)
+      .join("\n");
+
+  it("sends several short blocks as ONE request with one <译泽> block each", async () => {
+    const core = makeCore({
+      streamChat: vi.fn(async ({ messages, onChunk }: any) => {
+        onChunk(answerAll(messages[2].content));
+        return { totalChunks: 1, streamError: null };
+      }),
+    });
+    const bridge = createBridge({ core, fetchImpl: null, getSettings: () => aiSettings as any });
+    const results = await bridge.translateTexts(["first", "second", "third"]);
+    expect(core.streamChat).toHaveBeenCalledTimes(1);
+    const messages = (core.streamChat.mock.calls[0][0] as any).messages;
+    expect(messages.map((message: any) => message.role)).toEqual(["system", "assistant", "user"]);
+    expect(messages[2].content).toBe(
+      '<译泽 id="dt-0">first</译泽>\n<译泽 id="dt-1">second</译泽>\n<译泽 id="dt-2">third</译泽>'
+    );
+    expect(messages[0].content).toContain("several <译泽> blocks");
+    expect(results.map((result) => result.text)).toEqual(["译:dt-0", "译:dt-1", "译:dt-2"]);
+    expect(results.every((result) => result.ok)).toBe(true);
+  });
+
+  it("keeps the single-block request byte-identical (no multi-block instruction)", async () => {
+    const core = makeCore({
+      streamChat: vi.fn(async ({ messages, onChunk }: any) => {
+        onChunk('<译泽 id="dt-0">Hola</译泽>');
+        return { totalChunks: 1, streamError: null };
+      }),
+    });
+    const bridge = createBridge({ core, fetchImpl: null, getSettings: () => aiSettings as any });
+    await bridge.translateTexts(["Hello"]);
+    const messages = (core.streamChat.mock.calls[0][0] as any).messages;
+    expect(messages[0].content).not.toContain("several <译泽> blocks");
+    expect(messages[2].content).toBe('<译泽 id="dt-0">Hello</译泽>');
+  });
+
+  it("splits at the model output limit: 6 × 2000-char blocks with output 4096 → 2 requests of 3", async () => {
+    const core = makeCore({
+      streamChat: vi.fn(async ({ messages, onChunk }: any) => {
+        onChunk(answerAll(messages[2].content));
+        return { totalChunks: 1, streamError: null };
+      }),
+    });
+    const bridge = createBridge({
+      core,
+      fetchImpl: null,
+      getSettings: () => aiSettings as any,
+      getModelLimits: () => ({ output: 4096 }),
+    });
+    const blocks = Array.from({ length: 6 }, () => "x".repeat(2000));
+    const results = await bridge.translateTexts(blocks);
+    expect(core.streamChat).toHaveBeenCalledTimes(2);
+    expect(idsIn((core.streamChat.mock.calls[0][0] as any).messages[2].content)).toEqual([
+      "dt-0",
+      "dt-1",
+      "dt-2",
+    ]);
+    expect(idsIn((core.streamChat.mock.calls[1][0] as any).messages[2].content)).toEqual([
+      "dt-3",
+      "dt-4",
+      "dt-5",
+    ]);
+    expect(results.every((result) => result.ok)).toBe(true);
+    expect(results.map((result) => result.text)).toEqual(blocks.map((_, index) => `译:dt-${index}`));
+  });
+
+  it("uses the model limit: the same 6 blocks fit one request on a 16k-output model", async () => {
+    const core = makeCore({
+      streamChat: vi.fn(async ({ messages, onChunk }: any) => {
+        onChunk(answerAll(messages[2].content));
+        return { totalChunks: 1, streamError: null };
+      }),
+    });
+    const bridge = createBridge({
+      core,
+      fetchImpl: null,
+      getSettings: () => aiSettings as any,
+      getModelLimits: () => ({ output: 16384, context: 200000 }),
+    });
+    await bridge.translateTexts(Array.from({ length: 6 }, () => "x".repeat(2000)));
+    expect(core.streamChat).toHaveBeenCalledTimes(1);
+  });
+
+  it("uses the fallback budget when no model limit is provided", async () => {
+    const core = makeCore({
+      streamChat: vi.fn(async ({ messages, onChunk }: any) => {
+        onChunk(answerAll(messages[2].content));
+        return { totalChunks: 1, streamError: null };
+      }),
+    });
+    const bridge = createBridge({ core, fetchImpl: null, getSettings: () => aiSettings as any });
+    await bridge.translateTexts(Array.from({ length: 6 }, () => "x".repeat(2000)));
+    expect(core.streamChat).toHaveBeenCalledTimes(2);
+  });
+
+  it("retries only the missing ids once when the reply truncates mid-way", async () => {
+    const calls: string[][] = [];
+    const core = makeCore({
+      streamChat: vi.fn(async ({ messages, onChunk }: any) => {
+        const ids = idsIn(messages[2].content);
+        calls.push(ids);
+        if (calls.length === 1) {
+          onChunk('<译泽 id="dt-0">A</译泽>\n<译泽 id="dt-1">B</译泽>\n<译泽 id="dt-2">C');
+        } else {
+          onChunk(ids.map((id) => `<译泽 id="${id}">R:${id}</译泽>`).join("\n"));
+        }
+        return { totalChunks: 1, streamError: null };
+      }),
+    });
+    const bridge = createBridge({ core, fetchImpl: null, getSettings: () => aiSettings as any });
+    const results = await bridge.translateTexts(["a", "b", "c"]);
+    expect(calls).toEqual([["dt-0", "dt-1", "dt-2"], ["dt-2"]]);
+    expect(results.map((result) => result.text)).toEqual(["A", "B", "R:dt-2"]);
+    expect(results.every((result) => result.ok)).toBe(true);
+  });
+
+  it("fails only the still-missing unit after the single retry", async () => {
+    const calls: string[][] = [];
+    const core = makeCore({
+      streamChat: vi.fn(async ({ messages, onChunk }: any) => {
+        const ids = idsIn(messages[2].content);
+        calls.push(ids);
+        if (calls.length === 1) {
+          onChunk('<译泽 id="dt-0">A</译泽>\n<译泽 id="dt-1">B</译泽>');
+        } else {
+          // Two blocks, neither with the requested id: still missing after retry.
+          onChunk('<译泽 id="zz-0">wrong</译泽>\n<译泽 id="zz-1">wrong</译泽>');
+        }
+        return { totalChunks: 1, streamError: null };
+      }),
+    });
+    const bridge = createBridge({ core, fetchImpl: null, getSettings: () => aiSettings as any });
+    const results = await bridge.translateTexts(["a", "b", "c"]);
+    expect(calls).toEqual([["dt-0", "dt-1", "dt-2"], ["dt-2"]]);
+    expect(results[0]).toMatchObject({ ok: true, text: "A" });
+    expect(results[1]).toMatchObject({ ok: true, text: "B" });
+    expect(results[2].ok).toBe(false);
+    expect(results[2].text).toBe("c");
+    expect(results[2].error).toContain("dt-2");
+    expect(results[2].error).toContain("<译泽>");
+  });
+
+  it("treats an empty block as missing: retries it once, then fails it", async () => {
+    let calls = 0;
+    const core = makeCore({
+      streamChat: vi.fn(async ({ messages, onChunk }: any) => {
+        calls += 1;
+        const ids = idsIn(messages[2].content);
+        onChunk(
+          ids.map((id) => `<译泽 id="${id}">${id === "dt-1" ? "   " : `译:${id}`}</译泽>`).join("\n")
+        );
+        return { totalChunks: 1, streamError: null };
+      }),
+    });
+    const bridge = createBridge({ core, fetchImpl: null, getSettings: () => aiSettings as any });
+    const results = await bridge.translateTexts(["a", "b"]);
+    expect(calls).toBe(2);
+    expect(results[0]).toMatchObject({ ok: true, text: "译:dt-0" });
+    expect(results[1].ok).toBe(false);
+    expect(results[1].error).toContain("empty");
+  });
+
+  it("maps blocks by position when the model rewrote every id", async () => {
+    const core = makeCore({
+      streamChat: vi.fn(async ({ onChunk }: any) => {
+        onChunk('<译泽 id="0">甲</译泽>\n<译泽 id="1">乙</译泽>');
+        return { totalChunks: 1, streamError: null };
+      }),
+    });
+    const bridge = createBridge({ core, fetchImpl: null, getSettings: () => aiSettings as any });
+    const results = await bridge.translateTexts(["a", "b"]);
+    expect(results.map((result) => result.text)).toEqual(["甲", "乙"]);
+  });
+
+  it("does not retry a refusal (0 blocks): the whole pack fails loudly", async () => {
+    let calls = 0;
+    const core = makeCore({
+      streamChat: vi.fn(async ({ onChunk }: any) => {
+        calls += 1;
+        onChunk("请提供需要翻译的 XML 内容。");
+        return { totalChunks: 1, streamError: null };
+      }),
+    });
+    const bridge = createBridge({ core, fetchImpl: null, getSettings: () => aiSettings as any });
+    const results = await bridge.translateTexts(["a", "b"]);
+    expect(calls).toBe(1);
+    expect(results.every((result) => !result.ok)).toBe(true);
+    expect(results[0].error).toContain("请提供需要翻译的 XML 内容。");
+    expect(results[1].text).toBe("b");
+  });
+
+  it("does not retry a transport failure and fails every block of the pack with the provider message", async () => {
+    const core = makeCore({
+      streamChat: vi.fn(async () => ({ totalChunks: 0, streamError: { statusCode: 500 } })),
+      formatAiError: vi.fn(() => ({ message: "provider failed" })),
+    });
+    const bridge = createBridge({ core, fetchImpl: null, getSettings: () => aiSettings as any });
+    const results = await bridge.translateTexts(["a", "b"]);
+    expect(core.streamChat).toHaveBeenCalledTimes(1);
+    expect(results.every((result) => !result.ok && result.error === "provider failed")).toBe(true);
+  });
+
+  it("aborts the in-flight request via signal and reports Cancelled for the rest", async () => {
+    const controller = new AbortController();
+    let seenSignal: AbortSignal | undefined;
+    const core = makeCore({
+      streamChat: vi.fn(async ({ onChunk, signal }: any) => {
+        seenSignal = signal;
+        onChunk('<译泽 id="dt-0">A</译泽>');
+        controller.abort();
+        onChunk('<译泽 id="dt-1">B');
+        throw new Error("aborted");
+      }),
+    });
+    const bridge = createBridge({ core, fetchImpl: null, getSettings: () => aiSettings as any });
+    const results = await bridge.translateTexts(["a", "b", "c"], { signal: controller.signal });
+    expect(seenSignal).toBe(controller.signal);
+    expect(results[0]).toMatchObject({ ok: true, text: "A" });
+    expect(results[1]).toMatchObject({ ok: false, error: "Cancelled" });
+    expect(results[2]).toMatchObject({ ok: false, error: "Cancelled" });
+    expect(core.streamChat).toHaveBeenCalledTimes(1);
+  });
+
+  it("emits per-block progress from one packed reply in unit order", async () => {
+    const core = makeCore({
+      streamChat: vi.fn(async ({ messages, onChunk }: any) => {
+        onChunk(answerAll(messages[2].content));
+        return { totalChunks: 1, streamError: null };
+      }),
+    });
+    const bridge = createBridge({ core, fetchImpl: null, getSettings: () => aiSettings as any });
+    const progress: Array<[number, number]> = [];
+    await bridge.translateTexts(["a", "b"], {
+      onProgress: (done, total) => progress.push([done, total]),
+    });
+    expect(progress).toEqual([
+      [1, 2],
+      [2, 2],
+    ]);
   });
 });

@@ -15,7 +15,7 @@ quick matrix subset.
 | `tests/fixtures/google-contract/` | Raw recorded `translate_a/t` (client=dict-chrome-ex) batch responses with request summary and capture metadata — see its `README.md` |
 | `tests/fixtures/multilang-sample/` | Fixed-seed sample of the home-node `MultiLang-100` corpus with `manifest.json` (sha256 per file) |
 | `tests/fixtures/poisoned-v1-cache.json` | Three real v1 reading-cache entries from the DUAA-86 home-node probe |
-| `tests/fixtures/matrix.json` | The 10-cell input/state matrix |
+| `tests/fixtures/matrix.json` | The 17-cell input/state matrix (10 core + 6 structure + 1 AI packing split) |
 | `tests/dist/guards.mjs` | Published-bundle guards |
 | `e2e/` | Real Obsidian scenarios (`e2e/run.mjs`), 10-cell matrix (`e2e/matrix.mjs`), verbatim-capable mitm proxy (`e2e/mitm-proxy.mjs`) |
 

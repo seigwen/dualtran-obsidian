@@ -21,7 +21,18 @@ import {
   selectGlossaryForText,
   type GlossaryEntry,
 } from "./glossary";
-import { buildTranslationUnit, parseAiTranslationReply } from "./aiProtocol";
+import {
+  AI_MULTI_UNIT_INSTRUCTION,
+  AI_TRANSLATION_TAG,
+  aiReplyNotTranslationError,
+  buildTranslationUnit,
+  emptyAiBlockError,
+  missingAiBlockError,
+  parseAiBlockList,
+  parseAiTranslationReply,
+  resolveAiBlocks,
+} from "./aiProtocol";
+import { aiPackCharBudget, packAiBlocks, type ModelLimit } from "./aiBatch";
 
 /** English source string for the unconfigured-provider error (overridable). */
 export const PROVIDER_REQUIRED_ERROR = "Choose an AI provider in settings before translating.";
@@ -69,6 +80,7 @@ export interface CoreLike {
     store?: unknown;
     fetch?: unknown;
     reasoningDepth?: string;
+    signal?: AbortSignal;
     onChunk?: (text: string) => void;
   }): Promise<{ totalChunks: number; streamError: unknown }>;
   buildTranslationMessages(args: { content: string; targetLanguageName: string }): {
@@ -220,6 +232,28 @@ export function createResponseFetch(
   };
 }
 
+/** One block prepared for the AI engine (glossary-protected, stable id). */
+interface PreparedAiUnit {
+  index: number;
+  id: string;
+  content: string;
+  protectedText: string;
+  placeholders: Array<{ token: string; target: string }>;
+}
+
+/** Outcome of one streaming request over a pack of units. */
+interface AiAttemptResult {
+  aborted: boolean;
+  /** Request-level failure: provider error, empty stream. */
+  error?: string;
+  /** Units this attempt settled as ok. */
+  resolved: number;
+  /** Ids whose first block was present but empty. */
+  empty: Set<string>;
+  /** Raw reply text, for refusal / missing diagnostics. */
+  reply: string;
+}
+
 export function createBridge({
   core,
   fetchImpl,
@@ -229,6 +263,7 @@ export function createBridge({
   resolveReasoningDepth,
   providerRequiredError,
   googleRetry,
+  getModelLimits,
 }: {
   core: CoreLike;
   fetchImpl: FetchLike | null;
@@ -253,10 +288,22 @@ export function createBridge({
     maxDelayMs?: number;
     sleep?: (ms: number, signal?: AbortSignal) => Promise<void>;
   };
+  /**
+   * Model context/output limits for the AI packing budget (plan 177). null or
+   * omitted = unknown (catalogue not loaded, custom provider/model) → fallback.
+   */
+  getModelLimits?: () => ModelLimit | null;
 }) {
   let lastGoogleStats: GoogleBatchStats | null = null;
 
-  /** AI path: one streaming chat request per block, per-block failures reported. */
+  /**
+   * AI path (plan 177): consecutive blocks are packed into one streaming chat
+   * request under a budget derived from the model's output limit, so a short
+   * note is a single request. Blocks settle from the stream as their <译泽>
+   * block closes; a partly resolved pack retries only its missing ids once;
+   * a reply with no block at all (refusal, auth/network error) fails the pack
+   * without retry.
+   */
   async function translateTextsAi(
     blocks: string[],
     settings: DualTranSettings,
@@ -268,43 +315,128 @@ export function createBridge({
     if (!provider) {
       throw new Error(providerRequiredError ? providerRequiredError() : PROVIDER_REQUIRED_ERROR);
     }
-    const results: TextTranslation[] = [];
-    for (let index = 0; index < blocks.length; index += 1) {
-      const content = blocks[index];
-      if (options.signal?.aborted) {
-        const cancelled = { ok: false, text: content, error: "Cancelled" };
-        results.push(cancelled);
-        options.onUnitResult?.(index, cancelled);
-        continue;
-      }
-      try {
-        const targetLanguageName =
-          core.codeToLanguageNameInEnglish?.(settings.targetLanguage) || settings.targetLanguage;
-        const glossaryEntries = selectGlossaryForText(content, options.glossary ?? []);
-        const protectedBlock = protectGlossary(content, glossaryEntries);
-        const prompt = core.buildTranslationMessages({ content: protectedBlock.text, targetLanguageName });
-        let system = prompt.system;
-        const promptGlossary = glossaryPrompt(glossaryEntries);
-        if (promptGlossary) system += `\n\n${promptGlossary}`;
-        if (options.preservePlaceholders) {
-          system +=
-            "\n\nKeep every ⟦DT:n⟧ and ⟦GT:n⟧ token exactly as written. Do not translate, remove, duplicate, or reorder these tokens.";
+    const targetLanguageName =
+      core.codeToLanguageNameInEnglish?.(settings.targetLanguage) || settings.targetLanguage;
+
+    const units: PreparedAiUnit[] = blocks.map((content, index) => {
+      const glossaryEntries = selectGlossaryForText(content, options.glossary ?? []);
+      const protectedBlock = protectGlossary(content, glossaryEntries);
+      return {
+        index,
+        id: `dt-${index}`,
+        content,
+        protectedText: protectedBlock.text,
+        placeholders: protectedBlock.placeholders,
+      };
+    });
+
+    const results = new Array<TextTranslation>(blocks.length);
+    const settled = new Array<boolean>(blocks.length).fill(false);
+    let done = 0;
+    const settle = (unit: PreparedAiUnit, result: TextTranslation): void => {
+      if (settled[unit.index]) return;
+      settled[unit.index] = true;
+      results[unit.index] = result;
+      options.onUnitResult?.(unit.index, result);
+      done += 1;
+      options.onProgress?.(done, blocks.length);
+    };
+    const settleRemainingCancelled = (): void => {
+      for (const unit of units) {
+        if (!settled[unit.index]) {
+          settle(unit, { ok: false, text: unit.content, error: "Cancelled" });
         }
-        // Message shape mirrors the extension's fetchSSE assembly
-        // (src/contentScript/fetchSSE.js: system → assistant ack → user XML) so
-        // the model gets what its system prompt describes: an XML unit inside
-        // <译泽> tags. A bare user string made models answer "请提供需要翻译的
-        // XML 内容。" and that refusal was saved as the translation.
-        const unitId = `dt-${index}`;
-        const messages = [
-          { role: "system", content: system },
-          {
-            role: "assistant",
-            content: prompt.assistant || "I understand. Please give me the text.",
-          },
-          { role: "user", content: buildTranslationUnit(protectedBlock.text, unitId) },
-        ];
-        let text = "";
+      }
+    };
+
+    const budget = aiPackCharBudget(getModelLimits ? getModelLimits() : null);
+    const packs = packAiBlocks(
+      units.map((unit) => unit.protectedText),
+      budget
+    );
+
+    const attemptPack = async (pack: PreparedAiUnit[]): Promise<AiAttemptResult> => {
+      const ids = pack.map((unit) => unit.id);
+      const idMap = new Map(pack.map((unit) => [unit.id, unit] as const));
+      // Every unit keeps its own placeholder table; the system prompt lists the
+      // union of the glossary terms the pack needs.
+      const glossaryEntries: GlossaryEntry[] = [];
+      const seenGlossary = new Set<string>();
+      for (const unit of pack) {
+        for (const entry of selectGlossaryForText(unit.content, options.glossary ?? [])) {
+          const key = `${entry.source}\u0000${entry.target}`;
+          if (seenGlossary.has(key)) continue;
+          seenGlossary.add(key);
+          glossaryEntries.push(entry);
+        }
+      }
+      // Message shape mirrors the extension's fetchSSE assembly
+      // (src/contentScript/fetchSSE.js: system → assistant ack → user XML) so
+      // the model gets what its system prompt describes: XML units inside
+      // <译泽> tags. A bare user string made models answer "请提供需要翻译的
+      // XML 内容。" and that refusal was saved as the translation.
+      const userContent = pack
+        .map((unit) => buildTranslationUnit(unit.protectedText, unit.id))
+        .join("\n");
+      // A single-block request passes the raw block here, byte-identical to the
+      // pre-packing prompt call; a pack passes the joined XML units.
+      const promptContent = pack.length === 1 && pack[0] ? pack[0].protectedText : userContent;
+      const prompt = core.buildTranslationMessages({
+        content: promptContent,
+        targetLanguageName,
+      });
+      let system = prompt.system;
+      const promptGlossary = glossaryPrompt(glossaryEntries);
+      if (promptGlossary) system += `\n\n${promptGlossary}`;
+      if (options.preservePlaceholders) {
+        system +=
+          "\n\nKeep every ⟦DT:n⟧ and ⟦GT:n⟧ token exactly as written. Do not translate, remove, duplicate, or reorder these tokens.";
+      }
+      if (pack.length > 1) system += `\n\n${AI_MULTI_UNIT_INSTRUCTION}`;
+      const messages = [
+        { role: "system", content: system },
+        {
+          role: "assistant",
+          content: prompt.assistant || "I understand. Please give me the text.",
+        },
+        { role: "user", content: userContent },
+      ];
+
+      let text = "";
+      let scannedFrom = 0;
+      const seenIds = new Set<string>();
+      let resolved = 0;
+      const applyText = (id: string, raw: string): void => {
+        const unit = idMap.get(id);
+        if (!unit || settled[unit.index]) return;
+        const restored = restoreGlossary(raw, unit.placeholders);
+        if (!restored.ok) {
+          settle(unit, {
+            ok: false,
+            text: unit.content,
+            error: "The AI provider dropped a glossary token",
+          });
+          return;
+        }
+        resolved += 1;
+        settle(unit, { ok: true, text: restored.text });
+      };
+      // Emit blocks as their closing tag arrives (streaming progress, per-block
+      // reading-view updates). Only exact-id blocks stream; positional mapping
+      // needs the whole reply and happens after the stream ends.
+      const scanClosedBlocks = (): void => {
+        // A body that arrives after Cancel must not settle blocks as ok.
+        if (options.signal?.aborted) return;
+        if (text.indexOf(`</${AI_TRANSLATION_TAG}>`, scannedFrom) === -1) return;
+        scannedFrom = text.length;
+        for (const block of parseAiBlockList(text)) {
+          if (seenIds.has(block.id) || !idMap.has(block.id)) continue;
+          seenIds.add(block.id);
+          if (!block.inner) continue; // empty blocks are resolved at the end
+          applyText(block.id, block.inner);
+        }
+      };
+      try {
         const reasoningDepth = resolveReasoningDepth
           ? resolveReasoningDepth(settings)
           : settings.aiReasoningDepth === LOWEST_REASONING
@@ -319,40 +451,98 @@ export function createBridge({
           store: getStore ? getStore() ?? null : null,
           fetch: aiFetch,
           reasoningDepth,
+          signal: options.signal,
           onChunk: (chunk) => {
             text += chunk;
+            scanClosedBlocks();
           },
         });
+        if (options.signal?.aborted) {
+          return { aborted: true, resolved, empty: new Set(), reply: text };
+        }
         if (streamError) {
-          throw new Error(core.formatAiError(streamError).message);
+          return {
+            aborted: false,
+            error: core.formatAiError(streamError).message,
+            resolved,
+            empty: new Set(),
+            reply: text,
+          };
         }
         if (totalChunks === 0) {
-          throw new Error("No response from AI provider");
+          return {
+            aborted: false,
+            error: "No response from AI provider",
+            resolved,
+            empty: new Set(),
+            reply: text,
+          };
         }
-        // Only a <译泽> block is a translation; a reply that asks for the XML
-        // (or acknowledges the acknowledgement) fails this unit instead of
-        // being written into the note.
-        const parsed = parseAiTranslationReply(text, unitId);
-        if (!parsed.ok) {
-          throw new Error(parsed.error);
+        if (pack.length === 1) {
+          // Single-unit request: keep the exact single-block protocol (id
+          // rewrite tolerance and refusal wording) the 176 fix shipped.
+          const unit = pack[0];
+          if (unit && !settled[unit.index]) {
+            const parsed = parseAiTranslationReply(text, unit.id);
+            if (parsed.ok) applyText(unit.id, parsed.text);
+            else settle(unit, { ok: false, text: unit.content, error: parsed.error });
+          }
+          return { aborted: false, resolved, empty: new Set(), reply: text };
         }
-        const restored = restoreGlossary(parsed.text, protectedBlock.placeholders);
-        if (!restored.ok) {
-          throw new Error("The AI provider dropped a glossary token");
-        }
-        const result = { ok: true, text: restored.text };
-        results.push(result);
-        options.onUnitResult?.(index, result);
+        const resolution = resolveAiBlocks(text, ids);
+        for (const [id, inner] of resolution.texts) applyText(id, inner);
+        return { aborted: false, resolved, empty: new Set(resolution.empty), reply: text };
       } catch (error) {
-        const result = {
-          ok: false,
-          text: content,
+        if (options.signal?.aborted) {
+          return { aborted: true, resolved, empty: new Set(), reply: text };
+        }
+        return {
+          aborted: false,
           error: error instanceof Error ? error.message : String(error),
+          resolved,
+          empty: new Set(),
+          reply: text,
         };
-        results.push(result);
-        options.onUnitResult?.(index, result);
       }
-      options.onProgress?.(index + 1, blocks.length);
+    };
+
+    for (const packIndexes of packs) {
+      if (options.signal?.aborted) {
+        settleRemainingCancelled();
+        return results;
+      }
+      const pack = packIndexes.map((index) => units[index]);
+      const first = await attemptPack(pack);
+      if (first.aborted || options.signal?.aborted) {
+        settleRemainingCancelled();
+        return results;
+      }
+      let remaining = pack.filter((unit) => !settled[unit.index]);
+      let last = first;
+      // Missing-block continuation: only when the pack partly resolved. A pack
+      // with nothing resolved is a refusal / transport failure — never retry.
+      if (remaining.length > 0 && remaining.length < pack.length) {
+        const retry = await attemptPack(remaining);
+        if (retry.aborted || options.signal?.aborted) {
+          settleRemainingCancelled();
+          return results;
+        }
+        last = retry;
+        remaining = pack.filter((unit) => !settled[unit.index]);
+      }
+      if (remaining.length > 0) {
+        const hasBlocks = parseAiBlockList(last.reply).length > 0;
+        for (const unit of remaining) {
+          const error = last.empty.has(unit.id)
+            ? emptyAiBlockError(unit.id)
+            : last.error
+              ? last.error
+              : hasBlocks
+                ? missingAiBlockError(unit.id)
+                : aiReplyNotTranslationError(last.reply);
+          settle(unit, { ok: false, text: unit.content, error });
+        }
+      }
     }
     return results;
   }
