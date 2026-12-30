@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="color-scheme" content="light">
-<title>DualTran for Obsidian 使用指南（0.16.0）</title>
+<title>DualTran for Obsidian 使用指南（0.16.1）</title>
 <style>
   :root {
     --bg: #f4f6f8;
@@ -180,10 +180,10 @@
     <h1>DualTran for Obsidian 使用指南</h1>
     <p class="sub">双语对照翻译插件 · 家用电脑手动测试手册（单文件离线 HTML，可直接双击打开）</p>
     <div class="badges">
-      <span class="badge strong">适用版本 0.16.0</span>
+      <span class="badge strong">适用版本 0.16.1</span>
       <span class="badge">插件 id：dualtran-translate</span>
       <span class="badge">家用电脑：Obsidian 1.16.2 · 手动 Vault：DualTran-Empty · UJ 验收 Vault：DualTran-Acceptance</span>
-      <span class="badge">2026-12-29 核对</span>
+      <span class="badge">2026-12-30 核对</span>
     </div>
   </div>
 </header>
@@ -214,7 +214,7 @@
       <li>Obsidian 里的<b>双语对照翻译插件</b>：选中一段文字即可把译文插在原文下面，原文不丢，随时对照。</li>
       <li><b>Google 引擎</b>零配置、免费、无需账号；<b>AI 引擎（BYOK）</b>用你自己的服务商 API Key（内置 20+ 服务商 + models.dev 目录 200+ 服务商，也可接任意 OpenAI 兼容端点）。</li>
       <li>开源：插件代码 MIT，内置 <code>@dualtran/core</code> 为 MPL-2.0。无账号、无统计、无遥测。</li>
-      <li>插件 id 固定为 <code>dualtran-translate</code>；本指南的全部命令名、设置项与行为均按 <b>0.16.0</b> 仓库逐条核对（核对来源见页脚）。当前修订对应 <b>0.16.1</b> 候选基线 <code>origin/main 800a77e</code>；0.16.1 尚未发布，发布时会同步更新版本号。</li>
+      <li>插件 id 固定为 <code>dualtran-translate</code>；本指南的全部命令名、设置项与行为均按 <b>0.16.1</b> 仓库逐条核对（核对来源见页脚）。当前修订对应 <b>0.16.1</b>（<code>origin/main 9057a70</code>，2026-12-30 发布）。</li>
     </ul>
   </div>
 
@@ -226,7 +226,7 @@
       <dt>Vault</dt>
       <dd>手动测试：<code>DualTran-Empty</code>（<code>C:\Users\Administrator\Documents\DualTran-Empty</code>）。<b>自动化 UJ / 验收一律使用独立的 <code>DualTran-Acceptance</code></b>，<b>禁止</b>在 <code>DualTran-Empty</code> 执行第 4 节生成脚本、批量测试或重置操作。</dd>
       <dt>已装插件</dt>
-      <dd><b>DualTran Dev</b>（id <code>dualtran-translate</code>，版本 <b>0.16.0</b>，dev 构建）；以及辅助插件 <b>DualTran Dev Reloader</b>（id <code>dualtran-dev-reloader</code>，负责自动热重载，<b>请勿停用它</b>）。</dd>
+      <dd><b>DualTran Dev</b>（id <code>dualtran-translate</code>，版本 <b>0.16.1</b>，dev 构建）；以及辅助插件 <b>DualTran Dev Reloader</b>（id <code>dualtran-dev-reloader</code>，负责自动热重载，<b>请勿停用它</b>）。</dd>
       <dt>自动同步</dt>
       <dd>后台每 5 分钟从 <code>origin/main</code> 构建最新 dev 版并同步到这台电脑；同步完成后会自动重载插件（可能看到通知 <span class="pill">DualTran Dev reloaded</span>，无需重启 Obsidian）。</dd>
       <dt>你的设置</dt>
@@ -235,12 +235,12 @@
   </div>
 
   <div class="card">
-    <h3 class="item-title">第一步：确认当前版本是 0.16.0</h3>
+    <h3 class="item-title">第一步：确认当前版本是 0.16.1</h3>
     <ol>
       <li>打开 Obsidian 设置（快捷键 <code>Ctrl+,</code>）。</li>
-      <li>进入 <b>第三方插件</b>，在已安装列表里找到 <b>DualTran Dev</b>，确认显示版本 <b>0.16.0</b>（点开插件条目也能看到版本信息）。</li>
+      <li>进入 <b>第三方插件</b>，在已安装列表里找到 <b>DualTran Dev</b>，确认显示版本 <b>0.16.1</b>（点开插件条目也能看到版本信息）。</li>
       <li>辅助确认：打开一篇 Markdown 笔记并在<b>编辑视图</b>里先点一下正文（让编辑器聚焦），按 <code>Ctrl+P</code> 打开命令面板，输入插件名 DualTran（或从主窗口 ribbon 的「文A」图标菜单直接打开）；编辑视图聚焦时搜索 <code>DualTran</code> 应能数出 10 条插件命令（清单见附录）。若当前是<b>阅读视图</b>或编辑器未聚焦，只会列出 6 条非编辑器命令——这正常，不代表插件没加载。</li>
-      <li>如果版本不是 0.16.0：<b>等待最多 5 分钟</b>让它自动同步（出现 <span class="pill">DualTran Dev reloaded</span> 即已重载），然后用第 2 步再确认一次。仍不是 0.16.0 或长时间没有同步，请按第 5 节记录下来反馈；<b>不要手动改动插件目录里的文件</b>（<code>main.js</code>、<code>manifest.json</code>、<code>styles.css</code>、<code>data.*</code>）。</li>
+      <li>如果版本不是 0.16.1：<b>等待最多 5 分钟</b>让它自动同步（出现 <span class="pill">DualTran Dev reloaded</span> 即已重载），然后用第 2 步再确认一次。仍不是 0.16.1 或长时间没有同步，请按第 5 节记录下来反馈；<b>不要手动改动插件目录里的文件</b>（<code>main.js</code>、<code>manifest.json</code>、<code>styles.css</code>、<code>data.*</code>）。</li>
     </ol>
     <div class="callout warn">
       <span class="ct">别踩这个坑</span>
@@ -315,7 +315,7 @@
 <!-- ============================================================ -->
 <section class="sec" id="s2">
   <h2><span class="num">2</span>功能走查 + 手动测试清单（T1–T14）</h2>
-  <p class="muted">建议按编号顺序做。每项完成后勾选「□ 通过」或「□ 有问题」；有问题时记下测试编号（如 T6）并按第 5 节模板反馈。文中「中文命令名 / 英文命令名」均为 0.16.0 界面真实文案；命令面板（<code>Ctrl+P</code>）里输入中文命令名即可执行，英文界面下显示英文名。</p>
+  <p class="muted">建议按编号顺序做。每项完成后勾选「□ 通过」或「□ 有问题」；有问题时记下测试编号（如 T6）并按第 5 节模板反馈。文中「中文命令名 / 英文命令名」均为 0.16.1 界面真实文案；命令面板（<code>Ctrl+P</code>）里输入中文命令名即可执行，英文界面下显示英文名。</p>
 
   <!-- T1 -->
   <div class="test" id="t1">
@@ -951,7 +951,7 @@ Second paragraph about glossary terms, batch translation and stale translation c
     <h3 class="item-title">问题记录模板（建议每条问题一段）</h3>
     <ul>
       <li><b>测试编号</b>：T1–T14 或 R1–R7（例如 T6 / R1）</li>
-      <li><b>版本与设置</b>：DualTran Dev 0.16.0；引擎（Google / AI 服务商 + 模型）；目标语言；界面语言</li>
+      <li><b>版本与设置</b>：DualTran Dev 0.16.1；引擎（Google / AI 服务商 + 模型）；目标语言；界面语言</li>
       <li><b>步骤</b>：1. …　2. …　3. …（照实际点击写）</li>
       <li><b>预期结果</b>：本指南对应条目的「预期」原文</li>
       <li><b>实际结果</b>：看到的提示文字、界面现象（尽量引用原文）</li>
@@ -974,7 +974,7 @@ Second paragraph about glossary terms, batch translation and stale translation c
       <li><b>GitHub 仓库</b>：<a href="https://github.com/seigwen/dualtran-obsidian/issues">https://github.com/seigwen/dualtran-obsidian/issues</a> 新建 issue（可附截图与上面模板）。</li>
       <li><b>公司任务</b>：在本轮任务 <b>DUAA-56</b>（Paperclip 内）下回复测试结果与问题清单。</li>
     </ol>
-    <p class="small muted">无论走哪个渠道，请附上版本号 0.16.0、引擎与目标语言，以及测试编号，方便对照复现。</p>
+    <p class="small muted">无论走哪个渠道，请附上版本号 0.16.1、引擎与目标语言，以及测试编号，方便对照复现。</p>
   </div>
 
   <a class="backtop" href="#toc">↑ 回到目录</a>
@@ -993,7 +993,7 @@ Second paragraph about glossary terms, batch translation and stale translation c
       <li><b>命令面板空输入只显示宿主默认/最近使用的命令</b>：<code>Ctrl+P</code> 空输入时列出的是宿主自己的默认或最近使用命令，条数与其中是否包含插件命令取决于宿主状态/历史（不同机器、不同次运行都会不同），<b>不能用固定的空输入条数判断插件是否加载</b>。输入 <code>DualTran</code> 才会按插件名过滤：在 Markdown <b>编辑视图</b>里先点一下正文让编辑器聚焦时，列出全部 10 条插件命令（见<a href="#s7">7.1 命令表</a>）；在<b>阅读视图</b>或编辑器未聚焦时，只列出 6 条不含编辑器的命令（选区×3 与整篇翻译为副本…不出现）——这不代表插件没装好。</li>
       <li><b>中文界面首次运行的弹窗</b>：目标语言仍是默认 <code>en</code> 时，会出现「先选一下翻译方向」询问是否改成简体中文；选「稍后再说」最多再提醒 1 次。若你选了「保持英文」，翻英文笔记会看起来「没效果」——先确认目标语言。</li>
       <li><b>API Key 存本机</b>：明文存在 vault 的 <code>.obsidian/plugins/dualtran-translate/data.json</code>；vault 若开启云同步（Obsidian Sync / iCloud），<code>data.json</code> 会一起上传。介意请用单独 Key 或自建端点。</li>
-      <li><b>目录 / 商店版本为 0.16.0，目标下一版 0.16.1（尚未发布）</b>：社区目录页 https://community.obsidian.md/plugins/dualtran-translate 当前版本 0.16.0（2026-12-21 上架）。家用电脑跑的是 0.16.0 的 dev 构建（名称显示 DualTran Dev，manifest 版本 0.16.0，commit <code>d0be235</code>，含 0.16.0 发布内容与之后并入 main 的修复）；0.16.1 发布时会同步更新本指南的版本号与 commit。行为以本指南为准。</li>
+      <li><b>目录 / 商店版本为 0.16.1</b>：社区目录页 https://community.obsidian.md/plugins/dualtran-translate 上一版 0.16.0（2026-12-21 上架）；0.16.1 于 2026-12-30 发布，社区目录扫描完成后显示为 0.16.1。家用电脑跑的是 0.16.1 的 dev 构建（名称显示 DualTran Dev，manifest 版本 0.16.1，commit <code>9057a70</code>，含 0.16.1 发布内容与之后并入 main 的修复）。行为以本指南为准。</li>
       <li><b>阅读模式的译文是渲染出来的</b>（伪元素），不能直接选中、复制或被屏幕阅读器读取；请用段落/表格复制按钮（T8）或「整篇翻译为副本」生成可编辑文件。译文只在当前视图内存属性里，不写入笔记；关闭/还原后消失。</li>
       <li><b>整篇翻译的部分失败</b>：少量段落失败时会照常生成文件并提示「DualTran：N 段保留原文。」；失败段落比例超过 30% 时不生成文件并提示「DualTran：失败段落过多（X/Y），未生成文件。」。重试即可。</li>
       <li><b>评价提示</b>：成功翻译累计满 10 次后，可能会弹一次「DualTran 帮你读完过外文笔记吗？」提示（间隔 90 天，可选「不再提示」）。这是纯本地提醒，不联网、不上传数据。</li>
@@ -1008,7 +1008,7 @@ Second paragraph about glossary terms, batch translation and stale translation c
 <section class="sec" id="s7">
   <h2><span class="num">7</span>附录：命令表 / 设置表 / 链接</h2>
 
-  <h4>7.1 十个命令对照表（0.16.0）</h4>
+  <h4>7.1 十个命令对照表（0.16.1）</h4>
   <table>
     <thead>
       <tr><th style="width:4%">#</th><th style="width:26%">中文界面命令名</th><th style="width:30%">英文界面命令名</th><th>作用</th></tr>
@@ -1061,6 +1061,7 @@ Second paragraph about glossary terms, batch translation and stale translation c
   <h4>7.3 链接</h4>
   <ul>
     <li>插件仓库（README，含中英文用法与对比）：<a href="https://github.com/seigwen/dualtran-obsidian">https://github.com/seigwen/dualtran-obsidian</a></li>
+    <li>0.16.1 Release：<a href="https://github.com/seigwen/dualtran-obsidian/releases/tag/0.16.1">https://github.com/seigwen/dualtran-obsidian/releases/tag/0.16.1</a></li>
     <li>0.16.0 Release：<a href="https://github.com/seigwen/dualtran-obsidian/releases/tag/0.16.0">https://github.com/seigwen/dualtran-obsidian/releases/tag/0.16.0</a></li>
     <li>Obsidian 社区目录页：<a href="https://community.obsidian.md/plugins/dualtran-translate">https://community.obsidian.md/plugins/dualtran-translate</a></li>
     <li>问题反馈（GitHub Issues）：<a href="https://github.com/seigwen/dualtran-obsidian/issues">https://github.com/seigwen/dualtran-obsidian/issues</a></li>
@@ -1073,7 +1074,7 @@ Second paragraph about glossary terms, batch translation and stale translation c
 </section>
 
 <footer class="foot">
-  <p><b>核对来源（2026-12-29，dualtran-obsidian 仓库 0.16.0，origin/main commit 800a77e）</b>：<code>README.md</code>、<code>manifest.json</code>、<code>package.json</code>、<code>feedback.json</code>、<code>src/i18n.ts</code> / <code>src/i18n.generated.ts</code> 与 <code>locales/zh_CN/messages.json</code>、<code>locales/en/messages.json</code>、<code>src/settings.ts</code>、<code>src/main.ts</code>（命令注册、设置页、ribbon 菜单、反馈行）、<code>src/noteOutput.ts</code>、<code>src/readingMode.ts</code>、<code>src/review.ts</code>、<code>src/ui/noteModal.ts</code> / <code>firstRunModal.ts</code>、<code>src/feedback.ts</code>；发布记录 <code>159-obsidian-v0.16.0-release-record.md</code>；家用节点状态 <code>164-obsidian-home-node-dev-auto-install.md</code>。</p>
+  <p><b>核对来源（2026-12-30，dualtran-obsidian 仓库 0.16.1，origin/main commit 9057a70）</b>：<code>README.md</code>、<code>manifest.json</code>、<code>package.json</code>、<code>feedback.json</code>、<code>src/i18n.ts</code> / <code>src/i18n.generated.ts</code> 与 <code>locales/zh_CN/messages.json</code>、<code>locales/en/messages.json</code>、<code>src/settings.ts</code>、<code>src/main.ts</code>（命令注册、设置页、ribbon 菜单、反馈行）、<code>src/noteOutput.ts</code>、<code>src/readingMode.ts</code>、<code>src/review.ts</code>、<code>src/ui/noteModal.ts</code> / <code>firstRunModal.ts</code>、<code>src/feedback.ts</code>；发布记录 <code>159-obsidian-v0.16.0-release-record.md</code>、<code>178-obsidian-v0.16.1-release-record.md</code>；家用节点状态 <code>164-obsidian-home-node-dev-auto-install.md</code>。</p>
   <p>本文件为单文件离线 HTML：内联 CSS、无外部字体/脚本/图片/网络请求。可直接用 Windows 上的 Chrome / Edge 双击打开，也可打印为 A4 手动测试清单。</p>
 </footer>
 

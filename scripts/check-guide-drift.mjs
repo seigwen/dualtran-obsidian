@@ -27,7 +27,7 @@
  *
  * Default guide: docs/guides/165-obsidian-user-guide-0.16.html (a byte-identical
  * copy of /root/DualTran-manage/165-obsidian-user-guide-0.16.html, sha256
- * 0c9da3ac801365888aa7e1d5f44ea7e152ab3f9afb01235658c6b4528261cc4f).
+ * 91b70b74d8a05e27d7b3522dc4a8843ba4c8afbd17b7b6b6e0c7bc1b6d7867a2).
  */
 import fs from "node:fs";
 import path from "node:path";
