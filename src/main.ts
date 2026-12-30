@@ -74,7 +74,7 @@ import { ReadingCopyButton } from "./ui/readingCopy";
 import { ReviewPromptModal } from "./ui/reviewModal";
 import { shouldShowReviewPrompt } from "./review";
 import { TranslationIndex, staleStatus } from "./translationIndex";
-import { hashText } from "./readingCore";
+import { READING_CHUNK_SIZE, hashText } from "./readingCore";
 import { TranslateNoteModal, type NoteModalOptions } from "./ui/noteModal";
 import { FirstRunModal } from "./ui/firstRunModal";
 import { SelectionModal } from "./ui/selectionModal";
@@ -172,6 +172,7 @@ export default class DualTranPlugin extends Plugin {
       aiFetch,
       resolveReasoningDepth: (settings) => this.reasoningDepthFor(settings),
       providerRequiredError: () => this.t("providerRequiredError"),
+      getModelLimits: () => this.aiModelLimits(),
     });
 
     this.readingCache = new ReadingCache(
@@ -187,6 +188,10 @@ export default class DualTranPlugin extends Plugin {
       translateTexts: (texts, options) => this.bridge.translateTexts(texts, options),
       targetLanguage: () => this.settings.targetLanguage,
       cache: this.readingCache,
+      // Google needs READING_CHUNK_SIZE-unit batches; the AI engine packs by
+      // the model budget inside the bridge (plan 177), so lift the 20-block cap.
+      chunkSize: () =>
+        this.settings.engine === "ai" ? Number.MAX_SAFE_INTEGER : READING_CHUNK_SIZE,
     });
     this.readingView = new ReadingView(this, readingTranslator);
     this.registerMarkdownPostProcessor((el, ctx) => this.readingView.postProcess(el, ctx));
@@ -617,6 +622,16 @@ export default class DualTranPlugin extends Plugin {
       this.resolveProviderId(this.settings.aiProvider),
       this.settings.aiModel
     );
+  }
+
+  /**
+   * Model context/output limits for the AI packing budget (plan 177). Reads the
+   * in-memory catalogue only — never triggers a models.dev fetch. null falls back
+   * to the bridge's conservative 4096-output-token budget.
+   */
+  aiModelLimits(): { context?: number; output?: number } | null {
+    const provider = this.resolveProviderId(this.settings.aiProvider);
+    return this.catalog?.[provider]?.models?.[this.settings.aiModel]?.limit ?? null;
   }
 
   /** Called by the modal: persist the chosen defaults, then run the translation. */

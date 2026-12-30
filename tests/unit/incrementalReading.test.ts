@@ -108,6 +108,23 @@ describe("ReadingTranslator incremental", () => {
     expect(result.translated).toBe(45);
   });
 
+  it("lets the host lift the chunk cap for the AI engine (chunkSize injection)", async () => {
+    const paragraphs = Array.from({ length: 45 }, (_, index) => `Paragraph ${index}.`);
+    const chunks: number[] = [];
+    const translator = new ReadingTranslator({
+      translateTexts: async (texts) => {
+        chunks.push(texts.length);
+        return texts.map((text) => ({ ok: true, text: `译:${text}` }));
+      },
+      targetLanguage: () => "zh-CN",
+      cache: new ReadingCache(new MemoryAdapter(), "cache.json"),
+      chunkSize: () => Number.MAX_SAFE_INTEGER,
+    });
+    const result = await translator.translate(paragraphs.join("\n\n"));
+    expect(chunks).toEqual([45]);
+    expect(result.translated).toBe(45);
+  });
+
   it("keeps translating later chunks when one chunk fails", async () => {
     const paragraphs = Array.from({ length: 45 }, (_, index) => `Paragraph ${index}.`);
     const chunks: number[] = [];

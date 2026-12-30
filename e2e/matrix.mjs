@@ -77,6 +77,16 @@ const LONG_NOTE_PARTS = (() => {
 })();
 const LONG_NOTE = `${LONG_NOTE_PARTS.join("\n\n")}\n`;
 
+// A note above the 6144-char AI packing budget (plan 177, catalogue fixture has
+// no model `limit` so the bridge uses its 4096-token fallback): 45 paragraphs
+// cost ~7.8k chars → the bridge must split it into two requests (34 + 11).
+const PACKED_SPLIT_BLOCK_COUNT = 45;
+const PACKED_SPLIT_NOTE = Array.from(
+  { length: PACKED_SPLIT_BLOCK_COUNT },
+  (_, index) =>
+    `Packed split paragraph ${index + 1} keeps a unique sentence so a mis-mapped block would be visible, and pads the note past the packing budget.`
+).join("\n\n");
+
 const sleep = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
 
 function assert(condition, message) {
@@ -164,12 +174,18 @@ async function startAiMock() {
       const lastUser = Array.isArray(body?.messages)
         ? String(body.messages[body.messages.length - 1]?.content || "")
         : "";
-      // Answer in the AI protocol shape: the unit arrives wrapped in <译泽> and
+      // Answer in the AI protocol shape: every requested unit arrives wrapped in
+      // <译泽 id="…"> (one per block, packed into one request since plan 177) and
       // the translation must come back inside the same block.
-      const unitId = (lastUser.match(/^<译泽\s+id="([^"]+)"/) || [])[1] || "";
-      const tokens = (lastUser.match(/⟦(?:DT|GT):\d+⟧/g) || []).join(" ");
-      const translated = tokens ? `译文 ${tokens}` : "译文";
-      const content = unitId ? `<译泽 id="${unitId}">${translated}</译泽>` : translated;
+      const units = [];
+      const unitRe = /<译泽\s+id="([^"]+)">([\s\S]*?)<\/译泽>/g;
+      let unitMatch;
+      while ((unitMatch = unitRe.exec(lastUser)) !== null) {
+        const tokens = (unitMatch[2].match(/⟦(?:DT|GT):\d+⟧/g) || []).join(" ");
+        const translated = tokens ? `译文 ${tokens}` : "译文";
+        units.push(`<译泽 id="${unitMatch[1]}">${translated}</译泽>`);
+      }
+      const content = units.length > 0 ? units.join("\n") : "译文";
       res.writeHead(200, {
         "content-type": "text/event-stream",
         "cache-control": "no-cache",
@@ -225,6 +241,7 @@ function seedVault(base) {
   write("matrix-callout-blank-all-failed.md", CALLOUT_BLANK_ALL_FAILED_NOTE);
   write("matrix-blank-quote.md", BLANK_QUOTE_NOTE);
   write("matrix-inline-math.md", INLINE_MATH_NOTE);
+  write("matrix-pack-split.md", PACKED_SPLIT_NOTE);
   write("guide-01.md", fs.readFileSync(GUIDE_01_PATH, "utf8"));
   write("guide-01-fail.md", GUIDE_01_ALL_FAILED_NOTE);
   write("matrix-folder/mixed.md", FOLDER_MIXED_NOTE);
@@ -459,11 +476,11 @@ async function translateReadingInPage(input) {
 
 async function runMatrix() {
   const spec = JSON.parse(fs.readFileSync(MATRIX_PATH, "utf8"));
-  assert(Array.isArray(spec.cells) && spec.cells.length === 16, "matrix.json must define 16 cells");
+  assert(Array.isArray(spec.cells) && spec.cells.length === 17, "matrix.json must define 17 cells");
   assert(
     spec.cells.map((cell) => cell.row).join(",") ===
-      Array.from({ length: 16 }, (_value, index) => index + 1).join(","),
-    "matrix cells must be rows 1..16"
+      Array.from({ length: 17 }, (_value, index) => index + 1).join(","),
+    "matrix cells must be rows 1..17"
   );
   for (const cell of spec.cells) {
     assert(typeof cell.structure === "string" && cell.structure.length > 0, `matrix cell missing structure: ${cell.id}`);
@@ -1000,7 +1017,7 @@ const CELLS = {
     return { log: log.map((entry) => ({ items: entry.items, status: entry.status })), stats: run.lastGoogleStats, mapSize: run.mapSize };
   },
 
-  // 9. AI mock reading, zh-CN, mixed B: one request per block, no batch fallback.
+  // 9. AI mock reading, zh-CN, mixed B: one packed request carries all 3 units.
   async "ai-reading-zhcn-mixed"({ page, proxy, mock }) {
     proxy.setBehavior({ verbatim: false, rejectAbove: 0, rejectRequests: [] });
     mock.clear();
@@ -1015,19 +1032,26 @@ const CELLS = {
     const googleLog = proxy.log.slice(logStart);
     const chatRequests = mock.requests.filter((entry) => entry.url.startsWith("/v1/chat/completions"));
     assert(googleLog.length === 0, `AI path touched Google: ${JSON.stringify(googleLog)}`);
-    assert(chatRequests.length === 3, `expected 3 per-block AI requests, got ${chatRequests.length}`);
-    const units = chatRequests.map((entry) => {
+    assert(chatRequests.length === 1, `expected ONE packed AI request, got ${chatRequests.length}`);
+    const userMessages = chatRequests.map((entry) => {
       const messages = Array.isArray(entry.body?.messages) ? entry.body.messages : [];
       return String(messages[messages.length - 1]?.content || "");
     });
     assert(
-      units.every((unit) => /^<译泽\s+id="[^"]+">[\s\S]*<\/译泽>$/.test(unit)),
-      `AI requests did not carry the <译泽> XML unit: ${JSON.stringify(units)}`
+      userMessages.every((unit) => /^<译泽\s+id="[^"]+">[\s\S]*<\/译泽>(\n<译泽\s+id="[^"]+">[\s\S]*<\/译泽>)*$/.test(unit)),
+      `AI request did not carry the <译泽> XML units: ${JSON.stringify(userMessages)}`
     );
-    const sent = units.map((unit) => unit.replace(/^<译泽[^>]*>/, "").replace(/<\/译泽>$/, ""));
+    const units = userMessages.flatMap((message) =>
+      [...message.matchAll(/<译泽\s+id="([^"]+)">([\s\S]*?)<\/译泽>/g)].map((match) => match[2])
+    );
+    const unitIds = userMessages.flatMap((message) =>
+      [...message.matchAll(/<译泽\s+id="([^"]+)">/g)].map((match) => match[1])
+    );
+    assert(units.length === 3, `packed request must carry the 3 blocks: ${JSON.stringify(userMessages)}`);
+    assert(new Set(unitIds).size === unitIds.length, `packed request repeated a unit id: ${JSON.stringify(unitIds)}`);
     assert(
-      JSON.stringify([...sent].sort()) === JSON.stringify([...MIXED_SOURCES].sort()),
-      `AI requests did not carry the 3 blocks one by one: ${JSON.stringify(sent)}`
+      JSON.stringify([...units].sort()) === JSON.stringify([...MIXED_SOURCES].sort()),
+      `AI request did not carry the 3 blocks: ${JSON.stringify(units)}`
     );
     assert(run.mapSize === 3, `AI reading map is incomplete: ${run.mapSize}`);
     const sourceSet = new Set(MIXED_SOURCES.map(normalize));
@@ -1353,6 +1377,61 @@ const CELLS = {
     const blankQuoteLines = run.content.split("\n").filter((line) => line.trim() === ">").length;
     assert(blankQuoteLines === 1, `blank-quote output fabricated a translation for the empty '>' line (${blankQuoteLines} blank quote lines)`);
     return { log, translationCount, blankQuoteLines, content: run.content.slice(0, 600) };
+  },
+
+  // 17. AI packing split (plan 177): a note above the 6144-char fallback budget
+  // must go out in two requests (34 + 11 units) with unique ids, a complete map
+  // and no verbatim cache entries.
+  async "ai-reading-pack-split"({ page, proxy, mock }) {
+    proxy.setBehavior({ verbatim: false, rejectAbove: 0, rejectRequests: [] });
+    mock.clear();
+    const logStart = proxy.log.length;
+    const run = await page.evaluate(translateReadingInPage, {
+      note: "matrix-pack-split.md",
+      target: "zh-CN",
+      engine: "ai",
+      aiOrigin: mock.origin,
+      resetCache: true,
+    });
+    const googleLog = proxy.log.slice(logStart);
+    const chatRequests = mock.requests.filter((entry) => entry.url.startsWith("/v1/chat/completions"));
+    assert(googleLog.length === 0, `AI pack split touched Google: ${JSON.stringify(googleLog)}`);
+    assert(
+      chatRequests.length === 2,
+      `a note above the 6144-char fallback budget must split into 2 requests, got ${chatRequests.length}`
+    );
+    const ids = [];
+    const perRequest = [];
+    for (const entry of chatRequests) {
+      const messages = Array.isArray(entry.body?.messages) ? entry.body.messages : [];
+      const user = String(messages[messages.length - 1]?.content || "");
+      const found = [...user.matchAll(/<译泽\s+id="([^"]+)">[\s\S]*?<\/译泽>/g)].map((match) => match[1]);
+      assert(found.length > 0, `packed request carried no unit: ${JSON.stringify(user.slice(0, 120))}`);
+      assert(
+        user.length <= 6144 + 200,
+        `packed request exceeded the fallback budget: ${user.length} chars for ${found.length} units`
+      );
+      perRequest.push(found.length);
+      ids.push(...found);
+    }
+    assert(
+      perRequest.every((count) => count < PACKED_SPLIT_BLOCK_COUNT),
+      `one request carried the whole note: ${JSON.stringify(perRequest)}`
+    );
+    assert(
+      ids.length === PACKED_SPLIT_BLOCK_COUNT && new Set(ids).size === PACKED_SPLIT_BLOCK_COUNT,
+      `unit ids across packs are not unique/complete: ${JSON.stringify({ total: ids.length, perRequest })}`
+    );
+    assert(run.mapSize === PACKED_SPLIT_BLOCK_COUNT, `AI split reading map is incomplete: ${run.mapSize}`);
+    const sources = PACKED_SPLIT_NOTE.split("\n\n");
+    const sourceSet = new Set(sources.map(normalize));
+    for (const entry of run.mapEntries) {
+      assert(!sourceSet.has(normalize(entry.value)), `AI split map holds a verbatim source: ${JSON.stringify(entry)}`);
+    }
+    assert(run.cache && run.cache.version === 2, `AI split cache version is not 2: ${JSON.stringify(run.cache)}`);
+    assert(!cacheHasVerbatim(run.cache, sources), `AI split cache holds a verbatim value: ${JSON.stringify(run.cache)}`);
+    assert(run.sourceUnchanged && run.restoredCount === 0, "AI split reading run left state behind");
+    return { chatRequests: chatRequests.length, perRequest, mapSize: run.mapSize };
   },
 };
 
